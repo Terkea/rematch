@@ -121,6 +121,7 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 - [0117. A trajectory verdict that counts the rating's memory](0117-a-trajectory-verdict-that-counts-the-ratings-memory.md)
 - [0118. The maths is written, proved and checked](0118-the-maths-is-written-proved-and-checked.md)
 - [0119. What success means for the engine](0119-what-success-means-for-the-engine.md)
+- [0121. Claims are checked and changes reach main through gates](0121-claims-are-checked-and-changes-reach-main-through-gates.md)
 
 ## Records with placeholder numbers
 

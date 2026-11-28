@@ -189,7 +189,23 @@ run the slow suites locally for a small change.
 
 ## How we work
 
-- Branch from `main` in your fork and open a pull request. Nobody pushes to `main` directly.
+- Branch from `main` in your fork and open a pull request. Nobody pushes to `main` directly:
+  the ruleset refuses it, and the post-merge audit fails `main` for any commit that did not come
+  from a pull request with every required check green ([ADR 0121](docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md)).
+- Every required check reports on every pull request; a path-scoped one (`bench`, `lab`,
+  `lean`) passes in seconds when your change doesn't touch its paths. Don't re-run a red job: a
+  second attempt fails unless the test is quarantined in `docs/ci/flaky.json` and the PR has
+  the `flake-rerun` label and a `flake-rerun: <test>` line. While an issue labelled `main-red` is
+  open, only a PR labelled `fix-main` can merge.
+- Numbers in the lab's records need a source. A number in `lab/findings.md`, an experiment's
+  `summary.md`, `plain.md` or `decision.md`, section 11 of a pre-registration,
+  `docs/progress.md`, `algorithm/CHANGELOG.md` or the README's "How it works" needs an entry in
+  the file's `<file>.claims.json` sidecar: the quote, the value, where it comes from
+  (`json:lab/experiments/EXP-NNNN/results.json#/pointer`, an `expr:` over those, a
+  `math_check:` result, or a `literal:` with its `file:line`) and the rounding.
+  `node scripts/claims/check.mjs` checks them. A PR that changes them also needs the recheck
+  stamp, `recheck/<branch>.json`, written by `node scripts/claims/check.mjs --recheck origin/main --write-stamp`
+  after someone other than the author has checked each changed claim against its source.
 - Conventional Commits for PR titles. The PR is squash-merged and its title becomes the commit
   on `main` and the changelog line: `feat(coach): cite the move number`,
   `fix(web): keep the filter on back`, `docs: explain the trainer`. Types: `feat`, `fix`, `perf`,

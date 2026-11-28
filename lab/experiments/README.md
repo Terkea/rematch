@@ -35,6 +35,7 @@ CI checks the registration and the results against git (`python -m rematch_lab.e
 5. `review.md`, part two: the same review of the result (overclaiming, deviations, diagnostics).
 6. `math.md` sections 5 and 6 (every quoted number recomputed, the assumptions that can fail), with `math_check.py` checking the numbers against `results.json`.
 7. `decision.md`, `plain.md`, the line in `lab/findings.md`, and, for a shipped change, the entry in `algorithm/CHANGELOG.md` with the EXP id, and an ADR.
+8. The claims of step 7 (ADR 0121). Every number in `summary.md`, `plain.md`, `decision.md`, section 11 of the pre-registration, the findings line and the changelog entry gets a sidecar entry in `<file>.claims.json`: `{quote, value, source, rounding}`. The source is `json:lab/experiments/EXP-NNNN/results.json#/pointer`, an `expr:` over such references, `math_check:EXP-NNNN:<check>`, or a `literal:` whose `note` names the evidence as `file:line`. The quote's sentence must be about the experiment its source reads. Then a fresh agent, never the author, checks each changed claim against its source and runs `node scripts/claims/check.mjs --recheck origin/main --write-stamp`, which writes `recheck/<branch>.json`; CI fails if a claim changes after that. Sections 0 to 10 get `preregistration.md.freeze.claims.json`, checked at the freeze with `node scripts/claims/check.mjs --prereg EXP-NNNN`. One record PR at a time.
 
 ## The maths
 
