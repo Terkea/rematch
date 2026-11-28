@@ -1,10 +1,14 @@
 ---
 id: EXP-0029
 title: Does a fall in a weakness over three months come before further climbing?
-status: running
+status: decided
 algorithm: algo-6.0.0+f40a2b27677a
 issue: 131
 updated: 2026-11-28
+live: true
+rerun: release
+run_cpu_hours: 3.45
+run_minutes: 232
 ---
 
 - The question: EXP-0009's, asked again on new months (October 2025 to June 2026) and players EXP-0009 never followed, with three-month windows. Does a fall in one of eight weaknesses from one three-month window to the next come before further climbing, once the rating has had a month to catch up?
