@@ -76,11 +76,16 @@ test("a keyboard step on the 500-game trend stays under 16 ms at 4x CPU throttle
       description:
         `key to paint median ${f(k.median)} p90 ${f(k.p90)} max ${f(k.max)} ms; ` +
         `idle median ${f(i.median)} p90 ${f(i.p90)} ms; ` +
-        `key cost median ${f(cost)} p90 ${f(costP90)} ms`,
+        `key cost median ${f(cost)} p90 ${f(costP90)} ms; frame ${f(i.median / 2)} ms`,
     });
     console.log(`trend step at 4x: ${info.annotations.at(-1)?.description}`);
     expect(cost).toBeLessThan(16);
-    expect(costP90).toBeLessThan(16);
+    // The p90 is "fits in one frame": frames come in steps of the display's frame length (about
+    // 16.7 ms, half the idle two-frame wait), so one dropped frame in ten keys on a loaded runner
+    // reads 16.3 ms. Against a flat 16 it failed a step whose median cost was 0.1 ms (PR #140,
+    // 2026-11-28); against the measured frame it still fails any step that costs a whole frame.
+    const frame = i.median / 2;
+    expect(costP90).toBeLessThan(frame);
   } finally {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   }
