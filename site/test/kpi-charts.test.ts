@@ -363,3 +363,27 @@ describe("experiment figures", () => {
     for (const f of figs) expect(f.alt.length, f.file).toBeGreaterThan(30);
   });
 });
+
+describe("experiment links", () => {
+  it("links only experiments that have a page, so the link check stays green", async () => {
+    const lib = await import("../scripts/kpi-charts.mjs");
+    const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+    const pages = readdirSync(join(root, "lab", "experiments")).filter((d) =>
+      /^EXP-\d{4}$/.test(d),
+    );
+    lib.setExperimentPages(pages);
+    const board = JSON.parse(readFileSync(join(root, "lab", "leaderboard.json"), "utf8"));
+    const model = lib.buildScorecard(board, null, {
+      champion: board.records.at(-1).algorithm_id,
+      changelog: readFileSync(join(root, "algorithm", "CHANGELOG.md"), "utf8"),
+      baseline: JSON.parse(readFileSync(join(root, "bench", "baseline.json"), "utf8")),
+    });
+    const out = mkdtempSync(join(tmpdir(), "sc-links-"));
+    const html = lib.writeScorecard(out, model);
+    const linked = [...html.matchAll(/\/docs\/experiments\/(exp-\d{4})\//g)].map((m) =>
+      m[1].toUpperCase(),
+    );
+    expect(linked.length).toBeGreaterThan(0);
+    for (const id of linked) expect(pages).toContain(id);
+  });
+});

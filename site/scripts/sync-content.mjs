@@ -35,7 +35,12 @@ import {
   slugOf,
   titleOf,
 } from "./content-lib.mjs";
-import { buildScorecard, loadBenchHistory, writeScorecard } from "./kpi-charts.mjs";
+import {
+  buildScorecard,
+  loadBenchHistory,
+  setExperimentPages,
+  writeScorecard,
+} from "./kpi-charts.mjs";
 import {
   algorithmMathPage,
   experimentPage,
@@ -266,6 +271,7 @@ function benchHistoryPath(fixture) {
 /** The Engine scorecard page (/docs/scorecard/), its SVGs and src/data/generated/scorecard.json. */
 function writeScorecardPage({ fixture = false } = {}) {
   const lab = join(ROOT, "lab");
+  setExperimentPages(readdirSync(join(lab, "experiments")).filter((d) => /^EXP-\d{4}$/.test(d)));
   const model = buildScorecard(loadLeaderboard(lab), loadBenchHistory(benchHistoryPath(fixture)), {
     champion: championId(),
     changelog: readFileSync(join(ROOT, "algorithm", "CHANGELOG.md"), "utf8"),

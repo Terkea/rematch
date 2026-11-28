@@ -317,7 +317,15 @@ export function perVersion(board, versions) {
 const expHref = (id) => `${BASE}/docs/experiments/${id.toLowerCase()}/`;
 const issueHref = (n) => `https://github.com/${REPO}/issues/${n}`;
 const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
-const expLink = (id) => link(expHref(id), id);
+/** The experiments that have a page; null until the build sets it (then every id links). */
+let experimentPages = null;
+/** @param {Iterable<string>} ids the `EXP-NNNN` folders in lab/experiments */
+export function setExperimentPages(ids) {
+  experimentPages = new Set(ids);
+}
+/** A link to an experiment's page, or its plain id when it has no page yet (a filed, unrun one). */
+const expLink = (id) =>
+  experimentPages && !experimentPages.has(id) ? esc(id) : link(expHref(id), id);
 const issueLink = (n, text = `#${n}`) => link(issueHref(n), text);
 
 // ---- the KPI rows --------------------------------------------------------------------------
