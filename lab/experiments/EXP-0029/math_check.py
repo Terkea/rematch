@@ -895,12 +895,12 @@ def n_finding4() -> None:
     # What summary.md and deviation 4.4 now quote: about 91% and 7.5%, 0.667 at x2 and control 5,
     # where "need more data" is about a third.
     ok &= round(avg2, 2) == 0.91 and abs(avg3 - 0.075) < 0.005
-    ok &= abs(res[2, 5]["outcome2"] - 0.667) <= 0.0006 and 0.30 < res[2, 5]["outcome3"] < 0.37
+    ok &= abs(res[2, 5]["outcome2"] - 0.667) <= 0.0006 and abs(res[2, 5]["outcome3"] - 0.324) <= 0.0006
     check("N13 Finding 4 (Holm before 'below')", ok,
           "outcome 2 under analysis.py's reading, point x1 at 5/7/10 and x2 at 5: "
           + ", ".join(f"{r['outcome2']:.4f}" for r in res.values())
           + f" (power.json higher by {', '.join(f'{g:.4f}' for g in gaps)}); averaged outcome 2 "
-          f"{avg2:.4f}, outcome 3 {avg3:.4f}; P(p<=0.05) at b=0: {min(pr[1]):.3f}-{max(pr[1]):.3f}"
+          f"{avg2:.4f}, outcome 3 {avg3:.4f}; x2 at 5 outcome 3 {res[2, 5]['outcome3']:.4f}; P(p<=0.05) at b=0: {min(pr[1]):.3f}-{max(pr[1]):.3f}"
           f" (x1), up to {max(pr[2]):.3f} (x2); sizing target still {ok_s}, "
           f"min {min(vals.values()):.4f}")
 
