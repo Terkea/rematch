@@ -34,7 +34,8 @@ export const shipped: RoadmapItem[] = [
   },
   {
     title: "Rating trajectory, then against now",
-    detail: "What changed since your peak, called better or worse only when the ranges separate.",
+    detail:
+      "What changed since your first games, called better or worse only when the ranges separate.",
     adr: "0089-rating-trajectory-and-then-vs-now",
   },
   {

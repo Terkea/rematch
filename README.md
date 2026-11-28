@@ -60,7 +60,7 @@ Rematch suggests the weakness that costs you most and sets a target over your ne
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="site/public/shots/focus-dark.webp"><img src="site/public/shots/focus-light.webp" width="760" alt="Weekly focus cards: a suggested focus on missed mates with a 15.0% target, and a running focus at 7 of 20 games marked too early to tell."></picture>
 
-### What changed since your peak
+### What changed since your first games
 
 Your rating line with the peak marked, then your first games against your last games, 30 of each (half your games each when you have fewer than 60): rating, accuracy, blunders per game, score and your top weaknesses. Each measure is called better or worse only when the evidence separates. For the rating, that means the two averages differ by more than a 30-game average of your rating wanders on its own. A rating carries most of its error from one game to the next, so the range counts that memory ([ADR 0117](docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md)). On 2,000 simulated players whose strength never changed, at each of 60, 120 and 250 games, it said "falling" to 10.3% to 11.7% of them, against 44% to 78% for the rule it replaced ([EXP-0030](lab/experiments/EXP-0030/decision.md), [EXP-0015](lab/experiments/EXP-0015/decision.md)). On real Lichess players whose rating looked settled it flagged 36% either way, against the model's 20%, so its rate on real players is not known yet. The peak is stated as a plain fact, never as the change.
 
