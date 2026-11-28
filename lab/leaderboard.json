@@ -12236,6 +12236,277 @@
       "verdict": "better"
     },
     {
+      "against": "algo-6.0.0+f40a2b27677a",
+      "algorithm_id": "algo-6.0.0+f40a2b27677a",
+      "analysis_sha256": "59ae100007311c2251fc6913926b7ee0101d674bcfdaaae6461dfb1a704a431c",
+      "comparison": {
+        "effect:W4.allowed": {
+          "effect": 0.0,
+          "interval": [
+            -1.278105,
+            1.278105
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W4.missed": {
+          "effect": 0.0,
+          "interval": [
+            -1.288236,
+            1.288236
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W5": {
+          "effect": 0.0,
+          "interval": [
+            -1.259441,
+            1.259441
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W6": {
+          "effect": 0.0,
+          "interval": [
+            -1.226953,
+            1.226953
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W7.prep": {
+          "effect": 0.0,
+          "interval": [
+            -1.244368,
+            1.244368
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W7.traps": {
+          "effect": 0.0,
+          "interval": [
+            -1.250279,
+            1.250279
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W9a": {
+          "effect": 0.0,
+          "interval": [
+            -1.183753,
+            1.183753
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:W9b": {
+          "effect": 0.0,
+          "interval": [
+            -2.025299,
+            2.025299
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "effect:accuracy": {
+          "effect": 0.0,
+          "interval": [
+            -1.332214,
+            1.332214
+          ],
+          "level": "95%, HC3 over players",
+          "verdict": "no clear difference"
+        },
+        "keys_preceding_climbing": {
+          "effect": 0.0,
+          "interval": null,
+          "level": "section 9's rule",
+          "verdict": "no clear difference"
+        },
+        "level_reliability": {
+          "effect": 0.0,
+          "interval": null,
+          "level": "any key below -0.05, mean above +0.02",
+          "verdict": "no clear difference"
+        }
+      },
+      "date": "2026-11-28",
+      "experiment": "EXP-0029",
+      "inputs_sha256": "5bea0a2adc4b036b5c78a25557b4fd3ea41620dedec876530b6288a30ff89cb8",
+      "measures": {
+        "climbing": [],
+        "effects": {
+          "W4.allowed": {
+            "estimate": 0.279711,
+            "interval": [
+              -0.624046,
+              1.183467
+            ]
+          },
+          "W4.missed": {
+            "estimate": 0.92324,
+            "interval": [
+              0.012319,
+              1.83416
+            ]
+          },
+          "W5": {
+            "estimate": 0.126113,
+            "interval": [
+              -0.764446,
+              1.016673
+            ]
+          },
+          "W6": {
+            "estimate": -0.25403,
+            "interval": [
+              -1.121617,
+              0.613557
+            ]
+          },
+          "W7.prep": {
+            "estimate": 0.315582,
+            "interval": [
+              -0.564319,
+              1.195483
+            ]
+          },
+          "W7.traps": {
+            "estimate": 0.154006,
+            "interval": [
+              -0.730075,
+              1.038087
+            ]
+          },
+          "W9a": {
+            "estimate": 0.579279,
+            "interval": [
+              -0.257761,
+              1.416319
+            ]
+          },
+          "W9b": {
+            "estimate": -0.879094,
+            "interval": [
+              -2.311197,
+              0.553009
+            ]
+          },
+          "accuracy": {
+            "estimate": -0.243926,
+            "interval": [
+              -1.185944,
+              0.698091
+            ]
+          }
+        },
+        "outcome": 3,
+        "reliability": {
+          "W4.allowed": 0.644277,
+          "W4.missed": 0.244765,
+          "W5": 0.59925,
+          "W6": 0.480743,
+          "W7.prep": 0.825577,
+          "W7.traps": 0.864619,
+          "W9a": 0.910909,
+          "W9b": 0.068232
+        }
+      },
+      "metrics": {
+        "effect:W4.allowed": {
+          "interval": [
+            -0.624046,
+            1.183467
+          ],
+          "level": "95%, HC3 over players",
+          "value": 0.279711
+        },
+        "effect:W4.missed": {
+          "interval": [
+            0.012319,
+            1.83416
+          ],
+          "level": "95%, HC3 over players",
+          "value": 0.92324
+        },
+        "effect:W5": {
+          "interval": [
+            -0.764446,
+            1.016673
+          ],
+          "level": "95%, HC3 over players",
+          "value": 0.126113
+        },
+        "effect:W6": {
+          "interval": [
+            -1.121617,
+            0.613557
+          ],
+          "level": "95%, HC3 over players",
+          "value": -0.25403
+        },
+        "effect:W7.prep": {
+          "interval": [
+            -0.564319,
+            1.195483
+          ],
+          "level": "95%, HC3 over players",
+          "value": 0.315582
+        },
+        "effect:W7.traps": {
+          "interval": [
+            -0.730075,
+            1.038087
+          ],
+          "level": "95%, HC3 over players",
+          "value": 0.154006
+        },
+        "effect:W9a": {
+          "interval": [
+            -0.257761,
+            1.416319
+          ],
+          "level": "95%, HC3 over players",
+          "value": 0.579279
+        },
+        "effect:W9b": {
+          "interval": [
+            -2.311197,
+            0.553009
+          ],
+          "level": "95%, HC3 over players",
+          "value": -0.879094
+        },
+        "effect:accuracy": {
+          "interval": [
+            -1.185944,
+            0.698091
+          ],
+          "level": "95%, HC3 over players",
+          "value": -0.243926
+        },
+        "keys_preceding_climbing": {
+          "at": "3: none",
+          "interval": null,
+          "level": "section 9's rule",
+          "value": 0.0
+        },
+        "level_reliability": {
+          "interval": null,
+          "level": "point estimates, SE under 0.01 each for most keys",
+          "value": 0.579796
+        }
+      },
+      "results_sha256": "163fed77b176b5134b73d0a1893ca67b2c1664127349801d62d953a9fa344efb",
+      "rule_sha256": "11d070ea228af2a5aea16f83c296db7b3f86af2604faed29cf3775e047caf751",
+      "seed_namespace": "EXP-0029",
+      "verdict": "no clear difference"
+    },
+    {
       "against": null,
       "algorithm_id": "algo-5.0.1+d9c1f47013b6",
       "analysis_sha256": "85f282962d9d1f2942833b0eb845673b603bfedc0309c0684a12a263cb51f146",
@@ -12913,6 +13184,74 @@
         "better": "higher",
         "label": "Players falling 100 points told \"falling\"",
         "name": "detection_100",
+        "role": "report"
+      }
+    ],
+    "EXP-0029": [
+      {
+        "better": "higher, no key 0.05 lower",
+        "label": "Mean split-half reliability of the eight keys' F1 level",
+        "name": "level_reliability",
+        "role": "primary"
+      },
+      {
+        "better": "report only",
+        "label": "Keys whose fall precedes climbing (section 9)",
+        "name": "keys_preceding_climbing",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W4.missed: April to June Elo per SD of improvement",
+        "name": "effect:W4.missed",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W4.allowed: April to June Elo per SD of improvement",
+        "name": "effect:W4.allowed",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W5: April to June Elo per SD of improvement",
+        "name": "effect:W5",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W6: April to June Elo per SD of improvement",
+        "name": "effect:W6",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W7.traps: April to June Elo per SD of improvement",
+        "name": "effect:W7.traps",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W7.prep: April to June Elo per SD of improvement",
+        "name": "effect:W7.prep",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W9a: April to June Elo per SD of improvement",
+        "name": "effect:W9a",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "W9b: April to June Elo per SD of improvement",
+        "name": "effect:W9b",
+        "role": "report"
+      },
+      {
+        "better": "higher",
+        "label": "accuracy: April to June Elo per SD of improvement",
+        "name": "effect:accuracy",
         "role": "report"
       }
     ],
