@@ -894,7 +894,7 @@ def n_finding4() -> None:
     ok = all(g > 4 * se for g in gaps[:3]) and ok_s
     # What summary.md and deviation 4.4 now quote: about 91% and 7.5%, 0.667 at x2 and control 5,
     # where "need more data" is about a third.
-    ok &= round(avg2, 2) == 0.91 and abs(avg3 - 0.075) < 0.005
+    ok &= round(avg2, 2) == 0.91 and abs(avg3 - 0.075) <= 0.0005 + 1e-9
     ok &= abs(res[2, 5]["outcome2"] - 0.667) <= 0.0006 and abs(res[2, 5]["outcome3"] - 0.324) <= 0.0006
     check("N13 Finding 4 (Holm before 'below')", ok,
           "outcome 2 under analysis.py's reading, point x1 at 5/7/10 and x2 at 5: "
