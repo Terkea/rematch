@@ -2,24 +2,22 @@ name: Lean
 # The lab's machine-checked lemmas (ADR 0118 and its Amendment 1): builds lab/lean with Lean 4
 # and mathlib at the pinned tags, in the toolchain stage of lab/lean/Dockerfile, and fails on any
 # broken proof, `sorry` or non-standard axiom (lake build runs RematchTest/Axioms.lean). Runs on
-# pull requests that touch lab/lean and every Sunday. Mathlib's packages and prebuilt oleans
-# (.lake/packages, several GB) are cached on the manifest and the toolchain. Pinned by commit
-# SHA, read-only token, no secrets.
+# every Sunday, and on every pull request and push to main, where a first step skips the build
+# unless lab/lean changed (a required check reports on every PR, ADR 0121). Mathlib's packages
+# and prebuilt oleans (.lake/packages, several GB) are cached on the manifest and the
+# toolchain. Pinned by commit SHA, read-only token, no secrets.
 on:
   pull_request:
-    paths:
-      - lab/lean/**
-      - .github/workflows/lean.yml
   push:
     branches: [main]
-    paths:
-      - lab/lean/**
   schedule:
     - cron: "17 5 * * 0"
   workflow_dispatch:
 
 permissions:
   contents: read
+  # The re-run guard (ADR 0121, G7) reads the pull request's live labels and body.
+  pull-requests: read
 
 concurrency:
   group: lean-${{ github.ref }}
@@ -31,13 +29,35 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: lean
+        run: node scripts/ci/flaky.mjs --rerun-guard
+      # A required check reports on every pull request (ADR 0121), so the path filter is a step:
+      # when none of its paths changed, every later step is skipped and the check passes.
+      - name: Does this change need the Lean proofs?
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: >-
+          node scripts/ci/paths-changed.mjs --event "$EVENT" --base "$BASE" --
+          'lab/lean/**'
+          '.github/workflows/lean.yml'
+          'scripts/ci/paths-changed.mjs'
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.scope.outputs.run == 'true'
         with:
           path: lab/lean/.lake/packages
           key: lean-packages-${{ hashFiles('lab/lean/lake-manifest.json', 'lab/lean/lean-toolchain') }}
       - name: Build the toolchain image (elan, checksum-verified; the pinned Lean)
+        if: steps.scope.outputs.run == 'true'
         run: docker build --target toolchain -t rematch-lean:toolchain lab/lean
       - name: lake exe cache get, then lake build (proofs and the axiom check)
+        if: steps.scope.outputs.run == 'true'
         run: |
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/lab/lean:/lean" rematch-lean:toolchain \
             sh -c "lake exe cache get && lake build"

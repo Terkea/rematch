@@ -114,6 +114,8 @@ jobs:
   rust:
     # cargo deny against today's RustSec database (it fetches it), and the crate-age rule, in the
     # same rust-dev image as CI (ADR 0067), with no host ports.
+    # Named apart from ci.yml's required `rust` check, so the two never share a check name (ADR 0121).
+    name: sweep-rust
     runs-on: ubuntu-latest
     env:
       COMPOSE_FILE: docker-compose.yml

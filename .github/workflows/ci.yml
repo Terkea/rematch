@@ -18,6 +18,8 @@ env:
 # use the runner's own token, not GITHUB_TOKEN scopes. Widen per job only where one needs more.
 permissions:
   contents: read
+  # The re-run guard (ADR 0121, G7) reads the pull request's live labels and body.
+  pull-requests: read
 
 # A newer push to the same PR cancels the run it supersedes. Pushes to main get one group per
 # commit, so a later merge never cancels the run a release waits for (ADR 0098).
@@ -38,6 +40,13 @@ jobs:
       COMPOSE: docker compose -p ci-ts
     steps:
       - uses: actions/checkout@v4
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: ts
+        run: node scripts/ci/flaky.mjs --rerun-guard
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -103,6 +112,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: site
+        run: node scripts/ci/flaky.mjs --rerun-guard
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -119,6 +135,9 @@ jobs:
           pnpm --filter @ci/site test
           pnpm --filter @ci/site build
           pnpm --filter @ci/site links
+      # ADR 0121 (G1): the numbers on the built landing page and scorecard have checked sources.
+      - name: The claims gate on the built pages
+        run: node scripts/claims/check.mjs --site site/dist
 
   e2e:
     # The Playwright suite on a production build (ADR 0067): `next build`, then `next start`, so
@@ -132,6 +151,13 @@ jobs:
       COMPOSE: docker compose -p ci-e2e --profile e2e
     steps:
       - uses: actions/checkout@v4
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: e2e
+        run: node scripts/ci/flaky.mjs --rerun-guard
       # A production server refuses the public dev secret, so this run makes its own. It is
       # masked, and it signs only this run's throwaway sessions. It comes before every compose
       # command: compose interpolates docker-compose.e2e-prod.yml even for `build`, and that file
@@ -170,6 +196,13 @@ jobs:
       COMPOSE: docker compose -p ci-e2e-fakes --profile e2e
     steps:
       - uses: actions/checkout@v4
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: e2e-fakes
+        run: node scripts/ci/flaky.mjs --rerun-guard
       - name: Build the images
         run: $COMPOSE build deps web fakes
       - name: Start web (next dev) and the fakes
@@ -198,6 +231,13 @@ jobs:
       COMPOSE: docker compose -p ci-rust
     steps:
       - uses: actions/checkout@v4
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: rust
+        run: node scripts/ci/flaky.mjs --rerun-guard
       - name: Build the Rust dev image
         run: $COMPOSE build rust-dev
       # ADR 0042: rust-dev mounts external cache volumes (registry, git, sccache) that compose
@@ -261,6 +301,13 @@ jobs:
       COMPOSE: docker compose -p ci-baseline-schema
     steps:
       - uses: actions/checkout@v4
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: baseline-schema
+        run: node scripts/ci/flaky.mjs --rerun-guard
       - name: Diff the Drizzle and sqlx schemas
         run: sh backend/scripts/check-baseline-schema.sh
       - name: Stop the stack
@@ -275,6 +322,13 @@ jobs:
       COMPOSE: docker compose -p ci-schema-drift
     steps:
       - uses: actions/checkout@v4
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: schema-drift
+        run: node scripts/ci/flaky.mjs --rerun-guard
       - name: Regenerate the Drizzle schema from db/migrations
         run: sh scripts/db/generate-drizzle-schema.sh
       - name: Fail on drift
@@ -287,3 +341,61 @@ jobs:
       - name: Stop the stack
         if: always()
         run: docker compose -p ci-schema-drift down -v
+
+  gate-liveness:
+    # ADR 0121 (G4, G5, G6): every required check is one job that reports on every pull request,
+    # no pull_request-only workflow is unrequired, every required check has a proven, exact or
+    # waived error rate (docs/ci/gates.json), the flake list is valid, and the scripts' own tests.
+    # On a pull request it also fails while an issue labelled main-red is open, unless the PR is
+    # labelled fix-main. The run history half runs weekly (gate-liveness.yml).
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: gate-liveness
+        run: node scripts/ci/flaky.mjs --rerun-guard
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: The gates' tests
+        run: node scripts/ci/test-ci.mjs
+      - name: Gate liveness (and main-red on a pull request)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            node scripts/ci/gate-liveness.mjs --main-red
+          else
+            node scripts/ci/gate-liveness.mjs
+          fi
+
+  merge-audit:
+    # ADR 0121 (G3): on main, each commit of the push is the squash merge of a pull request whose
+    # head passed every required check. A direct push or an admin merge past a red check fails
+    # here, which makes main red and opens the main-red issue. Pushes only, so it is not required.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Every commit came from a pull request with green required checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: node scripts/ci/merge-audit.mjs

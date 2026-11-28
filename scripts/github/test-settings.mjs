@@ -91,9 +91,11 @@ check("rulesets/main.json has the REST ruleset shape and protects the default br
   assert.equal(checks.parameters.strict_required_status_checks_policy, true);
 });
 
-check("only a repository admin bypasses the ruleset, always", () => {
+check("only a repository admin bypasses the ruleset, and only by merging a pull request", () => {
+  // ADR 0121: `pull_request`, not `always`, so no push reaches main past the checks; an admin
+  // merge past a red check is still possible, and the post-merge audit (merge-audit) flags it.
   assert.deepEqual(settings.ruleset.bypass_actors, [
-    { actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "always" },
+    { actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "pull_request" },
   ]);
 });
 
@@ -135,8 +137,19 @@ check("labels.json: unique names, 6-digit colours, the triage set", () => {
 
 // ---- 2. required checks == CI's job names ----
 
-// The workflows whose every job gates a merge to main.
-const GATING_WORKFLOWS = ["ci.yml", "pr-title.yml"];
+// The workflows whose every job gates a merge to main (ADR 0121 adds lab, bench, lean,
+// sensitive-paths and claims), but for the jobs that run only on pushes to main.
+const GATING_WORKFLOWS = [
+  "ci.yml",
+  "pr-title.yml",
+  "lab.yml",
+  "bench.yml",
+  "lean.yml",
+  "sensitive-paths.yml",
+  "claims.yml",
+];
+// ci.yml's post-merge audit (ADR 0121, G3) runs on pushes to main only, so it cannot be required.
+const PUSH_ONLY_JOBS = ["merge-audit"];
 // A Windows checkout may have CRLF line ends; the checks read LF.
 const workflow = (name) =>
   readFileSync(join(root, ".github", "workflows", name), "utf8").replaceAll("\r\n", "\n");
@@ -146,7 +159,9 @@ const prTitleYaml = workflow("pr-title.yml");
 check(
   `the ruleset requires exactly the check names ${GATING_WORKFLOWS.join(" and ")} report`,
   () => {
-    const want = GATING_WORKFLOWS.flatMap((w) => ciCheckNames(workflow(w))).sort();
+    const want = GATING_WORKFLOWS.flatMap((w) => ciCheckNames(workflow(w)))
+      .filter((n) => !PUSH_ONLY_JOBS.includes(n))
+      .sort();
     const got = settings.ruleset.rules
       .find((r) => r.type === "required_status_checks")
       .parameters.required_status_checks.map((c) => c.context)
@@ -162,15 +177,37 @@ check(
 );
 
 check(
-  "no workflow uses pull_request_target or workflow_run (fork code never gets a write token)",
+  "no workflow uses pull_request_target, and only main-red.yml uses workflow_run (fork code never gets a write token)",
   () => {
     const dir = join(root, ".github", "workflows");
-    const bad = readdirSync(dir)
-      .filter((f) => /\.ya?ml$/.test(f))
-      .filter((f) => /^\s*(pull_request_target|workflow_run)\s*:/m.test(workflow(f)));
-    assert.deepEqual(bad, []);
+    const files = readdirSync(dir).filter((f) => /\.ya?ml$/.test(f));
+    assert.deepEqual(
+      files.filter((f) => /^\s*pull_request_target\s*:/m.test(workflow(f))),
+      [],
+    );
+    assert.deepEqual(
+      files.filter((f) => /^\s*workflow_run\s*:/m.test(workflow(f))),
+      ["main-red.yml"],
+    );
   },
 );
+
+check("main-red.yml: workflow_run on main only, issues: write and nothing else, no PR code", () => {
+  const y = workflow("main-red.yml");
+  assert.match(y, /^ {4}branches: \[main\]$/m, "workflow_run limited to main");
+  assert.match(y, /^permissions:\n {2}contents: read\n {2}actions: read\n {2}issues: write\n\n/m);
+  assert.match(y, /if: github\.event\.workflow_run\.event != 'pull_request'/);
+  // It checks out the default branch: never the triggering run's head.
+  assert.doesNotMatch(y, /head_sha|head_branch|ref:/);
+  for (const w of readdirSync(join(root, ".github", "workflows")).filter((f) =>
+    /\.ya?ml$/.test(f),
+  )) {
+    // The stale bot and the sweeps (which open their own issues) wrote issues before ADR 0121.
+    if (["main-red.yml", "stale.yml", "sweep-monthly.yml", "sweep-weekly.yml"].includes(w))
+      continue;
+    assert.doesNotMatch(workflow(w), /^\s*issues: write$/m, `${w} must not write issues`);
+  }
+});
 
 check("labels.json has the sensitive-reviewed override label", () => {
   assert.ok(settings.labels.some((l) => l.name === "sensitive-reviewed"));

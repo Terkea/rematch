@@ -1,0 +1,39 @@
+name: Main red
+# ADR 0121 (G5): when a watched workflow fails on main (a push or a scheduled run), open or
+# update the issue labelled main-red; when main is green again, close it. While it is open,
+# gate-liveness fails every pull request not labelled fix-main.
+#
+# workflow_run is the one privileged trigger in this repository (scripts/github/test-settings.mjs
+# allows it here only): it runs the default branch's copy of this file and of
+# scripts/ci/main-red.mjs, never a pull request's code, it ignores pull_request runs, and its
+# token can write issues and nothing else.
+on:
+  workflow_run:
+    workflows: [CI, Claims, Lab, Benchmark, Lean, Gate liveness, Settings drift]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: main-red
+  cancel-in-progress: false
+
+jobs:
+  main-red:
+    if: github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The default branch (trusted), never the triggering run's head.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open, update or close the main-red issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_JSON: ${{ toJSON(github.event.workflow_run) }}
+        run: node scripts/ci/main-red.mjs
