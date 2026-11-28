@@ -413,6 +413,9 @@ describe("the motif guard's floor", () => {
     expect(r.floor).toBe(0.97);
     expect(r.target).toBe("Every trusted tag at or above 0.97");
     expect(r.context).toContain("floor 0.97;");
+    expect((r as unknown as { question: string }).question).toContain("at least 97% of the time");
+    const page = scorecardPage(buildScorecard(b, null, { champion, changelog, baseline }));
+    expect(page).toContain("A trusted tag must stay at or above 0.97 precision");
     expect(r.status).toBe(statusFor(r.interval, { kind: "min", value: 0.97 }));
   });
   it("judges nothing when the spec states no floor", () => {

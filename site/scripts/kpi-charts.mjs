@@ -727,7 +727,9 @@ export function buildScorecard(board, history = null, opts = {}) {
       group: "guards",
       name: "Trusted motif precision",
       question:
-        "Is every motif tag a player is told about right at least 80% of the time against Lichess's puzzle themes?",
+        floor === null
+          ? "Is every motif tag a player is told about right often enough against Lichess's puzzle themes?"
+          : `Is every motif tag a player is told about right at least ${Math.round(floor * 100)}% of the time against Lichess's puzzle themes?`,
       tier: "real",
       value: w.m.value,
       display: `at least ${fmt(lower, 2)}`,
@@ -1607,11 +1609,12 @@ export function scorecardPage(model) {
   }
 
   out.push("### Motif tags", "");
+  const motifFloor = model.rows.find((r) => r.id === "motif-precision")?.floor ?? null;
   out.push(
     chartBlock(
       "chart-motifs",
       c["chart-motifs"],
-      `How many of the 15 motif tags ${expLink("EXP-0007")}'s registered rule trusts against Lichess's puzzle themes (real data). No interval: the count follows from each tag's own precision interval. A trusted tag must stay at or above 0.80 precision; the guard row above gives the weakest.`,
+      `How many of the 15 motif tags ${expLink("EXP-0007")}'s registered rule trusts against Lichess's puzzle themes (real data). No interval: the count follows from each tag's own precision interval. ${motifFloor === null ? "A trusted tag must stay above the floor its guard registers" : `A trusted tag must stay at or above ${fmt(motifFloor, 2)} precision`}; the guard row above gives the weakest.`,
       [verdictText(model, "EXP-0007", "trusted_tags", "The arena")],
       tableHtml(
         "The numbers",

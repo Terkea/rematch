@@ -47,7 +47,7 @@ Decisions: [0091](/rematch/docs/decisions/0091-weekly-focus-and-goal/).
 
 ## Rating trajectory
 
-Progress opens with your rating line, the peak marked, and the games around the peak against your last games: rating, accuracy, blunders per game, score and your top three weaknesses. A measure is "clearly worse" or "clearly better" only when the evidence separates, and below 20 rated games there is no trajectory at all, just how many games it needs.
+Progress opens with your rating line, the peak marked, and your first games against your last games, 30 of each (half your games each when you have fewer than 60): rating, accuracy, blunders per game, score and your top three weaknesses. A measure is "clearly worse" or "clearly better" only when the evidence separates, and below 20 rated games there is no trajectory at all, just how many games it needs.
 
 Decisions: [0089](/rematch/docs/decisions/0089-rating-trajectory-and-then-vs-now/).
 
