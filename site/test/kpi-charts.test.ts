@@ -16,6 +16,7 @@ import {
   scorecardPage,
   shortVersion,
   sparkline,
+  specFloor,
   statusFor,
   validateHistory,
   verdictText,
@@ -385,5 +386,40 @@ describe("experiment links", () => {
     );
     expect(linked.length).toBeGreaterThan(0);
     for (const id of linked) expect(pages).toContain(id);
+  });
+});
+
+describe("the motif guard's floor", () => {
+  type MotifRow = Row & { floor: number | null; target: string; context: string };
+  const motif = (b: unknown) =>
+    buildScorecard(b, null, { champion, changelog, baseline }).rows.find(
+      (r: Row) => r.id === "motif-precision",
+    ) as MotifRow;
+  it("reads the floor from the leaderboard spec, not from the weakest tag", () => {
+    expect(specFloor(board, "EXP-0007", "precision_smotheredMate")).toBe(0.8);
+    const r = motif(board);
+    expect(r.floor).toBe(0.8);
+    expect(r.target).toBe("Every trusted tag at or above 0.80");
+    expect(r.context).toContain(
+      "floor 0.80; weakest trusted tag's lower bound 0.95 (smotheredMate",
+    );
+  });
+  it("follows the spec when the spec's floor changes", () => {
+    const b = structuredClone(board);
+    for (const s of b.specs["EXP-0007"]) {
+      if (s.role === "guard") s.better = "higher; a trusted tag stays at or above 0.97";
+    }
+    const r = motif(b);
+    expect(r.floor).toBe(0.97);
+    expect(r.target).toBe("Every trusted tag at or above 0.97");
+    expect(r.context).toContain("floor 0.97;");
+    expect(r.status).toBe(statusFor(r.interval, { kind: "min", value: 0.97 }));
+  });
+  it("judges nothing when the spec states no floor", () => {
+    const b = structuredClone(board);
+    for (const s of b.specs["EXP-0007"]) if (s.role === "guard") s.better = "higher";
+    const r = motif(b);
+    expect(r.floor).toBeNull();
+    expect(r.status).toBe("unjudged");
   });
 });
