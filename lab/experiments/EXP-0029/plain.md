@@ -1,0 +1,29 @@
+# EXP-0029 in plain words
+
+**Bottom line:** need more data, for the second time. No weakness whose rate fell over three months came before further climbing, but our sanity check failed again, so we still have no data-driven teaching order. This was the last follow-up, and the question now goes to the experiments that test teaching directly.
+
+## What we asked
+
+Does a fall in one of eight weaknesses over three months come before further climbing? Take a 1400 player whose early blunders fell between October–December 2025 and January–March 2026. Are they rated higher at the end of June 2026 than at the end of April, by more than a similar player whose rate didn't fall? We followed 19,117 anonymised Lichess rapid players below 2000, none of them in EXP-0009.
+
+## Why it matters to someone learning
+
+Rematch orders what you work on partly by how much fixing it should help. Today that order comes from research notes, not from players.
+
+## What we found
+
+No weakness's fall came before further climbing. Five of them (W4.allowed, W5, W6, W7.traps and W9a) even read as having no link of the size we decided would matter. But that only counts if the sanity check holds, and it didn't. A better accuracy should have come before climbing too, and it didn't: −0.24 Elo per SD, anywhere from −1.19 to +0.70. That range is narrow, so this isn't a matter of too few players.
+
+There are two possible reasons, and this run can't tell them apart. Either some luck is still left in the rating at the end of April, about 5 to 8 times as much as we estimated, or accuracy's lasting effect, once the rating has had a month to catch up, is much smaller than the earlier data suggested. Leaving out players with fewer than 30 games in April didn't change it. Splitting players by how much they played in April showed no clear rise in any third, even among those with 188 or more games. Those splits are too noisy to settle it either way.
+
+## What changes in Rematch
+
+Nothing. The teaching order stays as the research notes set it, and the site keeps saying it isn't data-driven yet. There's no third try at this question by this route.
+
+## How this helps us improve Rematch
+
+It closes a question we could otherwise keep re-asking forever, and it cost little: about 3.4 million games measured with Lichess's own evaluations, 3.45 CPU-hours a run and about 11.9 in all, with no engine time. It re-runs on every release, so a new version that measures these weaknesses more consistently would show up. It also tells the next experiment that uses ratings what to watch for. Measuring the other nine weaknesses with our own engine would cost about 13,400 CPU-hours, so that doesn't run.
+
+## What we still don't know
+
+Whether any weakness's improvement leads to climbing, and which of the two reasons broke the sanity check. How much luck is left in the rating was assumed, not measured. A direct measurement on the same players, with no new download, could tell "big enough to explain the failure" from "about what we assumed" (a 0.86 chance at the size that matters). It couldn't tell our estimate from twice it. This is observational and makes no causal claims either way.
