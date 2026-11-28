@@ -262,7 +262,7 @@ P(\text{ship}) \approx \Phi\!\left(\frac{\Delta_c\sqrt N - t_{0.9875,N-1}\,\sigm
 
 > **Finding 2 (at the installed baseline the coverage rule is two-sided, and its false-alarm rate is not 20%).** (E10) calibrates the tolerance on suites resampled from the pilot. Their coverage is about 0.575, well below 0.8, so there $|c' - 0.8| - |c - 0.8|$ is close to the one-sided $c - c'$. The installed smoke baseline has coverage exactly 0.8 (`bench/baseline.json` `metrics.coverage`). There the CI rule of (M3) becomes $|c' - 0.8| > 0.05$, a two-sided test, which fails when coverage moves either way by 4/60 or more. R16 simulates churn alone ($b = 0.10$, no true change, gain $0.1 \times 0.8/0.2 = 0.4$) on 15 players with 4 intervals each, at coverage 0.8:
 > - under interval flips, the false-alarm rate is 0.188 for both test mixes (3 players at 1.0 and 12 at 0.75; 12 at 1.0 and 3 at 0);
-> - under player flips, the model the tolerance was registered under, it is 0.40 and 0.71.
+> - under player flips, the model the tolerance was registered under, it is 0.40 and 0.70 (0.399 and 0.705 computed exactly, R16). (corrected 2026-11-28 after an independent recheck)
 >
 > So "churn alone exceeds it 20% of the time" holds at the pilot's coverage, not where the rule runs. Size of the discrepancy: a false-alarm rate 2 to 3.5 times the intended 0.20 under the registered dependence model. The real suite's mix of player coverages is not known here, so the true rate is not pinned down. This was found by the referee (Verification). Reported to the coordinator. No committed file is changed.
 

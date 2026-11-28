@@ -1,6 +1,6 @@
 # EXP-0029 in plain words
 
-**Bottom line:** running, no result yet. It asks EXP-0009's question again with its flaw fixed: three-month windows, new players, and a month's gap before the rating is read.
+**Bottom line:** running, no result yet. It asks EXP-0009's question again with its flaw reduced: three-month windows, new players, and a month's gap before the rating is read.
 
 ## What we asked
 
@@ -12,7 +12,7 @@ Rematch orders what you work on partly by how much fixing it should help. Today 
 
 ## What is being tested
 
-EXP-0009 started its outcome from a rating built from the same games as the weakness rates, so luck in those games pulled every estimate down. Here the outcome starts at the end of April, a month later. The sizing step found 19,120 players with an outcome and about 3.6 million games, with no engine time.
+EXP-0009 started its outcome from a rating built from the same games as the weakness rates, so luck in those games pulled every estimate down. Here the outcome starts at the end of April, a month later. The sizing step found 19,120 players with an outcome; the run reads about 3.6 million games, with almost no engine time. (corrected 2026-11-28 after an independent recheck)
 
 ## What each outcome would mean
 
@@ -20,8 +20,8 @@ If a weakness's fall comes before further climbing, it becomes a candidate for a
 
 ## How this helps us improve Rematch
 
-It is the only outcome that can lead, through its own experiment, to new trainability rows. The others change a sentence on the site, not the product.
+Only outcome 1, a weakness whose fall comes before further climbing, can lead, through its own experiment, to new trainability rows. The others change a sentence on the site, not the product.
 
 ## What we still don't know
 
-The result. And the size of the luck left after April is assumed, not measured: the audit found that for players with about 20 April games it could be twice what we registered, so the decision will report the result by how much people played in April.
+The result. And the size of the luck left after April is assumed, not measured: the audit found that for players with about 20 rapid games a month it could be twice what we registered or more, so the decision will report the result by how much people played in April. (corrected 2026-11-28 after an independent recheck)

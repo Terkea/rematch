@@ -24,4 +24,4 @@ It is how the motif tags EXP-0007 couldn't judge get back to players and the coa
 
 ## What we still don't know
 
-The result. One rater who knows the rules: any clear is reported as exactly that. The maths audit found the code gives no second session to a tag whose bound clears but a guard fails, which can cost it up to 0.21 of its chance to clear; the registered code runs, and the decision names any tag it hits.
+The result. One rater who knows the rules: any clear is reported as exactly that. The maths audit found the code gives no second session to a tag whose bound clears but a guard fails, which can cost it up to 0.21 of its chance to clear with a rater who says a false "yes" 10% of the time, and up to 0.17 when labelled items are judged "yes" 85% of the time (then the chance to clear at 0.95 is 0.61 to 0.73, not 0.70 to 0.78). If labelled items can be "unsure" like the rest, the four tags' chance to clear at 0.95 is 0.84 to 0.89, not 0.84 to 0.93. The registered code runs, and the decision names any tag it hits. (corrected 2026-11-28 after an independent recheck)

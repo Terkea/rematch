@@ -586,6 +586,39 @@ def simulation() -> None:
     check("R16 at the installed baseline 0.8, the registered player-flip model fails coverage > 30% of null runs (Finding 2)", ok,
           ", ".join(f"{k[0]} {k[1]}: {v:.3f}" for k, v in fas.items()))
 
+    # Finding 2's quoted rates, exactly: convolve the 15 players' distributions of new hits.
+    def new_hits(h: int, kind: str) -> dict[int, float]:
+        out: dict[int, float] = {}
+        if kind == "player":
+            for lose in (0, 1):
+                for gain in (0, 1):
+                    p = (b if lose else 1 - b) * (g08 if gain else 1 - g08)
+                    n = (0 if lose else h) + ((4 - h) if gain else 0)
+                    out[n] = out.get(n, 0.0) + p
+        else:
+            for kk in range(h + 1):
+                for jj in range(4 - h + 1):
+                    p = math.comb(h, kk) * (1 - b) ** kk * b ** (h - kk) * math.comb(4 - h, jj) * g08 ** jj * (1 - g08) ** (4 - h - jj)
+                    out[kk + jj] = out.get(kk + jj, 0.0) + p
+        return out
+
+    exact = {}
+    for mix, vec in (("3 x 1.0 + 12 x 0.75", [4] * 3 + [3] * 12), ("12 x 1.0 + 3 x 0.0", [4] * 12 + [0] * 3)):
+        for kind in ("interval", "player"):
+            tot = {0: 1.0}
+            for h in vec:
+                d = new_hits(h, kind)
+                nxt: dict[int, float] = {}
+                for x, p in tot.items():
+                    for y, q in d.items():
+                        nxt[x + y] = nxt.get(x + y, 0.0) + p * q
+                tot = nxt
+            exact[(mix, kind)] = sum(p for n, p in tot.items() if abs(n / 60 - 0.8) > 0.05 + 1e-9)
+    ok = all(near(0.19, v, 2) for k, v in exact.items() if k[1] == "interval")
+    ok &= near(0.40, exact[("3 x 1.0 + 12 x 0.75", "player")], 2) and near(0.70, exact[("12 x 1.0 + 3 x 0.0", "player")], 2)
+    check("R16 Finding 2's rates exactly: 0.19 (interval flips), 0.40 and 0.70 (player flips)", bool(ok),
+          ", ".join(f"{k[0]} {k[1]}: {v:.4f}" for k, v in exact.items()))
+
     # Result 17: the cluster bootstrap of coverage against its normal approximation.
     for g, row in ((80, R["observed"]["coverage"][3]), (120, R["observed"]["coverage"][4])):
         vv = flaw_vectors(g)

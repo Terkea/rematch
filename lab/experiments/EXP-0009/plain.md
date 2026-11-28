@@ -24,4 +24,4 @@ It checks whether real players' climbing backs the trainability rows. It re-runs
 
 ## What we still don't know
 
-Whether any weakness's improvement leads to climbing. This is observational and makes no causal claims either way. The maths audit confirmed the luck pulls the estimates down but showed the evidence we cited doesn't measure how much.
+Whether any weakness's improvement leads to climbing. This is observational and makes no causal claims either way. The maths audit confirmed the luck pulls the estimates down if lucky games also show better rates, but showed the evidence we cited doesn't measure how much. (corrected 2026-11-28 after an independent recheck)

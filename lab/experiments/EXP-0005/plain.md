@@ -24,4 +24,4 @@ It is about the benchmark, not the algorithm. Closing it saved the compute and s
 
 ## What we still don't know
 
-The real churn of a detector or ranking change. The maths audit also found the bar is higher than the decision said: a resize needs an upper end of about 0.022, about 112 hits with none lost, not 0.03 and 83. The suites give about 79 hits today, so EXP-0024 as planned couldn't resize them even with nothing lost, and needs more players or a rule that can choose sizes off its grid before it is registered.
+The real churn of a detector or ranking change. The maths audit also found the bar is higher than the decision said: a resize needs an upper end of about 0.022, about 112 hits with none lost, not 0.03 and 83. The suites give about 79 hits today, so EXP-0024 as planned couldn't resize them even with nothing lost, and needs more players before it is registered: sizes off the grid alone wouldn't help. (corrected 2026-11-28 after an independent recheck)
