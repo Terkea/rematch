@@ -708,12 +708,29 @@ async fn a_cancelled_check_is_not_reused_free(pool: PgPool) {
     let r = runner(&pool, fake.clone());
     let acct = account(&pool, "cancel-reask").await;
     let eng = engine(&pool, &acct, Plan::Free);
-    let cut = tokio::time::timeout(
-        Duration::from_millis(200),
-        eng.request(START_FEN, &mv(&AFTER_NF3), LONG),
-    )
-    .await;
-    assert!(cut.is_err(), "the turn was cancelled mid-check");
+    // Cancel once the engine call has started, not after a fixed delay: on a slow runner the
+    // job may not have reached the engine within any fixed time, and then nothing was cancelled
+    // mid-check (CI run on PR #140, 2026-11-28).
+    // The block drops the request, which is what cancels the turn.
+    let finished_first = {
+        let first_move = mv(&AFTER_NF3);
+        let req = eng.request(START_FEN, &first_move, LONG);
+        tokio::pin!(req);
+        let started = async {
+            while fake.call_count() == 0 {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        };
+        tokio::time::timeout(LONG, async {
+            tokio::select! {
+                r = &mut req => Some(r),
+                () = started => None,
+            }
+        })
+        .await
+        .expect("the engine call started")
+    };
+    assert!(finished_first.is_none(), "the turn was cancelled mid-check");
     let first_id = rows(&pool, acct.id).await[0].id.simple().to_string();
     let first = wait_until_not_pending(&pool, &first_id).await;
     assert_eq!(
