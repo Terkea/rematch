@@ -1057,6 +1057,10 @@ def result_numbers() -> None:
     if (P["W4.missed"]["reliability"]["n"], P["W9b"]["reliability"]["n"]) != (11676, 2935):
         bad.append("half n")
     r2(P["accuracy"]["p"], 0.61, 2, "accuracy p")
+    # findings.md: the three-month change's reliability 0.04 to 0.29 off the floor.
+    off_floor = [P[q]["reliability"]["point"] for q in QS if P[q]["reliability"]["point"] > 0.01]
+    if (round(min(off_floor), 2), round(max(off_floor), 2)) != (0.04, 0.29):
+        bad.append("reliability range")
     for q, v in (("accuracy", 0.067), ("W7.traps", 0.048), ("W9a", 0.131), ("W4.allowed", 0.051),
                  ("W5", 0.087), ("W6", 0.056)):
         r2(R09["primary"][q]["reliability"], v, 3, f"EXP-0009 r {q}")

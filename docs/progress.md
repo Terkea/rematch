@@ -8,6 +8,13 @@ The site builds this file into /docs/progress/ and shows the newest entry on the
 
 See also the [experiments](/rematch/docs/experiments/) and the [roadmap](/rematch/docs/roadmap/).
 
+## 2026-11-28: EXP-0029, still no data-driven teaching order, and that question closes here
+
+- We asked EXP-0009's question again with its flaw fixed: 19,117 anonymised Lichess rapid players below 2000 that EXP-0009 never followed, three-month windows from October 2025 to March 2026, and the rating read from the end of April to the end of June, a month after the measured games ([EXP-0029](https://github.com/Terkea/rematch/blob/main/lab/experiments/EXP-0029/decision.md), #131). About 3.4 million games were measured from Lichess's own evaluations, 3.45 CPU-hours a run, with no engine time.
+- No weakness whose rate fell came before further climbing, and five of them read below the smallest link we said would matter. But the check that the design can see a link failed again: a rise in accuracy did not come before climbing either (−0.24 Elo per SD, 95% −1.19 to 0.70). So the five readings don't count.
+- Either the luck left in April's rating is about 5 to 8 times what we registered, or accuracy's lasting effect once the rating has caught up is much smaller than we expected; the run cannot say which. Split by how much people played in April, accuracy rose in no third, but those splits are too noisy to settle it.
+- The teaching order stays as the research notes set it, and this was the last follow-up the rule allowed: which weakness to teach first now goes to the learning experiments, which test teaching itself.
+
 ## 2026-11-27: algo-6.0.0 calls the rating's direction again, with a range that counts its memory
 
 - The trajectory compares your first 30 rated games with your last 30 and says whether your rating moved by more than its own wander, from a rule that counts how a rating carries its error from one game to the next ([ADR 0117](decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md), [EXP-0030](https://github.com/Terkea/rematch/blob/main/lab/experiments/EXP-0030/decision.md)). The headline compares the two averages and states the peak as a plain fact: "Your rapid rating averaged 1,492 over your last 30 games, down from 1,560 over your first 30 (−68). It is 1,488 now. Your highest was 1,610, in April 2026."
