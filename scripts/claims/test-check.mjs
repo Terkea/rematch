@@ -87,7 +87,7 @@ test("the allowlist: dates, versions, ids, shas, paths, section numbers, list ma
     "## 11. Deviations",
     "- ADRs: 0117 (the rule), 0116 (the hide it lifts).",
     "On 2026-11-28 and 28 November 2026 (November 2026), algo-6.0.0+f40a2b27677a and v0.3 and 1.2.3.",
-    "EXP-0001, ADR 0118, ADRs 0104 and 0105, ADR-R2-12, #125 and commit 74d00bbf.",
+    "EXP-0001, AGPL-3.0, ADR 0118, ADRs 0104 and 0105, ADR-R2-12, #125 and commit 74d00bbf.",
     "See `lab/experiments/EXP-0001/math.md`, bench/baseline.json, syzygy-345.sha256 and `profile::x2::y`.",
     "Section 11, sections 0 to 10, §4, Amendment 1, Finding 2, Tier 1 and W1, M4 and sha256.",
     "1. A list item",

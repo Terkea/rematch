@@ -130,6 +130,7 @@ const MASKS = [
   /\bv?\d+\.\d+\.\d+(?:[-+][\w.]+)?\b/g,
   /\bv\d+(?:\.\d+)?\b/g,
   /\bEXP-\d+\b/g,
+  /\b[A-Z]{2,}[A-Z0-9]*-\d+(?:\.\d+)*\b/g, // licence and standard ids: AGPL-3.0, ISO-8601
   /\bADR-(?:[A-Z0-9]+-)+\d+\b/g,
   /\bADRs?[- ]\d+(?:(?:,\s*|\s+and\s+|\s+or\s+|,\s+and\s+)(?:ADR[- ])?\d{4})*/g,
   /(?<![\w&])#\d+\b/g,
