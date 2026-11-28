@@ -119,3 +119,31 @@ The verdict was to freeze `analysis.py` at 0547be05 as is and to fix `stream.sh`
 - **ST-6. The 70 GB cap was not enforced.** Fixed: before each month, the size of `data/exp29-cohort` (`du`) plus the month's reserve must stay within 70 GB, and the watcher stops the container if the folder passes 70 GB or E: falls below 50 GB free. Tested with a 1 GB cap.
 - **S2b-2. The binomial test's wording.** Fixed above (stage 2b, S2a-5).
 - `stream.sh` is shellcheck clean (`koalaman/shellcheck:stable`, `-s sh`). Its helper is named `month_complete`, because `complete` is a bash builtin.
+
+## Part two: the result and the decision
+
+A fresh agent (Claude, no part in the design or the run) read `decision.md`, `plain.md`, `summary.md`, the findings line and the progress entry against `results.json`, `power.json` and the registration (sections 0, 4, 8, 9 and 11), with EXP-0009's decision for the house style. It recomputed every number with its own code and ran nothing heavy. Round one found no number that disagreed with `results.json` at its rounding; every problem was one of inference or wording. Round two checked the fixes and found five follow-ons, all fixed. Determinism is the a/b byte-identity of the two passes (sha256 `163fed77…`); `experiments check` was not run on EXP-0029, because it has no flag to skip the rerun, which would take about 7 CPU-hours.
+
+### Round one
+
+1. **The Next item's power overstated what it can separate** (must fix). 0.86 is the power against no bias; telling −1.46 from the registered −0.30 is about 0.67. Done: both are quoted in `decision.md` and `math.md`, and `plain.md` says "a good chance, though not a sure one".
+2. **The heaviest tercile limits reading 1** (should fix). With 188 or more April games almost no luck is left, yet a link of 5 Elo per true SD would give about +2.16 per observed SD, against an upper end of 0.98. Done: a paragraph says reading 1 then needs a bias of at least about 1.2 that survives heavy April play, so not the luck the gap was built to remove. Reading 1 is reworded as "a bias the gap month does not remove (the registered luck, or a catch-up of another form)". Exploratory, not deciding.
+3. **"The lowest tercile is mostly players well above 20 games" was not shown** (should fix). Done: 1,838 players (29% of the lowest tercile) had 5 to 29 April games.
+4. **Deviation 4.2's ×2 reaches reading 1's size for light players** (should fix). Done: "nowhere near it across the cohort, because light players are a minority", and "about twice or more".
+5. **The sensitivities did not say which reading each bears on** (should fix). Done, one clause each, with why each is weak.
+6. **Two sentences nudged towards reading 1** (should fix). Done: deviation 2 now says outcome 3 is consistent with the bias path but does not show it; deviation 4.4's two sentences are one.
+7. **Two "registered" biases** (should fix). Done: the plan's −0.31 and the sizing step's −0.30, which the reading uses.
+8. **Spearman-Brown's projection missed five keys** (should fix). Done: it held for accuracy, W7.traps and W9a and missed W4.allowed, W5, W6, W4.missed and W9b by about 2.7 or more (`N-results`).
+9. **"Everything but W9a moves with the rating"** left out W9b (should fix). Done.
+10. **The Next item's design** (should fix): March against F2, a luck term that pulls towards zero, and no commitment against re-reading EXP-0029's keys. Done: F2, one-sided, and "its result will not be used to re-read EXP-0029's keys".
+11. **The progress entry and `plain.md` said more than the decision** (should fix). Done: "this route to it closes here", "no third showed a clear rise", "it ends this way of asking the question".
+12. Minor, all done: "the same kind of luck bias"; the 80% margin (about 3.3) beside the 2.3; the adjusted model's W7.traps read marked non-deciding, and section 4's own reason quoted; "almost no engine time" (the start position once); pass b's 3.345 CPU-hours and the run log named as the source; the terciles cut among players with a June end rating; #99 and #112 confirmed as open issues.
+
+### Round two
+
+1. The planned reliabilities are at the sizing's k of 2.85, not 2.84; and W5's factor is 2.7, so "about 2.7 or more". Done.
+2. The Next item still read as deciding between the readings, though it measures luck only. Done: it asks whether the luck part of reading 1 is large enough; if not, reading 2 or a bias of another form remains. `summary.md` follows.
+3. `plain.md` had the heavy-tercile logic backwards. Done: the heaviest players don't show the climb a lasting effect would give, so plain leftover luck can't be the whole story.
+4. Minor, done: "if the registered luck were what failed the control"; "for the luck part" in `plain.md`.
+
+The verdict after round two: the decision follows section 9 (outcome 3), every number is right, and the control-failure reading is fair.

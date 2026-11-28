@@ -1263,6 +1263,29 @@ def result_numbers() -> None:
     r2(power(need_up), 0.86, 2, "power at 1.46")
     r2(power(B), 0.10, 2, "power at the registered bias")
     r2(power(2 * B), 0.24, 2, "power at twice it")
+    r2(float(norm.cdf((need_up - abs(B)) / se - Z975)), 0.67, 2, "telling -1.46 from -0.30")
+
+    # The critic's round: the lowest tercile's light players, the heaviest tercile's limit on
+    # reading 1, the 80% margin, Spearman-Brown's planned reliabilities, W9b's contemporaneous.
+    light = F["with_outcome"] - A30["accuracy"]["n"]
+    if light != 1838:
+        bad.append("light players")
+    r2(100 * light / T["low"]["accuracy"]["n"], 29, 0, "light share")
+    r2(5 * math.sqrt(rp), 2.16, 2, "5 per true SD observed")
+    r2(5 * math.sqrt(rp) - T["high"]["accuracy"]["ci95"][1], 1.2, 1, "heavy tercile need")
+    r2((Z975 + norm.ppf(0.8)) * math.hypot(se_t["low"], se_t["high"]), 3.3, 1, "80% margin")
+    kz = PJ["sizing"]["decision"]["k"]
+    planned = {q: sb(R09["primary"][q]["reliability"], kz) for q in QS}
+    for q, v in (("W4.allowed", 0.134), ("W5", 0.213), ("W6", 0.145), ("W4.missed", 0.095),
+                 ("W9b", 0.105)):
+        r2(planned[q], v, 3, f"planned r {q}")
+        if not planned[q] / P[q]["reliability"]["point"] >= 2.6:
+            bad.append(f"factor {q}")
+    for q in ("accuracy", "W7.traps", "W9a"):
+        if not 0.85 <= P[q]["reliability"]["point"] / planned[q] <= 1.15:
+            bad.append(f"held {q}")
+    r2(C["W9b"]["estimate"], 0.8, 1, "contemporaneous W9b")
+    ci(C["W9b"], -0.69, 2.28, label="contemporaneous W9b")
     check("N-results the decision's numbers", not bad,
           f"outcome {d['outcome']}, control {a['estimate']:.4f} [{a['ci95'][0]:.4f}, "
           f"{a['ci95'][1]:.4f}]; bias needed {need_pt:.3f}/{need_up:.3f} = "
