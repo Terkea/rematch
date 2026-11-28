@@ -1,8 +1,8 @@
 # EXP-0029: the maths
 
-Written while the confirmatory run is going, before any result exists (ADR 0118). Nothing in `preregistration.md`, `analysis.py`, `power.py` or `power.json` was changed. Sections 1 to 4 are complete. Section 5 recomputes every number committed so far (the registration, `power.json` with its `sizing` block, and `summary.md`); the result numbers are added with the decision. Section 6 lists the assumptions, including deviation 2 (the size of the luck bias is assumed, not measured).
+Sections 1 to 4 were written while the confirmatory run was going, before any result existed (ADR 0118); nothing in `preregistration.md`, `analysis.py`, `power.py` or `power.json` was changed. Section 5 recomputes every number committed before the run (the registration, `power.json` with its `sizing` block, and `summary.md`) and, added with the decision, every number `decision.md`, `summary.md`, `plain.md` and `lab/findings.md` quote from `results.json`. Section 6 lists the assumptions, including deviation 2 (the size of the luck bias is assumed, not measured).
 
-Each result is proved in prose and checked by `math_check.py` in this folder, in the lab image: symbolic identities and dense grids (prefix `R`), simulations from a known truth (prefix `S`) and the recomputation of the committed numbers by code written apart from `power.py` (prefix `N`). `result_numbers` is the stub for the decision's numbers; it reports "PASS-skipped" until `results.json` exists.
+Each result is proved in prose and checked by `math_check.py` in this folder, in the lab image: symbolic identities and dense grids (prefix `R`), simulations from a known truth (prefix `S`) and the recomputation of the committed numbers by code written apart from `power.py` (prefix `N`). `result_numbers` (`N-results`) checks the decision's numbers against the committed `results.json`.
 
 EXP-0029 regresses the rating change from the end of April to the end of June 2026 on a standardised improvement in each of nine quantities from one three-month window (F1, October to December 2025) to the next (F2, January to March 2026), one ordinary least squares fit per quantity with HC3 errors. It reads the eight keys under Holm, tests the control (accuracy) on its own, and reads "below the minimum effect" against $14\sqrt{r_L}$, with $r_L$ a Fisher-$z$ lower bound of the exposure's reliability. Its design rests on four arguments in words: the gap month forgets most of the luck the exposure shares with the baseline; adjusting for the window-mean level leaks little of a stable level; the registered bias scales EXP-0009's shift by a memory ratio and $1/\sqrt3$; and the planned power and the sizing step follow from EXP-0009's results. Results 5, 8 and 9 turn those into theorems, and the Findings say where they hold only approximately.
 
@@ -317,7 +317,39 @@ Part (c)'s guard is an argument, not a bound: it needs the keys' and the control
 
 ## 5. Numbers
 
-The result numbers (each family's estimates, intervals, Holm p-values, $\hat r$ and $r_L$, the reads and the outcome) are added with the decision, once `results.json` exists; `math_check.py` `result_numbers` is their stub. Below, every number committed so far, recomputed by `math_check.py` from EXP-0009's `results.json`, `dev/exp09_activity.json` and `power.json`'s inputs, by code written apart from `power.py`. "Rounded" means the quoted digits agree with the value.
+### The result (`N-results`)
+
+Every number below is read from the committed `results.json` and recomputed or checked by `math_check.py` `result_numbers`, by code written apart from `analysis.py`. The intervals are $\hat\beta \pm z\,\mathrm{se}$ (Result 3) for every interval of eight families, largest error $2\times10^{-6}$. The reliabilities are $\hat r = 2\hat\rho/(1+\hat\rho)$ and $r_L$ from Fisher's $z$ at the stored $\hat\rho$ and $n$, floored at 0.01 (Result 6), and the minimum is $d_q = 14\sqrt{r_L}$. Each read of the primary, F1-level, adjusted, inverse-variance, April-30 and no-gap families comes from this file's own Holm (Result 4) and the simultaneous interval against $\pm d_q$ (Result 7), and the outcome from section 9.
+
+| Quoted as (where) | Formula | Key | Value | Check |
+|---|---|---|---|---|
+| outcome 3, "need more data"; no key climbs, none only in the F1-level model; the five of $\mathcal K_2$ "below" | section 9, Results 4 and 7 | `decision`, `primary.<q>.reads` | as quoted | `N-results` |
+| the primary table: $n$, $\hat\beta$, 95% and 99.375% intervals, $\hat r$ / $r_L$, $d_q$ (decision) | Results 3, 6, 7 | `primary.<q>` | e.g. accuracy −0.2439 [−1.1859, 0.6981], $\hat r$ 0.1863, $r_L$ 0.1629, $d$ 5.650 | `N-results` |
+| W4.missed and W9b: $\hat\rho$ −0.0006 and −0.023 on 11,676 and 2,935, $r$ at the floor | Result 6 | `primary.<q>.reliability` | −0.000565, −0.022713 | `N-results` |
+| Holm table: p 0.047 … 0.781, thresholds $0.05/(8-j+1)$, Holm p 0.38 then 1.00; F1-level smallest Holm p 0.19 | Result 4 | `primary.<q>.p`, `p_holm` | W4.missed 0.04698, Holm 0.3758 | `N-results` |
+| control p 0.61; per true SD −0.57, 95% upper 1.62 (1.73 at $r_L$); half-width 0.94 | $\hat\beta/\sqrt{\hat r}$ | `primary.accuracy` | −0.5652, 1.6174, 1.7297, 0.9420 | `N-results` |
+| registered bias −0.30 (sizing) | (E9) | `sizing.decision.bias.accuracy` | −0.3011 | `N-results`, `N7` |
+| bias needed for 5 Elo per true SD: −2.40 at the estimate, −1.46 at the 95% upper end; 8.0 and 4.8 times the registered | $5\sqrt{\hat r} - \hat\beta$ | – | 2.4019, 1.4599; 7.98, 4.85 | `N-results` |
+| at ×2 and a link of 5: expected +1.56, the estimate 3.7 SE below | $5\sqrt{\hat r} + 2B$ | – | 1.556; 3.74 | `N-results` |
+| sizing's control 0.9985 at 7 | Result 10 (a) | `sizing.decision.tried[0]` | 0.9985 | `N-results`, `N7` |
+| April-30 accuracy −0.14 [−1.12, 0.85] on 17,279; adjusted +1.46 [0.54, 2.37], W7.traps +1.34 [0.49, 2.19] (Holm 0.016, simultaneous [0.15, 2.53] inside ±4.45), W4.missed +1.17 [0.33, 2.02] (Holm 0.046); no-gap −0.79 [−1.51, −0.07] on 21,594, W6 "precedes falling" (Holm 0.011); the gap moved accuracy by 0.55; inverse-variance −0.25 [−1.19, 0.70] | Results 3, 4, 7 | `april30`, `adjusted`, `nogap`, `ivw` | as quoted | `N-results` |
+| terciles cut at 85 and 188; every estimate and 95% interval of the tercile table; 6,323, 6,408, 6,386 players; two of 27 intervals exclude 0; half-widths 1.6 to 1.7 | exploratory | `by_april_games` | as quoted | `N-results` |
+| a lightest-to-heaviest difference under about 2.3 is not told from chance | $1.96\sqrt{\mathrm{se}_\ell^2 + \mathrm{se}_h^2}$ | `by_april_games.{low,high}.accuracy` | 2.34 | `N-results` |
+| bias at 20 April games −0.84, twice it −1.7 | Finding 5, (E9) | `memory`, `g0` | −0.840, −1.68 | `N-results`, `N14` |
+| contemporaneous +15.5 [14.4, 16.6] … W9a −0.5 [−1.45, 0.48]; level W7.prep +8.2 … W5 +2.9 and their reads | Result 3 | `contemporaneous`, `level` | as quoted | `N-results` |
+| flow 154,609, 41,177, 23,848 (57.9%), 23,845 (B0 350 … B3 8,103), 19,117 (80.2%); into F2 74.5%, 45.5%, 44.3%, 62.5% | counts | `flow` | as quoted | `N-results` |
+| attrition: at most 0.89 points per SD (accuracy); IPW +0.11 [−0.91, 1.13] | – | `attrition` | −0.008914 | `N-results` |
+| by band: B0 +7.0 [−1.8, 15.9] on 272; B1 to B3 −0.42, −0.80, −0.22; only B2 W4.missed's interval excludes 0, +1.83 [0.48, 3.17] | exploratory | `by_band` | as quoted | `N-results` |
+| blunder rate +0.27 [−0.64, 1.19]; outcome SD 61.7 | – | `exploratory`, `rating_change_sd` | 0.2730, 61.70 | `N-results` |
+| games 3,365,927 read (91% of the budget), 3,365,555 observed, 372 failed, 256,095 shared, 1,080,987 outside | – | `games`, `compute` | as quoted | `N-results` |
+| stage 2 about 5,130 players, 13,400 CPU-hours, 670 × 20 | Result 12 | `stage2` | 5,126.7; 13,363.7; 668.2 | `N-results`, `N8` |
+| about 11.9 CPU-hours in all; pass b 3.35; one run 232 minutes | streaming + 13/60 + 2.04 + 6.795 | `sizing.measured.streaming_cpu_hours`, `.run/log.txt` (not committed) | 11.94; 3.345 | `N-results` |
+
+**The next experiment's feasibility (decision, Next 1).** A direct measurement of the luck bias on accuracy, at the same 19,117 players, has power $\pi(B) = \Phi(|B|/\mathrm{se} - z_{0.975}) + \Phi(-|B|/\mathrm{se} - z_{0.975})$ to find a bias $B$ at 0.05, two-sided. With its standard error taken as the primary's for accuracy, $\mathrm{se} = 0.4806$ (an assumption: the change in a coefficient when a luck term is added is usually estimated more precisely than either coefficient, but that is not shown here), $\pi(-1.46) = 0.859$, $\pi(-0.30) = 0.096$ and $\pi(-0.60) = 0.240$: it reaches 0.80 for a bias that would explain the control's failure, not for the registered size or twice it. Checked by `N-results`.
+
+### Before the run
+
+Below, every number committed before the run, recomputed by `math_check.py` from EXP-0009's `results.json`, `dev/exp09_activity.json` and `power.json`'s inputs, by code written apart from `power.py`. "Rounded" means the quoted digits agree with the value.
 
 | Quoted as (where) | Formula | Key | Value | Check |
 |---|---|---|---|---|

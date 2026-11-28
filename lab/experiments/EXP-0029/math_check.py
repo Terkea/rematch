@@ -14,8 +14,8 @@ Three kinds of check, one line each, PASS or FAIL; the script exits 1 on any fai
   derived number in power.json, recomputed from the committed inputs (EXP-0009's results.json,
   dev/exp09_activity.json, power.json's measured inputs) by code written apart from power.py.
 
-The run has no results.json yet (the experiment is running). `result_numbers` is the stub for
-the numbers the decision will quote; it reports PASS-skipped until results.json exists.
+`result_numbers` (N-results) recomputes every number decision.md, summary.md, plain.md and
+lab/findings.md quote from the committed results.json.
 """
 
 from __future__ import annotations
@@ -949,16 +949,322 @@ def n_misc() -> None:
 
 
 def result_numbers() -> None:
-    """STUB, for the decision: the numbers decision.md and summary.md will quote from
-    results.json (each family's estimates, intervals, Holm p, r and r_L, d_q = 14 sqrt(r_L), the
-    reads and the outcome), recomputed by Results 1 to 7 and 13. Until results.json is committed
-    the check is skipped and passes."""
-    path = HERE / "results.json"
-    if not path.is_file():
-        print("PASS-skipped N-results: no results.json yet (the run is going); "
-              "added with the decision")
-        return
-    raise SystemExit("results.json exists: write result_numbers before the decision (ADR 0118)")
+    """The numbers decision.md, summary.md, plain.md and lab/findings.md quote from results.json,
+    recomputed: the intervals from estimate and SE (Result 3), r, r_L, the minimum 14 sqrt(r_L)
+    and the reads (Results 6 and 7), Holm from the raw p-values (Result 4), the outcome (section
+    9), the per-true-SD readings and the bias each reading needs, and the next experiment's
+    power at the available n (Result 10 (a)'s closed form, both tails)."""
+    R = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    P = R["primary"]
+    bad: list[str] = []
+
+    def r2(v: float, want: float, nd: int = 2, label: str = "") -> None:
+        if abs(v - want) > 0.5 * 10 ** (-nd) + 1e-9:
+            bad.append(f"{label} {v} != {want}")
+
+    def ci(f: dict, lo: float, hi: float, key: str = "ci95", nd: int = 2, label: str = "") -> None:
+        r2(f[key][0], lo, nd, f"{label} {key} lo")
+        r2(f[key][1], hi, nd, f"{label} {key} hi")
+
+    # Result 3: every family's intervals are estimate +- z se.
+    zs = {"ci80": norm.ppf(0.9), "ci95": Z975, "ci97.5": norm.ppf(0.9875), "ci99.375": Z_G}
+    worst = 0.0
+    for fam in ("primary", "f1level", "adjusted", "ivw", "april30", "nogap", "contemporaneous",
+                "level"):
+        for f in R[fam].values():
+            for k, z in zs.items():
+                worst = max(worst, abs(f[k][0] - (f["estimate"] - z * f["se"])),
+                            abs(f[k][1] - (f["estimate"] + z * f["se"])))
+    if worst > 2e-5:
+        bad.append(f"intervals {worst}")
+
+    # Results 4 and 7: the reads from Holm and the simultaneous interval against 14 sqrt(r_L).
+    def reads(fam: dict) -> dict[str, str]:
+        rej = holm_reject(np.array([[fam[q]["p"] for q in KEYS]]))[0]
+        out = {}
+        for i, q in enumerate(KEYS):
+            f = fam[q]
+            dq = DELTA * math.sqrt(f["reliability"]["lower"])
+            if rej[i]:
+                out[q] = "precedes climbing" if f["estimate"] > 0 else "precedes falling"
+            elif -dq < f["ci99.375"][0] and f["ci99.375"][1] < dq:
+                out[q] = "below the minimum effect"
+            else:
+                out[q] = "undetermined"
+        return out
+
+    for fam in ("primary", "f1level", "adjusted", "ivw", "april30", "nogap"):
+        got = reads(R[fam])
+        bad += [f"{fam}:{q} read" for q in KEYS if got[q] != R[fam][q]["reads"]]
+    # Result 6: r = 2 rho / (1 + rho), r_L from Fisher z on rho, both floored at 0.01.
+    for q in QS:
+        rel = P[q]["reliability"]
+        rho, n = rel["rho"], rel["n"]
+        pt = max(0.01, 2 * rho / (1 + rho))
+        lo = math.tanh(math.atanh(rho) - Z975 / math.sqrt(n - 3))
+        rl = max(0.01, 2 * lo / (1 + lo))
+        # rho is stored at six decimals, so the recomputation agrees to about 1e-5.
+        if not (close(pt, rel["point"], 1e-5) and close(rl, rel["lower"], 1e-5)
+                and close(DELTA * math.sqrt(rl), P[q]["minimum_observed"], 1e-4)):
+            bad.append(f"reliability {q}")
+    # Holm p by adjusted p-values, against results.json's p_holm, and decision.md's Holm table.
+    ps = np.array([P[q]["p"] for q in KEYS])
+    order = np.argsort(ps)
+    adj = np.maximum.accumulate(np.minimum(1, (8 - np.arange(8)) * ps[order]))
+    holm = dict(zip([KEYS[i] for i in order], adj, strict=True))
+    bad += [f"holm {q}" for q in KEYS if not close(holm[q], P[q]["p_holm"], 1e-5)]  # p at 6 dp
+    want_order = ["W4.missed", "W9a", "W9b", "W7.prep", "W4.allowed", "W6", "W7.traps", "W5"]
+    if [KEYS[i] for i in order] != want_order:
+        bad.append("holm order")
+    quoted = [(0.047, 0.00625), (0.175, 0.0071), (0.229, 0.0083), (0.482, 0.0100),
+              (0.544, 0.0125), (0.566, 0.0167), (0.733, 0.0250), (0.781, 0.0500)]
+    for j, (q, (pq, th)) in enumerate(zip(want_order, quoted, strict=True)):
+        r2(P[q]["p"], pq, 3, f"p {q}")
+        nd = 5 if j == 0 else 4
+        r2(ALPHA / (8 - j), th, nd, f"threshold {q}")
+    if P["W4.missed"]["p"] <= ALPHA / 8:
+        bad.append("Holm should stop at step 1")
+    r2(P["W4.missed"]["p_holm"], 0.38, 2, "W4.missed Holm")
+    bad += [f"Holm 1.00 {q}" for q in want_order[1:] if round(P[q]["p_holm"], 2) != 1.0]
+    r2(R["f1level"]["W4.missed"]["p_holm"], 0.19, 2, "f1level W4.missed Holm")
+    if min(R["f1level"][q]["p_holm"] for q in KEYS) != R["f1level"]["W4.missed"]["p_holm"]:
+        bad.append("f1level smallest")
+
+    # The primary table as decision.md prints it: n, estimate, 95%, 99.375%, r, r_L, minimum.
+    table = {
+        "W4.allowed": (19117, 0.28, (-0.62, 1.18), (-0.98, 1.54), 0.042, 0.014, 1.67),
+        "W4.missed": (17997, 0.92, (0.01, 1.83), (-0.35, 2.19), 0.01, 0.01, 1.40),
+        "W5": (18605, 0.13, (-0.76, 1.02), (-1.12, 1.37), 0.080, 0.046, 3.02),
+        "W6": (18066, -0.25, (-1.12, 0.61), (-1.46, 0.96), 0.054, 0.022, 2.07),
+        "W7.prep": (19117, 0.32, (-0.56, 1.20), (-0.91, 1.54), 0.097, 0.071, 3.74),
+        "W7.traps": (19117, 0.15, (-0.73, 1.04), (-1.08, 1.39), 0.126, 0.101, 4.45),
+        "W9a": (19117, 0.58, (-0.26, 1.42), (-0.59, 1.75), 0.286, 0.265, 7.21),
+        "W9b": (6872, -0.88, (-2.31, 0.55), (-2.88, 1.12), 0.01, 0.01, 1.40),
+        "accuracy": (19117, -0.24, (-1.19, 0.70), (-1.56, 1.07), 0.186, 0.163, 5.65),
+    }
+    for q, (n, est, c95, c99, rp, rl, mn) in table.items():
+        f = P[q]
+        if f["n"] != n:
+            bad.append(f"n {q}")
+        r2(f["estimate"], est, 2, q)
+        ci(f, *c95, label=q)
+        ci(f, *c99, key="ci99.375", label=q)
+        r2(f["reliability"]["point"], rp, 3, f"r {q}")
+        r2(f["reliability"]["lower"], rl, 3, f"rL {q}")
+        r2(f["minimum_observed"], mn, 2, f"min {q}")
+    r2(P["W4.missed"]["reliability"]["rho"], -0.0006, 4, "rho W4.missed")
+    r2(P["W9b"]["reliability"]["rho"], -0.023, 3, "rho W9b")
+    if (P["W4.missed"]["reliability"]["n"], P["W9b"]["reliability"]["n"]) != (11676, 2935):
+        bad.append("half n")
+    r2(P["accuracy"]["p"], 0.61, 2, "accuracy p")
+    for q, v in (("accuracy", 0.067), ("W7.traps", 0.048), ("W9a", 0.131), ("W4.allowed", 0.051),
+                 ("W5", 0.087), ("W6", 0.056)):
+        r2(R09["primary"][q]["reliability"], v, 3, f"EXP-0009 r {q}")
+
+    # The decision (section 9), recomputed from the reads and the control's own test.
+    d = R["decision"]
+    if not (d["outcome"] == 3 and d["name"] == "need more data" and not d["positive_control_holds"]
+            and d["climbing"] == [] and d["candidates"] == [] and d["f1level_only_climbing"] == []
+            and sorted(d["below_minimum"]) == sorted(K2) and d["follow_up"] is None):
+        bad.append("decision")
+    a = P["accuracy"]
+    holds = a["p"] < ALPHA and a["estimate"] > 0
+    if holds or a["holds"]:
+        bad.append("control")
+    below2 = all(P[q]["reads"] == "below the minimum effect" for q in K2)
+    climb = any(P[q]["reads"] == "precedes climbing" for q in KEYS)
+    if not below2 or (1 if climb else 2 if holds else 3) != 3:
+        bad.append("outcome")
+
+    # The control per true SD, and the bias each reading needs ("Why the control decides").
+    rp, rl = a["reliability"]["point"], a["reliability"]["lower"]
+    r2(a["estimate"] / math.sqrt(rp), -0.57, 2, "per true SD")
+    r2(a["ci95"][1] / math.sqrt(rp), 1.62, 2, "upper per true SD")
+    r2(a["ci95"][1] / math.sqrt(rl), 1.73, 2, "upper per true SD at r_L")
+    r2((a["ci95"][1] - a["ci95"][0]) / 2, 0.94, 2, "half width")
+    B = PJ["sizing"]["decision"]["bias"]["accuracy"]
+    r2(B, -0.30, 2, "registered bias")
+    need_pt = 5 * math.sqrt(rp) - a["estimate"]
+    need_up = 5 * math.sqrt(rp) - a["ci95"][1]
+    r2(need_pt, 2.40, 2, "need at point")
+    r2(need_up, 1.46, 2, "need at upper")
+    r2(need_pt / abs(B), 8.0, 1, "times at point")
+    r2(need_up / abs(B), 4.8, 1, "times at upper")
+    mu2 = 5 * math.sqrt(rp) + 2 * B
+    r2(mu2, 1.56, 2, "expected at x2, control 5")
+    r2((mu2 - a["estimate"]) / a["se"], 3.7, 1, "SE below")
+    r2(PJ["sizing"]["decision"]["tried"][0]["control_holds"], 0.9985, 4, "sizing control")
+
+    # Sensitivities quoted.
+    A30, AD, NG = R["april30"], R["adjusted"], R["nogap"]
+    if A30["accuracy"]["n"] != 17279 or NG["accuracy"]["n"] != 21594:
+        bad.append("sensitivity n")
+    r2(A30["accuracy"]["estimate"], -0.14, 2, "april30")
+    ci(A30["accuracy"], -1.12, 0.85, label="april30")
+    r2(AD["accuracy"]["estimate"], 1.46, 2, "adjusted acc")
+    ci(AD["accuracy"], 0.54, 2.37, label="adjusted acc")
+    if not AD["accuracy"]["holds"]:
+        bad.append("adjusted holds")
+    for q, est, lo, hi, ph in (("W7.traps", 1.34, 0.49, 2.19, 0.016),
+                               ("W4.missed", 1.17, 0.33, 2.02, 0.046)):
+        r2(AD[q]["estimate"], est, 2, f"adjusted {q}")
+        ci(AD[q], lo, hi, label=f"adjusted {q}")
+        r2(AD[q]["p_holm"], ph, 3, f"adjusted holm {q}")
+        if AD[q]["reads"] != "precedes climbing":
+            bad.append(f"adjusted read {q}")
+    ci(AD["W7.traps"], 0.15, 2.53, key="ci99.375", label="adjusted W7.traps")
+    r2(AD["W7.traps"]["minimum_observed"], 4.45, 2, "adjusted W7.traps min")
+    if not AD["W7.traps"]["ci99.375"][1] < AD["W7.traps"]["minimum_observed"]:
+        bad.append("adjusted W7.traps inside")
+    r2(NG["accuracy"]["estimate"], -0.79, 2, "nogap acc")
+    ci(NG["accuracy"], -1.51, -0.07, label="nogap acc")
+    if NG["W6"]["reads"] != "precedes falling":
+        bad.append("nogap W6")
+    r2(NG["W6"]["p_holm"], 0.011, 3, "nogap W6 holm")
+    r2(a["estimate"] - NG["accuracy"]["estimate"], 0.55, 2, "gap moved")
+    r2(R["ivw"]["accuracy"]["estimate"], -0.25, 2, "ivw")
+    ci(R["ivw"]["accuracy"], -1.19, 0.70, label="ivw")
+    if any(R["ivw"][q]["reads"] != P[q]["reads"] for q in KEYS):
+        bad.append("ivw reads")
+
+    # By tercile of April's games (exploratory; deviation 4.2).
+    T = R["by_april_games"]
+    if T["cuts"] != [85, 188]:
+        bad.append("cuts")
+    terc = {
+        "accuracy": ((-0.46, -2.02, 1.11), (0.21, -1.40, 1.83), (-0.76, -2.50, 0.98)),
+        "W4.allowed": ((-0.33, -1.86, 1.20), (0.69, -0.85, 2.22), (0.33, -1.32, 1.98)),
+        "W5": ((0.19, -1.22, 1.59), (-0.36, -1.89, 1.18), (0.55, -1.10, 2.21)),
+        "W6": ((-0.49, -1.86, 0.88), (-0.23, -1.79, 1.33), (0.02, -1.66, 1.70)),
+        "W7.traps": ((0.91, -0.57, 2.40), (-0.40, -1.92, 1.13), (-0.02, -1.63, 1.58)),
+        "W9a": ((0.68, -0.69, 2.06), (0.66, -0.82, 2.14), (0.38, -1.19, 1.95)),
+        "W4.missed": ((0.15, -1.28, 1.59), (1.63, 0.06, 3.21), (0.80, -0.89, 2.49)),
+        "W7.prep": ((0.71, -0.74, 2.16), (0.85, -0.65, 2.36), (-0.77, -2.41, 0.87)),
+        "W9b": ((0.12, -1.95, 2.19), (-0.07, -2.71, 2.58), (-2.86, -5.72, -0.01)),
+    }
+    for q, rows in terc.items():
+        for t, (est, lo, hi) in zip(("low", "mid", "high"), rows, strict=True):
+            r2(T[t][q]["estimate"], est, 2, f"{t} {q}")
+            ci(T[t][q], lo, hi, label=f"{t} {q}")
+    if [T[t]["accuracy"]["n"] for t in ("low", "mid", "high")] != [6323, 6408, 6386]:
+        bad.append("tercile n")
+    w9b = [T[t]["W9b"]["n"] for t in ("low", "mid", "high")]
+    if not (2050 <= min(w9b) and max(w9b) <= 2650):
+        bad.append("W9b tercile n")
+    excl = sorted((t, q) for t in ("low", "mid", "high") for q in QS
+                  if T[t][q]["ci95"][0] > 0 or T[t][q]["ci95"][1] < 0)
+    if excl != [("high", "W9b"), ("mid", "W4.missed")]:
+        bad.append(f"tercile excl {excl}")
+    half = [(T[t]["accuracy"]["ci95"][1] - T[t]["accuracy"]["ci95"][0]) / 2
+            for t in ("low", "mid", "high")]
+    if not (round(min(half), 1) == 1.6 and round(max(half), 1) == 1.7):
+        bad.append("tercile half widths")
+    se_t = {t: (T[t]["accuracy"]["ci95"][1] - T[t]["accuracy"]["ci95"][0]) / (2 * Z975)
+            for t in ("low", "high")}
+    r2(Z975 * math.hypot(se_t["low"], se_t["high"]), 2.3, 1, "tercile margin")
+    # The bias at 20 April games (Finding 5, the registered ratio) and twice it.
+    t_ = {(r_["phi"], r_["rapid_games_per_month"]): r_ for r_ in PJ["memory"]}
+    b20 = min(shift()["accuracy"] * t_[p, 20]["gap_end"] / ACT["g0"][f"E_share_exp0009_phi{p:g}"]
+              / math.sqrt(3) for p in (0.97, 0.98))
+    r2(b20, -0.84, 2, "bias at 20")
+    r2(2 * b20, -1.7, 1, "twice the bias at 20")
+
+    # The rest (secondaries).
+    C, L = R["contemporaneous"], R["level"]
+    for q, v in (("accuracy", 15.5), ("W7.traps", 8.5), ("W5", 7.2), ("W4.allowed", 5.9),
+                 ("W7.prep", 4.7), ("W6", 3.2), ("W4.missed", 1.5), ("W9a", -0.5)):
+        r2(C[q]["estimate"], v, 1, f"contemporaneous {q}")
+    ci(C["accuracy"], 14.4, 16.6, nd=1, label="contemporaneous acc")
+    ci(C["W9a"], -1.45, 0.48, label="contemporaneous W9a")
+    for q, v, lo, hi in (("W7.prep", 8.2, 6.7, 9.6), ("accuracy", 7.9, 5.7, 10.0),
+                         ("W7.traps", 4.9, 3.0, 6.8), ("W4.missed", 3.3, 2.1, 4.6),
+                         ("W5", 2.9, 1.5, 4.3)):
+        r2(L[q]["estimate"], v, 1, f"level {q}")
+        ci(L[q], lo, hi, nd=1, label=f"level {q}")
+    if not (all(L[q]["reads"] == "precedes climbing"
+                for q in ("W7.prep", "W7.traps", "W4.missed", "W5"))
+            and all(L[q]["reads"] == "below the minimum effect"
+                    for q in ("W4.allowed", "W6", "W9a")) and L["accuracy"]["holds"]):
+        bad.append("level reads")
+    F = R["flow"]
+    if not (F["history"] == 154609 and F["f1_eligible"] == 41177 and F["f1_and_f2"] == 23848
+            and F["observed_games"] == 23845 and F["with_outcome"] == 19117
+            and F["by_band"] == {"B0": 350, "B1": 4437, "B2": 10955, "B3": 8103}
+            and R["players"] == 23845):
+        bad.append("flow")
+    r2(100 * F["f1_and_f2"] / F["f1_eligible"], 57.9, 1, "into F2")
+    r2(100 * F["with_outcome"] / F["observed_games"], 80.2, 1, "with outcome")
+    i2 = F["into_f2"]
+    for k, v in (("activity:high", 74.5), ("activity:low", 45.5), ("band:B0", 44.3),
+                 ("band:B3", 62.5)):
+        r2(100 * i2[k]["f2"] / i2[k]["f1"], v, 1, k)
+    At = R["attrition"]
+    if max(QS, key=lambda q: abs(At[q]["per_sd"])) != "accuracy":
+        bad.append("attrition worst")
+    r2(100 * At["accuracy"]["per_sd"], -0.89, 2, "attrition per SD")
+    r2(At["accuracy"]["ipw_primary"]["estimate"], 0.11, 2, "ipw")
+    ci(At["accuracy"]["ipw_primary"], -0.91, 1.13, label="ipw")
+    Bd = R["by_band"]
+    r2(Bd["B0"]["accuracy"]["estimate"], 7.0, 1, "B0 acc")
+    ci(Bd["B0"]["accuracy"], -1.8, 15.9, nd=1, label="B0 acc")
+    if Bd["B0"]["accuracy"]["n"] != 272:
+        bad.append("B0 n")
+    for b, v in (("B1", -0.42), ("B2", -0.80), ("B3", -0.22)):
+        r2(Bd[b]["accuracy"]["estimate"], v, 2, f"{b} acc")
+    bexcl = [(b, q) for b in Bd for q in KEYS if Bd[b][q].get("ci95")
+             and (Bd[b][q]["ci95"][0] > 0 or Bd[b][q]["ci95"][1] < 0)]
+    if bexcl != [("B2", "W4.missed")]:
+        bad.append(f"band excl {bexcl}")
+    r2(Bd["B2"]["W4.missed"]["estimate"], 1.83, 2, "B2 W4.missed")
+    ci(Bd["B2"]["W4.missed"], 0.48, 3.17, label="B2 W4.missed")
+    bl = R["exploratory"]["blunder_rate"]
+    r2(bl["estimate"], 0.27, 2, "blunder")
+    ci(bl, -0.64, 1.19, label="blunder")
+    r2(R["rating_change_sd"], 61.7, 1, "outcome SD")
+
+    # Games, compute and stage 2.
+    G = R["games"]
+    if not (G["games_read"] == 3365927 and G["games_observed"] == 3365555
+            and G["games_failed"] == 372 and G["games_not_standard"] == 0
+            and G["games_between_two_observed_players"] == 256095
+            and G["games_with_an_opponent_outside_the_slice"] == 1080987
+            and R["compute"]["actual"]["observe_games"] == 3365927
+            and R["compute"]["actual"]["engine_nodes"] == 1_000_000
+            and R["algorithm_id"] == "algo-6.0.0+f40a2b27677a"):
+        bad.append("games")
+    r2(100 * G["games_read"] / R["compute"]["budget"]["observe_games"], 91, 0, "budget share")
+    if round(G["games_read"] / 1e6, 1) != 3.4:
+        bad.append("3.4 million")
+    S2 = R["stage2"]
+    if not (round(S2["players_for_median_key"], -1) == 5130 and round(S2["cpu_hours"], -2) == 13400
+            and round(S2["cpu_hours"] / S2["max_cpu_hours"], -1) == 670
+            and S2["games_per_player"] == 240 and S2["runs"] is False):
+        bad.append("stage 2")
+    # From .run/log.txt, which is not committed: pass a 3.45 CPU-hours and 3.863 hours, both
+    # passes 6.795; in all with the streaming and deviations 1 (13 minutes) and 3 (2.04 hours).
+    total = PJ["sizing"]["measured"]["streaming_cpu_hours"] + 13 / 60 + 2.04 + 6.795
+    r2(total, 11.9, 1, "total CPU-hours")
+    r2(6.795 - 3.45, 3.35, 2, "pass b")
+    if round(3.863 * 60) != 232:
+        bad.append("run minutes")
+
+    # Next: the direct measurement's power at the available n, two-sided at 0.05, its SE taken
+    # as the primary's for accuracy.
+    se = a["se"]
+    r2(se, 0.48, 2, "accuracy se")
+
+    def power(b: float) -> float:
+        return float(norm.cdf(abs(b) / se - Z975) + norm.cdf(-abs(b) / se - Z975))
+
+    r2(power(need_up), 0.86, 2, "power at 1.46")
+    r2(power(B), 0.10, 2, "power at the registered bias")
+    r2(power(2 * B), 0.24, 2, "power at twice it")
+    check("N-results the decision's numbers", not bad,
+          f"outcome {d['outcome']}, control {a['estimate']:.4f} [{a['ci95'][0]:.4f}, "
+          f"{a['ci95'][1]:.4f}]; bias needed {need_pt:.3f}/{need_up:.3f} = "
+          f"{need_pt / abs(B):.2f}x/{need_up / abs(B):.2f}x; x2 expected {mu2:.3f}, "
+          f"{(mu2 - a['estimate']) / se:.2f} SE; power {power(need_up):.3f}, {power(B):.3f}, "
+          f"{power(2 * B):.3f}; intervals max err {worst:.1e}; off: {bad}")
 
 
 if __name__ == "__main__":
