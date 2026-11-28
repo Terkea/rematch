@@ -1,0 +1,17 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "0.41 of 3,840 games",
+      "value": 0.41,
+      "source": "json:lab/experiments/EXP-0001/results.json#/rates/hit",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.41 of 3,840 games",
+      "value": 3840,
+      "source": "json:lab/experiments/EXP-0001/results.json#/rates/n",
+      "rounding": "exact"
+    }
+  ]
+}

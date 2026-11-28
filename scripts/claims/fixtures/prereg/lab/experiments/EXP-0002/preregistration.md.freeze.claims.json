@@ -1,0 +1,11 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "needs 3,500 games",
+      "value": 3500,
+      "source": "json:lab/experiments/EXP-0002/results.json#/rates/n",
+      "rounding": "exact"
+    }
+  ]
+}
