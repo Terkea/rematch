@@ -616,6 +616,8 @@ def simulation() -> None:
             exact[(mix, kind)] = sum(p for n, p in tot.items() if abs(n / 60 - 0.8) > 0.05 + 1e-9)
     ok = all(near(0.19, v, 2) for k, v in exact.items() if k[1] == "interval")
     ok &= near(0.40, exact[("3 x 1.0 + 12 x 0.75", "player")], 2) and near(0.70, exact[("12 x 1.0 + 3 x 0.0", "player")], 2)
+    ok &= near(0.399, exact[("3 x 1.0 + 12 x 0.75", "player")], 3) and near(0.705, exact[("12 x 1.0 + 3 x 0.0", "player")], 3)
+    ok &= all(near(0.189, v, 3) for k, v in exact.items() if k[1] == "interval")
     check("R16 Finding 2's rates exactly: 0.19 (interval flips), 0.40 and 0.70 (player flips)", bool(ok),
           ", ".join(f"{k[0]} {k[1]}: {v:.4f}" for k, v in exact.items()))
 

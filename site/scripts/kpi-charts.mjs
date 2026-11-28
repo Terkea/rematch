@@ -625,7 +625,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       benchRow(
         "d6",
         "D6: stability of the top two",
-        "Jaccard agreement of a player's top two weaknesses with all their games and with a seeded 10% of them left out.",
+        "Jaccard agreement of a player's top two weaknesses with all their games and with about a tenth of them left out at random (seeded).",
         jac,
         { kind: "min", value: 0.85 },
         "At or above 0.85",
@@ -641,7 +641,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       name: "D6: stability of the top two",
       older: `Shown as the smoke bench's top-2 agreement (${link(`${GITHUB_BLOB}/bench/baseline.json`, "bench/baseline.json")}), the metric today's data supports; top-2 Jaccard replaces it with the bench changes of ADR 0119.`,
       question:
-        "Do a player's top two weaknesses stay put when a seeded tenth of their games is left out?",
+        "Do a player's top two weaknesses stay put when about a tenth of their games is left out?",
       tier: "synthetic",
       value: smoke.top2_agreement,
       display: fmt(smoke.top2_agreement),
@@ -658,7 +658,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       group: "drivers",
       name: "D6: stability of the top two",
       question:
-        "Do a player's top two weaknesses stay put when a seeded tenth of their games is left out?",
+        "Do a player's top two weaknesses stay put when about a tenth of their games is left out?",
       target: "At or above 0.85",
       links: `The bench history, ${issueLink(58)}.`,
     });
