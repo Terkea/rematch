@@ -724,11 +724,12 @@ def n_bias_and_costs() -> None:
             and close(c2, t["cpu_hours"], 2e-3) and close(w2, t["wall_hours"], 2e-3)
             and dec["w"] == 0.6 and dec["cap"] == [144, 120] and dec["run"] is True):
         bad.append("sizing costs")
-    # summary.md: 19,120 players, about 3.6 million games, 15.3 CPU-hours, 14.6 hours, 0.998,
-    # 2.9 CPU-hours of streaming.
+    # summary.md: 19,120 players, about 3.6 million games, 15.3 CPU-hours in all (streaming
+    # included), 14.6 hours, 0.9985, 2.9 CPU-hours of streaming.
     if not (mz["counts"]["with_outcome"] == 19120 and round(g2 / 1e6, 1) == 3.6
             and round(c2, 1) == 15.3 and round(w2, 1) == 14.6
-            and abs(t["control_holds"] - 0.998) <= 0.0005 + 1e-9 and round(mz["streaming_cpu_hours"], 1) == 2.9
+            and round(t["control_holds"], 4) == 0.9985 and round(mz["streaming_cpu_hours"], 1) == 2.9
+            and c2 > mz["streaming_cpu_hours"]
             and t["ok"] is True):
         bad.append("summary sizing")
     # Result 13 (c): at the plan, |B_q| / sqrt(r_q) <= 0.6 Elo per true SD for outcome 2's keys.
@@ -780,8 +781,8 @@ def n_outcomes() -> None:
         bad.append("o3@10")
     avg = {k: sum(P(1, c)[k] for c in (5, 7, 10)) / 3 for k in ("outcome1", "outcome2", "outcome3")}
     want(avg["outcome1"], 2, 0.01, "avg o1")
-    want(avg["outcome2"], 2, 0.94, "avg o2 (summary 94%)")
-    want(avg["outcome3"], 2, 0.05, "avg o3 (summary 5%)")
+    want(avg["outcome2"], 2, 0.94, "avg o2 (section 0, 94%)")
+    want(avg["outcome3"], 2, 0.05, "avg o3 (section 0, 5%)")
     for b, vals in (("1.5", (0.22, 0.013, 0.001)), ("2", (0.30, 0.03, 0.001))):
         for c, v, nd in zip((5, 7, 10), vals, (2, 3 if b == "1.5" else 2, 3), strict=True):
             want(P(b, c)["outcome3"], nd, v, f"o3 x{b}@{c}")
@@ -891,6 +892,10 @@ def n_finding4() -> None:
              for q, s_ in shift().items()}
     ok_s, vals = target_ok(sinp, sbias, rng, faithful=True)
     ok = all(g > 4 * se for g in gaps[:3]) and ok_s
+    # What summary.md and deviation 4.4 now quote: about 91% and 7.5%, 0.667 at x2 and control 5,
+    # where "need more data" is about a third.
+    ok &= round(avg2, 2) == 0.91 and abs(avg3 - 0.075) < 0.005
+    ok &= abs(res[2, 5]["outcome2"] - 0.667) <= 0.0006 and 0.30 < res[2, 5]["outcome3"] < 0.37
     check("N13 Finding 4 (Holm before 'below')", ok,
           "outcome 2 under analysis.py's reading, point x1 at 5/7/10 and x2 at 5: "
           + ", ".join(f"{r['outcome2']:.4f}" for r in res.values())
