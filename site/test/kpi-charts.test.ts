@@ -374,14 +374,14 @@ describe("experiment links", () => {
     lib.setExperimentPages(pages);
     const board = JSON.parse(readFileSync(join(root, "lab", "leaderboard.json"), "utf8"));
     const model = lib.buildScorecard(board, null, {
-      champion: board.records.at(-1).algorithm_id,
+      champion: board.records.at(-1)?.algorithm_id ?? "",
       changelog: readFileSync(join(root, "algorithm", "CHANGELOG.md"), "utf8"),
       baseline: JSON.parse(readFileSync(join(root, "bench", "baseline.json"), "utf8")),
     });
     const out = mkdtempSync(join(tmpdir(), "sc-links-"));
     const html = lib.writeScorecard(out, model);
     const linked = [...html.matchAll(/\/docs\/experiments\/(exp-\d{4})\//g)].map((m) =>
-      m[1].toUpperCase(),
+      (m[1] ?? "").toUpperCase(),
     );
     expect(linked.length).toBeGreaterThan(0);
     for (const id of linked) expect(pages).toContain(id);
