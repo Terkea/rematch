@@ -64,6 +64,9 @@ export function setBeforeReplayHook(hook: (() => Promise<void>) | undefined): vo
 
 const openStreams = new Map<string, number>();
 
+/** The Requests of open streams, kept alive so their `signal` still sees the client's abort. */
+const liveRequests = new Set<Request>();
+
 function acquireSlot(userId: string): (() => void) | null {
   const count = openStreams.get(userId) ?? 0;
   if (count >= eventStreamLimits.maxStreamsPerUser) return null;
@@ -99,8 +102,15 @@ export async function openEventStream(opts: {
   accountIds: string[];
   cursor: number | null;
   signal: AbortSignal;
+  /**
+   * The Request whose `signal` this is, held until the stream closes. undici makes
+   * `request.signal` follow the caller's signal only while the Request is alive (a WeakRef to
+   * its inner AbortController): once the Request is collected, a client abort no longer reaches
+   * `signal`, and the stream would keep its hub subscription and slot until `maxAgeMs`.
+   */
+  request?: Request;
 }): Promise<Response> {
-  const { db, hub, accountIds, signal, userId } = opts;
+  const { db, hub, accountIds, signal, userId, request } = opts;
   const limits = { ...eventStreamLimits };
   const release = acquireSlot(opts.userId);
   if (!release) {
@@ -122,6 +132,7 @@ export async function openEventStream(opts: {
   const close = () => {
     if (closed) return;
     closed = true;
+    if (request) liveRequests.delete(request);
     clearInterval(heartbeat);
     clearTimeout(maxAge);
     unsubscribe();
@@ -237,6 +248,7 @@ export async function openEventStream(opts: {
     return new Response(null, { status: 499 });
   }
 
+  if (request) liveRequests.add(request);
   const body = new ReadableStream<Uint8Array>(
     {
       start(c) {

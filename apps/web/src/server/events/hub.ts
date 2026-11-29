@@ -42,6 +42,8 @@ export interface EventHub {
   ready(): Promise<void>;
   /** Accounts with at least one subscriber. */
   channelCount(): number;
+  /** Those accounts' ids (tests name a leaked subscription with it). */
+  channels(): string[];
   close(): Promise<void>;
 }
 
@@ -215,6 +217,7 @@ export function createEventHub(deps: EventHubDeps): EventHub {
     },
     ready,
     channelCount: () => byAccount.size,
+    channels: () => [...byAccount.keys()],
     async close() {
       closed = true;
       byAccount.clear();
