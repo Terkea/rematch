@@ -5,8 +5,8 @@ status: decided
 algorithm: algo-6.0.0+f40a2b27677a
 issue: 131
 updated: 2026-11-28
-live: true
-rerun: release
+live: false
+retired: outcome 3 changes nothing in the algorithm, so there is no rule to re-check on each version; its re-run (3.45 CPU-hours) would take the release arena to 8.47 of its 8 CPU-hour budget and stop every release; EXP-0009, live on each release, re-measures the same question on its own cohort
 run_cpu_hours: 3.45
 run_minutes: 232
 ---
