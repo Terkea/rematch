@@ -1,97 +1,93 @@
 {
- "schema": "math-mutants-v1",
- "mutants": [
-  {
-   "id": "pearson-df",
-   "why": "The Pearson dispersion divides chi-square by the number of games instead of its degrees of freedom (games - 1).",
-   "find": "chi2 / (len(games) - 1)",
-   "replace": "chi2 / len(games)",
-   "must_fail": [
-    "A5-A7 build: lab-hangs W5 estimate = MATH.md's formulas",
-    "A5-A7 build: lab-hangs W9b estimate = MATH.md's formulas"
-   ]
-  },
-  {
-   "id": "beta-low-quantile",
-   "why": "The 80% credible interval's lower end uses the 5% quantile (a two-sided 90% range) instead of the 10% one.",
-   "find": "lo = min(stats.beta.ppf(0.1, a, b), mean)",
-   "replace": "lo = min(stats.beta.ppf(0.05, a, b), mean)",
-   "must_fail": [
-    "A5-A7 build: lab-hangs W1 estimate = MATH.md's formulas",
-    "A5-A7 build: lab-clean W1 estimate = MATH.md's formulas",
-    "A5-A7 build: lab-clean W4.missed estimate = MATH.md's formulas"
-   ]
-  },
-  {
-   "id": "block-sum-factor",
-   "why": "The AR(1) block sum S(m) drops the factor 2 on its phi (1 - phi^m)/(1 - phi)^2 correction.",
-   "find": "return m * (1 + phi) / (1 - phi) - 2 * phi",
-   "replace": "return m * (1 + phi) / (1 - phi) - phi",
-   "must_fail": [
-    "A12 simulation: Var(D) = V",
-    "A12 simulation: P(falling) = 0.10, known parameters",
-    "A12 build: lab-peaked rating row = memory-halves",
-    "A12 build: lab-steady rating row = memory-halves"
-   ]
-  },
-  {
-   "id": "memory-step-half",
-   "why": "The plug-in memory a = q * rms / 2 loses its halving, so the rating memory is underestimated.",
-   "find": "a = min(math.log(10) / 400 * rms / 2, 1.0)",
-   "replace": "a = min(math.log(10) / 400 * rms, 1.0)",
-   "must_fail": [
-    "A12 simulation: plug-in falling rate under the 0.15 bound (AR(1) world)",
-    "A12 build: lab-peaked rating row = memory-halves"
-   ]
-  },
-  {
-   "id": "cusum-no-event-term",
-   "why": "The CUSUM log-likelihood ratio drops the no-event term (n - k) log((1 - p1)/(1 - p0)), so the statistic only climbs.",
-   "find": "we, wm = math.log(p1 / p0), math.log((1 - p1) / (1 - p0))",
-   "replace": "we, wm = math.log(p1 / p0), 0.0",
-   "must_fail": [
-    "A10 simulation: in-control ARL >= e^h (h = 4)",
-    "simulation: the quoted values of this seed"
-   ]
-  },
-  {
-   "id": "a14-one-sided",
-   "why": "The exact false-claim rate counts only one direction of non-overlap (one-sided instead of two-sided).",
-   "find": "if iv[x2][1] < iv[x1][0] or iv[x2][0] > iv[x1][1]:",
-   "replace": "if iv[x2][1] < iv[x1][0]:",
-   "must_fail": [
-    "A14 simulation: false claim rate, 30 vs 30 chances",
-    "numbers: A14 30 vs 30 at 0.2: 0.070"
-   ]
-  },
-  {
-   "id": "bocpd-no-growth-prob",
-   "why": "The BOCPD growth step forgets the (1 - H) factor for the run continuing.",
-   "find": "nxt.append((j + math.log1p(-H), a + k, b + n - k))",
-   "replace": "nxt.append((j, a + k, b + n - k))",
-   "must_fail": [
-    "A9 exact: the BOCPD recursion = the brute-force run-length posterior"
-   ]
-  },
-  {
-   "id": "greenwood-denominator",
-   "why": "Greenwood's variance term uses d/n^2 instead of d/(n (n - d)).",
-   "find": "g += d / (n * (n - d))",
-   "replace": "g += d / (n * n)",
-   "must_fail": [
-    "K4 simulation: Greenwood's standard error matches the spread of S within 5%"
-   ]
-  },
-  {
-   "id": "wilson-half-width",
-   "why": "The Wilson half-width uses z^2/(2 n^2) instead of z^2/(4 n^2) under the square root.",
-   "find": "half = z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den",
-   "replace": "half = z * math.sqrt(p * (1 - p) / n + z2 / (2 * n * n)) / den",
-   "must_fail": [
-    "A13 build: focusProgress on the golden items",
-    "K1 exact: Wilson 80% coverage at n = 6, mean over p in [0.05, 0.95] within 0.03 of 0.80",
-    "K2 numbers: D3 needs 32 clean controls for 0 of n to have its upper end <= 0.05"
-   ]
-  }
- ]
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "pearson-df",
+      "why": "The Pearson dispersion divides chi-square by the number of games instead of its degrees of freedom (games - 1).",
+      "find": "chi2 / (len(games) - 1)",
+      "replace": "chi2 / len(games)",
+      "must_fail": [
+        "A5-A7 build: lab-hangs W5 estimate = MATH.md's formulas",
+        "A5-A7 build: lab-hangs W9b estimate = MATH.md's formulas"
+      ]
+    },
+    {
+      "id": "beta-low-quantile",
+      "why": "The 80% credible interval's lower end uses the 5% quantile (a two-sided 90% range) instead of the 10% one.",
+      "find": "lo = min(stats.beta.ppf(0.1, a, b), mean)",
+      "replace": "lo = min(stats.beta.ppf(0.05, a, b), mean)",
+      "must_fail": [
+        "A5-A7 build: lab-hangs W1 estimate = MATH.md's formulas",
+        "A5-A7 build: lab-clean W1 estimate = MATH.md's formulas",
+        "A5-A7 build: lab-clean W4.missed estimate = MATH.md's formulas"
+      ]
+    },
+    {
+      "id": "block-sum-factor",
+      "why": "The AR(1) block sum S(m) drops the factor 2 on its phi (1 - phi^m)/(1 - phi)^2 correction.",
+      "find": "return m * (1 + phi) / (1 - phi) - 2 * phi",
+      "replace": "return m * (1 + phi) / (1 - phi) - phi",
+      "must_fail": [
+        "A12 simulation: Var(D) = V",
+        "A12 simulation: P(falling) = 0.10, known parameters",
+        "A12 build: lab-peaked rating row = memory-halves",
+        "A12 build: lab-steady rating row = memory-halves"
+      ]
+    },
+    {
+      "id": "memory-step-half",
+      "why": "The plug-in memory a = q * rms / 2 loses its halving, so the rating memory is underestimated.",
+      "find": "a = min(math.log(10) / 400 * rms / 2, 1.0)",
+      "replace": "a = min(math.log(10) / 400 * rms, 1.0)",
+      "must_fail": [
+        "A12 simulation: plug-in falling rate under the 0.15 bound (AR(1) world)",
+        "A12 build: lab-peaked rating row = memory-halves"
+      ]
+    },
+    {
+      "id": "cusum-no-event-term",
+      "why": "The CUSUM log-likelihood ratio drops the no-event term (n - k) log((1 - p1)/(1 - p0)), so the statistic only climbs.",
+      "find": "we, wm = math.log(p1 / p0), math.log((1 - p1) / (1 - p0))",
+      "replace": "we, wm = math.log(p1 / p0), 0.0",
+      "must_fail": [
+        "A10 simulation: in-control ARL >= e^h (h = 4)",
+        "simulation: the quoted values of this seed"
+      ]
+    },
+    {
+      "id": "a14-one-sided",
+      "why": "The exact false-claim rate counts only one direction of non-overlap (one-sided instead of two-sided).",
+      "find": "if iv[x2][1] < iv[x1][0] or iv[x2][0] > iv[x1][1]:",
+      "replace": "if iv[x2][1] < iv[x1][0]:",
+      "must_fail": [
+        "A14 simulation: false claim rate, 30 vs 30 chances",
+        "numbers: A14 30 vs 30 at 0.2: 0.070"
+      ]
+    },
+    {
+      "id": "bocpd-no-growth-prob",
+      "why": "The BOCPD growth step forgets the (1 - H) factor for the run continuing.",
+      "find": "nxt.append((j + math.log1p(-H), a + k, b + n - k))",
+      "replace": "nxt.append((j, a + k, b + n - k))",
+      "must_fail": ["A9 exact: the BOCPD recursion = the brute-force run-length posterior"]
+    },
+    {
+      "id": "greenwood-denominator",
+      "why": "Greenwood's variance term uses d/n^2 instead of d/(n (n - d)).",
+      "find": "g += d / (n * (n - d))",
+      "replace": "g += d / (n * n)",
+      "must_fail": ["K4 simulation: Greenwood's standard error matches the spread of S within 5%"]
+    },
+    {
+      "id": "wilson-half-width",
+      "why": "The Wilson half-width uses z^2/(2 n^2) instead of z^2/(4 n^2) under the square root.",
+      "find": "half = z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den",
+      "replace": "half = z * math.sqrt(p * (1 - p) / n + z2 / (2 * n * n)) / den",
+      "must_fail": [
+        "A13 build: focusProgress on the golden items",
+        "K1 exact: Wilson 80% coverage at n = 6, mean over p in [0.05, 0.95] within 0.03 of 0.80",
+        "K2 numbers: D3 needs 32 clean controls for 0 of n to have its upper end <= 0.05"
+      ]
+    }
+  ]
 }

@@ -1,41 +1,69 @@
-{"schema": "math-mutants-v1",
- "mutants": [
-  {"id": "bonferroni-z-one-sided",
-   "why": "The Bonferroni quantile drops the 2 of the two-sided interval, so z is Phi^-1(1 - 0.05/30) instead of Phi^-1(1 - 0.05/60).",
-   "find": "Z_DEC = float(stats.norm.ppf(1 - ALPHA / (2 * FAMILY)))",
-   "replace": "Z_DEC = float(stats.norm.ppf(1 - ALPHA / FAMILY))",
-   "must_fail": ["R Result 12: z = Phi^-1(1 - 0.05/60) = 3.1440",
-                 "N every committed interval (15 tags x 6 domains x 2 metrics x 3 levels) is Wilson at (estimate, n_eff), within rounding"]},
-  {"id": "wilson-centre-shift-doubled",
-   "why": "Wilson's centre adds z^2/n instead of z^2/(2n) to p-hat.",
-   "find": "c = (p + z * z / (2 * n)) / d",
-   "replace": "c = (p + z * z / n) / d",
-   "must_fail": ["N every committed interval (15 tags x 6 domains x 2 metrics x 3 levels) is Wilson at (estimate, n_eff), within rounding",
-                 "N hand check: 19 of 26 = 0.73, 95% Wilson 0.54 to 0.86"]},
-  {"id": "allocation-floor-not-ceil",
-   "why": "The allocation (E1) rounds f N_h down instead of up, so the large cells get one puzzle too few.",
-   "find": "return min(n_pop, max(m, math.ceil(f * n_pop)))",
-   "replace": "return min(n_pop, max(m, math.floor(f * n_pop)))",
-   "must_fail": ["N sample 47,503 audience and 54,987 in all at m = 50, f = 0.03; 36,370 at m = 300, f = 0.02",
-                 "N every cell of sample.csv and results.json sample.cells has n_h = min(N_h, max(50, ceil(0.03 N_h))), N_h = population - pilot (74 cells)"]},
-  {"id": "kish-weights-not-squared",
-   "why": "Kish's effective size divides (sum w)^2 by sum w instead of sum w^2.",
-   "find": "big_x**2 / np.maximum((w * w * (n11 + n10)).sum(-1), 1e-300)",
-   "replace": "big_x**2 / np.maximum((w * (n11 + n10)).sum(-1), 1e-300)",
-   "must_fail": ["S Result 6: n_Kish <= n_x in every replicate"]},
-  {"id": "precision-scenario-scale-wrong",
-   "why": "The false-positive scale k uses (1 - pi) instead of (1/pi - 1), so the scenarios miss their target precision.",
-   "find": "bx = np.minimum(1, b * tp_mass * (1 / target - 1) / fp_mass)",
-   "replace": "bx = np.minimum(1, b * tp_mass * (1 - target) / fp_mass)",
-   "must_fail": ["S Result 9: the precision caps bind for mate only, off target by 1.6e-5 at 0.80 and 4.7e-6 at 0.90; every recall scenario is 0.65 within 1e-6"]},
-  {"id": "clopper-pearson-upper-off-by-one",
-   "why": "The Clopper-Pearson upper end uses Beta(x, n - x + 1) instead of Beta(x + 1, n - x).",
-   "find": "stats.beta.ppf(0.975, 4, 1997)",
-   "replace": "stats.beta.ppf(0.975, 3, 1998)",
-   "must_fail": ["N Finding 2: 0.0015 = 3/2,000, 95% Clopper-Pearson 0.0003 to 0.0044; 0.0025 = 5/2,000 is 3 x nominal"]},
-  {"id": "fp-share-not-rescaled",
-   "why": "Finding 1's upper bound on a false-positive-only share forgets to divide by the false-positive share 1 - P.",
-   "find": "bounds[(t, th)] = (max(0.0, (s - p) / (1 - p)), s / (1 - p))",
-   "replace": "bounds[(t, th)] = (max(0.0, (s - p) / (1 - p)), s)",
-   "must_fail": ["N Finding 1: FP-only shares up to 0.229 (hangingPiece/defensiveMove), 0.375 (deflection/attraction), 0.512 (sacrifice/attraction); fork 0.068, kingsideAttack 0.067, advancedPawn 0.053 exceed intermezzo 0.038"]}
- ]}
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "bonferroni-z-one-sided",
+      "why": "The Bonferroni quantile drops the 2 of the two-sided interval, so z is Phi^-1(1 - 0.05/30) instead of Phi^-1(1 - 0.05/60).",
+      "find": "Z_DEC = float(stats.norm.ppf(1 - ALPHA / (2 * FAMILY)))",
+      "replace": "Z_DEC = float(stats.norm.ppf(1 - ALPHA / FAMILY))",
+      "must_fail": [
+        "R Result 12: z = Phi^-1(1 - 0.05/60) = 3.1440",
+        "N every committed interval (15 tags x 6 domains x 2 metrics x 3 levels) is Wilson at (estimate, n_eff), within rounding"
+      ]
+    },
+    {
+      "id": "wilson-centre-shift-doubled",
+      "why": "Wilson's centre adds z^2/n instead of z^2/(2n) to p-hat.",
+      "find": "c = (p + z * z / (2 * n)) / d",
+      "replace": "c = (p + z * z / n) / d",
+      "must_fail": [
+        "N every committed interval (15 tags x 6 domains x 2 metrics x 3 levels) is Wilson at (estimate, n_eff), within rounding",
+        "N hand check: 19 of 26 = 0.73, 95% Wilson 0.54 to 0.86"
+      ]
+    },
+    {
+      "id": "allocation-floor-not-ceil",
+      "why": "The allocation (E1) rounds f N_h down instead of up, so the large cells get one puzzle too few.",
+      "find": "return min(n_pop, max(m, math.ceil(f * n_pop)))",
+      "replace": "return min(n_pop, max(m, math.floor(f * n_pop)))",
+      "must_fail": [
+        "N sample 47,503 audience and 54,987 in all at m = 50, f = 0.03; 36,370 at m = 300, f = 0.02",
+        "N every cell of sample.csv and results.json sample.cells has n_h = min(N_h, max(50, ceil(0.03 N_h))), N_h = population - pilot (74 cells)"
+      ]
+    },
+    {
+      "id": "kish-weights-not-squared",
+      "why": "Kish's effective size divides (sum w)^2 by sum w instead of sum w^2.",
+      "find": "big_x**2 / np.maximum((w * w * (n11 + n10)).sum(-1), 1e-300)",
+      "replace": "big_x**2 / np.maximum((w * (n11 + n10)).sum(-1), 1e-300)",
+      "must_fail": ["S Result 6: n_Kish <= n_x in every replicate"]
+    },
+    {
+      "id": "precision-scenario-scale-wrong",
+      "why": "The false-positive scale k uses (1 - pi) instead of (1/pi - 1), so the scenarios miss their target precision.",
+      "find": "bx = np.minimum(1, b * tp_mass * (1 / target - 1) / fp_mass)",
+      "replace": "bx = np.minimum(1, b * tp_mass * (1 - target) / fp_mass)",
+      "must_fail": [
+        "S Result 9: the precision caps bind for mate only, off target by 1.6e-5 at 0.80 and 4.7e-6 at 0.90; every recall scenario is 0.65 within 1e-6"
+      ]
+    },
+    {
+      "id": "clopper-pearson-upper-off-by-one",
+      "why": "The Clopper-Pearson upper end uses Beta(x, n - x + 1) instead of Beta(x + 1, n - x).",
+      "find": "stats.beta.ppf(0.975, 4, 1997)",
+      "replace": "stats.beta.ppf(0.975, 3, 1998)",
+      "must_fail": [
+        "N Finding 2: 0.0015 = 3/2,000, 95% Clopper-Pearson 0.0003 to 0.0044; 0.0025 = 5/2,000 is 3 x nominal"
+      ]
+    },
+    {
+      "id": "fp-share-not-rescaled",
+      "why": "Finding 1's upper bound on a false-positive-only share forgets to divide by the false-positive share 1 - P.",
+      "find": "bounds[(t, th)] = (max(0.0, (s - p) / (1 - p)), s / (1 - p))",
+      "replace": "bounds[(t, th)] = (max(0.0, (s - p) / (1 - p)), s)",
+      "must_fail": [
+        "N Finding 1: FP-only shares up to 0.229 (hangingPiece/defensiveMove), 0.375 (deflection/attraction), 0.512 (sacrifice/attraction); fork 0.068, kingsideAttack 0.067, advancedPawn 0.053 exceed intermezzo 0.038"
+      ]
+    }
+  ]
+}

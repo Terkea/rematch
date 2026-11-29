@@ -26,9 +26,7 @@
       "why": "The AR(1) innovation SD uses sqrt(1 - phi) instead of sqrt(1 - phi^2), so the series is not stationary at sigma.",
       "find": "inn = sigma * math.sqrt(1 - phi * phi)",
       "replace": "inn = sigma * math.sqrt(1 - phi)",
-      "must_fail": [
-        "S1 (M3) the stationary error SD is sigma = 30.74 (within 1%)"
-      ]
+      "must_fail": ["S1 (M3) the stationary error SD is sigma = 30.74 (within 1%)"]
     },
     {
       "id": "hide-size-off-by-one",

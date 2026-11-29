@@ -26,9 +26,7 @@
       "why": "Newcombe's method 10 lower end adds the correlation term instead of subtracting it, ignoring the pairing's sign.",
       "find": "lo = d - math.sqrt(max((p1 - l1) ** 2 - 2 * ph",
       "replace": "lo = d - math.sqrt(max((p1 - l1) ** 2 + 2 * ph",
-      "must_fail": [
-        "N arena: Newcombe (method 10) at 1 - 0.05/3 from the flags"
-      ]
+      "must_fail": ["N arena: Newcombe (method 10) at 1 - 0.05/3 from the flags"]
     },
     {
       "id": "decision-level-not-halved",
@@ -54,9 +52,7 @@
       "why": "The false-headline share swaps the 0.8 and 0.2 priors, the base-rate mistake behind 'about 37%'.",
       "find": "h200 = 0.8 * f60 / (0.8 * f60 + 0.2 * det[200, 60][\"share\"])",
       "replace": "h200 = 0.2 * f60 / (0.2 * f60 + 0.8 * det[200, 60][\"share\"])",
-      "must_fail": [
-        "N the decision's 'about 37%' at 60 games: 0.0824 / (0.0824 + 0.1433) = 36.5%"
-      ]
+      "must_fail": ["N the decision's 'about 37%' at 60 games: 0.0824 / (0.0824 + 0.1433) = 36.5%"]
     }
   ]
 }

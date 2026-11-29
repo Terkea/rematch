@@ -6,7 +6,10 @@
       "why": "The Bonferroni z for 20 two-sided intervals uses alpha/20 instead of alpha/40 (one tail only), giving 2.81 instead of 3.02.",
       "find": "prng = np.random.default_rng(seed(\"bootstrap/primary\"))\n    z20 = float(stats.norm.ppf(1 - 0.05 / 40))",
       "replace": "prng = np.random.default_rng(seed(\"bootstrap/primary\"))\n    z20 = float(stats.norm.ppf(1 - 0.05 / 20))",
-      "must_fail": ["N3 z for 20 is 3.023 (quoted 3.02)", "N3 the 20 Bonferroni and 95% intervals replayed exactly"]
+      "must_fail": [
+        "N3 z for 20 is 3.023 (quoted 3.02)",
+        "N3 the 20 Bonferroni and 95% intervals replayed exactly"
+      ]
     },
     {
       "id": "holm-unadjusted",
@@ -20,7 +23,9 @@
       "why": "The lower end of the 80% credible interval takes the 5% quantile instead of the 10% one, so every replayed coverage differs from results.json.",
       "find": "q10 = stats.beta.ppf(0.1, a, b)",
       "replace": "q10 = stats.beta.ppf(0.05, a, b)",
-      "must_fail": ["N1 replay = results.json, all 1,200 cells (coverage, sides, credible, ratios, Wilson)"]
+      "must_fail": [
+        "N1 replay = results.json, all 1,200 cells (coverage, sides, credible, ratios, Wilson)"
+      ]
     },
     {
       "id": "strat-var-c-not-c-squared",
@@ -34,7 +39,10 @@
       "why": "The pooled design effect under Poisson chances drops the factor m (1 + (D-1)/(m-1) instead of 1 + (D-1) m/(m-1)), so the approximation ignores the dispersion.",
       "find": "ecd = cbar * (1 + (D_EFF - 1) / (m - 1) * m)",
       "replace": "ecd = cbar * (1 + (D_EFF - 1) / (m - 1))",
-      "must_fail": ["R7 normal approximation within 0.018 of every primary coverage", "R7 the quoted approximation and replay pairs"]
+      "must_fail": [
+        "R7 normal approximation within 0.018 of every primary coverage",
+        "R7 the quoted approximation and replay pairs"
+      ]
     },
     {
       "id": "power-outside-wrong-tail",

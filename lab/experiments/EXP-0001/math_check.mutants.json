@@ -34,7 +34,10 @@
       "why": "The stratified coverage SE divides by K m instead of K^2 m, so the predicted half-width is sqrt(5) times too wide.",
       "find": "want = Z95 * math.sqrt(s2 / (K * K * row[\"players_per_flaw\"]))",
       "replace": "want = Z95 * math.sqrt(s2 / (K * row[\"players_per_flaw\"]))",
-      "must_fail": ["R13 half_width_95 = 1.96 sqrt(sum s_f^2/(25 m)), checkpoints to 80", "R13 half_width_95 = 1.96 sqrt(sum s_f^2/(25 m)), checkpoints to 120"]
+      "must_fail": [
+        "R13 half_width_95 = 1.96 sqrt(sum s_f^2/(25 m)), checkpoints to 80",
+        "R13 half_width_95 = 1.96 sqrt(sum s_f^2/(25 m)), checkpoints to 120"
+      ]
     },
     {
       "id": "icc-msw-wrong-df",
@@ -48,7 +51,9 @@
       "why": "The plug-in sample size uses z for 90% power instead of the registered 80%, so N* is no longer about 202.",
       "find": "n_star = (Z_SHIP + stats.norm.ppf(0.8)) ** 2 * su2 / 0.01",
       "replace": "n_star = (Z_SHIP + stats.norm.ppf(0.9)) ** 2 * su2 / 0.01",
-      "must_fail": ["R8 plug-in N* at the posterior mean (80 games, b 0.1) is about 202, m about 40.5"]
+      "must_fail": [
+        "R8 plug-in N* at the posterior mean (80 games, b 0.1) is about 202, m about 40.5"
+      ]
     }
   ]
 }
