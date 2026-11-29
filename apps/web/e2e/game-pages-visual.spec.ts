@@ -31,7 +31,24 @@ const SHOT = {
  */
 async function wholePage(page: Page, name: string): Promise<void> {
   const width = page.viewportSize()?.width ?? 1440;
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  // The page's height is where its content ends, the footer's bottom edge, not scrollHeight:
+  // something after the footer (only the toast region and the route announcer are there)
+  // sometimes adds 16 px of blank scroll height (weakness.png at 1440, 3128 against 3112 with
+  // every section in place: main on 2026-11-28, and #149). The smaller of the two is used, so a
+  // normal run measures as it always did; both are logged, so a real change in length shows.
+  const { content, scroll } = await page.evaluate(() => {
+    // The site footer: the one outside <main> (the coach page has its own inside it).
+    const footer = [...document.querySelectorAll("footer")]
+      .filter((f) => !f.closest("main"))
+      .at(-1);
+    const bottom = footer ? footer.getBoundingClientRect().bottom + window.scrollY : 0;
+    return {
+      content: Math.ceil(bottom) || document.documentElement.scrollHeight,
+      scroll: document.documentElement.scrollHeight,
+    };
+  });
+  console.log(`${name}: content height ${content}, scroll height ${scroll}`);
+  const height = Math.min(content, scroll);
   await page.setViewportSize({ width, height });
   await page.waitForTimeout(500);
   await expect(page).toHaveScreenshot(name, SHOT);
