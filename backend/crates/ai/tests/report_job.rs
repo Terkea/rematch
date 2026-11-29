@@ -1335,17 +1335,23 @@ async fn a_worker_whose_run_was_taken_over_stops_writing_but_meters_its_calls(po
             p.fetch_add(1, Ordering::SeqCst);
             Ok(out(valid(section_of(&input, req))))
         })),
-        delay: Some(Duration::from_millis(300)),
+        // Long enough that a slow runner still takes the run over mid-call.
+        delay: Some(Duration::from_millis(1000)),
         ..FakeScript::default()
     });
-    let d = deps(&pool, Some(Arc::new(fake)), now_micros());
+    let fake = Arc::new(fake);
+    let d = deps(&pool, Some(fake.clone()), now_micros());
     let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
     let worker = tokio::spawn({
         let d = d.clone();
         async move { handle(&d, run).await }
     });
-    // While overview is in flight, another delivery takes the run over.
-    tokio::time::sleep(Duration::from_millis(150)).await;
+    // Once the overview call is in flight (the fake records a call before its pause), another
+    // delivery takes the run over. A fixed 150 ms sleep sometimes came before the worker had
+    // even made the report, and report_of was None (#154's rust job).
+    while fake.calls().is_empty() {
+        tokio::time::sleep(Duration::from_millis(5)).await;
+    }
     let mut c = pool.acquire().await.unwrap();
     let new = runs::claim_run_or_stale(&mut c, run, Duration::ZERO)
         .await
