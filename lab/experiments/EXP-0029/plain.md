@@ -22,7 +22,7 @@ Nothing. The teaching order stays as the research notes set it, and the site kee
 
 ## How this helps us improve Rematch
 
-It ends this way of asking the question, and it cost little: about 3.4 million games measured with Lichess's own evaluations, 3.45 CPU-hours a run and about 11.9 in all, with almost no engine time. It re-runs on every release, so a new version that measures these weaknesses more consistently would show up. It also tells the next experiment that uses ratings what to watch for. Measuring the other nine weaknesses with our own engine would cost about 13,400 CPU-hours, so that doesn't run.
+It ends this way of asking the question, and it cost little: about 3.4 million games measured with Lichess's own evaluations, 3.45 CPU-hours a run and about 11.9 in all, with almost no engine time. It doesn't re-run on each release: it changes nothing in the algorithm, so there's no rule to re-check, and its 3.45 CPU-hours would take the release arena past its 8 CPU-hour budget. EXP-0009, which re-runs on every release, keeps measuring the same question on its own players. It also tells the next experiment that uses ratings what to watch for. Measuring the other nine weaknesses with our own engine would cost about 13,400 CPU-hours, so that doesn't run.
 
 ## What we still don't know
 
