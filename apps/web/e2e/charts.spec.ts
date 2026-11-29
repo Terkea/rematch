@@ -2,8 +2,8 @@ import { mkdir } from "node:fs/promises";
 import { expect, type Locator, type Page, test, webkit } from "@playwright/test";
 import { gotoSettled, hydrated } from "./support/mail";
 
-// The accuracy trend in real browsers (M5a Task 4, deferred to Task 13): a keyboard step costs
-// under 16 ms at a 4x CPU throttle, a tap on a phone opens the nearest game and Previous / Next
+// The accuracy trend in real browsers (M5a Task 4, deferred to Task 13): a keyboard step's median
+// cost is under 16 ms at a 4x CPU throttle, a tap on a phone opens the nearest game and Previous / Next
 // reach its neighbours, and WebKit draws the trend (the drawIn clip, review-t4 M3). It runs on
 // the styleguide's synthetic 500-game trend, so it needs no account.
 
@@ -79,13 +79,16 @@ test("a keyboard step on the 500-game trend stays under 16 ms at 4x CPU throttle
         `key cost median ${f(cost)} p90 ${f(costP90)} ms; frame ${f(i.median / 2)} ms`,
     });
     console.log(`trend step at 4x: ${info.annotations.at(-1)?.description}`);
+    // The gate is the median: a step that costs a frame moves every key a frame later, so the
+    // median cost goes from about 0 to about 16.7 ms and this fails.
     expect(cost).toBeLessThan(16);
-    // The p90 is "fits in one frame": frames come in steps of the display's frame length (about
-    // 16.7 ms, half the idle two-frame wait), so one dropped frame in ten keys on a loaded runner
-    // reads 16.3 ms. Against a flat 16 it failed a step whose median cost was 0.1 ms (PR #140,
-    // 2026-11-28); against the measured frame it still fails any step that costs a whole frame.
+    // The p90 is reported, and only bounded at two frames. Frames come in steps of about 16.7 ms
+    // (half the idle two-frame wait), so on a shared CI runner a few dropped frames in 40 keys
+    // put the p90 one frame up whatever the step costs: it failed a 0.1 ms step three times
+    // (#140, then against one frame in #142, 18.3 ms in #146). Two frames is the bound a step
+    // that is itself slow reaches; the jitter measured so far (16.3 and 18.3 ms) stays under it.
     const frame = i.median / 2;
-    expect(costP90).toBeLessThan(frame);
+    expect(costP90).toBeLessThan(2 * frame);
   } finally {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   }
