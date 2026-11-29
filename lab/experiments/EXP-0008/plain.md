@@ -24,4 +24,4 @@ It tunes the engine depth, the first step of the pipeline. It is live and re-run
 
 ## What we still don't know
 
-The deep search isn't the truth: on the moves where the two settings disagree, 12% of its labels changed again between 30 and 100 million nodes. Whether your top weaknesses move with the depth (EXP-0027), and whether searching deeper only where the cheap searches disagree is nearly as good for less (EXP-0028). The maths audit found that if a follow-up had been needed, the chance of a wrong switch could have reached 0.10, not 0.05; this run decided at its first look, so it is unaffected.
+The deep search isn't the truth: on the moves where the two settings disagree, 12% of its labels changed again between 30 and 100 million nodes. Whether your top weaknesses move with the depth (EXP-0027), and whether searching deeper only where the cheap searches disagree is nearly as good for less (EXP-0028). The maths audit found that if a follow-up had been needed, the chance of a wrong switch was bounded by 0.10 (at most 0.0975), not shown to stay at 0.05; this run decided at its first look, so it is unaffected. (corrected 2026-11-28 after an independent recheck)

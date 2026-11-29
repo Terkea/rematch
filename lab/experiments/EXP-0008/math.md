@@ -104,7 +104,7 @@ Replace $\theta$ by $\hat R$, $\mu_M$ by $\bar M$ and the variance by $s_r^2$. $
 
 Machine-checked: `lab/lean/Rematch/Multiplicity.lean` theorem `Rematch.union_bound`, for part (3): two events on one probability space, each of measure at most $\varepsilon = 0.025$, with no independence; its conclusion is $2\varepsilon$. The hypothesis "each at most 0.025" is what section 6 simulates, not a theorem. The fixed sequence (4) and the intersection (1) are elementary and have no Lean statement. Checked by `S Result 9`. It runs the rule (E5) with both contrasts at their boundaries at 160 games: the two wrong moves are disjoint outcomes, totalling 0.0028. It also runs a fixed sequence under four correlations and four margins for 100,000: the worst error is 0.027, within its Monte Carlo error of 0.025.
 
-> **Finding 6 (preregistration sections 8 and 9: the follow-up's error).** Section 8 says either wrong move has "at most 0.05" chance, and rule 4 says a follow-up on new games "spends no error this one spent". A follow-up on new games, never pooled, has its own error at most $\alpha$ given that it runs, because its data are independent of the first look's. Its own error is intact in that sense. But the procedure as a whole, first look then a possible follow-up, can move away from 300,000 wrongly at either look. By the union bound its error is at most $\alpha_1 + \alpha_2$, up to $0.05 + 0.05 = 0.10$, not 0.05. This run decided at its first look, so it is unaffected. A registered follow-up should say which rate it controls.
+> **Finding 6 (preregistration sections 8 and 9: the follow-up's error).** Section 8 says either wrong move has "at most 0.05" chance, and rule 4 says a follow-up on new games "spends no error this one spent". A follow-up on new games, never pooled, has its own error at most $\alpha$ given that it runs, because its data are independent of the first look's. Its own error is intact in that sense. But the procedure as a whole, first look then a possible follow-up, can move away from 300,000 wrongly at either look. By the union bound its error is at most $\alpha_1 + \alpha_2 = 0.10$. The follow-up runs only when the first look did not move, so the error is in fact at most $\alpha_1 + (1 - \alpha_1)\alpha_2 = 0.0975$: bounded by 0.10, not shown to stay at 0.05. (corrected 2026-11-28 after an independent recheck) This run decided at its first look, so it is unaffected. A registered follow-up should say which rate it controls.
 
 **Result 10 (a reference that shares the deeper candidate's errors).** For every move,
 
@@ -183,7 +183,7 @@ Every number below is checked by `math_check.py` `numbers`. The deciding contras
 - **The power model** (M4). It holds the residual spread fixed as the scenario's contrast changes, though the spread grows with the share of discordant moves. It draws the deep 40 and the step-down 40 independently, so they can overlap, as in the run. It resamples 20 pilot games, takes the deep check to agree with the reference, and uses a factor that is not 80% for these residuals. The run's contrasts fell outside the pilot's intervals (section 11). The power figures are of the model, and no decision used them except the ceiling's choice of $n$.
 - **The estimand.** $\theta$ is over Lichess rapid games with a server analysis, rated 800 to 2199. Nothing here transfers it to chess.com games or to the ranked weaknesses (EXP-0027).
 - **The exploratory absolute measures** (Result 11). They are unbiased, but for 50,000, 100,000 and Lichess they rest on 100 sampled moves, and their bootstrap ignores that the moves were sampled across games. They decide nothing.
-- **The follow-up** (Finding 6). Its error is its own, and the two looks' errors add, up to 0.10.
+- **The follow-up** (Finding 6). Its error is its own, and the two looks' errors add, bounded by 0.10 (at most 0.0975).
 
 ### Verification
 
@@ -208,4 +208,4 @@ Every number below is checked by `math_check.py` `numbers`. The deciding contras
 13. **Minor.** The remark on the follow-up is now Finding 6: the procedure's error is up to 0.10 over two looks.
 14. **Minor.** Text fixes: (E5) in the docstring, the comment in `R Result 1`, the mean of 66.2 plies, and 21.15 CPU-seconds.
 
-After these changes `math_check.py` runs 56 checks, all PASS.
+After these changes `math_check.py` runs 56 checks, all PASS. The recheck of 2026-11-28 added one, for Finding 6's 0.0975, so it now runs 57.

@@ -519,6 +519,12 @@ def numbers() -> None:
     net = up[0] * 10596 / 320
     check("N Finding 1: 7.45% of a player's 33.1 moves is 2.47 changed labels a player and game, not 0.86; 0.86 is the contrast 0.0246 x 35 moves (0.82 at this sample's 33.1)",
           near(2.47, per_pg, 2) and near(0.86, up[0] * 35, 2) and near(0.82, net, 2), f"{per_pg:.3f}, {up[0] * 35:.3f}, {net:.3f}")
+    # Finding 6: the follow-up runs only on "need more data", so the two looks' error is at most
+    # a1 + (1 - a1) a2, largest at a1 = 0.05, and below the union bound's 0.10.
+    a1s = [i / 1000 for i in range(51)]
+    worst = max(a + (1 - a) * 0.05 for a in a1s)
+    check("N Finding 6: the procedure's error is at most 0.0975 (a1 + (1 - a1) a2), under the union bound 0.10",
+          abs(worst - 0.0975) < 1e-12 and worst <= 0.10, f"{worst:.4f}")
     lp = R["labels_per_player_game"]
     ok = all(near(qv, lp[s][k], 2) for s, k, qv in (("n1m", "blunder", 2.59), ("n1m", "mistake", 1.51), ("n1m", "inaccuracy", 2.75),
                                                     ("n300k", "blunder", 2.56), ("n300k", "mistake", 1.46), ("n300k", "inaccuracy", 3.04)))

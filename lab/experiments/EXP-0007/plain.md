@@ -24,4 +24,4 @@ It tests the motif names that players, the coach and the trainer's pattern rates
 
 ## What we still don't know
 
-Whether the four unclear tags are really wrong or Lichess's themes just miss them; that's EXP-0019. The test uses puzzle solutions, not the engine's own line in your games (EXP-0023). The maths audit found our theme shares were over all tagged puzzles, not over the false positives, which can be up to about twice as large; the decision stands.
+Whether the four unclear tags are really wrong or Lichess's themes just miss them; that's EXP-0019. The test uses puzzle solutions, not the engine's own line in your games (EXP-0023). The maths audit found our theme shares were over all tagged puzzles, not over the false positives, which can be up to 2.1 to 2.3 times as large; the decision stands. (corrected 2026-11-28 after an independent recheck)

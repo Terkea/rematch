@@ -24,4 +24,4 @@ It tests the weakness ranking end to end and re-runs on every release: every ver
 
 ## What we still don't know
 
-The size rests on a guess of how much rankings shuffle between versions, which moves the answer threefold. The full suite had never run until its first run on 28 November 2026. The maths audit found the coverage rule trips on noise alone 19% to 71% of the time, not the 20% we meant; a false alarm blocks a pull request until someone looks, never lets a regression through. EXP-0033 is filed to fix it.
+The size rests on a guess of how much rankings shuffle between versions, which moves the answer threefold. The full suite had never run; its first run started on 28 November 2026. The maths audit found the coverage rule trips on noise alone 19% to 70% of the time, not the 20% we meant, and 40% to 70% under the model the tolerance was registered with. Benchmark is a required check, but its coverage part is waived until EXP-0033 decides, so a false alarm shows as a warning and blocks nothing, and real coverage moves of up to 0.05 still pass. EXP-0033, to fix it, is to be filed. (corrected 2026-11-28 after an independent recheck)

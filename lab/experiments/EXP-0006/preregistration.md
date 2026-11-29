@@ -123,4 +123,4 @@ From the maths audit (2026-11-28, ADR 0118), recorded after the decision; sectio
 1. Section 6's "about 50 a cell" for the primary is wrong: power there is 0.16, and 80% needs about 150 to 300 a cell.
 2. Section 2's "widens most for keys with one chance a game" is wrong: W7.traps widens least and W9b most.
 3. Section 5's "holds with up to 2 net losses" holds only without gains: 4 lost and 2 gained fails.
-4. Recall's Tier 1 guard has an exact level of 0.149 at its margin, not 0.10.
+4. Recall's Tier 1 guard has an exact level of 0.149 at its margin under section 6's flip model. Section 5 registered it as a tripwire for gross losses, not a test at 0.10. (corrected 2026-11-28 after an independent recheck)

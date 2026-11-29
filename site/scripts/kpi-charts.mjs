@@ -279,6 +279,20 @@ function trajectoryOf(rec) {
   return fa && d100 ? { fa, d100, d200 } : null;
 }
 
+/**
+ * The floor a leaderboard guard spec states in words ("a trusted tag stays at or above 0.80"), or
+ * null when the spec states none.
+ * @param {any} board lab/leaderboard.json
+ * @param {string} exp
+ * @param {string} name
+ * @returns {number | null}
+ */
+export function specFloor(board, exp, name) {
+  const spec = (board?.specs?.[exp] ?? []).find((/** @type {any} */ s) => s?.name === name);
+  const m = /at or above (\d+(?:\.\d+)?)/.exec(spec?.better ?? "");
+  return m ? Number(m[1]) : null;
+}
+
 const metric = (rec, name) => {
   const m = rec?.metrics?.[name];
   return m && finite(m.value) ? m : null;
@@ -436,7 +450,7 @@ export function buildScorecard(board, history = null, opts = {}) {
             }
           : null,
       ),
-      trendLabel: "types clearly at 0.80",
+      trendLabel: "types clearly at or above 0.80",
       chart: "chart-flaws",
     });
   }
@@ -611,7 +625,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       benchRow(
         "d6",
         "D6: stability of the top two",
-        "Jaccard agreement of a player's top two weaknesses between adjacent checkpoints.",
+        "Jaccard agreement of a player's top two weaknesses with all their games and with about a tenth of them left out at random (seeded).",
         jac,
         { kind: "min", value: 0.85 },
         "At or above 0.85",
@@ -626,7 +640,8 @@ export function buildScorecard(board, history = null, opts = {}) {
       group: "drivers",
       name: "D6: stability of the top two",
       older: `Shown as the smoke bench's top-2 agreement (${link(`${GITHUB_BLOB}/bench/baseline.json`, "bench/baseline.json")}), the metric today's data supports; top-2 Jaccard replaces it with the bench changes of ADR 0119.`,
-      question: "Do a player's top two weaknesses stay put between adjacent checkpoints?",
+      question:
+        "Do a player's top two weaknesses stay put when about a tenth of their games is left out?",
       tier: "synthetic",
       value: smoke.top2_agreement,
       display: fmt(smoke.top2_agreement),
@@ -642,7 +657,8 @@ export function buildScorecard(board, history = null, opts = {}) {
       id: "d6",
       group: "drivers",
       name: "D6: stability of the top two",
-      question: "Do a player's top two weaknesses stay put between adjacent checkpoints?",
+      question:
+        "Do a player's top two weaknesses stay put when about a tenth of their games is left out?",
       target: "At or above 0.85",
       links: `The bench history, ${issueLink(58)}.`,
     });
@@ -702,21 +718,31 @@ export function buildScorecard(board, history = null, opts = {}) {
     });
   if (now?.weakest) {
     const w = now.weakest;
+    // The floor is the registered guard's, from the leaderboard spec; the weakest trusted tag's
+    // lower bound is shown beside it, never as the floor.
+    const floor = specFloor(board, "EXP-0007", `precision_${w.tag}`);
+    const lower = Math.floor(w.m.interval[0] * 100) / 100;
     rows.push({
       id: "motif-precision",
       group: "guards",
       name: "Trusted motif precision",
       question:
-        "Is every motif tag a player is told about right at least 80% of the time against Lichess's puzzle themes?",
+        floor === null
+          ? "Is every motif tag a player is told about right often enough against Lichess's puzzle themes?"
+          : `Is every motif tag a player is told about right at least ${Math.round(floor * 100)}% of the time against Lichess's puzzle themes?`,
       tier: "real",
       value: w.m.value,
-      display: `at least ${fmt(Math.floor(w.m.interval[0] * 100) / 100, 2)}`,
-      context: `the lowest lower end of the ${now.trusted?.count ?? ""} trusted tags, for ${esc(w.tag)} (estimate ${fmt(w.m.value)})`,
+      display: `at least ${fmt(lower, 2)}`,
+      context: `floor ${floor === null ? "not stated" : fmt(floor, 2)}; weakest trusted tag's lower bound ${fmt(lower, 2)} (${esc(w.tag)}, estimate ${fmt(w.m.value)}, of ${now.trusted?.count ?? ""} trusted tags)`,
+      floor,
       interval: w.m.interval,
       level: w.m.level,
       basis: `Lichess puzzles (${expLink("EXP-0007")})`,
-      target: "Every trusted tag at or above 0.80",
-      status: statusFor(w.m.interval, { kind: "min", value: 0.8 }),
+      target:
+        floor === null
+          ? "No floor stated in the leaderboard spec"
+          : `Every trusted tag at or above ${fmt(floor, 2)}`,
+      status: floor === null ? "unjudged" : statusFor(w.m.interval, { kind: "min", value: floor }),
       trend: data.map((d) => toPoint(d.weakest?.m)),
       chart: "chart-motifs",
     });
@@ -1583,11 +1609,12 @@ export function scorecardPage(model) {
   }
 
   out.push("### Motif tags", "");
+  const motifFloor = model.rows.find((r) => r.id === "motif-precision")?.floor ?? null;
   out.push(
     chartBlock(
       "chart-motifs",
       c["chart-motifs"],
-      `How many of the 15 motif tags ${expLink("EXP-0007")}'s registered rule trusts against Lichess's puzzle themes (real data). No interval: the count follows from each tag's own precision interval. A trusted tag must stay at or above 0.80 precision; the guard row above gives the weakest.`,
+      `How many of the 15 motif tags ${expLink("EXP-0007")}'s registered rule trusts against Lichess's puzzle themes (real data). No interval: the count follows from each tag's own precision interval. ${motifFloor === null ? "A trusted tag must stay above the floor its guard registers" : `A trusted tag must stay at or above ${fmt(motifFloor, 2)} precision`}; the guard row above gives the weakest.`,
       [verdictText(model, "EXP-0007", "trusted_tags", "The arena")],
       tableHtml(
         "The numbers",
