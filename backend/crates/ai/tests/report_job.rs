@@ -1274,20 +1274,38 @@ async fn heartbeat_advances(pool: PgPool) {
         structured: Some(Box::new(move |req, _| {
             Ok(out(valid(section_of(&input, req))))
         })),
-        delay: Some(Duration::from_millis(300)),
+        delay: Some(Duration::from_millis(1000)),
         ..FakeScript::default()
     });
-    let mut d = deps(&pool, Some(Arc::new(fake)), now_micros());
+    let fake = Arc::new(fake);
+    let mut d = deps(&pool, Some(fake.clone()), now_micros());
     d.heartbeat_every = Duration::from_millis(50);
     let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
-    handle(&d, run).await.unwrap();
-    let r = run_row(&pool, run).await;
-    assert_eq!(r.status, RunStatus::Done);
-    let beat = r.heartbeat_at.unwrap() - r.started_at.unwrap();
-    assert!(
-        beat >= time::Duration::milliseconds(500),
-        "heartbeat only {beat} after the claim"
-    );
+    let worker = tokio::spawn({
+        let d = d.clone();
+        async move { handle(&d, run).await }
+    });
+    // While the overview call is in flight, the heartbeat must write new values. The test
+    // compares values, never their difference: the database's wall clock can step back (Docker
+    // Desktop's VM time sync moved it 0.8 s mid-run, so `heartbeat_at - started_at` came out
+    // negative, 3 in 40 locally).
+    while fake.calls().is_empty() {
+        tokio::time::sleep(Duration::from_millis(5)).await;
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(10);
+    while seen.len() < 3 {
+        assert!(
+            tokio::time::Instant::now() < deadline,
+            "the heartbeat wrote only {seen:?} in 10 s"
+        );
+        let r = run_row(&pool, run).await;
+        assert_eq!(r.status, RunStatus::Running, "the run ended before 3 beats");
+        seen.insert(r.heartbeat_at.unwrap());
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    worker.await.unwrap().unwrap();
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Done);
 }
 
 #[sqlx::test(migrator = "db::MIGRATOR")]
