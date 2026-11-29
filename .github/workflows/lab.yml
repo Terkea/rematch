@@ -149,13 +149,23 @@ jobs:
         run: $COMPOSE up -d --wait postgres
       - name: Experiments - registered first, frozen, checked inputs, rerun twice
         # A release run is the arena only; the commit's experiments were checked on its way in.
+        # The maths mutants (ADR 0121, G8): a pull request or a push runs them only for the
+        # experiments (and algorithm/) with a file changed since the merge base, and every one of
+        # them when the runner changed; the Monday run and a manual run take all of them.
         if: (inputs.scope != 'release') && steps.scope.outputs.run == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          set --
+          case "$EVENT" in
+            pull_request|push) set -- --mutants-base "$BASE" ;;
+          esac
           network=$(docker network ls -q --filter label=com.docker.compose.project=ci-lab | head -n 1)
           docker run --rm --network "$network" -v "$PWD:/repo" -w /repo/lab \
             -e PYTHONPATH=/repo/lab \
             -e DATABASE_URL=postgres://postgres:postgres@postgres:5432/chess_test \
-            rematch-lab:ci python -m rematch_lab.experiments check --history
+            rematch-lab:ci python -m rematch_lab.experiments check --history "$@"
       - name: Arena - the scope and the champion
         if: steps.scope.outputs.run == 'true'
         id: arena

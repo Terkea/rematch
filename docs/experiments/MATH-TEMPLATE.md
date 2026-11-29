@@ -2,7 +2,9 @@
 
 <!--
 The maths of one experiment (ADR 0118). Copy this file to lab/experiments/EXP-NNNN/math.md and
-lab/templates/math_check.py to lab/experiments/EXP-NNNN/math_check.py. Keep the six headings
+lab/templates/math_check.py to lab/experiments/EXP-NNNN/math_check.py, with
+lab/templates/math_check.mutants.json next to it (its mutants rewritten for this experiment's
+formulas: at least three, each must turn its named checks red; ADR 0121, G8). Keep the six headings
 exactly as they are: `python -m rematch_lab.experiments check` looks for them by their text
 (`MATH_SECTIONS` in lab/rematch_lab/experiments.py).
 

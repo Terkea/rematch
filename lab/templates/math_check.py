@@ -12,13 +12,17 @@ won with probability p, and the win rate p̂ = ȳ with its 95% Wald interval.
    and the committed results.json and power.json, within the stated rounding.
 
 A result with a Lean proof in lab/lean/ names its theorem in `LEAN` (fourth check, `lake build`).
-Each check prints one line and the script fails on the first assertion that does not hold.
+Each check prints one line, `PASS  <name>` or `FAIL  <name>: <detail>`, and the script exits 1
+if any fails. The names are what math_check.mutants.json's `must_fail` lists: each mutant there
+breaks one formula, and the checks it names must print FAIL (ADR 0121, G8; copy that file too
+and rewrite its mutants for the experiment's own formulas).
 """
 
 from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +33,14 @@ HERE = Path(__file__).resolve().parent
 TOY_RESULTS = {"n": 400, "wins": 212, "rate": 0.53, "interval": [0.4811, 0.5789]}
 # Theorem names in lab/lean/ that prove a result here (none for the toy).
 LEAN: dict[str, str] = {}
+FAILURES: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    """Prints one line per check; a failure is recorded and the script carries on."""
+    print(f"{'PASS' if ok else 'FAIL'}  {name}{': ' + detail if detail else ''}")
+    if not ok:
+        FAILURES.append(name)
 
 
 def load(name: str, default: dict) -> dict:
@@ -41,10 +53,9 @@ def symbolic() -> None:
     p, n = sp.symbols("p n", positive=True)
     mean_one = sum(v * (p if v == 1 else 1 - p) for v in (0, 1))
     var_one = sum((v - mean_one) ** 2 * (p if v == 1 else 1 - p) for v in (0, 1))
-    assert sp.simplify(mean_one - p) == 0, "Result 1: E[y] is not p"
+    check("Result 1: E[y] = p", sp.simplify(mean_one - p) == 0)
     # The mean of n independent copies: E is linear, and variances add over independent terms.
-    assert sp.simplify(n * var_one / n**2 - p * (1 - p) / n) == 0, "Result 2 does not hold"
-    print("symbolic: Results 1 and 2 simplify to 0")
+    check("Result 2: Var[p-hat] = p(1 - p)/n", sp.simplify(n * var_one / n**2 - p * (1 - p) / n) == 0)
 
 
 def simulation(seed: int = 20261128, reps: int = 20_000) -> None:
@@ -55,25 +66,26 @@ def simulation(seed: int = 20261128, reps: int = 20_000) -> None:
     rate = wins / n
     # Result 1: the bias is 0 within the Monte Carlo standard error of the mean.
     se_mean = rate.std(ddof=1) / math.sqrt(reps)
-    assert abs(rate.mean() - p) < 4 * se_mean, f"bias {rate.mean() - p:.5f}"
+    check("simulation: no bias", abs(rate.mean() - p) < 4 * se_mean, f"{rate.mean() - p:.5f}")
     # Result 2: the variance matches p(1 − p)/n within its own SE (√(2/(reps − 1)) relative).
     want = p * (1 - p) / n
-    assert abs(rate.var(ddof=1) / want - 1) < 4 * math.sqrt(2 / (reps - 1)), "variance"
+    ratio = rate.var(ddof=1) / want
+    check("simulation: the variance", abs(ratio - 1) < 4 * math.sqrt(2 / (reps - 1)), f"{ratio:.4f}")
     # The 95% Wald interval covers p about 95% of the time (binomial SE of a proportion).
     half = 1.959964 * np.sqrt(rate * (1 - rate) / n)
-    covered = np.mean((rate - half <= p) & (p <= rate + half))
-    assert abs(covered - 0.95) < 4 * math.sqrt(0.95 * 0.05 / reps), f"coverage {covered:.4f}"
-    print(f"simulation: bias, variance and coverage ({covered:.4f}) match, seed {seed}")
+    covered = float(np.mean((rate - half <= p) & (p <= rate + half)))
+    ok = abs(covered - 0.95) < 4 * math.sqrt(0.95 * 0.05 / reps)
+    check("simulation: the coverage", ok, f"{covered:.4f}, seed {seed}")
 
 
 def numbers() -> None:
     """Every quoted number, recomputed from the formulas and the committed results."""
     r = load("results.json", TOY_RESULTS)
     rate = r["wins"] / r["n"]
-    assert round(rate, 4) == r["rate"], "the rate"
+    check("numbers: the rate", round(rate, 4) == r["rate"], f"{rate:.4f}, quoted {r['rate']}")
     half = 1.959964 * math.sqrt(rate * (1 - rate) / r["n"])
-    assert [round(rate - half, 4), round(rate + half, 4)] == r["interval"], "the interval"
-    print(f"numbers: rate {r['rate']} and interval {r['interval']} recomputed")
+    got = [round(rate - half, 4), round(rate + half, 4)]
+    check("numbers: the interval", got == r["interval"], f"{got}, quoted {r['interval']}")
 
 
 if __name__ == "__main__":
@@ -82,3 +94,5 @@ if __name__ == "__main__":
     numbers()
     for result, theorem in LEAN.items():
         print(f"lean: {result} is {theorem} (lab/lean/)")
+    print(f"{'FAIL' if FAILURES else 'PASS'}: {len(FAILURES)} failed {', '.join(FAILURES)}".rstrip())
+    sys.exit(1 if FAILURES else 0)

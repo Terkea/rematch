@@ -1,0 +1,33 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "variance-drops-n",
+      "why": "The variance of the mean forgets to divide by n once more, as if one game were the whole sample.",
+      "find": "check(\"Result 2: Var[p-hat] = p(1 - p)/n\", sp.simplify(n * var_one / n**2 - p * (1 - p) / n) == 0)",
+      "replace": "check(\"Result 2: Var[p-hat] = p(1 - p)/n\", sp.simplify(n * var_one / n - p * (1 - p) / n) == 0)",
+      "must_fail": ["Result 2: Var[p-hat] = p(1 - p)/n"]
+    },
+    {
+      "id": "one-sided-quantile",
+      "why": "The interval uses the one-sided 95% quantile 1.645 instead of the two-sided 1.96, so it is too narrow.",
+      "find": "    half = 1.959964 * np.sqrt(rate * (1 - rate) / n)",
+      "replace": "    half = 1.644854 * np.sqrt(rate * (1 - rate) / n)",
+      "must_fail": ["simulation: the coverage"]
+    },
+    {
+      "id": "interval-off-by-one-n",
+      "why": "The quoted interval is recomputed with n + 1 games, an off-by-one in the sample size.",
+      "find": "    half = 1.959964 * math.sqrt(rate * (1 - rate) / r[\"n\"])",
+      "replace": "    half = 1.959964 * math.sqrt(rate * (1 - rate) / (r[\"n\"] + 1))",
+      "must_fail": ["numbers: the interval"]
+    },
+    {
+      "id": "rate-off-by-one-win",
+      "why": "The rate counts one win too many, so the quoted rate no longer matches the games.",
+      "find": "    rate = r[\"wins\"] / r[\"n\"]",
+      "replace": "    rate = (r[\"wins\"] + 1) / r[\"n\"]",
+      "must_fail": ["numbers: the rate"]
+    }
+  ]
+}
