@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { flakyProblems, rerunProblems } from "./flaky.mjs";
 import {
   gatesProblems,
+  liveWaivers,
   mainRedProblems,
   offline,
   onlineProblems,
@@ -482,6 +483,52 @@ test("no Rust test writes an executable from its own process (ETXTBSY)", () => {
     [],
     "write the script from a child `sh` (see backend/crates/worker/tests/stack.rs, fake_engine)",
   );
+});
+
+test("G6: a waived part only warns while its waiver is live, then fails again", () => {
+  const g = gates({
+    bench: {
+      kind: "parts",
+      parts: {
+        recall_at_2: { kind: "proven", proof: "lab/experiments/EXP-0001/math.md#Result 12" },
+        coverage: { kind: "waived", until: "EXP-0033", why: "x" },
+        top1_precision: { kind: "waived", until: "EXP-0034", why: "x", expires: "2026-12-31" },
+        deterministic: { kind: "exact", why: "x" },
+      },
+    },
+    ts: { kind: "exact", why: "x" },
+  });
+  const ctx = (decided, today) => ({
+    exists: (p) => decided.some((id) => p === `lab/experiments/${id}/decision.md`),
+    today,
+  });
+  assert.deepEqual(liveWaivers({ gates: g, check: "bench", ...ctx([], "2026-11-29") }), [
+    "coverage",
+    "top1_precision",
+  ]);
+  // EXP-0033 decides: coverage gates again.
+  assert.deepEqual(liveWaivers({ gates: g, check: "bench", ...ctx(["EXP-0033"], "2026-11-29") }), [
+    "top1_precision",
+  ]);
+  // The date passes: top1_precision gates again.
+  assert.deepEqual(liveWaivers({ gates: g, check: "bench", ...ctx([], "2027-01-01") }), [
+    "coverage",
+  ]);
+  assert.deepEqual(liveWaivers({ gates: g, check: "ts", ...ctx([], "2026-11-29") }), []);
+});
+
+test("bench's parts in docs/ci/gates.json are the metrics the bench gates", () => {
+  const src = readFileSync(join(root, "backend/crates/bench/src/results.rs"), "utf8");
+  const m = /pub const GATED: \[&str; \d+\] = \[([^\]]*)\]/.exec(src);
+  assert.ok(m, "GATED not found in results.rs");
+  const gated = [...m[1].matchAll(/"([a-z0-9_]+)"/g)].map((x) => x[1]).sort();
+  const parts = Object.keys(
+    JSON.parse(readFileSync(join(root, "docs/ci/gates.json"), "utf8")).checks.bench.parts,
+  ).sort();
+  assert.deepEqual(parts, gated);
+  const wf = readFileSync(join(root, ".github/workflows/bench.yml"), "utf8");
+  assert.match(wf, /gate-liveness\.mjs --waived bench/);
+  assert.match(wf, /--waive "\$WAIVE"/);
 });
 
 console.log(`${passed} passed`);

@@ -19,11 +19,16 @@
 // 7 days passed every required check, and bench.yml, lab.yml and lean.yml each had a successful
 // scheduled run in the last 8 days (a workflow that never had a scheduled run only warns).
 //
-// Run: node scripts/ci/gate-liveness.mjs [--main-red] [--online]. Tests: node scripts/ci/test-ci.mjs.
-import { readFileSync, existsSync } from "node:fs";
+// --waived <check> prints the parts of <check> whose waiver is live, comma-separated: a gate runs
+// them but only warns on them (bench.yml passes the list to `cli bench run --waive`). An expired
+// waiver drops out, so the part fails again without anyone editing the gate.
+//
+// Run: node scripts/ci/gate-liveness.mjs [--main-red] [--online] [--waived CHECK].
+// Tests: node scripts/ci/test-ci.mjs.
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flakyProblems, FLAKY } from "./flaky.mjs";
+import { FLAKY, flakyProblems } from "./flaky.mjs";
 import { DAY_MS, ghApi, loadWorkflows, RULESET, repoName, requiredChecks } from "./lib.mjs";
 
 export const GATES = "docs/ci/gates.json";
@@ -84,6 +89,26 @@ export function structureProblems({ required, workflows }) {
 }
 
 const KINDS = ["exact", "proven", "waived", "unproven", "parts"];
+
+/** A waiver that has not expired: its experiment has no decision and its date (if any) is ahead. */
+export function waiverIsLive(g, { exists, today }) {
+  return (
+    g?.kind === "waived" &&
+    /^EXP-\d{4}$/.test(g.until ?? "") &&
+    !exists(`lab/experiments/${g.until}/decision.md`) &&
+    !(g.expires && g.expires < today)
+  );
+}
+
+/** The parts of `check` whose waiver is live, sorted ([] for a check without parts). */
+export function liveWaivers({ gates, check, exists, today }) {
+  const g = gates?.checks?.[check];
+  if (g?.kind !== "parts") return [];
+  return Object.entries(g.parts ?? {})
+    .filter(([, sub]) => waiverIsLive(sub, { exists, today }))
+    .map(([p]) => p)
+    .sort();
+}
 
 /** Rule 3. Returns { problems, warnings }. */
 export function gatesProblems({ required, gates, exists, read, today }) {
@@ -243,6 +268,23 @@ export function offline(root) {
 function main() {
   const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
   const args = process.argv.slice(2);
+  const w = args.indexOf("--waived");
+  if (w >= 0) {
+    const check = args[w + 1];
+    if (!check) {
+      console.error("--waived needs a check name");
+      process.exit(2);
+    }
+    const gates = JSON.parse(readFileSync(join(root, GATES), "utf8"));
+    if (!gates.checks?.[check]) {
+      console.error(`${GATES} has no check ${check}`);
+      process.exit(2);
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    const exists = (p) => existsSync(join(root, p));
+    console.log(liveWaivers({ gates, check, exists, today }).join(","));
+    return;
+  }
   const { problems, warnings, required } = offline(root);
   if (args.includes("--main-red")) {
     const issues = ghApi(`repos/${repoName()}/issues?labels=main-red&state=open&per_page=20`);

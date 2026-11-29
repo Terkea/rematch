@@ -10,6 +10,8 @@ name: Benchmark
 # did not, every later step is skipped and the check passes in seconds. Its error rates are in
 # docs/ci/gates.json: recall is proven (EXP-0001 math.md Result 12); coverage and the three
 # underived tolerances are waived until EXP-0033 and EXP-0034 decide.
+# A waived metric's regression is a warning, not a failure (`--waive`); once its experiment
+# decides, the waiver lapses and the metric fails the check again.
 on:
   pull_request:
   # Changes also reach main by direct merge, which no pull_request event sees; without this the
@@ -78,16 +80,26 @@ jobs:
       - name: Create the shared Rust cache volumes (ADR 0042)
         if: steps.scope.outputs.run == 'true'
         run: sh scripts/rust-cache-init.sh
+      - name: The metrics whose waiver is live (docs/ci/gates.json)
+        id: waive
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          w=$(node scripts/ci/gate-liveness.mjs --waived bench)
+          echo "Waived: ${w:-none}"
+          echo "list=$w" >>"$GITHUB_OUTPUT"
       - name: Run the ${{ env.SUITE }} suite
         if: steps.scope.outputs.run == 'true'
+        env:
+          WAIVE: ${{ steps.waive.outputs.list }}
         run: |
           mkdir -p bench-out
           # The single quotes are deliberate: $BENCH_SUITE and $base expand inside the container.
           # The full suite also writes its run record (ADR 0119) into the artifact.
           # shellcheck disable=SC2016
-          $COMPOSE run --rm -e BENCH_SUITE="$SUITE" -e GITHUB_SHA rust-dev sh -c \
-            'if [ "$BENCH_SUITE" = smoke ]; then base="--baseline /work/bench/baseline.json"; else base="--record /work/bench-out/bench-history.json"; fi;
-            cargo run --locked -p cli -- bench run --suite "$BENCH_SUITE" --out /work/bench-out $base'
+          # The smoke suite gates against the baseline; a regression of a waived metric only warns.
+          $COMPOSE run --rm -e BENCH_SUITE="$SUITE" -e GITHUB_SHA -e WAIVE rust-dev sh -c \
+            'if [ "$BENCH_SUITE" = smoke ]; then set -- --baseline /work/bench/baseline.json --waive "$WAIVE"; else set -- --record /work/bench-out/bench-history.json; fi;
+            cargo run --locked -p cli -- bench run --suite "$BENCH_SUITE" --out /work/bench-out "$@"'
       - name: Scorecard in the job summary
         if: always() && steps.scope.outputs.run == 'true'
         run: cat bench-out/bench-scorecard.md >> "$GITHUB_STEP_SUMMARY" || true
