@@ -73,7 +73,7 @@ Each gate has a fixture that must fail (`node scripts/claims/test-check.mjs`, `n
 
 ## Consequences
 
-- **The owner applies the ruleset** with `scripts/github/apply-settings.sh`, and the three new labels with it. Until then the new required checks run but nothing enforces them. He also turns on "Allow auto-merge".
+- **The ruleset is applied** with `scripts/github/apply-settings.sh`, which also creates the three new labels, and "Allow auto-merge" is on (applied 2026-11-29; `.github/settings/repo.json` records it, so the drift check stays quiet).
 - **Release Please PRs are not covered.** No check reports on them, so after the ruleset change they merge only through the admin bypass. The merge audit exempts exactly that bot and branch. Running Release Please with an app token would give its PRs checks; that is the owner's call.
 - **The weekly online liveness check can fail at first.** Pull requests merged before the new required checks existed did not run them, and the scheduled bench, lab and lean runs only warn until their first run.
 - **A quarantined test gets no automatic retry yet.** G7 stops re-runs; the per-test retry (a Playwright tag, a nextest override) is not built, and CI's Rust gate is `cargo test`, not nextest.
