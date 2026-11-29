@@ -1,3 +1,5 @@
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import { sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createTestSession, resetAuthTables, webTestDb } from "../helpers/session";
@@ -53,6 +55,17 @@ async function stream(opts: Parameters<typeof request>[1] = {}, query = "") {
   return { res, frames, controller };
 }
 
+// A real collection, for the test of a Request that is gone while its stream stays open.
+setFlagsFromString("--expose-gc");
+const gc = runInNewContext("gc") as () => void;
+
+async function collectGarbage() {
+  for (let i = 0; i < 3; i++) {
+    gc();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+}
+
 /** Event frames until one with `untilId` arrives (or the stream ends). */
 async function readUntil(frames: ReturnType<typeof frameReader>, untilId: number) {
   const seen: Frame[] = [];
@@ -75,8 +88,20 @@ afterEach(async () => {
   sse.setBeforeReplayHook(undefined);
   Object.assign(sse.eventStreamLimits, defaults);
   for (const c of open.splice(0)) c.abort();
-  await expect.poll(() => getEventHub().channelCount()).toBe(0);
-});
+  try {
+    await expect.poll(() => getEventHub().channelCount(), { timeout: 5_000 }).toBe(0);
+  } catch {
+    const who = (id: string) =>
+      id === me.accountId ? `${id} (me)` : id === other.accountId ? `${id} (other)` : id;
+    const leaked = getEventHub().channels().map(who);
+    // A fresh hub, so this leak fails this test only, not every test after it.
+    await resetEventHub();
+    throw new Error(
+      `a stream outlived its abort; hub channels still subscribed: ${leaked.join(", ")}`,
+    );
+  }
+  // Longer than the poll, so the hook reports the leak instead of timing out.
+}, 15_000);
 
 afterAll(async () => {
   await resetEventHub();
@@ -303,6 +328,17 @@ describe("GET /api/events (SSE)", () => {
     expect(getEventHub().channelCount()).toBe(1);
     controller.abort();
     await expect.poll(() => getEventHub().channelCount()).toBe(0);
+  });
+
+  it("abort unsubscribes after the Request itself was garbage-collected", async () => {
+    // undici links the caller's signal to `req.signal` only while the Request lives (a WeakRef
+    // to its inner AbortController), so a stream holding just `req.signal` never saw the abort.
+    const { controller, frames } = await stream();
+    await frames.nextEvent();
+    expect(getEventHub().channelCount()).toBe(1);
+    await collectGarbage();
+    controller.abort();
+    await expect.poll(() => getEventHub().channelCount(), { timeout: 2000 }).toBe(0);
   });
 
   it("401 without session", async () => {

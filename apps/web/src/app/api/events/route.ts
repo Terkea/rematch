@@ -60,5 +60,6 @@ export async function GET(req: Request): Promise<Response> {
     accountIds: await userAccountIds(db, user.id),
     cursor,
     signal: req.signal,
+    request: req,
   });
 }
