@@ -4,9 +4,10 @@
 // quarantine (G7) and the always-reporting path filter. Plus the committed workflows, ruleset,
 // docs/ci/gates.json and docs/ci/flaky.json. Run: node scripts/ci/test-ci.mjs (no network).
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { flakyProblems, rerunProblems } from "./flaky.mjs";
 import {
   gatesProblems,
   mainRedProblems,
@@ -14,7 +15,6 @@ import {
   onlineProblems,
   structureProblems,
 } from "./gate-liveness.mjs";
-import { flakyProblems, rerunProblems } from "./flaky.mjs";
 import { loadWorkflows, parseWorkflow, requiredChecks } from "./lib.mjs";
 import { mainRedAction } from "./main-red.mjs";
 import { auditProblems } from "./merge-audit.mjs";
@@ -447,6 +447,41 @@ test("every required job except the event-only ones runs the rerun guard (G7)", 
     }
   }
   assert.ok(existsSync(join(root, "docs/ci/flaky.json")));
+});
+
+// A test that writes an executable from its own process and then execs it races every other
+// test's fork: the child inherits the open fd until it execs, and the exec fails with ETXTBSY
+// ("Text file busy"). Write it from a child `sh` instead (worker/tests/stack.rs, fake_engine).
+export function inProcessExecutables(files) {
+  const bad = /Permissions::from_mode\(0o[0-7]*[1357][0-7]*\)|set_mode\(0o[0-7]*[1357][0-7]*\)/;
+  return files.filter(([, text]) => bad.test(text)).map(([path]) => path);
+}
+
+test("no Rust test writes an executable from its own process (ETXTBSY)", () => {
+  assert.deepEqual(
+    inProcessExecutables([
+      ["a.rs", "std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();"],
+      ["b.rs", 'Command::new("sh").arg("printf \'%s\' \\"$1\\" > \\"$2\\" && chmod +x \\"$2\\"")'],
+      ["c.rs", "std::fs::Permissions::from_mode(0o644)"],
+    ]),
+    ["a.rs"],
+  );
+  const files = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) walk(p);
+      else if (p.endsWith(".rs") && p.includes("/tests/"))
+        files.push([p, readFileSync(join(root, p), "utf8")]);
+    }
+  };
+  walk("backend/crates");
+  assert.ok(files.length > 10, "found the Rust integration tests");
+  assert.deepEqual(
+    inProcessExecutables(files),
+    [],
+    "write the script from a child `sh` (see backend/crates/worker/tests/stack.rs, fake_engine)",
+  );
 });
 
 console.log(`${passed} passed`);
