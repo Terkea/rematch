@@ -27,29 +27,25 @@ const SHOT = {
 /**
  * The whole page, captured as one tall viewport rather than with `fullPage`: Chromium's fullPage
  * capture resizes the view under the page, and the trend (which measures its parent) is caught
- * mid-measure and blank at 1440. A tall viewport measures once, before the capture.
+ * mid-measure and blank at 1440. A tall viewport is measured until it holds, before the capture.
  */
 async function wholePage(page: Page, name: string): Promise<void> {
   const width = page.viewportSize()?.width ?? 1440;
-  // The page's height is where its content ends, the footer's bottom edge, not scrollHeight:
-  // something after the footer (only the toast region and the route announcer are there)
-  // sometimes adds 16 px of blank scroll height (weakness.png at 1440, 3128 against 3112 with
-  // every section in place: main on 2026-11-28, and #149). The smaller of the two is used, so a
-  // normal run measures as it always did; both are logged, so a real change in length shows.
-  const { content, scroll } = await page.evaluate(() => {
-    // The site footer: the one outside <main> (the coach page has its own inside it).
-    const footer = [...document.querySelectorAll("footer")]
-      .filter((f) => !f.closest("main"))
-      .at(-1);
-    const bottom = footer ? footer.getBoundingClientRect().bottom + window.scrollY : 0;
-    return {
-      content: Math.ceil(bottom) || document.documentElement.scrollHeight,
-      scroll: document.documentElement.scrollHeight,
-    };
-  });
-  console.log(`${name}: content height ${content}, scroll height ${scroll}`);
-  const height = Math.min(content, scroll);
-  await page.setViewportSize({ width, height });
+  // Measure, resize, measure again, until the height holds: one read could land before the page
+  // had finished laying out. weakness.png at 1440 was committed 16 px short, its footer's bottom
+  // padding cut off (9 px under the text where every other page has 25), and CI measured 3112 or
+  // 3128 from run to run (main on 2026-11-28, #149). Every height is logged.
+  const heights: number[] = [];
+  let height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let i = 0; i < 5; i++) {
+    heights.push(height);
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    const next = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (next === height) break;
+    height = next;
+  }
+  console.log(`${name}: heights ${heights.join(" -> ")}`);
   await page.waitForTimeout(500);
   await expect(page).toHaveScreenshot(name, SHOT);
   // The visible text too (M4 T28): a copy change moves too few pixels to fail a 0.001 ratio on
