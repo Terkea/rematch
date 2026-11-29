@@ -1244,8 +1244,8 @@ def result_numbers() -> None:
             and round(S2["cpu_hours"] / S2["max_cpu_hours"], -1) == 670
             and S2["games_per_player"] == 240 and S2["runs"] is False):
         bad.append("stage 2")
-    # From .run/log.txt, which is not committed: pass a 3.45 CPU-hours and 3.863 hours, both
-    # passes 6.795; in all with the streaming and deviations 1 (13 minutes) and 3 (2.04 hours).
+    # From run/log.txt: pass a 3.45 CPU-hours and 3.863 hours, both passes 6.795; in all with the
+    # streaming, deviation 3 (2.04 hours, run/log-oom.txt) and deviation 1 (13 minutes, not logged).
     total = PJ["sizing"]["measured"]["streaming_cpu_hours"] + 13 / 60 + 2.04 + 6.795
     r2(total, 11.9, 1, "total CPU-hours")
     r2(6.795 - 3.45, 3.35, 2, "pass b")

@@ -1,0 +1,7 @@
+/w/.run/run.py:3: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t = time.time(); print(datetime.datetime.utcnow().isoformat(), "start", out, flush=True)
+2026-11-28T11:54:42.663646 start /w/.run/a
+/w/.run/run.py:6: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  print(datetime.datetime.utcnow().isoformat(), "done", out, "RC", r, "wall_h", round((time.time()-t)/3600, 3), "cpu_h_cumulative", round((u.ru_utime+u.ru_stime)/3600, 3), flush=True)
+2026-11-28T14:19:15.555759 done /w/.run/a RC -9 wall_h 2.409 cpu_h_cumulative 2.041
+RUN_DONE

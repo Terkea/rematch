@@ -375,7 +375,8 @@ export function resolveSource(claim, ctx) {
     if (!ev) throw new Error("a literal source needs a note naming its evidence as file:line");
     const raw = ctx.read(safePath(ev[1]));
     if (raw === null) throw new Error(`the literal's evidence ${ev[1]} does not exist`);
-    const line = raw.split(/\r?\n/)[Number(ev[2]) - 1];
+    // An ISO timestamp's T joins the date to the hour; split it so a log line's hour is a number.
+    const line = raw.split(/\r?\n/)[Number(ev[2]) - 1]?.replace(/(\d)T(\d)/g, "$1 $2");
     if (line === undefined || !chunks(line).some((c) => withinRounding(c.value, v, "exact"))) {
       throw new Error(`${ev[1]}:${ev[2]} does not show ${s.slice(8)}`);
     }

@@ -163,6 +163,20 @@ test("sources: json pointers, expr, literal with evidence, math_check output", (
   assert.throws(() => resolveSource({ source: "json:../secret.json#/a" }, ctx), /repository/);
   assert.equal(resolveSource({ source: "literal:0.05", note: "docs/x.md:2" }, ctx).kind, "literal");
   assert.throws(() => resolveSource({ source: "literal:0.05" }, ctx), /note/);
+  // A log line's ISO timestamp: the hour after the T is a number of its own.
+  const logCtx = ctxOf({ "run/log.txt": "2026-11-28T14:19:15.555759 done RC -9\n" });
+  assert.equal(
+    resolveSource({ source: "literal:14", note: "run/log.txt:1" }, logCtx).kind,
+    "literal",
+  );
+  assert.equal(
+    resolveSource({ source: "literal:19", note: "run/log.txt:1" }, logCtx).kind,
+    "literal",
+  );
+  assert.throws(
+    () => resolveSource({ source: "literal:13", note: "run/log.txt:1" }, logCtx),
+    /does not show/,
+  );
   assert.throws(
     () => resolveSource({ source: "literal:0.05", note: "docs/x.md:1" }, ctx),
     /does not show/,

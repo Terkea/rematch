@@ -6,42 +6,42 @@
       "value": 11,
       "source": "literal:11",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     },
     {
       "quote": "It started one run at 11:09 UTC",
       "value": 9,
       "source": "literal:9",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     },
     {
       "quote": "The coordinator stopped it at 11:47 UTC, after about 13 CPU-minutes",
       "value": 11,
       "source": "literal:11",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     },
     {
       "quote": "The coordinator stopped it at 11:47 UTC, after about 13 CPU-minutes",
       "value": 47,
       "source": "literal:47",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     },
     {
       "quote": "The coordinator stopped it at 11:47 UTC, after about 13 CPU-minutes",
       "value": 13,
       "source": "literal:13",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 1's 13 minutes, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     },
     {
       "quote": "The 13 CPU-minutes count against the 25 CPU-hour cap",
       "value": 13,
       "source": "literal:13",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 1's 13 minutes, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     },
     {
       "quote": "The 13 CPU-minutes count against the 25 CPU-hour cap",
@@ -111,84 +111,84 @@
       "value": 11,
       "source": "literal:11",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/decision.md:9 (the sizing commit, 11:54 UTC; from .worktrees/exp29/.run/log-oom.txt, which is not committed, whose start line reads 11:54:42)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:3 (start 11:54:42; the sizing commit 4de009ab is 11:54:30)"
     },
     {
       "quote": "The confirmatory run started at 11:54 UTC",
       "value": 54,
       "source": "literal:54",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/decision.md:9 (the sizing commit, 11:54 UTC; from .worktrees/exp29/.run/log-oom.txt, which is not committed, whose start line reads 11:54:42)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:3 (start 11:54:42)"
     },
     {
-      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours",
       "value": 14,
       "source": "literal:14",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; from .worktrees/exp29/.run/log-oom.txt, which is not committed: done at 14:19:15)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:6 (done 14:19:15, RC -9)"
     },
     {
-      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours",
       "value": 19,
       "source": "literal:19",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; from .worktrees/exp29/.run/log-oom.txt, which is not committed: done at 14:19:15)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:6 (done 14:19:15)"
     },
     {
-      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours",
       "value": 2.4,
-      "source": "literal:2.4",
+      "source": "literal:2.409",
       "rounding": "1dp",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; from .worktrees/exp29/.run/log-oom.txt, which is not committed: wall_h 2.409)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:6 (wall_h 2.409)"
     },
     {
-      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours",
       "value": 2.04,
-      "source": "literal:2.04",
+      "source": "literal:2.041",
       "rounding": "2dp",
-      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 3's 2.04 CPU-hours, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:6 (cpu_h_cumulative 2.041)"
     },
     {
-      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "quote": "holding 11.2 GB by Docker's live reading",
       "value": 11.2,
       "source": "literal:11.2",
       "rounding": "1dp",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; the memory at the kill, from the kernel's report, not committed)"
+      "note": "not logged: Docker's live reading at the kill, as lab/experiments/EXP-0029/preregistration.md:190 says"
     },
     {
-      "quote": "about 9.8 KB each, until the end, for about 3.6 million sides, on a Docker host with 16 GB",
+      "quote": "about 9.8 KB each",
       "value": 9.8,
-      "source": "literal:9.8",
+      "source": "expr:9843 / 1000",
       "rounding": "1dp",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; measured on the response objects during the fix, not committed)"
+      "note": "run/mem.out:1 shows 9843 bytes a side entry (lab/experiments/EXP-0029/run/mem.out), in KB"
     },
     {
-      "quote": "about 9.8 KB each, until the end, for about 3.6 million sides, on a Docker host with 16 GB",
+      "quote": "for about 3.6 million sides",
       "value": 3.6,
       "source": "expr:({json:lab/experiments/EXP-0029/results.json#/games/games_read} + {json:lab/experiments/EXP-0029/results.json#/games/games_between_two_observed_players}) / 1000000",
       "rounding": "1dp",
       "note": "observed sides: one per game read, two for a game between two observed players"
     },
     {
-      "quote": "about 9.8 KB each, until the end, for about 3.6 million sides, on a Docker host with 16 GB",
+      "quote": "on a Docker host with 16 GB",
       "value": 16,
-      "source": "literal:16",
-      "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; the Docker host's memory)"
+      "source": "expr:16265678848 / 1000000000",
+      "rounding": "0dp",
+      "note": "run/host.txt:1 shows MemTotal 16265678848 bytes (lab/experiments/EXP-0029/run/host.txt), in GB"
     },
     {
       "quote": "about 1.0 KB each",
       "value": 1,
-      "source": "literal:1.0",
+      "source": "expr:992 / 1000",
       "rounding": "1dp",
-      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; measured on the slotted records during the fix, not committed)"
+      "note": "run/mem.out:2 shows 992 bytes a slotted side entry (lab/experiments/EXP-0029/run/mem.out), in KB"
     },
     {
       "quote": "The killed run's 2.04 CPU-hours count against the 25 CPU-hour cap, and the 24-hour wall-time cap",
       "value": 2.04,
-      "source": "literal:2.04",
+      "source": "literal:2.041",
       "rounding": "2dp",
-      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 3's 2.04 CPU-hours, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+      "note": "lab/experiments/EXP-0029/run/log-oom.txt:6 (cpu_h_cumulative 2.041)"
     },
     {
       "quote": "The killed run's 2.04 CPU-hours count against the 25 CPU-hour cap, and the 24-hour wall-time cap",
@@ -532,6 +532,13 @@
       "value": -0.31,
       "source": "json:lab/experiments/EXP-0029/power.json#/simulation/sizing/bias/accuracy",
       "rounding": "2dp"
+    },
+    {
+      "quote": "These two times and the 13 minutes are the coordinator's reading",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact",
+      "note": "not logged: the coordinator's reading of the container at the time, as lab/experiments/EXP-0029/preregistration.md:187 says"
     }
   ]
 }

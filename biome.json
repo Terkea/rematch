@@ -19,6 +19,7 @@
       "!.claude/skills/science/**",
       "!lab/fixtures/**",
       "!lab/experiments/**/results.json",
+      "!lab/experiments/**/power.json",
       "!lab/leaderboard.json",
       "!lab/experiments/**/pilot/*.json"
     ]
