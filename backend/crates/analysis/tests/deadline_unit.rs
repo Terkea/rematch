@@ -29,7 +29,9 @@ async fn deadline_cancels_its_token() {
     );
 }
 
-#[tokio::test]
+// Paused time: a loaded host that stalls the test for 700 ms between resets would otherwise
+// let the 1 s timer fire, and the claim is about the resets, not the scheduler.
+#[tokio::test(start_paused = true)]
 async fn reset_postpones_the_deadline() {
     let d = Deadline::new("import-account", Duration::from_millis(1000));
     let token = d.token();
