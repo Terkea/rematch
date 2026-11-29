@@ -56,22 +56,75 @@
     }
   ],
   "next": [
-    { "experiment": "EXP-0005", "names": "EXP-0024", "reason": "decided before G11" },
-    { "experiment": "EXP-0006", "names": "EXP-0025", "reason": "decided before G11" },
-    { "experiment": "EXP-0006", "names": "EXP-0013", "reason": "decided before G11" },
-    { "experiment": "EXP-0007", "names": "EXP-0020", "reason": "decided before G11" },
-    { "experiment": "EXP-0007", "names": "EXP-0021", "reason": "decided before G11" },
-    { "experiment": "EXP-0007", "names": "EXP-0022", "reason": "decided before G11" },
-    { "experiment": "EXP-0007", "names": "EXP-0023", "reason": "decided before G11" },
-    { "experiment": "EXP-0008", "names": "EXP-0028", "reason": "decided before G11" },
-    { "experiment": "EXP-0008", "names": "EXP-0027", "reason": "decided before G11" },
+    {
+      "experiment": "EXP-0005",
+      "names": "EXP-0024",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0006",
+      "names": "EXP-0025",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0006",
+      "names": "EXP-0013",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0020",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0021",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0022",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0023",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0008",
+      "names": "EXP-0028",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0008",
+      "names": "EXP-0027",
+      "reason": "decided before G11"
+    },
     {
       "experiment": "EXP-0009",
-      "names": "EXP-0029",
-      "reason": "decided before G11; EXP-0029 is frozen (its tag) but has no folder on main yet"
+      "names": "EXP-0004",
+      "reason": "decided before G11"
     },
-    { "experiment": "EXP-0009", "names": "EXP-0004", "reason": "decided before G11" },
-    { "experiment": "EXP-0030", "names": "EXP-0031", "reason": "decided before G11" },
-    { "experiment": "EXP-0030", "names": "EXP-0032", "reason": "decided before G11" }
+    {
+      "experiment": "EXP-0030",
+      "names": "EXP-0031",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0030",
+      "names": "EXP-0032",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0029",
+      "names": "EXP-0004",
+      "reason": "decided 2026-11-29, before G11 merged; item 1 is the luck-share measurement, and EXP-0004 is named as the design it informs, not sized here"
+    },
+    {
+      "experiment": "EXP-0029",
+      "names": "EXP-0017",
+      "reason": "decided 2026-11-29, before G11 merged; item 2 hands the question to the learning experiments, whose sizing is EXP-0017's own job"
+    }
   ]
 }

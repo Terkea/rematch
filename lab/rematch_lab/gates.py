@@ -67,7 +67,9 @@ BASELINE_SCHEMA = "lab-gates-baseline-v1"
 # ---- G9: one decision rule --------------------------------------------------------------------
 
 #: A decision rule's name: decide, decide_tag, _decide, _decide_np.
-RULE_NAME = re.compile(r"^_?decide(_\w+)?$")
+#: A decision rule's name. `decide_size`/`decide_sizing` is the registered sizing rule (which
+#: design to run), a different rule from the outcome decision, so it is not a copy of it.
+RULE_NAME = re.compile(r"^_?decide(?!_siz)(_\w+)?$")
 CONSTANT = re.compile(r"^[A-Z][A-Z0-9_]*$")
 #: Where a copy of the rule can sit, from the experiment folder.
 RULE_FILES = ("analysis.py", "power.py", "arena.py")

@@ -344,3 +344,12 @@ def test_the_committed_decisions_only_warn() -> None:
         found |= {(exp.name, w.split(" names ", 1)[1].split(",", 1)[0]) for w in warnings}
     listed = {(e["experiment"], e["names"]) for e in gates.load_baseline()["next"]}
     assert found == listed
+
+
+def test_the_sizing_rule_is_not_a_copy_of_the_decision_rule() -> None:
+    # power.py's decide_size picks the design to run (EXP-0029); it is not the outcome rule.
+    assert gates.RULE_NAME.match("decide")
+    assert gates.RULE_NAME.match("_decide_np")
+    assert gates.RULE_NAME.match("decide_tag")
+    assert not gates.RULE_NAME.match("decide_size")
+    assert not gates.RULE_NAME.match("decide_sizing")
