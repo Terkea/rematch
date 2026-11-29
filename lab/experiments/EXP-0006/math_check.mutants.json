@@ -1,0 +1,81 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "weights-age-in-games",
+      "why": "The spread schedule ages a game by j days instead of j/2 days, so the 60-day half-life decays twice as fast.",
+      "find": "0.5 ** ((j * 0.5 + 1 / 24) / HALF_LIFE)",
+      "replace": "0.5 ** ((j + 1 / 24) / HALF_LIFE)",
+      "must_fail": [
+        "R1(c) spread n_eff for one chance a game: 29.9, 59.4, 115.4, 214.0",
+        "N1 challenger: 20 cells (coverage, 95% and Bonferroni intervals, class, high miss, width), D and its intervals"
+      ]
+    },
+    {
+      "id": "dispersion-df-off-by-one",
+      "why": "The Pearson dispersion divides by G games instead of G - 1 degrees of freedom.",
+      "find": "chi2 / np.maximum(games - 1, 1)",
+      "replace": "chi2 / np.maximum(games, 1)",
+      "must_fail": [
+        "R2(c) W7.traps at 30 games: replay E[phi] within 0.005 of 30/29 = 1.0345",
+        "N1 challenger: 20 cells (coverage, 95% and Bonferroni intervals, class, high miss, width), D and its intervals"
+      ]
+    },
+    {
+      "id": "range-lower-tail-alpha",
+      "why": "The 80% range's lower end takes the 0.05 quantile (a 90% interval's) instead of 0.1.",
+      "find": "low = np.minimum(stats.beta.ppf(0.1, a, b), mean)",
+      "replace": "low = np.minimum(stats.beta.ppf(0.05, a, b), mean)",
+      "must_fail": [
+        "N1 champion: 20 cells (coverage, 95% and Bonferroni intervals, class, high miss, width), D and its intervals",
+        "N2 primary D(challenger) 0.028333, 80/95/97.5% intervals"
+      ]
+    },
+    {
+      "id": "newcombe-correlation-sign",
+      "why": "Newcombe's lower end adds the paired correlation term instead of subtracting it.",
+      "find": "(p1 - l1) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2)",
+      "replace": "(p1 - l1) ** 2 + 2 * phi * (p1 - l1) * (u2 - p2)",
+      "must_fail": [
+        "R10(a) 28 of 45 on both sides: half-width 0.008607, closed form = (E10)",
+        "N6 recall at 2: 28 of 45 both sides, 0 [-0.008607, 0.008607]"
+      ]
+    },
+    {
+      "id": "bonferroni-20-one-sided",
+      "why": "The Bonferroni z for 20 intervals splits alpha over 20 instead of 40 tails.",
+      "find": "Z20 = float(stats.norm.ppf(1 - 0.05 / 40))",
+      "replace": "Z20 = float(stats.norm.ppf(1 - 0.05 / 20))",
+      "must_fail": [
+        "R11 z for 4 is 2.4977, z for 20 is 3.0233",
+        "N1 champion: 20 cells (coverage, 95% and Bonferroni intervals, class, high miss, width), D and its intervals"
+      ]
+    },
+    {
+      "id": "jeffreys-alpha-not-halved",
+      "why": "The 95% Jeffreys churn interval takes its tails at alpha instead of alpha/2.",
+      "find": "    a = (1 - level) / 2\n    lo = 0.0 if x == 0",
+      "replace": "    a = (1 - level)\n    lo = 0.0 if x == 0",
+      "must_fail": [
+        "N6 churn by checkpoint with Jeffreys intervals; 28 hits, 0 [0, 0.085] at 80; one lost of 22 and of 30 at 45 and 60",
+        "R12 Jeffreys at n = 28: mean exact coverage 0.950, minimum 0.890 over p in [0.01, 0.5]"
+      ]
+    },
+    {
+      "id": "approx-drops-shrinkage",
+      "why": "The normal approximation's sampling SD forgets the (1 - lambda') shrinkage factor.",
+      "find": "sig = (1 - lam) * math.sqrt(th * (1 - th) * dbar(key, disp) / neff)",
+      "replace": "sig = math.sqrt(th * (1 - th) * dbar(key, disp) / neff)",
+      "must_fail": ["R5 approximation within 0.030 of all 20 primary coverages"]
+    },
+    {
+      "id": "power-z-one-sided",
+      "why": "Finding 1's required SE uses z at 0.9 instead of 0.8 for 80% power.",
+      "find": "se_need = 0.02 / (Z9875 + float(stats.norm.ppf(0.8)))",
+      "replace": "se_need = 0.02 / (Z9875 + float(stats.norm.ppf(0.9)))",
+      "must_fail": [
+        "N8 Finding 1: 80% power at a true D of 0.05 needs SE 0.0065: about 300 a cell at the quoted SE, about 150 at the pilot's; pilot 0.91 at 200, 0.33 at 50"
+      ]
+    }
+  ]
+}

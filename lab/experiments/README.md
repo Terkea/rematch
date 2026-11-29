@@ -11,6 +11,8 @@ lab/experiments/EXP-NNNN/
                        estimators, numbered results with full proofs, numbers, assumptions
   math_check.py        checks math.md in the lab image (sympy, a seeded simulation, every
                        quoted number recomputed); from lab/templates/math_check.py
+  math_check.mutants.json  the mutants that prove math_check.py can fail (ADR 0121, G8);
+                       from lab/templates/math_check.mutants.json
   results.json         the numbers, the algorithm_id they ran on and the compute budget
                        against the actual (canonical JSON)
   figures/             the figures, made from results.json's data
@@ -39,7 +41,7 @@ CI checks the registration and the results against git (`python -m rematch_lab.e
 
 ## The maths
 
-`python -m rematch_lab.experiments check` reports a `[math]` problem when an experiment that is frozen, running or has results lacks `math.md` with the six headings and sections 1 to 4 filled, when a decided one lacks sections 5 and 6, or when `math_check.py` (run in the experiment folder) does not exit 0. They fail the check (`REMATCH_MATH_RULE=fail`, the default since every experiment has its maths); `REMATCH_MATH_RULE=warn` prints them as warnings while drafting (ADR 0118).
+`python -m rematch_lab.experiments check` reports a `[math]` problem when an experiment that is frozen, running or has results lacks `math.md` with the six headings and sections 1 to 4 filled, when a decided one lacks sections 5 and 6, or when `math_check.py` (run in the experiment folder) does not exit 0. A check must also be able to fail (ADR 0121, G8): `math_check.mutants.json` next to it lists at least three mutants, each a `find` (exactly once in `math_check.py`), a `replace` that breaks one formula or constant, a one-sentence `why`, and the `must_fail` checks (names printed `PASS  <name>` by the unmutated script). Each mutant must make the script exit non-zero with `FAIL` on every check it names; a survivor, a `find` that is not unique or an unknown name is a `[math]` problem. `python -m rematch_lab.mutants experiments/EXP-NNNN` runs one folder's mutants with timings; `check --mutants-base REF` runs them only where a file changed since the merge base with REF, as a pull request does, and the Monday run takes them all. They fail the check (`REMATCH_MATH_RULE=fail`, the default since every experiment has its maths); `REMATCH_MATH_RULE=warn` prints them as warnings while drafting (ADR 0118).
 
 ## What `analysis.py` may do
 

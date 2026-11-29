@@ -1,0 +1,55 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "bonferroni-one-sided",
+      "why": "The Bonferroni z for 20 two-sided intervals uses alpha/20 instead of alpha/40 (one tail only), giving 2.81 instead of 3.02.",
+      "find": "prng = np.random.default_rng(seed(\"bootstrap/primary\"))\n    z20 = float(stats.norm.ppf(1 - 0.05 / 40))",
+      "replace": "prng = np.random.default_rng(seed(\"bootstrap/primary\"))\n    z20 = float(stats.norm.ppf(1 - 0.05 / 20))",
+      "must_fail": [
+        "N3 z for 20 is 3.023 (quoted 3.02)",
+        "N3 the 20 Bonferroni and 95% intervals replayed exactly"
+      ]
+    },
+    {
+      "id": "holm-unadjusted",
+      "why": "Holm's step-down multiplier (m - rank) is dropped, so the adjusted p-values are the raw ones.",
+      "find": "run = max(run, min(1.0, (len(p) - rank) * p[i]))",
+      "replace": "run = max(run, min(1.0, p[i]))",
+      "must_fail": ["R14 Holm adjusted p <= alpha iff Lean holmRejects (3,000 vectors, ties)"]
+    },
+    {
+      "id": "interval-quantile-alpha-half",
+      "why": "The lower end of the 80% credible interval takes the 5% quantile instead of the 10% one, so every replayed coverage differs from results.json.",
+      "find": "q10 = stats.beta.ppf(0.1, a, b)",
+      "replace": "q10 = stats.beta.ppf(0.05, a, b)",
+      "must_fail": [
+        "N1 replay = results.json, all 1,200 cells (coverage, sides, credible, ratios, Wilson)"
+      ]
+    },
+    {
+      "id": "strat-var-c-not-c-squared",
+      "why": "The stratified bootstrap variance divides by C instead of C^2, so the exact formula overstates the variance of a mean of C strata.",
+      "find": "return sum(y.var() / y.size for y in strata) / len(strata) ** 2",
+      "replace": "return sum(y.var() / y.size for y in strata) / len(strata)",
+      "must_fail": ["R11 bootstrap variance formula"]
+    },
+    {
+      "id": "design-effect-drops-m",
+      "why": "The pooled design effect under Poisson chances drops the factor m (1 + (D-1)/(m-1) instead of 1 + (D-1) m/(m-1)), so the approximation ignores the dispersion.",
+      "find": "ecd = cbar * (1 + (D_EFF - 1) / (m - 1) * m)",
+      "replace": "ecd = cbar * (1 + (D_EFF - 1) / (m - 1))",
+      "must_fail": [
+        "R7 normal approximation within 0.018 of every primary coverage",
+        "R7 the quoted approximation and replay pairs"
+      ]
+    },
+    {
+      "id": "power-outside-wrong-tail",
+      "why": "P(outside) takes the upper tail (sf) below the lower edge instead of the cdf (wrong tail), so the outside power at 0.72 drops from 0.84 to about 0.16.",
+      "find": "stats.norm.cdf((BAND[0] - h - c) / se)",
+      "replace": "stats.norm.sf((BAND[0] - h - c) / se)",
+      "must_fail": ["R13 (arithmetic, normal model) power formula at 0.72 (outside)"]
+    }
+  ]
+}

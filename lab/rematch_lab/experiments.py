@@ -35,10 +35,15 @@ nothing else. `check` enforces what CI needs:
    docs/experiments/MATH-TEMPLATE.md (`MATH_SECTIONS`), with sections 1 to 4 filled once the
    experiment is frozen (its `exp-nnnn-freeze` tag), running or has results, and all six once it
    has a `decision.md`; and `math_check.py`, run in the experiment folder, exits 0.
+   It must also be able to fail (ADR 0121, G8): `math_check.mutants.json` next to it holds at
+   least three mutants, each breaking one formula, and every one must be killed
+   (`rematch_lab.mutants`). They run for every experiment, or with `--mutants-base REF` only for
+   those with a file changed since the merge base with REF (all of them when the runner
+   changed). With no ids, `check` also runs algorithm/math_check.py and its mutants.
    `REMATCH_MATH_RULE=fail` (the default since every experiment was backfilled, 2026-11-28) makes them problems; `REMATCH_MATH_RULE=warn` prints them as
    warnings, for local drafting only.
 
-    python -m rematch_lab.experiments check [--history] [EXP-0001 ...]
+    python -m rematch_lab.experiments check [--history] [--mutants-base REF] [EXP-0001 ...]
     python -m rematch_lab.experiments hash EXP-0001    # print analysis.py's sha256
 """
 
@@ -52,11 +57,16 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
+from . import mutants as mutation
+
 LAB_ROOT = Path(__file__).resolve().parent.parent
 EXPERIMENTS = LAB_ROOT / "experiments"
+#: algorithm/MATH.md's math_check.py, in the checkout (ADR 0118); absent in the lab image alone.
+ALGORITHM = LAB_ROOT.parent / "algorithm"
 EXP_ID = re.compile(r"^EXP-\d{4}$")
 SECTION = re.compile(r"^## (\d+)\.", re.MULTILINE)
 HASH_LINE = re.compile(r"^- Analysis code sha256:\s*`([0-9a-f]{64})`\s*$", re.MULTILINE)
@@ -487,28 +497,38 @@ def math_sections(text: str) -> dict[int, str]:
 
 def run_math_check(exp: Path) -> str | None:
     """Runs math_check.py in the experiment folder; the failure, or None when it exits 0."""
-    env = {**os.environ, "PYTHONPATH": str(LAB_ROOT), "PYTHONHASHSEED": "0", "MPLBACKEND": "Agg"}
-    try:
-        done = subprocess.run(
-            [sys.executable, "-P", "math_check.py"],
-            cwd=exp,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=MATH_CHECK_TIMEOUT,
-            check=False,
-        )
-    except subprocess.TimeoutExpired:
-        return f"math_check.py ran past {MATH_CHECK_TIMEOUT} s"
+    return math_check_run(exp)[0]
+
+
+def math_check_run(folder: Path) -> tuple[str | None, str]:
+    """Runs math_check.py in `folder`: the failure (None when it exits 0) and its stdout."""
+    done = mutation.run_script(folder, mutation.SCRIPT, MATH_CHECK_TIMEOUT)
+    if done.returncode is None:
+        return f"math_check.py ran past {MATH_CHECK_TIMEOUT} s", done.stdout
     if done.returncode == 0:
-        return None
+        return None, done.stdout
     tail = " | ".join((done.stderr or done.stdout).strip().splitlines()[-5:])
-    return f"math_check.py exited {done.returncode}: {tail}"
+    return f"math_check.py exited {done.returncode}: {tail}", done.stdout
 
 
-def math_problems(exp: Path) -> list[str]:
-    """The `math` problems: math.md has the six headings with the due ones filled, and
-    math_check.py exits 0. A math_check.py is run whenever there is one."""
+def math_check_problems(folder: Path, label: str, *, mutants: bool = True) -> list[str]:
+    """math_check.py in `folder` exits 0 and, with `mutants`, every mutant in its
+    math_check.mutants.json is killed (ADR 0121, G8)."""
+    failure, out = math_check_run(folder)
+    if failure:
+        return [f"{label}: [math] {failure}"]
+    if not mutants:
+        return []
+    start = time.monotonic()
+    found = mutation.mutant_problems(folder, out, timeout=MATH_CHECK_TIMEOUT)
+    print(f"{label}: mutants run in {time.monotonic() - start:.1f} s, {len(found)} problem(s)")
+    return [f"{label}: [math] {p}" for p in found]
+
+
+def math_problems(exp: Path, *, mutants: bool = True) -> list[str]:
+    """The `math` problems: math.md has the six headings with the due ones filled,
+    math_check.py exits 0, and (with `mutants`) its mutants are killed. A math_check.py is run
+    whenever there is one."""
     due = math_due(exp)
     problems = []
     md = exp / "math.md"
@@ -526,14 +546,61 @@ def math_problems(exp: Path) -> list[str]:
         if due:
             problems.append(f"{exp.name}: [math] no math_check.py")
         return problems
-    failure = run_math_check(exp)
-    if failure:
-        problems.append(f"{exp.name}: [math] {failure}")
-    return problems
+    return problems + math_check_problems(exp, exp.name, mutants=mutants)
 
 
-def check(exp: Path, *, history: bool = False, algorithm_id: str | None = None) -> list[str]:
-    """The problems with one experiment; empty means it passes."""
+def algorithm_math_problems(*, mutants: bool = True) -> list[str]:
+    """algorithm/math_check.py (algorithm/MATH.md, ADR 0118) exits 0 and its mutants are
+    killed; nothing when the checkout is not here (the lab image alone)."""
+    if not (ALGORITHM / mutation.SCRIPT).is_file():
+        return []
+    return math_check_problems(ALGORITHM, "algorithm", mutants=mutants)
+
+
+def _git(*args: str) -> str | None:
+    done = subprocess.run(
+        ["git", "-C", str(LAB_ROOT), *args], capture_output=True, text=True, check=False
+    )
+    return done.stdout if done.returncode == 0 else None
+
+
+def changed_paths(base: str) -> set[str] | None:
+    """The paths, from the repository root, changed since the merge base of `base` and HEAD:
+    committed, in the working tree or untracked. None when git cannot say."""
+    merge_base = _git("merge-base", base, "HEAD")
+    if merge_base is None:
+        return None
+    diff = _git("diff", "--name-only", merge_base.strip())
+    untracked = _git("ls-files", "--others", "--exclude-standard", "--full-name", ":/")
+    if diff is None or untracked is None:
+        return None
+    return {line.strip() for line in (diff + untracked).splitlines() if line.strip()}
+
+
+def repo_path(path: Path) -> str:
+    """`path` from the repository root, as git prints it."""
+    top = (_git("rev-parse", "--show-toplevel") or "").strip()
+    try:
+        return path.resolve().relative_to(Path(top).resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
+
+
+def mutants_due(folder: Path, changed: set[str] | None) -> bool:
+    """Whether `folder`'s mutants run: always without a base (`changed` is None), else when a
+    file under the folder, or the runner itself, changed."""
+    if changed is None:
+        return True
+    prefix = repo_path(folder) + "/"
+    runner = repo_path(Path(mutation.__file__))
+    return runner in changed or any(p.startswith(prefix) for p in changed)
+
+
+def check(
+    exp: Path, *, history: bool = False, algorithm_id: str | None = None, mutants: bool = True
+) -> list[str]:
+    """The problems with one experiment; empty means it passes. `mutants` runs the mutants of
+    its math_check.py (ADR 0121, G8)."""
     problems = []
     for required in ("preregistration.md", "analysis.py"):
         if not (exp / required).is_file():
@@ -543,12 +610,7 @@ def check(exp: Path, *, history: bool = False, algorithm_id: str | None = None) 
     text = (exp / "preregistration.md").read_text(encoding="utf-8")
     problems += value_case_problems(exp, text)
     problems += metadata_problems(exp)
-    maths = math_problems(exp)
-    if math_rule() == "fail":
-        problems += maths
-    else:
-        for p in maths:
-            print(f"warning: {p} (REMATCH_MATH_RULE=warn; ADR 0118)")
+    problems += apply_math_rule(math_problems(exp, mutants=mutants))
     problems += input_problems(exp)
     committed = exp / "results.json"
     if not committed.exists() and (exp / "decision.md").is_file():
@@ -602,11 +664,25 @@ def check(exp: Path, *, history: bool = False, algorithm_id: str | None = None) 
     return problems
 
 
+def apply_math_rule(maths: list[str]) -> list[str]:
+    """The `[math]` problems under REMATCH_MATH_RULE: returned (fail) or printed (warn)."""
+    if math_rule() == "fail":
+        return maths
+    for p in maths:
+        print(f"warning: {p} (REMATCH_MATH_RULE=warn; ADR 0118)")
+    return []
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m rematch_lab.experiments")
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="the registration, freeze, input and determinism rules")
     c.add_argument("--history", action="store_true", help="check the order of commits in git")
+    c.add_argument(
+        "--mutants-base",
+        metavar="REF",
+        help="run the maths mutants only where a file changed since the merge base with REF",
+    )
     c.add_argument("ids", nargs="*")
     h = sub.add_parser("hash", help="print the sha256 of an experiment's analysis.py")
     h.add_argument("id")
@@ -616,7 +692,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     found = experiments(args.ids or None)
     algorithm_id = current_algorithm_id() if found else None
-    problems = [p for exp in found for p in check(exp, history=args.history, algorithm_id=algorithm_id)]
+    changed = None
+    if args.mutants_base:
+        changed = changed_paths(args.mutants_base)
+        if changed is None:
+            print(f"no merge base with {args.mutants_base}: every experiment's mutants run")
+    problems = [
+        p
+        for exp in found
+        for p in check(
+            exp,
+            history=args.history,
+            algorithm_id=algorithm_id,
+            mutants=mutants_due(exp, changed),
+        )
+    ]
+    if not args.ids:
+        due = mutants_due(ALGORITHM, changed)
+        problems += apply_math_rule(algorithm_math_problems(mutants=due))
     for p in problems:
         print(p, file=sys.stderr)
     print(f"checked {len(found)} experiment(s), {len(problems)} problem(s)")

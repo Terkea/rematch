@@ -436,17 +436,20 @@ def test_the_template_math_check_runs_and_passes(tmp_path: Path) -> None:
     (exp / "math.md").write_text(math_md(), encoding="utf-8")
     template = experiments.LAB_ROOT / "templates" / "math_check.py"
     (exp / "math_check.py").write_text(template.read_text(encoding="utf-8"), encoding="utf-8")
+    sidecar = template.with_name("math_check.mutants.json")
+    (exp / sidecar.name).write_text(sidecar.read_text(encoding="utf-8"), encoding="utf-8")
+    # Its mutants (ADR 0121, G8) are all killed.
     assert experiments.math_problems(exp) == []
     # Its numbers check reads the experiment's results.json: a wrong rate fails it.
     (exp / "results.json").write_text(
         '{"n": 400, "wins": 212, "rate": 0.54, "interval": [0.4811, 0.5789]}\n'
     )
-    assert any("the rate" in p for p in experiments.math_problems(exp))
+    assert any("the rate" in p for p in experiments.math_problems(exp, mutants=False))
 
 
 def test_a_pre_registered_experiment_needs_no_maths_yet(tmp_path: Path) -> None:
     exp = make(tmp_path)
-    assert experiments.math_problems(exp) == []
+    assert experiments.math_problems(exp, mutants=False) == []
 
 
 def test_a_decided_experiment_with_its_maths_passes(tmp_path: Path) -> None:
@@ -454,13 +457,13 @@ def test_a_decided_experiment_with_its_maths_passes(tmp_path: Path) -> None:
     decide(exp)
     (exp / "math.md").write_text(math_md(), encoding="utf-8")
     (exp / "math_check.py").write_text(MATH_CHECK_OK, encoding="utf-8")
-    assert experiments.math_problems(exp) == []
+    assert experiments.math_problems(exp, mutants=False) == []
 
 
 def test_a_decided_experiment_without_maths_fails(tmp_path: Path) -> None:
     exp = make(tmp_path)
     decide(exp)
-    problems = experiments.math_problems(exp)
+    problems = experiments.math_problems(exp, mutants=False)
     assert any("[math]" in p and "no math.md" in p for p in problems)
     assert any("no math_check.py" in p for p in problems)
 
@@ -470,9 +473,9 @@ def test_a_missing_or_empty_math_section_fails(tmp_path: Path) -> None:
     decide(exp)
     (exp / "math_check.py").write_text(MATH_CHECK_OK, encoding="utf-8")
     (exp / "math.md").write_text(math_md().replace("## 3. Estimators", "## 3. Estimates"))
-    assert any('"## 3. Estimators"' in p for p in experiments.math_problems(exp))
+    assert any('"## 3. Estimators"' in p for p in experiments.math_problems(exp, mutants=False))
     (exp / "math.md").write_text(math_md(filled=(1, 2, 3, 4, 6)))
-    problems = experiments.math_problems(exp)
+    problems = experiments.math_problems(exp, mutants=False)
     assert [p for p in problems if "is empty" in p] == [
         'EXP-9999: [math] "## 5. Numbers" of math.md is empty'
     ]
@@ -483,7 +486,7 @@ def test_a_failing_math_check_fails(tmp_path: Path) -> None:
     decide(exp)
     (exp / "math.md").write_text(math_md(), encoding="utf-8")
     (exp / "math_check.py").write_text(MATH_CHECK_BAD, encoding="utf-8")
-    problems = experiments.math_problems(exp)
+    problems = experiments.math_problems(exp, mutants=False)
     assert any("math_check.py exited 1" in p and "does not simplify" in p for p in problems)
 
 
@@ -495,7 +498,7 @@ def test_math_check_runs_in_the_experiment_folder(tmp_path: Path) -> None:
     (exp / "math_check.py").write_text(
         "import json\nassert json.load(open('results.json'))['mean'] == 0.5\n", encoding="utf-8"
     )
-    assert experiments.math_problems(exp) == []
+    assert experiments.math_problems(exp, mutants=False) == []
 
 
 def test_at_the_freeze_sections_1_to_4_are_due_and_5_6_wait_for_the_decision(
@@ -505,16 +508,17 @@ def test_at_the_freeze_sections_1_to_4_are_due_and_5_6_wait_for_the_decision(
     exp = make(tmp_path)
     git(tmp_path, "add", ".")
     git(tmp_path, "commit", "-qm", "register")
-    assert experiments.math_problems(exp) == []
+    assert experiments.math_problems(exp, mutants=False) == []
     git(tmp_path, "tag", "exp-9999-freeze")
-    assert any("no math.md" in p for p in experiments.math_problems(exp))
+    assert any("no math.md" in p for p in experiments.math_problems(exp, mutants=False))
     (exp / "math_check.py").write_text(MATH_CHECK_OK, encoding="utf-8")
     (exp / "math.md").write_text(math_md(filled=(1, 2, 3)), encoding="utf-8")
-    assert any('"## 4. Derivations and proofs"' in p for p in experiments.math_problems(exp))
+    problems = experiments.math_problems(exp, mutants=False)
+    assert any('"## 4. Derivations and proofs"' in p for p in problems)
     (exp / "math.md").write_text(math_md(filled=(1, 2, 3, 4)), encoding="utf-8")
-    assert experiments.math_problems(exp) == []
+    assert experiments.math_problems(exp, mutants=False) == []
     decide(exp)
-    problems = experiments.math_problems(exp)
+    problems = experiments.math_problems(exp, mutants=False)
     assert len(problems) == 2 and all("is empty" in p for p in problems)
 
 

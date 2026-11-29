@@ -1,0 +1,58 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "cross-term-lag-off-by-one",
+      "why": "The cross term C uses the gap b0 - a1 instead of the smallest lag b0 - a1 + 1, so Var(diff) of (E5) is wrong.",
+      "find": "2 * cross(ma, mb, b0 - a1 + 1, phi) / (ma * mb)",
+      "replace": "2 * cross(ma, mb, b0 - a1, phi) / (ma * mb)",
+      "must_fail": [
+        "S2 Result 11, memory-halves 60: the plug-in rule in the Elo world, shares within 0.01 of 0.10, half-width within 1.3% of honest",
+        "N Results 7, 10: predicted from the median step 5.45: sigma 30.9 vs 30.94; half-widths within 1%; bootstrap within 6%"
+      ]
+    },
+    {
+      "id": "plugin-a-over-4",
+      "why": "The plug-in takes a = q s / 4 (the preregistration's p(1-p) = 1/4 slip) instead of q s / 2 from E d^2 = 2 a sigma^2.",
+      "find": "a = np.minimum(Q * np.asarray(s, dtype=float) / 2, 1.0)",
+      "replace": "a = np.minimum(Q * np.asarray(s, dtype=float) / 4, 1.0)",
+      "must_fail": [
+        "N Results 7, 10: predicted from the median step 5.45: sigma 30.9 vs 30.94; half-widths within 1%; bootstrap within 6%",
+        "N Result 16b: -a/2 = -0.008 against the plain world's step lag-1 -0.0079"
+      ]
+    },
+    {
+      "id": "newcombe-correlation-sign",
+      "why": "Newcombe's method 10 lower end adds the correlation term instead of subtracting it, ignoring the pairing's sign.",
+      "find": "lo = d - math.sqrt(max((p1 - l1) ** 2 - 2 * ph",
+      "replace": "lo = d - math.sqrt(max((p1 - l1) ** 2 + 2 * ph",
+      "must_fail": ["N arena: Newcombe (method 10) at 1 - 0.05/3 from the flags"]
+    },
+    {
+      "id": "decision-level-not-halved",
+      "why": "The decision level drops the two-sided /2 (1 - 0.025 instead of 1 - 0.025/2), so the intervals and the cut-off c = 260 change.",
+      "find": "LEVEL = 1 - 0.025 / 2",
+      "replace": "LEVEL = 1 - 0.025",
+      "must_fail": [
+        "N co-primary cells: 24 Wilson intervals at 95%, 80%, 1 - 0.025/2 and the reads",
+        "N Result 12: c = 260 at n = 2000; exact cell size 0.0060; family <= 4 x 0.0060 = 0.024 (Finding 3)"
+      ]
+    },
+    {
+      "id": "multinomial-conditional-unscaled",
+      "why": "Given K1 = k1, K2 is Bin(n - k1, p/(1 - p)); using p ignores the conditioning and inflates the joint power.",
+      "find": "stats.binom.cdf(c, n - k1, p / (1 - p))",
+      "replace": "stats.binom.cdf(c, n - k1, p)",
+      "must_fail": [
+        "N Result 13: exact 0.9954, 0.9862, 0.599, 0.0143, 0.8895, 0.2472, 0.9218; bounds 0.53 to 0.84 at 0.12"
+      ]
+    },
+    {
+      "id": "headline-prior-swapped",
+      "why": "The false-headline share swaps the 0.8 and 0.2 priors, the base-rate mistake behind 'about 37%'.",
+      "find": "h200 = 0.8 * f60 / (0.8 * f60 + 0.2 * det[200, 60][\"share\"])",
+      "replace": "h200 = 0.2 * f60 / (0.2 * f60 + 0.8 * det[200, 60][\"share\"])",
+      "must_fail": ["N the decision's 'about 37%' at 60 games: 0.0824 / (0.0824 + 0.1433) = 36.5%"]
+    }
+  ]
+}

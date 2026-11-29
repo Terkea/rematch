@@ -1,0 +1,60 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "clopper-pearson-low-shape-off-by-one",
+      "why": "The Clopper-Pearson lower bound uses Beta(k, n - k) instead of Beta(k, n - k + 1), so it sits too high and its error exceeds alpha_b.",
+      "find": "return 0.0 if k == 0 else float(stats.beta.ppf(a, k, n - k + 1))",
+      "replace": "return 0.0 if k == 0 else float(stats.beta.ppf(a, k, n - k))",
+      "must_fail": [
+        "S1 Result 2: P(b_low > b) <= 0.0028125 for n = 12, 24, 30, 60 and b on a grid of 97 (exact)"
+      ]
+    },
+    {
+      "id": "pi-bound-at-tag-alpha",
+      "why": "pi's Wilson bound is taken at the whole tag's alpha instead of its 0.1 share alpha_pi, so the thresholds on b move.",
+      "find": "return wilson(est, n, float(stats.norm.isf(ALPHA_PI)))",
+      "replace": "return wilson(est, n, float(stats.norm.isf(ALPHA_TAG)))",
+      "must_fail": [
+        "N section 6: thresholds on b 0.565, 0.127, 0.594, 0.544, and power.json threshold_b"
+      ]
+    },
+    {
+      "id": "combine-squares-b",
+      "why": "The decomposition P = 1 - (1 - pi)(1 - b) is replaced by 1 - (1 - pi)(1 - b)^2, so the bound on P no longer matches the rule.",
+      "find": "return 1 - (1 - pi) * (1 - b)",
+      "replace": "return 1 - (1 - pi) * (1 - b) ** 2",
+      "must_fail": [
+        "R5 1 - (1 - l)(1 - b) >= 0.8 iff b >= (0.8 - l)/(1 - l)",
+        "S4 Result 9: analysis.decide_tag's bounds and decision equal (E2) to (E4) here (random sessions)"
+      ]
+    },
+    {
+      "id": "b-from-p-drops-denominator",
+      "why": "The true b is computed as P - pi without dividing by 1 - pi, so the exact power is computed at the wrong b.",
+      "find": "b = max(0.0, (p_true - pi) / (1 - pi))",
+      "replace": "b = max(0.0, (p_true - pi))",
+      "must_fail": [
+        "S3 Result 6: every power.json main value within 4.5 MC SE of the exact computation (280 values; 4.5 is the threshold for the 556 values of S3)"
+      ]
+    },
+    {
+      "id": "guard-pass-rate-drops-unsure",
+      "why": "The false-yes pass rates forget the 5% unsure, using f instead of 0.95 f as the yes rate on negatives.",
+      "find": "counts(6, t)[2], 0.95 * f)) for t in TAGS] for f in",
+      "replace": "counts(6, t)[2], f)) for t in TAGS] for f in",
+      "must_fail": [
+        "N Result 8: pass rates 0.925 to 0.955 (5%), 0.332 to 0.359 (10%), 0.001 to 0.002 (20%)"
+      ]
+    },
+    {
+      "id": "g1-stop-off-by-one",
+      "why": "G1 passes with at most one labelled miss, P(X >= 5 of 6); sf(5) tests at most zero misses instead.",
+      "find": "g1 = 1 - float(stats.binom.sf(4, 6, 0.85))",
+      "replace": "g1 = 1 - float(stats.binom.sf(5, 6, 0.85))",
+      "must_fail": [
+        "N section 6: at a = 0.85, G1 stops a clear with probability 0.22 (6 labelled items) and 0.06 (3)"
+      ]
+    }
+  ]
+}
