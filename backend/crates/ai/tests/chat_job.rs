@@ -800,12 +800,11 @@ async fn metering_is_idempotent_per_call_key(pool: PgPool) {
     assert_eq!(input_tokens(&pool, a).await.len(), 2);
 }
 
-/// Delays the n-th `stream_turn` of the T12 fake.
+/// Hangs the n-th `stream_turn` of the T12 fake for good, so only the turn timeout ends it.
 struct SlowTurn {
     inner: Arc<FakeAiClient>,
     n: std::sync::atomic::AtomicUsize,
     slow: usize,
-    delay: Duration,
 }
 
 impl AiClient for SlowTurn {
@@ -824,9 +823,8 @@ impl AiClient for SlowTurn {
         let i = self.n.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         let inner = self.inner.stream_turn(req, tools);
         if i == self.slow {
-            let d = self.delay;
             futures::stream::once(async move {
-                tokio::time::sleep(d).await;
+                std::future::pending::<()>().await;
                 inner
             })
             .flatten()
@@ -874,11 +872,12 @@ async fn a_turn_that_times_out_meters_its_paid_calls(pool: PgPool) {
         inner: inner.clone(),
         n: std::sync::atomic::AtomicUsize::new(0),
         slow: 1,
-        delay: Duration::from_secs(5),
     });
     let mut d = deps(&pool, None, Plan::Pro);
     d.ai = Some(client);
-    d.turn_timeout = Duration::from_millis(800);
+    // The main call must be paid before the timeout, which 800 ms could not promise on a loaded host. The
+    // repair hangs, so a longer timeout only costs the test its own length.
+    d.turn_timeout = Duration::from_secs(5);
     let r = CoachChatHandler(d).handle(job(msg, 1), ctx()).await;
     assert!(matches!(r, Err(JobError::Release { .. })), "{r:?}");
     assert_eq!(input_tokens(&pool, a).await, vec![50]);
