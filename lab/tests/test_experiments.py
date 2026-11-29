@@ -267,6 +267,36 @@ def test_history_results_in_the_same_commit_as_the_registration_fail(tmp_path: P
     assert any("preregistration.md was not committed before" in p for p in problems)
 
 
+def test_history_a_squash_merge_proves_its_order_with_the_freeze_tag(tmp_path: Path) -> None:
+    # A squash merge puts the registration and the results in one commit on main (EXP-0029, #149);
+    # the freeze tag, on a commit with the registration and no results, still proves the order.
+    git(tmp_path, "init", "-q")
+    exp = make(tmp_path)
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "register")
+    git(tmp_path, "tag", "-a", "exp-9999-freeze", "-m", "freeze")
+    experiments.run_once(exp, exp)
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "results")
+    git(tmp_path, "checkout", "-q", "--orphan", "squashed")
+    git(tmp_path, "commit", "-qm", "everything, squashed")
+    assert experiments.history_problems(exp) == []
+    # Without the tag the same history fails, as before.
+    git(tmp_path, "tag", "-d", "exp-9999-freeze")
+    assert any("was not committed before" in p for p in experiments.history_problems(exp))
+
+
+def test_history_a_freeze_tag_on_a_commit_with_results_proves_nothing(tmp_path: Path) -> None:
+    git(tmp_path, "init", "-q")
+    exp = make(tmp_path)
+    experiments.run_once(exp, exp)
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "everything at once")
+    git(tmp_path, "tag", "-a", "exp-9999-freeze", "-m", "freeze, too late")
+    problems = experiments.history_problems(exp)
+    assert any("preregistration.md was not committed before" in p for p in problems)
+
+
 def test_results_are_canonical() -> None:
     assert experiments.canonical({"b": 1, "a": [0.1]}) == '{\n  "a": [\n    0.1\n  ],\n  "b": 1\n}\n'
     with pytest.raises(ValueError):
