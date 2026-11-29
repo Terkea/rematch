@@ -24,4 +24,4 @@ Only outcome 1, a weakness whose fall comes before further climbing, can lead, t
 
 ## What we still don't know
 
-The result. And the size of the luck left after April is assumed, not measured: the audit found that for players with about 20 rapid games a month it could be twice what we registered or more, so the decision will report the result by how much people played in April. (corrected 2026-11-28 after an independent recheck)
+The result. And the size of the luck left after April is assumed, not measured: the audit found that for players with about 20 rapid games a month it could be about twice what we registered, so the decision will report the result by how much people played in April. (corrected 2026-11-28 after an independent recheck)
