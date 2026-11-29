@@ -1,0 +1,61 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "block-sum-drops-factor-2",
+      "why": "The AR(1) block sum S(m) loses the 2 on its correction term, so S(30) and every window-mean SD built on it are wrong.",
+      "find": "return m * (1 + phi) / (1 - phi) - 2 * phi * (1 - phi**m) / (1 - phi) ** 2",
+      "replace": "return m * (1 + phi) / (1 - phi) - phi * (1 - phi**m) / (1 - phi) ** 2",
+      "must_fail": [
+        "S1 Result 3: SD of a 30-game window mean = sigma sqrt(S(30))/30 = 28.45 (simulated)",
+        "N Result 3: S(30) = 771.0 and SD(D) = 20.76 at 60 games (phi 0.984, sigma 30.74)"
+      ]
+    },
+    {
+      "id": "wilson-one-sided-z",
+      "why": "Wilson's z is taken at the level instead of at 1 - alpha/2, a one-sided quantile for a two-sided interval.",
+      "find": "z = stats.norm.ppf(1 - (1 - level) / 2)",
+      "replace": "z = stats.norm.ppf(level)",
+      "must_fail": [
+        "R8 the cut-offs at 700 players: keep k <= 82, above the bound k >= 128, above the hide line k >= 166",
+        "N every primary, rising, accuracy, blunders and detection interval recomputed from k and n (to 1e-6)"
+      ]
+    },
+    {
+      "id": "ar1-innovation-sd-wrong",
+      "why": "The AR(1) innovation SD uses sqrt(1 - phi) instead of sqrt(1 - phi^2), so the series is not stationary at sigma.",
+      "find": "inn = sigma * math.sqrt(1 - phi * phi)",
+      "replace": "inn = sigma * math.sqrt(1 - phi)",
+      "must_fail": [
+        "S1 (M3) the stationary error SD is sigma = 30.74 (within 1%)"
+      ]
+    },
+    {
+      "id": "hide-size-off-by-one",
+      "why": "The exact size P(K >= c_hide) is computed as sf(c_hide), which is P(K > c_hide), an off-by-one in the binomial tail.",
+      "find": "exact = float(stats.binom.sf(c_hide - 1, 700, HIDE))",
+      "replace": "exact = float(stats.binom.sf(c_hide, 700, HIDE))",
+      "must_fail": [
+        "S5 Result 9: P(a cell reads above the hide line | p = 0.20) = 0.00894 (400,000 draws)"
+      ]
+    },
+    {
+      "id": "glicko1-binomtest-one-sided",
+      "why": "Finding 3's exact test is run one-sided, halving the two-sided p-value 0.056.",
+      "find": "pg1 = float(stats.binomtest(kf, kf + kr, 0.5).pvalue)",
+      "replace": "pg1 = float(stats.binomtest(kf, kf + kr, 0.5, alternative=\"less\").pvalue)",
+      "must_fail": [
+        "N Finding 3: Glicko-1 at 60 games, 73 falling against 99 rising: exact two-sided p = 0.056 under Result 6's equality"
+      ]
+    },
+    {
+      "id": "glicko2-g-drops-3",
+      "why": "Glicko-2's g(phi) loses the 3 in 1 + 3 phi^2/pi^2, which moves the effective K behind phi = 0.984.",
+      "find": "gj = 1 / math.sqrt(1 + 3 * phi_j**2 / math.pi**2)",
+      "replace": "gj = 1 / math.sqrt(1 + phi_j**2 / math.pi**2)",
+      "must_fail": [
+        "N (M3): K = 11.4 from one Glicko-2 step at RD 45, E[pi(1 - pi)] = 0.235, so 1 - q K E[pi(1 - pi)] = 0.985 (the model's 0.984)"
+      ]
+    }
+  ]
+}

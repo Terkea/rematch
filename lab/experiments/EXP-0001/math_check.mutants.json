@@ -1,0 +1,54 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "ship-z-one-sided",
+      "why": "The ship rule's two-sided 97.5% interval takes the one-sided 97.5% quantile (1.96 instead of 2.24), so the simulated ship power comes out too high.",
+      "find": "Z_SHIP = float(stats.norm.ppf(0.5 + 0.975 / 2))",
+      "replace": "Z_SHIP = float(stats.norm.ppf(0.975))",
+      "must_fail": ["re-simulated full-80 ship +0.1", "re-simulated grid 80/0.1/40 ship"]
+    },
+    {
+      "id": "guard-z-one-sided",
+      "why": "The guard's two-sided 80% interval takes the one-sided 80% quantile (0.84 instead of 1.28), so the guard false alarm rises far above 0.10.",
+      "find": "Z_GUARD = float(stats.norm.ppf(0.5 + 0.80 / 2))",
+      "replace": "Z_GUARD = float(stats.norm.ppf(0.80))",
+      "must_fail": ["re-simulated smoke guard at 0"]
+    },
+    {
+      "id": "wilson-centre-drops-half",
+      "why": "The Wilson centre adds z^2/n instead of z^2/(2n), which shifts every Wilson interval upwards.",
+      "find": "c = (p + z * z / (2 * n)) / (1 + z * z / n)",
+      "replace": "c = (p + z * z / n) / (1 + z * z / n)",
+      "must_fail": ["N ship_mc_ci95 of 80/0.1/40 is the Wilson interval at S = 4,000"]
+    },
+    {
+      "id": "gain-rate-wrong-sign",
+      "why": "The calibrated gain a divides by (1 + pibar) instead of (1 - pibar), so E[D] is no longer delta for a positive change.",
+      "find": "return (delta + b * pibar) / (1 - pibar), np.full_like(pibar, b)",
+      "replace": "return (delta + b * pibar) / (1 + pibar), np.full_like(pibar, b)",
+      "must_fail": ["R2/R4 E[D] = +0.1 and Var[D] = sigma_s^2/N at known pi"]
+    },
+    {
+      "id": "coverage-se-k-not-k-squared",
+      "why": "The stratified coverage SE divides by K m instead of K^2 m, so the predicted half-width is sqrt(5) times too wide.",
+      "find": "want = Z95 * math.sqrt(s2 / (K * K * row[\"players_per_flaw\"]))",
+      "replace": "want = Z95 * math.sqrt(s2 / (K * row[\"players_per_flaw\"]))",
+      "must_fail": ["R13 half_width_95 = 1.96 sqrt(sum s_f^2/(25 m)), checkpoints to 80", "R13 half_width_95 = 1.96 sqrt(sum s_f^2/(25 m)), checkpoints to 120"]
+    },
+    {
+      "id": "icc-msw-wrong-df",
+      "why": "The within-player mean square divides by N instead of N - k degrees of freedom, which biases the quoted ICC.",
+      "find": "msw = sum(((gg - gg.mean()) ** 2).sum() for gg in groups) / (NN - kk)",
+      "replace": "msw = sum(((gg - gg.mean()) ** 2).sum() for gg in groups) / NN",
+      "must_fail": ["N within-player ICC 0.30 (Searle n0)"]
+    },
+    {
+      "id": "nstar-power-90",
+      "why": "The plug-in sample size uses z for 90% power instead of the registered 80%, so N* is no longer about 202.",
+      "find": "n_star = (Z_SHIP + stats.norm.ppf(0.8)) ** 2 * su2 / 0.01",
+      "replace": "n_star = (Z_SHIP + stats.norm.ppf(0.9)) ** 2 * su2 / 0.01",
+      "must_fail": ["R8 plug-in N* at the posterior mean (80 games, b 0.1) is about 202, m about 40.5"]
+    }
+  ]
+}
