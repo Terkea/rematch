@@ -1,0 +1,130 @@
+{
+  "schema": "lab-gates-baseline-v1",
+  "note": "Items that predate ADR 0121's G9 to G11: `experiments check` prints them as warnings, and anything not listed fails. Remove an entry once its item is fixed. Never add one for a new experiment.",
+  "rule_copies": [
+    {
+      "experiment": "EXP-0006",
+      "file": "power.py",
+      "function": "main",
+      "reason": "decided before G9; the power pilot's vectorised ship and reject rule is frozen with its power.json"
+    },
+    {
+      "experiment": "EXP-0007",
+      "file": "analysis.py",
+      "function": "cmd_power",
+      "reason": "decided before G9; analysis.py is frozen by its sha256 in section 10, so the inline precision and recall floors of the power run stay"
+    },
+    {
+      "experiment": "EXP-0009",
+      "file": "analysis.py",
+      "function": "cmd_power",
+      "reason": "decided before G9; analysis.py is frozen by its sha256 in section 10, and its power is analytic (power_of), with the rule's count of keys repeated to pick q"
+    },
+    {
+      "experiment": "EXP-0015",
+      "file": "power.py",
+      "function": "main",
+      "reason": "decided before G9; power.py redefines BOUND and HIDE and decides keep, change and hide on its own, frozen with its power.json"
+    },
+    {
+      "experiment": "EXP-0019",
+      "file": "analysis.py",
+      "function": "_decide_np",
+      "reason": "analysis.py was frozen before the run (section 11, 2026-11-28); the copy is recorded in section 11 (2026-11-29, G9), and rule_equivalence.py checks it against decide_tag on the registered seed"
+    },
+    {
+      "experiment": "EXP-0019",
+      "file": "analysis.py",
+      "function": "simulate",
+      "reason": "the continuation rule's copy, which differs from follow_up for a tag whose bound clears but a guard fails; found by the maths audit and recorded in section 11 (2026-11-28, item 1)"
+    },
+    {
+      "experiment": "EXP-0030",
+      "file": "power.py",
+      "function": "main",
+      "reason": "decided before G9; power.py redefines BOUND and HIDE and decides the six co-primary cells on its own, frozen with its power.json"
+    }
+  ],
+  "freezes": [
+    {
+      "tag": "exp-0029-freeze",
+      "reason": "frozen 2026-11-28, before G1's --prereg sidecar existed; no preregistration.md.freeze.claims.json at the tag"
+    },
+    {
+      "tag": "exp-0030-freeze",
+      "reason": "frozen 2026-11-27, before G1's --prereg sidecar existed; no preregistration.md.freeze.claims.json at the tag"
+    }
+  ],
+  "next": [
+    {
+      "experiment": "EXP-0005",
+      "names": "EXP-0024",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0006",
+      "names": "EXP-0025",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0006",
+      "names": "EXP-0013",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0020",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0021",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0022",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0007",
+      "names": "EXP-0023",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0008",
+      "names": "EXP-0028",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0008",
+      "names": "EXP-0027",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0009",
+      "names": "EXP-0004",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0030",
+      "names": "EXP-0031",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0030",
+      "names": "EXP-0032",
+      "reason": "decided before G11"
+    },
+    {
+      "experiment": "EXP-0029",
+      "names": "EXP-0004",
+      "reason": "decided 2026-11-29, before G11 merged; item 1 is the luck-share measurement, and EXP-0004 is named as the design it informs, not sized here"
+    },
+    {
+      "experiment": "EXP-0029",
+      "names": "EXP-0017",
+      "reason": "decided 2026-11-29, before G11 merged; item 2 hands the question to the learning experiments, whose sizing is EXP-0017's own job"
+    }
+  ]
+}

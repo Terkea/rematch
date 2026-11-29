@@ -78,7 +78,7 @@ Each gate has a fixture that must fail (`node scripts/claims/test-check.mjs`, `n
 - **The weekly online liveness check can fail at first.** Pull requests merged before the new required checks existed did not run them, and the scheduled bench, lab and lean runs only warn until their first run.
 - **A quarantined test gets no automatic retry yet.** G7 stops re-runs; the per-test retry (a Playwright tag, a nextest override) is not built, and CI's Rust gate is `cargo test`, not nextest.
 - **Every covered file starts in the claims baseline.** The gate bites on new files and on backfilled ones, and only warns on the rest until the coordinator's backfill.
-- **The lab's own checks are later lanes:** G8 to G11 (mutants, simulation equivalence, the freeze-time claims run, feasibility). G8 is below; G9 to G11 are still to do.
+- **The lab's own checks are later lanes:** G8 to G11 (mutants, simulation equivalence, the freeze-time claims run, feasibility). G8 to G11 are below.
 
 ## G8, a maths check must be able to fail (2026-11-29, lane `mutants`)
 
@@ -90,3 +90,31 @@ The maths rule (ADR 0118) needs every `math_check.py` to exit 0, and nothing sho
 - **Where it runs.** `experiments check` runs the mutants after the unmutated script passes. With no ids it also checks `algorithm/math_check.py`, which until now ran nowhere in CI. In `lab.yml`, a pull request or a push passes `--mutants-base`, so only folders with a changed file run their mutants, and all of them run when the runner changes. The Monday run and a manual run take all of them. I scope by the whole folder rather than the four files named in the plan, because a script can read any file next to it.
 - **Today.** 78 mutants, 6 to 9 per script, all killed. On the maintainer's machine, with four mutants at a time, the unmutated scripts take 104 s together and their mutants 246 s, so a Monday run adds about four minutes. A pull request that touches one experiment adds that experiment's mutants, 8 to 43 s.
 - **What it found.** Three mistakes I wanted to test pass their nearest check, because the effect sits inside the check's simulation tolerance. They are kept out of the sidecars and written down here: dropping the finite-population correction in EXP-0007's `ratio_from_counts` (S Result 4, the band is ±10% and the ratio moves from 0.967 to 0.997); dropping `(1 - 100 / n_conc)` in EXP-0008's S Result 11 (about 1%, under its 5% tolerance); and a one-step lag error in EXP-0030's `diff_var` (the S1 lines, about 3.6% against 4 SE). The last is still caught by S2 Result 11 and by the calibration check. A mistake of that size in those formulas would pass today; tightening those simulations is follow-up work, not part of G8.
+
+## G9, the power simulation decides the way the analysis does (2026-11-29, lane `g9`)
+
+Twice an experiment's power simulation decided with its own copy of section 9's rule, and the copy disagreed with the rule the registered run calls. EXP-0019's `_decide_np` is one such copy, and its `simulate` gives a second session where `follow_up` does not (its section 11, 2026-11-28). So the rule is now defined once.
+
+- **The AST rule** (`lab/rematch_lab/gates.py`, run by `experiments check`). The rule is `analysis.py`'s module-level `decide`, else its first `decide_*`, else the first function that holds a "decision" key. In `analysis.py`, `power.py`, `arena.py` and `dev/*.py`, a `[sim]` problem is any other function named `decide`, `decide_*` or `_decide*`, or one that re-implements the rule. The heuristic for that is deliberately plain: take the upper-case constants of `analysis.py` that are compared in the rule, in its callers and in what they reach in `analysis.py`; a function outside that set that compares against two of them or more is a copy. It reads code and runs nothing. It catches a power script that redefines `BOUND` and `HIDE`, and it misses a copy written with literal numbers. I accept that miss for now.
+- **The equivalence check**, where a simulation cannot call the rule (a vectorised one, say). The optional contract is `rule_equivalence.py` next to `analysis.py`: `RULE`, `SEEDS` (each must be in backticks in section 6 or 7), `cases(analysis, seed)` yielding the synthetic data and the simulation's own decision on it, and an optional `outcome`. The check imports `analysis.py` in a child process in the experiment folder, calls the rule on every case and fails on any difference. No generic hook was possible: every power script is shaped differently, and most of them are frozen.
+- **Where it fits.** EXP-0019 takes the contract: 1,920 sessions drawn from `power/simulation` the way the simulation draws them, at both looks, all with `_decide_np` equal to `decide_tag`. A copy with the floor lowered by 0.02 differs on 117 of them, so the check can fail. EXP-0008's simulation already calls `decide`. The others cannot take it without changing frozen code: EXP-0007 and EXP-0009 decide inline in `cmd_power` in a hashed `analysis.py`, EXP-0006, EXP-0015 and EXP-0030 in a `power.py` written before the run, and EXP-0001, EXP-0002 and EXP-0005 have no named rule to compare with.
+- **Today.** Seven functions are flagged: `power.py:main` of EXP-0006, EXP-0015 and EXP-0030, `analysis.py:cmd_power` of EXP-0007 and EXP-0009, and EXP-0019's `_decide_np` and `simulate`. All seven are in `lab/gates-baseline.json` with their reason, and warn. EXP-0019 is not decided, but its `analysis.py` has been frozen since the maths audit, so I did not edit it or sections 0 to 10: section 11 has a note dated 2026-11-29, and its baseline entry points to it. A test holds the baseline to exactly what the rule finds, so a fixed copy has to leave the list.
+
+## G10, no loose numbers at the freeze (2026-11-29, lane `g9`)
+
+G1's `--prereg EXP-NNNN` checks sections 0 to 10 against `preregistration.md.freeze.claims.json`, but nothing called it. GitHub has no tag ruleset here, so nothing stops a freeze tag being pushed without the check.
+
+- **The rule.** For each `exp-nnnn-freeze` tag, `gates.py` writes the tagged commit's pre-registration, its freeze sidecar, the files the sidecar's sources read, and the ruleset, catalogue and workflows to a temporary folder, and runs this checkout's `check.mjs --prereg` on it. A failure is a `[freeze]` problem. What counts is the text at the tag, not a later fix.
+- **Where it runs.** In `experiments check` with no ids, and as a step of the `claims` job, which runs on every pull request and push with no path filter. A tag changes no path, so the lab job alone would only see it on the next lab change. `gates.py` imports nothing from the lab package, so the runner's own `python3` runs it with no image.
+- **Today.** Both tags fail, because neither commit has a freeze sidecar: `exp-0029-freeze` and `exp-0030-freeze`. Both predate the rule and are in the baseline, so they warn. A new freeze fails.
+
+## G11, no infeasible follow-ups (2026-11-29, lane `g9`)
+
+A decision could name a new experiment that its own maths shows cannot be run or powered. This is the `[math]` rule's family.
+
+- **The rule.** A `## Next` item of `decision.md` that names a new experiment, an EXP-NNNN with no folder in `lab/experiments` or the words "follow-up experiment", cites the parent's feasibility result as `math.md#Result N`, and `math.md` states that result (`**Result N`). Otherwise it is a `[math]` problem, under `REMATCH_MATH_RULE`.
+- **Today.** 13 items across EXP-0005, EXP-0006, EXP-0007, EXP-0008, EXP-0009 and EXP-0030 name an experiment with no folder and cite no result. All are in the baseline and warn. EXP-0029 is among them: it is frozen by its tag but has no folder on this branch.
+
+## What G9 to G11 cost
+
+On the maintainer's machine, G9 and G11 over all ten experiments take 2.7 s in the lab image, 2.3 s of which is EXP-0019's equivalence check. G10 takes about 1 s for the two tags. Next to the maths rule's minutes, that is noise.

@@ -42,6 +42,14 @@ nothing else. `check` enforces what CI needs:
    changed). With no ids, `check` also runs algorithm/math_check.py and its mutants.
    `REMATCH_MATH_RULE=fail` (the default since every experiment was backfilled, 2026-11-28) makes them problems; `REMATCH_MATH_RULE=warn` prints them as
    warnings, for local drafting only.
+8. The rules G9 to G11 of ADR 0121 (`rematch_lab.gates`). G9: the decision rule is defined
+   once, in `analysis.py`, and a power simulation calls it (a copy in `analysis.py`,
+   `power.py`, `arena.py` or `dev/*.py` is a `[sim]` problem); with a `rule_equivalence.py`,
+   the simulation's decisions on its registered seeds equal the rule's. G10: at each
+   `exp-nnnn-freeze` tag, sections 0 to 10 pass `scripts/claims/check.mjs --prereg` (run with no
+   ids, `[freeze]`). G11: a `## Next` item that names a new experiment cites its feasibility as
+   `math.md#Result N` (`[math]`, under REMATCH_MATH_RULE). Items in `lab/gates-baseline.json`
+   predate the rules and print as warnings.
 
     python -m rematch_lab.experiments check [--history] [--mutants-base REF] [EXP-0001 ...]
     python -m rematch_lab.experiments hash EXP-0001    # print analysis.py's sha256
@@ -61,6 +69,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from . import gates
 from . import mutants as mutation
 
 LAB_ROOT = Path(__file__).resolve().parent.parent
@@ -633,6 +642,7 @@ def check(
     problems += value_case_problems(exp, text)
     problems += metadata_problems(exp)
     problems += apply_math_rule(math_problems(exp, mutants=mutants))
+    problems += gate_problems(exp)
     problems += input_problems(exp)
     committed = exp / "results.json"
     if not committed.exists() and (exp / "decision.md").is_file():
@@ -686,6 +696,29 @@ def check(
     return problems
 
 
+def warn(warnings: list[str]) -> None:
+    for w in warnings:
+        print(f"warning: {w}")
+
+
+def gate_problems(exp: Path) -> list[str]:
+    """G9 (one decision rule, and the simulation decides as it does) and G11 (a new experiment
+    in `## Next` cites its feasibility in math.md), ADR 0121; baselined items warn."""
+    baseline = gates.load_baseline()
+    problems, warnings = gates.rule_copy_problems(exp, baseline)
+    problems += gates.equivalence_problems(exp)
+    feasibility, later = gates.feasibility_problems(exp, baseline)
+    warn(warnings + later)
+    return problems + apply_math_rule(feasibility)
+
+
+def freeze_problems(only: list[str] | None = None) -> list[str]:
+    """G10 (ADR 0121): at each freeze tag, sections 0 to 10 pass the claims gate."""
+    problems, warnings = gates.freeze_claims_problems(only=only)
+    warn(warnings)
+    return problems
+
+
 def apply_math_rule(maths: list[str]) -> list[str]:
     """The `[math]` problems under REMATCH_MATH_RULE: returned (fail) or printed (warn)."""
     if math_rule() == "fail":
@@ -732,6 +765,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.ids:
         due = mutants_due(ALGORITHM, changed)
         problems += apply_math_rule(algorithm_math_problems(mutants=due))
+    problems += freeze_problems(args.ids or None)
     for p in problems:
         print(p, file=sys.stderr)
     print(f"checked {len(found)} experiment(s), {len(problems)} problem(s)")

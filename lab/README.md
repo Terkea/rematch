@@ -52,7 +52,7 @@ Regenerate the lock only in the image, then check it: `docker build --target bas
 
 ## Layout
 
-- `rematch_lab/`: the bridge (`bridge.py`), the typed messages (`models.py`), the experiment rules (`experiments.py`), the mutants that prove each `math_check.py` can fail (`mutants.py`, ADR 0121), the champion/challenger arena (`arena.py`) and its interval rules (`stats.py`).
+- `rematch_lab/`: the bridge (`bridge.py`), the typed messages (`models.py`), the experiment rules (`experiments.py`), the mutants that prove each `math_check.py` can fail (`mutants.py`, ADR 0121), the rules on decision-rule copies, freezes and follow-ups (`gates.py`, ADR 0121, G9 to G11, with `gates-baseline.json` for what predates them), the champion/challenger arena (`arena.py`) and its interval rules (`stats.py`).
 - `leaderboard.json`: every version's record on every live experiment, written by the arena (canonical JSON, never edited by hand); `overrides.json`: the ADR-recorded emergency overrides, empty unless one is in force; `source-reviews.json`: the files under an experiment's `SOURCE_PATHS` whose exact content an ADR found outside its measured path (ADR 0109 Amendment 1).
 - `schemas/lab-v1.schema.json`: every message of the bridge.
 - `fixtures/`: the contract fixtures and their golden outputs. `node fixtures/make-profile-request.mjs` and `node fixtures/make-rules-requests.mjs` rebuild the requests; `REPLAY_UPDATE=1` on the Rust test `backend/crates/cli/tests/lab.rs` rebuilds the `cli lab` goldens, and on the web test `apps/web/test/lab-bridge.test.ts` the Node step's, after a deliberate algorithm change.

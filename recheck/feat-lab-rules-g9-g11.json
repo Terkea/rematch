@@ -1,0 +1,11 @@
+{
+  "schema": "recheck-v1",
+  "hash": "e74e9718c2edd9448b90d4cce23b436bea2149238eb883aa9654f363f69ecc49",
+  "claims": [],
+  "files": [
+    {
+      "path": "lab/experiments/EXP-0019/preregistration.md",
+      "text_sha256": "cdb6df13311dfaa213f1494aa54dacc81b752b32b6153d5f5f8fbef009a0759a"
+    }
+  ]
+}
