@@ -35,3 +35,6 @@ apps/web/AGENTS.md
 
 # The lab image build context: the cli and Stockfish staged by .github/workflows/lab.yml (ADR 0106)
 /lab-ctx/
+
+# The mutated maths checks of rematch_lab.mutants (ADR 0121, G8), deleted after each run
+.math_check.mutant-*.py
