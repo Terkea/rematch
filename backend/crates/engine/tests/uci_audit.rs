@@ -26,13 +26,23 @@ while IFS= read -r line; do
 done
 "#;
 
+/// The script is written by a child `sh`, never by this process: a test binary forks from many
+/// threads at once, a forked child holds our open fds until it execs, and exec'ing a file some
+/// process still has open for writing fails with ETXTBSY ("Text file busy"; see
+/// `stockfish_version.rs`). `scripts/ci/test-ci.mjs` refuses the in-process way.
 #[cfg(unix)]
 fn fake_engine() -> (tempdir::Dir, PathBuf) {
-    use std::os::unix::fs::PermissionsExt;
     let dir = tempdir::Dir::new();
     let path = dir.0.join("fakefish.sh");
-    std::fs::write(&path, FAKE).unwrap();
-    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let status = std::process::Command::new("sh")
+        .arg("-c")
+        .arg("printf '%s' \"$1\" > \"$2\" && chmod +x \"$2\"")
+        .arg("sh")
+        .arg(FAKE)
+        .arg(&path)
+        .status()
+        .unwrap();
+    assert!(status.success());
     (dir, path)
 }
 
