@@ -91,6 +91,10 @@ jobs:
         run: $COMPOSE run --rm deps
       - name: Format drift (run `pnpm format` and commit the result)
         run: $COMPOSE run --rm --no-deps web pnpm format:check
+      # The packages lint through turbo; the repository's own scripts belong to no package, so
+      # nothing else lints them (an error in scripts/ci reached main in #145).
+      - name: Lint the repository scripts
+        run: $COMPOSE run --rm --no-deps web pnpm lint:scripts
       - name: Design ban lint
         run: $COMPOSE run --rm --no-deps web pnpm design:check
       - name: Build, lint, typecheck and test every package but web (worker container)

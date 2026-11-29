@@ -453,7 +453,7 @@ test("every required job except the event-only ones runs the rerun guard (G7)", 
 // A test that writes an executable from its own process and then execs it races every other
 // test's fork: the child inherits the open fd until it execs, and the exec fails with ETXTBSY
 // ("Text file busy"). Write it from a child `sh` instead (worker/tests/stack.rs, fake_engine).
-export function inProcessExecutables(files) {
+function inProcessExecutables(files) {
   const bad = /Permissions::from_mode\(0o[0-7]*[1357][0-7]*\)|set_mode\(0o[0-7]*[1357][0-7]*\)/;
   return files.filter(([, text]) => bad.test(text)).map(([path]) => path);
 }
