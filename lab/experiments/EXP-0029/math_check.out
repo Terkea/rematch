@@ -1,0 +1,33 @@
+PASS R1 Frisch-Waugh-Lovell: |diff| 8.9e-16
+PASS R2 HC3 scalar form: matrix 0.0250332, scalar 0.0250332, HC0 0.0237938
+PASS R5 window-mean level: cov(x,qbar) True, equal-noise coefficient True, F1-level (EXP-0009 R6) True, relative leak True, unequal-noise formula True
+PASS R6 Spearman-Brown and k: halves True, k-fold True, increasing True, harmonic k True
+PASS R7/R12 below power and stage 2: inside-probability True, n* True, z_gamma 2.734369 and z_0.90 1.281552
+PASS R8 luck shares: weight identity True, aggregate closed form max err 5.6e-16, mean share True (part 3 is Rematch.luck_share)
+PASS R9 dilution: forgotten-months form True, k = 3 form True, below 1/sqrt(3) on a grid True
+PASS S1 HC3 coverage: 95%: 0.9500, 99.375%: 0.9929, 20000 reps of n 800, p 14
+PASS S2 Holm: FWER 0.0451 (<= 0.05), adjusted-p Holm equals the step-down True, one null key climbs 0.0031 (<= 0.025)
+PASS S3 window-mean leak: largest |estimate - formula| 1.29 SE
+PASS S4 Fisher-z lower bound: P(r_L <= r) 0.9772 (0.975), n 2000
+PASS S5 luck share: early game -0.4217 vs -0.4252 (4 SE 0.0106, abar would add -0.0271); aggregate -0.5494 vs -0.5511
+PASS S6 dilution: largest relative error 0.010 (n 100,000)
+PASS S7a the rule, 24 cells: 24 cells x 4 probabilities; off: []
+PASS S7b control closed form: Phi(mu/se - 1.96) within 4 MC SE of power.json in 24/24
+PASS S7c gate by memory ratio: the target's verdict and the control at 8 ratios; off: []
+PASS S7d targets at the chosen size: plan and sizing; off: []
+PASS N1 reliabilities (section 6): {'W4.missed': 0.035, 'W4.allowed': 0.051, 'W5': 0.087, 'W6': 0.056, 'W7.traps': 0.048, 'W7.prep': 0.019, 'W9a': 0.131, 'W9b': 0.04, 'accuracy': 0.067}
+PASS N2 the shift (section 4, luck_shift_0009): accuracy -3.1585
+PASS N3 error ratio 1.34, range 0.94 to 1.71: planned 1.3415
+PASS N4 k 2.64/2.50/2.31, games 70.4/62.7/55.7: k 2.6353
+PASS N5 activity (sections 4 and 6): 16,206 players, median 121; precheck
+PASS N6 luck shares and memory ratios: 8 rows; ratios plan 0.1700, sizing 0.1651; off: []
+PASS N7 bias, costs and sizes: plan 3,376,086 games 18.548 CPU-h 14.159 h; sizing 3,622,020 games 15.276 CPU-h 14.607 h, k 2.8441; |B|/sqrt(r) <= 0.569; off: []
+PASS N8 stage 2: 5126.7 players, 13363.6 CPU-hours
+PASS N9 outcome probabilities (sections 0, 6, summary): off: []
+PASS N10 Finding 3: 'outcome 3 is 0.82 to 0.93' spans controls 5 and 7 only: all nine lower-bound cells 0.8087 to 0.9268
+PASS N11 Finding 1 (level leak): theta 7.326/7.351; F1 leak at theta/2 0.833, W7.prep 1.048; window-mean -6.18% (theta) and -3.09% (theta/2) of the minimum; F1 29.76% (theta), one-month theta/2 35.2%; ell/wm 4.82 and 17.3
+PASS N12 Finding 2 (dilution x sqrt 3): plan phi 0.97 G 20: 1.636; plan phi 0.97 G 40: 1.230; plan phi 0.97 G 121: 0.912; plan phi 0.98 G 20: 1.880; plan phi 0.98 G 40: 1.463; plan phi 0.98 G 121: 0.973; sizing phi 0.97 G 20: 1.691; sizing phi 0.97 G 40: 1.271; sizing phi 0.97 G 121: 0.943; sizing phi 0.98 G 20: 1.942; sizing phi 0.98 G 40: 1.511; sizing phi 0.98 G 121: 1.006
+PASS N13 Finding 4 (Holm before 'below'): outcome 2 under analysis.py's reading, point x1 at 5/7/10 and x2 at 5: 0.8277, 0.9498, 0.9565, 0.6665 (power.json higher by 0.0182, 0.0318, 0.0304, 0.0244); averaged outcome 2 0.9113, outcome 3 0.0751; x2 at 5 outcome 3 0.3242; P(p<=0.05) at b=0: 0.050-0.061 (x1), up to 0.096 (x2); sizing target still True, min 0.9906
+PASS N14 other quoted numbers: abar 1.0638/1.0417; 3.035/sqrt(0.0674) = 11.69; se(r) 0.0149; section 2 as registered -1.53/-0.70 (stage 1's ratio), by (E9) -0.84/-0.81 (Finding 5); off: []
+PASS N-results the decision's numbers: outcome 3, control -0.2439 [-1.1859, 0.6981]; bias needed 2.402/1.460 = 7.98x/4.85x; x2 expected 1.556, 3.74 SE; power 0.859, 0.096, 0.240; intervals max err 2.0e-06; off: []
+PASS: 0 failed []

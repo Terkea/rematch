@@ -1,0 +1,108 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Take a 1400 player",
+      "value": 1400,
+      "source": "literal:1400",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:25 (the registered example, a 1400 player)"
+    },
+    {
+      "quote": "We followed 19,117 anonymised Lichess rapid players below 2000",
+      "value": 19117,
+      "source": "json:lab/experiments/EXP-0029/results.json#/flow/with_outcome",
+      "rounding": "exact"
+    },
+    {
+      "quote": "We followed 19,117 anonymised Lichess rapid players below 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:25 (players below 2000)"
+    },
+    {
+      "quote": "−0.24 Elo per SD, anywhere from −1.19 to +0.70",
+      "value": -0.24,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "−0.24 Elo per SD, anywhere from −1.19 to +0.70",
+      "value": -1.19,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "−0.24 Elo per SD, anywhere from −1.19 to +0.70",
+      "value": 0.7,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "by about 5 to 8 times what we estimated",
+      "value": 5,
+      "source": "expr:(5 * ({json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate} / {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/disattenuated}) - {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/1}) / abs({json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy})",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "by about 5 to 8 times what we estimated",
+      "value": 8,
+      "source": "expr:(5 * ({json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate} / {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/disattenuated}) - {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate}) / abs({json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy})",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "fewer than 30 games in April",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:85 (the sensitivity on players with at least 30 rapid games in April)"
+    },
+    {
+      "quote": "those with 188 or more games",
+      "value": 188,
+      "source": "json:lab/experiments/EXP-0029/results.json#/by_april_games/cuts/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 3.4 million games measured",
+      "value": 3.4,
+      "source": "expr:{json:lab/experiments/EXP-0029/results.json#/games/games_read} / 1000000",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "3.45 CPU-hours a run and about 11.9 in all",
+      "value": 3.45,
+      "source": "literal:3.45",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/summary.md:10 (front matter run_cpu_hours, from the run log .worktrees/exp29/.run/log.txt, not committed)"
+    },
+    {
+      "quote": "3.45 CPU-hours a run and about 11.9 in all",
+      "value": 11.9,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/sizing/measured/streaming_cpu_hours} + 13 / 60 + 2.04 + 6.795",
+      "rounding": "1dp",
+      "note": "streaming + deviation 1's 13 CPU-minutes + deviation 3's 2.04 + both passes' 6.795, the last three from the run log (not committed), as lab/experiments/EXP-0029/math_check.py:1247-1249 restates them"
+    },
+    {
+      "quote": "its 3.45 CPU-hours would take the release arena past its 8 CPU-hour budget",
+      "value": 3.45,
+      "source": "literal:3.45",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/summary.md:10 (front matter run_cpu_hours, from the run log .worktrees/exp29/.run/log.txt, not committed)"
+    },
+    {
+      "quote": "its 3.45 CPU-hours would take the release arena past its 8 CPU-hour budget",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "docs/decisions/0109-champion-and-challenger.md:17 (8 CPU-hours a release)"
+    },
+    {
+      "quote": "about 13,400 CPU-hours",
+      "value": 13400,
+      "source": "json:lab/experiments/EXP-0029/results.json#/stage2/cpu_hours",
+      "rounding": "3sf"
+    }
+  ]
+}

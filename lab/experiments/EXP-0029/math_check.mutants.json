@@ -1,0 +1,37 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "hc3-as-hc0",
+      "why": "The HC3 sandwich drops its leverage correction 1/(1-h)^2, so the standard errors are HC0's, too small in small leveraged samples.",
+      "find": "    scalar = (zt**2 * e**2 / (1 - h) ** 2).sum() / (zt @ zt) ** 2",
+      "replace": "    scalar = (zt**2 * e**2).sum() / (zt @ zt) ** 2",
+      "must_fail": ["R2 HC3 scalar form"]
+    },
+    {
+      "id": "holm-unadjusted",
+      "why": "Holm's step-down adjustment is dropped and the eight keys are read on raw p-values, so the family-wise error rate is not held at 0.05.",
+      "find": "    adj = np.maximum.accumulate(np.minimum(1, (m - np.arange(m)) * ps), axis=1)",
+      "replace": "    adj = ps",
+      "must_fail": [
+        "S2 Holm",
+        "N13 Finding 4 (Holm before 'below')",
+        "N-results the decision's numbers"
+      ]
+    },
+    {
+      "id": "spearman-brown-denominator",
+      "why": "Spearman-Brown's denominator loses its (k - 1), so the planned three-month reliabilities are wrong.",
+      "find": "    return k * r / (1 + (k - 1) * r)",
+      "replace": "    return k * r / (1 + k * r)",
+      "must_fail": ["S7b control closed form", "N8 stage 2", "N-results the decision's numbers"]
+    },
+    {
+      "id": "dilution-mean-of-two",
+      "why": "The three months' memory weights are averaged over 2 instead of 3, so the dilution factor is wrong.",
+      "find": "    return (1 + phi**G + phi ** (2 * G)) / 3 * math.sqrt(rk / r1)",
+      "replace": "    return (1 + phi**G + phi ** (2 * G)) / 2 * math.sqrt(rk / r1)",
+      "must_fail": ["R9 dilution", "N12 Finding 2 (dilution x sqrt 3)"]
+    }
+  ]
+}
