@@ -4,7 +4,8 @@ name: Claims
 # push to main, with no path filter. On a pull request it also checks the recheck stamp,
 # recheck/<branch>.json: a branch that changes a covered record needs the stamp the checker
 # writes after the fresh agent's recheck, and a claim edited after it fails. `#N` references are
-# checked online with this run's read-only token. Plain pull_request, no secrets.
+# checked online with this run's read-only token. It also checks every freeze tag (G10,
+# lab/rematch_lab/gates.py). Plain pull_request, no secrets.
 on:
   pull_request:
   push:
@@ -42,6 +43,10 @@ jobs:
           node-version-file: .nvmrc
       - name: The checker's tests (a wrong, an unclaimed and a mis-cited number fail)
         run: node scripts/claims/test-check.mjs
+      # ADR 0121 (G10): a tag reaches no path filter, so every run checks every freeze tag. The
+      # module imports no lab package, so the runner's own python3 runs it.
+      - name: Freezes - each exp-*-freeze tag's sections 0 to 10 pass the claims gate
+        run: python3 lab/rematch_lab/gates.py freezes
       - name: Claims, and the recheck stamp on a pull request
         env:
           CLAIMS_ONLINE: "1"
