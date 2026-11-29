@@ -1,7 +1,9 @@
 //! `cli bench run` (ADR 0100): the Tier 1 pipeline benchmark. It needs `DATABASE_URL` (a
 //! throwaway database is created next to it and dropped afterwards) and `STOCKFISH_PATH`.
 //! Writes `bench-results.json` and `bench-scorecard.md` into `--out` (default `.`). With
-//! `--baseline`, exits 2 when a score regressed beyond the baseline's tolerance. `--suite-file`
+//! `--baseline`, exits 2 when a score regressed beyond the baseline's tolerance, except for the
+//! metrics named in `--waive a,b` (the live waivers of docs/ci/gates.json, ADR 0121): those print
+//! a warning and do not fail. `--suite-file`
 //! runs a suite read from JSON (the `bench::suite::Suite` shape) instead of a named one, for the
 //! lab's experiments (ADR 0106). `--record FILE` appends the run's KPIs (ADR 0119) as a
 //! `run-record-v1` to the `bench-history-v1` JSON at FILE, creating it when missing.
@@ -14,13 +16,13 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use bench::kpi::{self, Kpi};
-use bench::results::{Baseline, regressions};
+use bench::results::{Baseline, GATED, named_regressions};
 use bench::run::{RunOptions, RunOutput, run};
 use bench::suite::Suite;
 use clap::{Arg, ArgAction, Command};
 use serde::{Deserialize, Serialize};
 
-pub const BENCH_USAGE: &str = "usage: cli bench run [--suite smoke|full | --suite-file FILE] [--json] [--out DIR] [--baseline FILE] [--record FILE] [--engines N] [--nodes N] [--keep-db]\n       cli bench compare A.json B.json [--json]";
+pub const BENCH_USAGE: &str = "usage: cli bench run [--suite smoke|full | --suite-file FILE] [--json] [--out DIR] [--baseline FILE] [--waive M,M] [--record FILE] [--engines N] [--nodes N] [--keep-db]\n       cli bench compare A.json B.json [--json]";
 
 /// The bench history's schemas (`site/scripts/kpi-charts.mjs` reads them).
 pub const HISTORY_SCHEMA: &str = "bench-history-v1";
@@ -183,6 +185,7 @@ fn command() -> Command {
         .arg(Arg::new("json").long("json").action(ArgAction::SetTrue))
         .arg(Arg::new("out").long("out"))
         .arg(Arg::new("baseline").long("baseline"))
+        .arg(Arg::new("waive").long("waive"))
         .arg(Arg::new("record").long("record"))
         .arg(Arg::new("engines").long("engines"))
         .arg(Arg::new("nodes").long("nodes"))
@@ -201,6 +204,8 @@ pub struct BenchArgs {
     pub json: bool,
     pub out: PathBuf,
     pub baseline: Option<PathBuf>,
+    /// Gated metrics whose regressions only warn (names from `bench::results::GATED`).
+    pub waive: Vec<String>,
     /// Append the run's KPIs to this bench history (`bench-history-v1`).
     pub record: Option<PathBuf>,
     pub engines: usize,
@@ -247,12 +252,30 @@ pub fn parse(argv: &[String]) -> Result<BenchArgs, String> {
             "--suite and --suite-file cannot be used together\n{BENCH_USAGE}"
         ));
     }
+    let waive: Vec<String> = m
+        .get_one::<String>("waive")
+        .map(|w| {
+            w.split(',')
+                .map(str::trim)
+                .filter(|x| !x.is_empty())
+                .map(str::to_owned)
+                .collect()
+        })
+        .unwrap_or_default();
+    if let Some(bad) = waive.iter().find(|w| !GATED.contains(&w.as_str())) {
+        return Err(format!(
+            "--waive: {bad} is not a gated metric ({})
+{BENCH_USAGE}",
+            GATED.join(", ")
+        ));
+    }
     Ok(BenchArgs {
         suite,
         suite_file,
         json: m.get_flag("json"),
         out: PathBuf::from(m.get_one::<String>("out").map_or(".", String::as_str)),
         baseline: m.get_one::<String>("baseline").map(PathBuf::from),
+        waive,
         record: m.get_one::<String>("record").map(PathBuf::from),
         engines: positive(m.get_one::<String>("engines"), "engines")?.unwrap_or(4),
         nodes: positive(m.get_one::<String>("nodes"), "nodes")?,
@@ -373,16 +396,36 @@ pub async fn run_bench(
         eprintln!("bench: recorded the run in {}", path.display());
     }
     if let Some(b) = baseline {
-        let r = regressions(&b, &out.scorecard.metrics);
-        if !r.is_empty() {
-            for line in &r {
-                print_error(&format!("regression: {line}"));
+        let (waived, failing) =
+            split_waived(named_regressions(&b, &out.scorecard.metrics), &args.waive);
+        for r in &waived {
+            // A GitHub annotation; plain text anywhere else.
+            println!(
+                "::warning title=bench (waived)::{}: {} (waived in docs/ci/gates.json, so it does not fail)",
+                r.metric, r.message
+            );
+        }
+        if !failing.is_empty() {
+            for r in &failing {
+                print_error(&format!("regression: {}", r.message));
             }
             return 2;
         }
         eprintln!("bench: no regression against the baseline");
     }
     0
+}
+
+/// Splits regressions into (waived, failing) by metric name.
+pub fn split_waived(
+    all: Vec<bench::results::Regression>,
+    waive: &[String],
+) -> (
+    Vec<bench::results::Regression>,
+    Vec<bench::results::Regression>,
+) {
+    all.into_iter()
+        .partition(|r| waive.iter().any(|w| w == r.metric))
 }
 
 #[cfg(test)]
@@ -407,9 +450,36 @@ mod tests {
         assert!(a.json);
         assert_eq!(a.out, PathBuf::from("/tmp/x"));
         assert_eq!(a.baseline, Some(PathBuf::from("b.json")));
+        assert!(a.waive.is_empty());
         assert_eq!((a.engines, a.nodes), (2, Some(5000)));
         let r = parse(&argv("bench run --suite full --record /tmp/h.json")).unwrap();
         assert_eq!(r.record, Some(PathBuf::from("/tmp/h.json")));
+    }
+
+    #[test]
+    fn waive_takes_only_gated_metrics() {
+        let a = parse(&argv("bench run --waive coverage,top1_precision")).unwrap();
+        assert_eq!(a.waive, ["coverage", "top1_precision"]);
+        assert!(parse(&argv("bench run --waive")).is_err());
+        let e = parse(&argv("bench run --waive covrage")).unwrap_err();
+        assert!(e.contains("covrage is not a gated metric"), "{e}");
+    }
+
+    #[test]
+    fn a_waived_regression_does_not_fail() {
+        let r = |m: &'static str| bench::results::Regression {
+            metric: m,
+            message: format!("{m} moved"),
+        };
+        let (waived, failing) = split_waived(
+            vec![r("coverage"), r("recall_at_2")],
+            &["coverage".to_owned()],
+        );
+        assert_eq!(waived, [r("coverage")]);
+        assert_eq!(failing, [r("recall_at_2")]);
+        let (waived, failing) = split_waived(vec![r("coverage")], &[]);
+        assert!(waived.is_empty());
+        assert_eq!(failing, [r("coverage")]);
     }
 
     #[test]

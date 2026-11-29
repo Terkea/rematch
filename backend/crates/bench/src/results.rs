@@ -642,16 +642,43 @@ pub struct KnownGap {
     pub note: String,
 }
 
+/// The bench's gated metrics, named as the parts of `bench` in docs/ci/gates.json (ADR 0121).
+pub const GATED: [&str; 7] = [
+    "recall_at_2",
+    "top1_precision",
+    "plan_hit_rate",
+    "top2_agreement",
+    "coverage",
+    "clean_false_alarms",
+    "deterministic",
+];
+
+/// One regression: the gated metric it belongs to and what moved.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Regression {
+    pub metric: &'static str,
+    pub message: String,
+}
+
 /// Regressions of `now` against the baseline (empty: no regression).
 pub fn regressions(b: &Baseline, now: &Metrics) -> Vec<String> {
+    named_regressions(b, now)
+        .into_iter()
+        .map(|r| r.message)
+        .collect()
+}
+
+/// Regressions of `now` against the baseline, each with its metric's name from [`GATED`].
+pub fn named_regressions(b: &Baseline, now: &Metrics) -> Vec<Regression> {
     let mut out = Vec::new();
     let t = &b.tolerance;
     let base = &b.metrics;
-    let fell = |name: &str, was: f64, is: f64, tol: f64, out: &mut Vec<String>| {
+    let fell = |name: &'static str, was: f64, is: f64, tol: f64, out: &mut Vec<Regression>| {
         if is < was - tol - 1e-9 {
-            out.push(format!(
-                "{name} fell from {was:.3} to {is:.3} (tolerance {tol})"
-            ));
+            out.push(Regression {
+                metric: name,
+                message: format!("{name} fell from {was:.3} to {is:.3} (tolerance {tol})"),
+            });
         }
     };
     fell(
@@ -676,22 +703,34 @@ pub fn regressions(b: &Baseline, now: &Metrics) -> Vec<String> {
     }
     match (base.coverage, now.coverage) {
         (Some(was), Some(is)) if (is - 0.8).abs() > (was - 0.8).abs() + t.coverage + 1e-9 => {
-            out.push(format!(
-                "coverage moved from {was:.3} to {is:.3}, further from 0.8 (tolerance {})",
-                t.coverage
-            ));
+            out.push(Regression {
+                metric: "coverage",
+                message: format!(
+                    "coverage moved from {was:.3} to {is:.3}, further from 0.8 (tolerance {})",
+                    t.coverage
+                ),
+            });
         }
-        (Some(_), None) => out.push("coverage is no longer computed".to_owned()),
+        (Some(_), None) => out.push(Regression {
+            metric: "coverage",
+            message: "coverage is no longer computed".to_owned(),
+        }),
         _ => {}
     }
     if now.clean_top1_false_alarms > base.clean_top1_false_alarms {
-        out.push(format!(
-            "clean-control false alarms rose from {} to {}",
-            base.clean_top1_false_alarms, now.clean_top1_false_alarms
-        ));
+        out.push(Regression {
+            metric: "clean_false_alarms",
+            message: format!(
+                "clean-control false alarms rose from {} to {}",
+                base.clean_top1_false_alarms, now.clean_top1_false_alarms
+            ),
+        });
     }
     if base.deterministic && !now.deterministic {
-        out.push("the same data no longer gives the same weaknesses".to_owned());
+        out.push(Regression {
+            metric: "deterministic",
+            message: "the same data no longer gives the same weaknesses".to_owned(),
+        });
     }
     out
 }
@@ -894,6 +933,20 @@ mod tests {
         worse.deterministic = false;
         let r = regressions(&b, &worse);
         assert_eq!(r.len(), 4, "{r:?}");
+        let names: Vec<&str> = named_regressions(&b, &worse)
+            .iter()
+            .map(|r| r.metric)
+            .collect();
+        assert_eq!(
+            names,
+            [
+                "recall_at_2",
+                "coverage",
+                "clean_false_alarms",
+                "deterministic"
+            ]
+        );
+        assert!(names.iter().all(|n| GATED.contains(n)));
         let mut within = m;
         within.recall_at_2 = 0.4;
         within.coverage = Some(0.9);
