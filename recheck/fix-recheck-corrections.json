@@ -1,0 +1,67 @@
+{
+  "schema": "recheck-v1",
+  "hash": "61107a7a9a9b9642118b2be2abfefbd84fb4bc521833b8d16e78316ddc37a4d9",
+  "claims": [],
+  "files": [
+    {
+      "path": "lab/experiments/EXP-0001/plain.md",
+      "text_sha256": "85381fafdbbf5814b2cd7b11b00c3e18103e0a4a5e34c53f114ae3658f55c67c"
+    },
+    {
+      "path": "lab/experiments/EXP-0001/preregistration.md",
+      "text_sha256": "bb90d59cab09cbb540b7bf37b05a18c998d3ef806c072d2ebfefe112cce27e54"
+    },
+    {
+      "path": "lab/experiments/EXP-0002/preregistration.md",
+      "text_sha256": "cfd63f99f3ef50349a4daf63dfba285dd328b96a470f26f59d5b021527b53771"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "text_sha256": "dc8246c2d7636b992a3acfd9bfa7b48baf95b620a8e7c331a6ac0c3b19f13319"
+    },
+    {
+      "path": "lab/experiments/EXP-0006/plain.md",
+      "text_sha256": "88523370359150e9bda9a2037ff972ba5b11efffa6379b57c516f40d7c43c758"
+    },
+    {
+      "path": "lab/experiments/EXP-0006/preregistration.md",
+      "text_sha256": "48edc7f5285acda132bea86eaafa7cd86933f7cc5482fa934cc14d68268547ab"
+    },
+    {
+      "path": "lab/experiments/EXP-0007/plain.md",
+      "text_sha256": "22005fdb6c5290edaeba59997f6b619a6a4aeb6c213626c44fb362ff3e0f6116"
+    },
+    {
+      "path": "lab/experiments/EXP-0008/plain.md",
+      "text_sha256": "6b6617a6354e1b7ad21785a5d123b978a01bbf4aa3fd93367c274ed13e18cf52"
+    },
+    {
+      "path": "lab/experiments/EXP-0008/preregistration.md",
+      "text_sha256": "319077a38ba4d3c9144afcc0aa08b20d73a4d1a1eba9ed292c7ac2b1650c767e"
+    },
+    {
+      "path": "lab/experiments/EXP-0009/plain.md",
+      "text_sha256": "b73f7393afa8dbc9c83352396a8b3ba98efd8e1d3af1f51b6ddaa3eae7f7c9c7"
+    },
+    {
+      "path": "lab/experiments/EXP-0015/preregistration.md",
+      "text_sha256": "776db7adcef21c358c176ae41cde713b8a570cbbca13a6e5d04c7c3f0a92f3de"
+    },
+    {
+      "path": "lab/experiments/EXP-0019/plain.md",
+      "text_sha256": "76cd5f393680856e1a2e47242eb43014411f83230de361b2c39a741832ae3e5c"
+    },
+    {
+      "path": "lab/experiments/EXP-0019/preregistration.md",
+      "text_sha256": "b6e71c745f646c29fc35e3b91663c6e1346ca930abff80e5ec074fa3bf89b96d"
+    },
+    {
+      "path": "lab/findings.md",
+      "text_sha256": "c7084c6b3891079820b58ca550c92c732a09dfc0f0b6f722d0668ad52106744e"
+    },
+    {
+      "path": "lab/pending/EXP-0029-plain.md",
+      "text_sha256": "c17c451e1f2bd139523c2a714e15384275f9afcfe54729d55ea1c3c0a2b77e16"
+    }
+  ]
+}
