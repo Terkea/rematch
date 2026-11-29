@@ -300,11 +300,16 @@ async fn a_cancelled_note_is_released_pending_and_meters_the_paid_call(pool: PgP
     enqueue(&pool, a).await;
     let id = row(&pool, a, TACTICS).await.id;
     let inner = fake(|_| Ok(json!({ "nope": true })));
-    let h = ExplainChangeHandler(support::deps_with(&pool, support::Hang::new(inner, 2)));
+    let hang = support::Hang::new(inner, 2);
+    let h = ExplainChangeHandler(support::deps_with(&pool, hang.clone()));
     let c = ctx();
     let cancel = c.cancel.clone();
+    // Cancel once the repair (call 2) is in flight, so call 1 has been paid and metered. A
+    // fixed 300 ms sleep raced call 1 on a loaded CI runner and metered nothing (#146).
     tokio::spawn(async move {
-        tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+        while hang.n.load(std::sync::atomic::Ordering::SeqCst) < 2 {
+            tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+        }
         cancel.cancel();
     });
     let e = tokio::time::timeout(
