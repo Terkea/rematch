@@ -121,6 +121,13 @@ export async function signInByMagicLink(
   page.on("request", record);
   await gotoSettled(page, "/sign-in");
   await hydrated(page);
+  // Compile the auth route before the send. On a cold `next dev` the first POST to it arrived
+  // with an empty body while the route compiled ("SyntaxError: Unexpected end of JSON input" on
+  // /api/auth/sign-in/magic-link), so "Check your email" never came (main, 2026-11-29, #153).
+  // Better Auth's own GET /api/auth/ok is served by the same catch-all route.
+  await expect
+    .poll(async () => (await page.request.get("/api/auth/ok")).status(), { timeout: 120_000 })
+    .toBe(200);
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Email me a sign-in link" }).click();
   // The send compiles and runs the auth route; under `next dev` that can take a while.
