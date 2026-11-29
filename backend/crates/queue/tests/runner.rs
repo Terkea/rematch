@@ -155,6 +155,26 @@ impl Gauge {
     }
 }
 
+/// Holds handlers until the test opens it, so an "N running" state lasts until the test has
+/// seen it. A fixed handler duration can end before a loaded runner polls `in_flight`.
+#[derive(Clone)]
+struct Gate(Arc<tokio::sync::watch::Sender<bool>>);
+
+impl Gate {
+    fn new() -> Self {
+        Self(Arc::new(tokio::sync::watch::channel(false).0))
+    }
+
+    fn open(&self) {
+        self.0.send_replace(true);
+    }
+
+    async fn pass(&self) {
+        let mut rx = self.0.subscribe();
+        let _ = rx.wait_for(|open| *open).await;
+    }
+}
+
 // ---- concurrency ----
 
 #[sqlx::test(migrator = "db::MIGRATOR")]
@@ -384,22 +404,26 @@ async fn stop_then_wait_idle_drains_in_flight(pool: PgPool) {
         ids.push(enqueue(&q, KIND, json!({ "i": i })).await);
     }
     let gauge = Arc::new(Gauge::default());
-    let g = gauge.clone();
+    let gate = Gate::new();
+    let (g, gt) = (gauge.clone(), gate.clone());
     let h = handler(KIND, move |_, _| {
-        let g = g.clone();
+        let (g, gt) = (g.clone(), gt.clone());
         async move {
-            g.run_for(Duration::from_millis(800)).await;
+            g.calls.fetch_add(1, Ordering::SeqCst);
+            gt.pass().await;
             Ok(json!({}))
         }
     });
     let runner = Runner::spawn(q.clone(), h, cfg(3));
-    wait_for("3 running", Duration::from_secs(10), POLL, || async {
+    wait_for("3 running", Duration::from_secs(30), POLL, || async {
         (runner.in_flight() == 3).then_some(())
     })
     .await;
     runner.stop();
     let late = enqueue(&q, KIND, json!({ "late": true })).await;
-    tokio::time::timeout(Duration::from_secs(10), runner.wait_idle())
+    // The handlers finish only now, after the stop and the late enqueue.
+    gate.open();
+    tokio::time::timeout(Duration::from_secs(30), runner.wait_idle())
         .await
         .expect("drained");
     assert_eq!(runner.in_flight(), 0);
@@ -567,12 +591,22 @@ async fn force_releases_only_this_runners_jobs(pool: PgPool) {
 #[sqlx::test(migrator = "db::MIGRATOR")]
 async fn shutdown_drains_within_grace_or_releases(pool: PgPool) {
     let q = Queue::new(pool.clone());
-    let quick = enqueue(&q, KIND, json!({ "ms": 100 })).await;
-    let slow = enqueue(&q, KIND, json!({ "ms": 60_000 })).await;
-    let h = handler(KIND, |job, _| async move {
-        let ms = job.payload["ms"].as_u64().unwrap();
-        tokio::time::sleep(Duration::from_millis(ms)).await;
-        Ok(json!({}))
+    let quick = enqueue(&q, KIND, json!({ "quick": true })).await;
+    let slow = enqueue(&q, KIND, json!({ "quick": false })).await;
+    // The quick job waits for the gate, not a fixed 100 ms, so both are still running when the
+    // test looks; the slow one never finishes.
+    let gate = Gate::new();
+    let gt = gate.clone();
+    let h = handler(KIND, move |job, _| {
+        let gt = gt.clone();
+        async move {
+            if job.payload["quick"] == true {
+                gt.pass().await;
+            } else {
+                std::future::pending::<()>().await;
+            }
+            Ok(json!({}))
+        }
     });
     let runner = Runner::spawn(
         q.clone(),
@@ -585,13 +619,15 @@ async fn shutdown_drains_within_grace_or_releases(pool: PgPool) {
             ..cfg(2)
         },
     );
-    wait_for("2 running", Duration::from_secs(10), POLL, || async {
+    wait_for("2 running", Duration::from_secs(30), POLL, || async {
         (runner.in_flight() == 2).then_some(())
     })
     .await;
+    gate.open();
+    // A grace the quick job's completion fits in on a loaded host; the lease outlasts it.
     let drained = tokio::time::timeout(
-        Duration::from_secs(15),
-        runner.shutdown(Duration::from_millis(1500)),
+        Duration::from_secs(30),
+        runner.shutdown(Duration::from_secs(5)),
     )
     .await
     .expect("shutdown is bounded");
@@ -608,17 +644,24 @@ async fn shutdown_drains_within_grace_or_releases(pool: PgPool) {
 async fn shutdown_is_re_entrant(pool: PgPool) {
     let q = Queue::new(pool.clone());
     let id = enqueue(&q, KIND, json!({})).await;
-    let h = handler(KIND, |_, _| async {
-        tokio::time::sleep(Duration::from_millis(300)).await;
-        Ok(json!({}))
+    // Held by the gate, not a fixed 300 ms, so the job is still running when the test looks.
+    let gate = Gate::new();
+    let gt = gate.clone();
+    let h = handler(KIND, move |_, _| {
+        let gt = gt.clone();
+        async move {
+            gt.pass().await;
+            Ok(json!({}))
+        }
     });
     let runner = Runner::spawn(q.clone(), h, cfg(1));
-    wait_for("running", Duration::from_secs(10), POLL, || async {
+    wait_for("running", Duration::from_secs(30), POLL, || async {
         (runner.in_flight() == 1).then_some(())
     })
     .await;
     runner.stop();
     runner.stop();
+    gate.open();
     let (a, b) = tokio::join!(
         runner.shutdown(Duration::from_secs(10)),
         runner.shutdown(Duration::from_secs(10))

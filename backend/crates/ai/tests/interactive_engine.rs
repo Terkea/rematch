@@ -739,8 +739,29 @@ async fn a_cancelled_check_is_not_reused_free(pool: PgPool) {
         "a refund cancels the check"
     );
     assert!(!first.charged);
-    // Let the cancelled analysis finish: its late lines must be dropped.
-    tokio::time::sleep(Duration::from_millis(900)).await;
+    // Let the cancelled analysis finish: its late lines must be dropped. Wait for its job to end,
+    // not a fixed 900 ms, which a loaded runner can spend before the 800 ms call returns.
+    testkit::wait_for(
+        "the cancelled check's job to end",
+        Duration::from_secs(30),
+        Duration::from_millis(20),
+        || async {
+            let live: i64 = sqlx::query_scalar(
+                "SELECT count(*) FROM jobs WHERE kind = $1 AND state IN ('queued', 'running')",
+            )
+            .bind(KIND_INTERACTIVE_ANALYSE)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+            (live == 0).then_some(())
+        },
+    )
+    .await;
+    assert_eq!(
+        fake.call_count(),
+        1,
+        "the cancelled check called the engine once"
+    );
     assert_eq!(row(&pool, &first_id).await.status, EvalStatus::Failed);
 
     let again = eng.request(START_FEN, &mv(&AFTER_NF3), LONG).await.unwrap();

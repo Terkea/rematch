@@ -114,11 +114,87 @@ fn unavailable() -> AiError {
     }
 }
 
-/// Delays chosen per section in front of a client, so completion order is deterministic.
+/// What a section's call waits for before it answers.
+enum After {
+    /// The other section's `report.section.ready` event is stored, once for each call of this
+    /// section so far (so the order holds again for a second run on the same account).
+    Stored(SectionKey),
+    /// The other section's calls have returned this many times in all.
+    Returned(SectionKey, usize),
+}
+
+/// Holds chosen sections' calls in front of a client until the run has reached a given state,
+/// so completion order is deterministic. Fixed per-section delays were outlasted by a slow
+/// store on a loaded host.
 struct Staggered {
     inner: Arc<dyn AiClient>,
     input: CoachingInput,
-    delays: HashMap<SectionKey, Duration>,
+    after: HashMap<SectionKey, After>,
+    /// Needed by `After::Stored`: where the events are read.
+    events: Option<(PgPool, Uuid)>,
+    started: std::sync::Mutex<HashMap<SectionKey, usize>>,
+    returned: tokio::sync::watch::Sender<HashMap<SectionKey, usize>>,
+}
+
+impl Staggered {
+    fn new(
+        inner: Arc<dyn AiClient>,
+        after: HashMap<SectionKey, After>,
+        events: Option<(PgPool, Uuid)>,
+    ) -> Self {
+        Self {
+            inner,
+            input: b2(),
+            after,
+            events,
+            started: std::sync::Mutex::default(),
+            returned: tokio::sync::watch::channel(HashMap::new()).0,
+        }
+    }
+
+    async fn hold(&self, k: SectionKey) {
+        let n = {
+            let mut started = self.started.lock().unwrap();
+            let n = started.entry(k).or_default();
+            *n += 1;
+            *n
+        };
+        match self.after.get(&k) {
+            None => {}
+            Some(After::Stored(prev)) => {
+                let (pool, account) = self.events.as_ref().expect("Stored needs the events");
+                let label = prev.as_str();
+                testkit::wait_for(
+                    &format!("{label} stored before {k} answers"),
+                    Duration::from_secs(30),
+                    Duration::from_millis(10),
+                    || async move {
+                        let stored: i64 = sqlx::query_scalar(
+                            "SELECT count(*) FROM user_events WHERE account_id = $1 \
+                             AND type::text = 'report.section.ready' AND payload->>'section' = $2",
+                        )
+                        .bind(account)
+                        .bind(label)
+                        .fetch_one(pool)
+                        .await
+                        .unwrap();
+                        (usize::try_from(stored).unwrap() >= n).then_some(())
+                    },
+                )
+                .await;
+            }
+            Some(After::Returned(prev, times)) => {
+                let mut rx = self.returned.subscribe();
+                tokio::time::timeout(
+                    Duration::from_secs(30),
+                    rx.wait_for(|r| r.get(prev).copied().unwrap_or(0) >= *times),
+                )
+                .await
+                .unwrap_or_else(|_| panic!("{prev} never returned before {k} answers"))
+                .unwrap();
+            }
+        }
+    }
 }
 
 impl AiClient for Staggered {
@@ -128,10 +204,10 @@ impl AiClient for Staggered {
     ) -> BoxFuture<'a, Result<StructuredResult, AiError>> {
         Box::pin(async move {
             let k = section_of(&self.input, req);
-            if let Some(d) = self.delays.get(&k) {
-                tokio::time::sleep(*d).await;
-            }
-            self.inner.structured(req).await
+            self.hold(k).await;
+            let r = self.inner.structured(req).await;
+            self.returned.send_modify(|r| *r.entry(k).or_default() += 1);
+            r
         })
     }
     fn stream_turn<'a>(
@@ -159,19 +235,15 @@ impl AiClient for Staggered {
     }
 }
 
-/// Completion order overview, weaknesses, openings, climb_plan, areas (2 in flight).
-fn in_order(inner: Arc<dyn AiClient>) -> Arc<dyn AiClient> {
-    let delays = HashMap::from([
-        (SectionKey::Weaknesses, Duration::from_millis(20)),
-        (SectionKey::Openings, Duration::from_millis(200)),
-        (SectionKey::ClimbPlan, Duration::from_millis(400)),
-        (SectionKey::Areas, Duration::from_millis(400)),
+/// Completion order overview, weaknesses, openings, climb_plan, areas (2 in flight): each
+/// section answers once the one before it is stored.
+fn in_order(inner: Arc<dyn AiClient>, pool: &PgPool, account: Uuid) -> Arc<dyn AiClient> {
+    let after = HashMap::from([
+        (SectionKey::Openings, After::Stored(SectionKey::Weaknesses)),
+        (SectionKey::ClimbPlan, After::Stored(SectionKey::Openings)),
+        (SectionKey::Areas, After::Stored(SectionKey::ClimbPlan)),
     ]);
-    Arc::new(Staggered {
-        inner,
-        input: b2(),
-        delays,
-    })
+    Arc::new(Staggered::new(inner, after, Some((pool.clone(), account))))
 }
 
 fn deps(pool: &PgPool, ai: Option<Arc<dyn AiClient>>, now: OffsetDateTime) -> ReportDeps {
@@ -367,7 +439,7 @@ async fn full_run_publishes_sections_progressively(pool: PgPool) {
     let a = account(&pool).await;
     let d = deps(
         &pool,
-        Some(in_order(Arc::new(valid_fake(some_usage())))),
+        Some(in_order(Arc::new(valid_fake(some_usage())), &pool, a)),
         now_micros(),
     );
     let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
@@ -405,7 +477,7 @@ async fn a_report_from_an_older_prompt_set_keeps_its_hash_and_sections(pool: PgP
     let a = account(&pool).await;
     let d = deps(
         &pool,
-        Some(in_order(Arc::new(valid_fake(some_usage())))),
+        Some(in_order(Arc::new(valid_fake(some_usage())), &pool, a)),
         now_micros(),
     );
     let run1 = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
@@ -690,11 +762,14 @@ fn openings_down() -> Arc<dyn AiClient> {
             Ok(out(valid(k)))
         }
     });
-    Arc::new(Staggered {
-        inner: Arc::new(fake),
-        input: b2(),
-        delays: HashMap::from([(SectionKey::Weaknesses, Duration::from_millis(200))]),
-    })
+    Arc::new(Staggered::new(
+        Arc::new(fake),
+        HashMap::from([(
+            SectionKey::Weaknesses,
+            After::Returned(SectionKey::Openings, 1),
+        )]),
+        None,
+    ))
 }
 
 #[sqlx::test(migrator = "db::MIGRATOR")]
@@ -820,11 +895,15 @@ async fn a_paid_call_of_a_failed_section_is_metered(pool: PgPool) {
         ok2.fetch_add(1, Ordering::SeqCst);
         Ok(out(valid(k)))
     });
-    let ai = Arc::new(Staggered {
-        inner: Arc::new(fake),
-        input: b2(),
-        delays: HashMap::from([(SectionKey::Weaknesses, Duration::from_millis(200))]),
-    });
+    // Weaknesses answers once both openings calls (the refusal and its repair) have returned.
+    let ai = Arc::new(Staggered::new(
+        Arc::new(fake),
+        HashMap::from([(
+            SectionKey::Weaknesses,
+            After::Returned(SectionKey::Openings, 2),
+        )]),
+        None,
+    ));
     let d = deps(&pool, Some(ai), now_micros());
     let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
     let res = handle(&d, run).await;
