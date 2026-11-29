@@ -1,0 +1,537 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "It started one run at 11:09 UTC",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "It started one run at 11:09 UTC",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "The coordinator stopped it at 11:47 UTC, after about 13 CPU-minutes",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "The coordinator stopped it at 11:47 UTC, after about 13 CPU-minutes",
+      "value": 47,
+      "source": "literal:47",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/decision.md:98 (deviation 1, 11:09 to 11:47 UTC; from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "The coordinator stopped it at 11:47 UTC, after about 13 CPU-minutes",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 1's 13 minutes, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "The 13 CPU-minutes count against the 25 CPU-hour cap",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 1's 13 minutes, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "The 13 CPU-minutes count against the 25 CPU-hour cap",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:20 (25 CPU-hours in all)"
+    },
+    {
+      "quote": "all 24 cohort files match",
+      "value": 24,
+      "source": "expr:35 - 12 + 1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/inputs.sha256 lists the cohort's files on its lines 12 to 35"
+    },
+    {
+      "quote": "which section 4 scales by the memory ratio and 1/√3",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the registered 1/√3)"
+    },
+    {
+      "quote": "which section 4 scales by the memory ratio and 1/√3",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the registered 1/√3)"
+    },
+    {
+      "quote": "the ×1.5 and ×2 sensitivities cover only part of that range",
+      "value": 1.5,
+      "source": "literal:1.5",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the ×1.5 and ×2 sensitivities)"
+    },
+    {
+      "quote": "the ×1.5 and ×2 sensitivities cover only part of that range",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the ×1.5 and ×2 sensitivities)"
+    },
+    {
+      "quote": "low by a factor of 1.05 to 1.15",
+      "value": 1.05,
+      "source": "literal:1.05",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/math.md:399 (the true ratio times the registered, 1.05 to 1.15)"
+    },
+    {
+      "quote": "low by a factor of 1.05 to 1.15",
+      "value": 1.15,
+      "source": "literal:1.15",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/math.md:399 (the true ratio times the registered, 1.05 to 1.15)"
+    },
+    {
+      "quote": "inside the ×1.5 sensitivity",
+      "value": 1.5,
+      "source": "literal:1.5",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the ×1.5 and ×2 sensitivities)"
+    },
+    {
+      "quote": "The confirmatory run started at 11:54 UTC",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/decision.md:9 (the sizing commit, 11:54 UTC; from .worktrees/exp29/.run/log-oom.txt, which is not committed, whose start line reads 11:54:42)"
+    },
+    {
+      "quote": "The confirmatory run started at 11:54 UTC",
+      "value": 54,
+      "source": "literal:54",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/decision.md:9 (the sizing commit, 11:54 UTC; from .worktrees/exp29/.run/log-oom.txt, which is not committed, whose start line reads 11:54:42)"
+    },
+    {
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "value": 14,
+      "source": "literal:14",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; from .worktrees/exp29/.run/log-oom.txt, which is not committed: done at 14:19:15)"
+    },
+    {
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; from .worktrees/exp29/.run/log-oom.txt, which is not committed: done at 14:19:15)"
+    },
+    {
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "value": 2.4,
+      "source": "literal:2.4",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; from .worktrees/exp29/.run/log-oom.txt, which is not committed: wall_h 2.409)"
+    },
+    {
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "value": 2.04,
+      "source": "literal:2.04",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 3's 2.04 CPU-hours, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "at 14:19 UTC, after 2.4 hours and 2.04 CPU-hours, holding 11.2 GB",
+      "value": 11.2,
+      "source": "literal:11.2",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; the memory at the kill, from the kernel's report, not committed)"
+    },
+    {
+      "quote": "about 9.8 KB each, until the end, for about 3.6 million sides, on a Docker host with 16 GB",
+      "value": 9.8,
+      "source": "literal:9.8",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; measured on the response objects during the fix, not committed)"
+    },
+    {
+      "quote": "about 9.8 KB each, until the end, for about 3.6 million sides, on a Docker host with 16 GB",
+      "value": 3.6,
+      "source": "expr:({json:lab/experiments/EXP-0029/results.json#/games/games_read} + {json:lab/experiments/EXP-0029/results.json#/games/games_between_two_observed_players}) / 1000000",
+      "rounding": "1dp",
+      "note": "observed sides: one per game read, two for a game between two observed players"
+    },
+    {
+      "quote": "about 9.8 KB each, until the end, for about 3.6 million sides, on a Docker host with 16 GB",
+      "value": 16,
+      "source": "literal:16",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; the Docker host's memory)"
+    },
+    {
+      "quote": "about 1.0 KB each",
+      "value": 1,
+      "source": "literal:1.0",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:190 (this line; measured on the slotted records during the fix, not committed)"
+    },
+    {
+      "quote": "The killed run's 2.04 CPU-hours count against the 25 CPU-hour cap, and the 24-hour wall-time cap",
+      "value": 2.04,
+      "source": "literal:2.04",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/math_check.py:1248 (deviation 3's 2.04 CPU-hours, from the run log .worktrees/exp29/.run/log.txt, which is not committed)"
+    },
+    {
+      "quote": "The killed run's 2.04 CPU-hours count against the 25 CPU-hour cap, and the 24-hour wall-time cap",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:20 (25 CPU-hours in all)"
+    },
+    {
+      "quote": "The killed run's 2.04 CPU-hours count against the 25 CPU-hour cap, and the 24-hour wall-time cap",
+      "value": 24,
+      "source": "literal:24",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:20 (24 hours of wall time from the sizing commit)"
+    },
+    {
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:39 (the registered +0.8 to +1.0)"
+    },
+    {
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": 1,
+      "source": "literal:1.0",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:39 (the registered +0.8 to +1.0)"
+    },
+    {
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:39 (the registered −6% of the minimum); unsigned: the literal check reads its evidence without signs, the quote's is negative"
+    },
+    {
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": 33,
+      "source": "literal:33",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:39 (the registered +33%)"
+    },
+    {
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": 6.2,
+      "source": "math_check:EXP-0029:N11",
+      "rounding": "1dp",
+      "note": "unsigned: math_check.out's numbers read without their sign, the quote's is negative"
+    },
+    {
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": 29.8,
+      "source": "math_check:EXP-0029:N11",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the F1-level leak is 4.8 times the window-mean one for accuracy and 17 times for W7.prep",
+      "value": 4.8,
+      "source": "math_check:EXP-0029:N11",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the F1-level leak is 4.8 times the window-mean one for accuracy and 17 times for W7.prep",
+      "value": 17,
+      "source": "math_check:EXP-0029:N11",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "The 1/√3 dilution holds only if",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the registered 1/√3)"
+    },
+    {
+      "quote": "The 1/√3 dilution holds only if",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the registered 1/√3)"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the registered 1/√3)"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 0.91,
+      "source": "math_check:EXP-0029:N12",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 1.01,
+      "source": "math_check:EXP-0029:N12",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 121,
+      "source": "json:lab/experiments/EXP-0029/dev/exp09_activity.json#/g0/october_rapid/median",
+      "rounding": "exact"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 1.23,
+      "source": "math_check:EXP-0029:N12",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 1.51,
+      "source": "math_check:EXP-0029:N12",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0029/power.json#/memory/1/rapid_games_per_month",
+      "rounding": "exact"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 1.64,
+      "source": "math_check:EXP-0029:N12",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 1.94,
+      "source": "math_check:EXP-0029:N12",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "With the measured k, √3 times the dilution is 0.91 to 1.01 at 121 rapid games a month, 1.23 to 1.51 at 40 and 1.64 to 1.94 at 20",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0029/power.json#/memory/0/rapid_games_per_month",
+      "rounding": "exact"
+    },
+    {
+      "quote": "with the five-game factor at 20 games (×1.15) the bias there is 1.9 to 2.2 times the registered one, about ×2 or beyond the ×2 sensitivity",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0029/power.json#/memory/0/rapid_games_per_month",
+      "rounding": "exact"
+    },
+    {
+      "quote": "with the five-game factor at 20 games (×1.15) the bias there is 1.9 to 2.2 times the registered one, about ×2 or beyond the ×2 sensitivity",
+      "value": 1.15,
+      "source": "literal:1.15",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/math.md:143 (EXP-0009's five-game factor, 1.15 at 20 games)"
+    },
+    {
+      "quote": "with the five-game factor at 20 games (×1.15) the bias there is 1.9 to 2.2 times the registered one, about ×2 or beyond the ×2 sensitivity",
+      "value": 1.9,
+      "source": "literal:1.9",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/math.md:143 (the product reaches about 1.9 to 2.2)"
+    },
+    {
+      "quote": "with the five-game factor at 20 games (×1.15) the bias there is 1.9 to 2.2 times the registered one, about ×2 or beyond the ×2 sensitivity",
+      "value": 2.2,
+      "source": "literal:2.2",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0029/math.md:143 (the product reaches about 1.9 to 2.2)"
+    },
+    {
+      "quote": "with the five-game factor at 20 games (×1.15) the bias there is 1.9 to 2.2 times the registered one, about ×2 or beyond the ×2 sensitivity",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the ×1.5 and ×2 sensitivities)"
+    },
+    {
+      "quote": "with the five-game factor at 20 games (×1.15) the bias there is 1.9 to 2.2 times the registered one, about ×2 or beyond the ×2 sensitivity",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:78 (the ×1.5 and ×2 sensitivities)"
+    },
+    {
+      "quote": "\"Outcome 3 is 0.82 to 0.93\" at the lower bounds is 0.81 to 0.93",
+      "value": 0.82,
+      "source": "literal:0.82",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:15 (outcome 3 is 0.82 to 0.93)"
+    },
+    {
+      "quote": "\"Outcome 3 is 0.82 to 0.93\" at the lower bounds is 0.81 to 0.93",
+      "value": 0.93,
+      "source": "literal:0.93",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/preregistration.md:15 (outcome 3 is 0.82 to 0.93)"
+    },
+    {
+      "quote": "\"Outcome 3 is 0.82 to 0.93\" at the lower bounds is 0.81 to 0.93",
+      "value": 0.81,
+      "source": "math_check:EXP-0029:N10",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\"Outcome 3 is 0.82 to 0.93\" at the lower bounds is 0.81 to 0.93",
+      "value": 0.93,
+      "source": "math_check:EXP-0029:N10",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.828,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.95,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.957,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.846,
+      "source": "json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control5/outcome2",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.982,
+      "source": "json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control7/outcome2",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.987,
+      "source": "json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control10/outcome2",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.667,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:117 (the control at 5, 7 and 10 Elo per true SD; biases of ×1, ×1.5 and ×2)"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:117 (the control at 5, 7 and 10 Elo per true SD; biases of ×1, ×1.5 and ×2)"
+    },
+    {
+      "quote": "The planned probability of outcome 2 is 0.828, 0.950 and 0.957 (not 0.846, 0.982 and 0.987), 0.667 at ×2, control 5 (not 0.691)",
+      "value": 0.691,
+      "source": "json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x2,null_control5/outcome2",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "averaged, outcome 2 is about 0.91 and outcome 3 about 0.075, not the summary's 94% and 5%",
+      "value": 0.91,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "averaged, outcome 2 is about 0.91 and outcome 3 about 0.075, not the summary's 94% and 5%",
+      "value": 0.075,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "averaged, outcome 2 is about 0.91 and outcome 3 about 0.075, not the summary's 94% and 5%",
+      "value": 94,
+      "source": "expr:100 * ({json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control5/outcome2} + {json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control7/outcome2} + {json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control10/outcome2}) / 3",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "averaged, outcome 2 is about 0.91 and outcome 3 about 0.075, not the summary's 94% and 5%",
+      "value": 5,
+      "source": "expr:100 * ({json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control5/outcome3} + {json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control7/outcome3} + {json:lab/experiments/EXP-0029/power.json#/simulation/outcomes_at_w/truth=point,bias_x1,null_control10/outcome3}) / 3",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(lowest probability 0.99)",
+      "value": 0.99,
+      "source": "math_check:EXP-0029:N13",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": -1.5,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/luck_shift_0009/accuracy} * {json:lab/experiments/EXP-0029/power.json#/memory/0/gap_end} / {json:lab/experiments/EXP-0029/power.json#/memory/0/exp0009} * {json:lab/experiments/EXP-0029/power.json#/plan/dilution}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0029/power.json#/memory/0/rapid_games_per_month",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": -0.7,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/luck_shift_0009/accuracy} * {json:lab/experiments/EXP-0029/power.json#/memory/1/gap_end} / {json:lab/experiments/EXP-0029/power.json#/memory/1/exp0009} * {json:lab/experiments/EXP-0029/power.json#/plan/dilution}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0029/power.json#/memory/1/rapid_games_per_month",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": -0.84,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/luck_shift_0009/accuracy} * {json:lab/experiments/EXP-0029/power.json#/memory/4/gap_end} / {json:lab/experiments/EXP-0029/dev/exp09_activity.json#/g0/E_share_exp0009_phi0.98} * {json:lab/experiments/EXP-0029/power.json#/plan/dilution}",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": -0.81,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/luck_shift_0009/accuracy} * {json:lab/experiments/EXP-0029/power.json#/memory/5/gap_end} / {json:lab/experiments/EXP-0029/dev/exp09_activity.json#/g0/E_share_exp0009_phi0.98} * {json:lab/experiments/EXP-0029/power.json#/plan/dilution}",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Section 2's \"−1.5 at 20 games, −0.7 at 40\" use stage 1's ratio; the registered ratio gives −0.84 and −0.81. The registered bias of −0.31 is right.",
+      "value": -0.31,
+      "source": "json:lab/experiments/EXP-0029/power.json#/simulation/sizing/bias/accuracy",
+      "rounding": "2dp"
+    }
+  ]
+}

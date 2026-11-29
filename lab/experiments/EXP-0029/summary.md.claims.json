@@ -1,0 +1,75 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Among 19,117 anonymised Lichess rapid players below 2000",
+      "value": 19117,
+      "source": "json:lab/experiments/EXP-0029/results.json#/flow/with_outcome",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Among 19,117 anonymised Lichess rapid players below 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:25 (players below 2000)"
+    },
+    {
+      "quote": "(−0.24 Elo per SD, 95% −1.19 to 0.70)",
+      "value": -0.24,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(−0.24 Elo per SD, 95% −1.19 to 0.70)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0029/preregistration.md:155 registers the 95% interval"
+    },
+    {
+      "quote": "(−0.24 Elo per SD, 95% −1.19 to 0.70)",
+      "value": -1.19,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(−0.24 Elo per SD, 95% −1.19 to 0.70)",
+      "value": 0.7,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "is about 5 to 8 times the size we registered",
+      "value": 5,
+      "source": "expr:(5 * ({json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate} / {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/disattenuated}) - {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/1}) / abs({json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy})",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "is about 5 to 8 times the size we registered",
+      "value": 8,
+      "source": "expr:(5 * ({json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate} / {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/disattenuated}) - {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate}) / abs({json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy})",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "about 3.4 million games measured",
+      "value": 3.4,
+      "source": "expr:{json:lab/experiments/EXP-0029/results.json#/games/games_read} / 1000000",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "3.45 CPU-hours a run",
+      "value": 3.45,
+      "source": "literal:3.45",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0029/summary.md:10 (front matter run_cpu_hours, from the run log .worktrees/exp29/.run/log.txt, not committed)"
+    },
+    {
+      "quote": "about 11.9 CPU-hours in all",
+      "value": 11.9,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/sizing/measured/streaming_cpu_hours} + 13 / 60 + 2.04 + 6.795",
+      "rounding": "1dp",
+      "note": "streaming + deviation 1's 13 CPU-minutes + deviation 3's 2.04 + both passes' 6.795, the last three from the run log (not committed), as lab/experiments/EXP-0029/math_check.py:1247-1249 restates them"
+    }
+  ]
+}
