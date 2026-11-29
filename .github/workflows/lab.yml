@@ -3,8 +3,8 @@ name: Lab
 # the PyPI age rule, runs the rematch_lab contract tests (the Python models against
 # lab/schemas, the fixture against the golden files), and reruns every committed experiment
 # twice, failing when results.json differs from run to run or from the committed one, or when an
-# analysis.py changed after its results were committed. It runs on pull requests that touch the
-# lab or the algorithm's crates, and every Monday.
+# analysis.py changed after its results were committed. It runs on every pull request and push
+# to main (a first step skips the work unless the lab or the algorithm changed), and every Monday.
 #
 # Then the arena (ADR 0109, rematch_lab.arena): the challenger (this commit's cli) against the
 # champion on every live experiment in the scope, on the registered seeds, with each experiment's
@@ -18,35 +18,11 @@ name: Lab
 # is and commits lab/leaderboard.json (ADR 0109 Amendment 1).
 on:
   pull_request:
-    paths:
-      - lab/**
-      - algorithm/**
-      - apps/web/package.json
-      - apps/web/scripts/lab-bridge.ts
-      - apps/web/scripts/build-lab-bridge.mjs
-      - apps/web/src/lib/algorithm.ts
-      - apps/web/src/lib/time-zone.ts
-      - apps/web/src/server/focus/goal.ts
-      - apps/web/src/server/lab/**
-      - apps/web/src/server/profile/obvious-capture.ts
-      - apps/web/src/server/stats/**
-      - apps/web/src/server/train/model.ts
-      - packages/chess-core/**
-      - package.json
-      - pnpm-lock.yaml
-      - pnpm-workspace.yaml
-      - backend/crates/ai/**
-      - backend/crates/analysis/**
-      - backend/crates/bench/**
-      - backend/crates/cli/**
-      - backend/crates/coaching-input/**
-      - backend/crates/engine/**
-      - backend/crates/enrich/**
-      - backend/crates/profile/**
-      - backend/crates/profile-core/**
-      - scripts/check-pypi-age.mjs
-      - scripts/lab/**
-      - .github/workflows/lab.yml
+  # A safety net for whatever reaches main: the experiments check only (the pull request ran
+  # the arena). `lab` is a required check (ADR 0121), so it triggers on every pull request and
+  # push, and its first step decides whether the lab or the algorithm changed.
+  push:
+    branches: [main]
   schedule:
     - cron: "41 4 * * 1"
   workflow_dispatch:
@@ -75,6 +51,8 @@ env:
 # Read-only, like CI.
 permissions:
   contents: read
+  # The re-run guard (ADR 0121, G7) reads the pull request's live labels and body.
+  pull-requests: read
 
 concurrency:
   group: lab-${{ github.workflow }}-${{ github.ref }}-${{ inputs.scope || github.event_name }}
@@ -94,31 +72,84 @@ jobs:
         with:
           # The experiment check reads when each file was first committed.
           fetch-depth: 0
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: lab
+        run: node scripts/ci/flaky.mjs --rerun-guard
+      # A required check reports on every pull request (ADR 0121), so the path filter is a step:
+      # when none of its paths changed, every later step is skipped and the check passes.
+      - name: Does this change need the lab?
+        id: scope
+        env:
+          EVENT: ${{ inputs.scope && 'workflow_call' || github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: >-
+          node scripts/ci/paths-changed.mjs --event "$EVENT" --base "$BASE" --
+          'lab/**'
+          'algorithm/**'
+          'apps/web/package.json'
+          'apps/web/scripts/lab-bridge.ts'
+          'apps/web/scripts/build-lab-bridge.mjs'
+          'apps/web/src/lib/algorithm.ts'
+          'apps/web/src/lib/time-zone.ts'
+          'apps/web/src/server/focus/goal.ts'
+          'apps/web/src/server/lab/**'
+          'apps/web/src/server/profile/obvious-capture.ts'
+          'apps/web/src/server/stats/**'
+          'apps/web/src/server/train/model.ts'
+          'packages/chess-core/**'
+          'package.json'
+          'pnpm-lock.yaml'
+          'pnpm-workspace.yaml'
+          'backend/crates/ai/**'
+          'backend/crates/analysis/**'
+          'backend/crates/bench/**'
+          'backend/crates/cli/**'
+          'backend/crates/coaching-input/**'
+          'backend/crates/engine/**'
+          'backend/crates/enrich/**'
+          'backend/crates/profile/**'
+          'backend/crates/profile-core/**'
+          'scripts/check-pypi-age.mjs'
+          'scripts/lab/**'
+          '.github/workflows/lab.yml'
+          'scripts/ci/paths-changed.mjs'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.scope.outputs.run == 'true'
         with:
           node-version-file: .nvmrc
       - name: PyPI release age (7 days), exact pins, PyPI only
+        if: steps.scope.outputs.run == 'true'
         run: |
           node scripts/lab/test-pypi-age.mjs
           node scripts/check-pypi-age.mjs
       - name: Build the Rust dev image
+        if: steps.scope.outputs.run == 'true'
         run: $COMPOSE build rust-dev
       - name: Create the shared Rust cache volumes (ADR 0042)
+        if: steps.scope.outputs.run == 'true'
         run: sh scripts/rust-cache-init.sh
       - name: Build the cli of this commit and stage it with Stockfish
+        if: steps.scope.outputs.run == 'true'
         run: |
           mkdir -p lab-ctx/usr/local/bin
           $COMPOSE run --rm --no-deps -e LANE="$LANE" rust-dev sh -c \
             'cargo build --locked --release -p cli && cp /lane-target/release/cli /work/lab-ctx/usr/local/bin/cli && cp /usr/local/bin/stockfish /work/lab-ctx/usr/local/bin/stockfish'
       - name: Build the lab image (uv sync --frozen; the web's rules bundled from the lockfile)
+        if: steps.scope.outputs.run == 'true'
         run: docker build --build-context rematch=lab-ctx --build-context repo=. -t rematch-lab:ci lab
       - name: Contract tests (pytest)
+        if: steps.scope.outputs.run == 'true'
         run: docker run --rm rematch-lab:ci pytest
       - name: Start Postgres (rematch_lab.analyse builds in a throwaway database)
+        if: steps.scope.outputs.run == 'true'
         run: $COMPOSE up -d --wait postgres
       - name: Experiments - registered first, frozen, checked inputs, rerun twice
         # A release run is the arena only; the commit's experiments were checked on its way in.
-        if: inputs.scope != 'release'
+        if: (inputs.scope != 'release') && steps.scope.outputs.run == 'true'
         run: |
           network=$(docker network ls -q --filter label=com.docker.compose.project=ci-lab | head -n 1)
           docker run --rm --network "$network" -v "$PWD:/repo" -w /repo/lab \
@@ -126,6 +157,7 @@ jobs:
             -e DATABASE_URL=postgres://postgres:postgres@postgres:5432/chess_test \
             rematch-lab:ci python -m rematch_lab.experiments check --history
       - name: Arena - the scope and the champion
+        if: steps.scope.outputs.run == 'true'
         id: arena
         env:
           EVENT: ${{ github.event_name }}
@@ -146,6 +178,17 @@ jobs:
               ref="origin/$BASE_REF"
               ;;
             schedule) scope=weekly ;;
+            push)
+              # release.yml calls this workflow from a push with scope=release; a plain push to
+              # main is the safety net, and its pull request already ran the arena.
+              if [ -z "$SCOPE_IN" ]; then
+                echo "A push to main: the experiments check only, no arena run."
+                echo "scope=" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              scope="$SCOPE_IN"
+              ref="$REF_IN"
+              ;;
             *)
               scope="${SCOPE_IN:-weekly}"
               ref="$REF_IN"
@@ -166,7 +209,7 @@ jobs:
           echo "champion_ref=$ref" >> "$GITHUB_OUTPUT"
       - name: Arena - plan (what the leaderboard and the committed results already answer)
         id: plan
-        if: steps.arena.outputs.scope != ''
+        if: (steps.arena.outputs.scope != '') && steps.scope.outputs.run == 'true'
         env:
           SCOPE: ${{ steps.arena.outputs.scope }}
           CHAMPION_REF: ${{ steps.arena.outputs.champion_ref }}
@@ -177,7 +220,7 @@ jobs:
             --dry-run --json /repo/arena-out/plan.json > /dev/null
           echo "needs_champion_cli=$(jq -r .needs_champion_cli arena-out/plan.json)" >> "$GITHUB_OUTPUT"
       - name: Arena - build the champion's cli (only when no record of it is cached)
-        if: steps.plan.outputs.needs_champion_cli == 'true'
+        if: (steps.plan.outputs.needs_champion_cli == 'true') && steps.scope.outputs.run == 'true'
         env:
           CHAMPION_REF: ${{ steps.arena.outputs.champion_ref }}
         run: |
@@ -186,7 +229,7 @@ jobs:
           $COMPOSE run --rm --no-deps -e LANE=champion rust-dev sh -c \
             'cd /work/champion-src/backend && cargo build --locked --release -p cli && cp /lane-target/release/cli /work/champion-bin/cli'
       - name: Arena - the challenger against the champion
-        if: steps.arena.outputs.scope != ''
+        if: (steps.arena.outputs.scope != '') && steps.scope.outputs.run == 'true'
         env:
           SCOPE: ${{ steps.arena.outputs.scope }}
           CHAMPION_REF: ${{ steps.arena.outputs.champion_ref }}
@@ -208,15 +251,15 @@ jobs:
             -e DATABASE_URL=postgres://postgres:postgres@postgres:5432/chess_test \
             rematch-lab:ci python -m rematch_lab.arena "$@"
       - name: Arena - the verdict in the job summary
-        if: always() && steps.arena.outputs.scope != ''
+        if: (always() && steps.arena.outputs.scope != '') && steps.scope.outputs.run == 'true'
         run: cat arena-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always() && steps.arena.outputs.scope != ''
+        if: (always() && steps.arena.outputs.scope != '') && steps.scope.outputs.run == 'true'
         with:
           # leaderboard.json here is the file to commit when a record is new (ADR 0109).
           name: arena-${{ steps.arena.outputs.scope }}
           path: arena-out/
           retention-days: 30
       - name: Stop the stack
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         run: $COMPOSE down -v

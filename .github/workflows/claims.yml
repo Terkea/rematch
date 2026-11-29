@@ -1,0 +1,56 @@
+name: Claims
+# The claims gate (ADR 0121, G1 and G2): every number in the lab's and the algorithm's prose has
+# a sidecar source that recomputes (scripts/claims/check.mjs), on every pull request and every
+# push to main, with no path filter. On a pull request it also checks the recheck stamp,
+# recheck/<branch>.json: a branch that changes a covered record needs the stamp the checker
+# writes after the fresh agent's recheck, and a claim edited after it fails. `#N` references are
+# checked online with this run's read-only token. Plain pull_request, no secrets.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # issueOrPullRequest lookups for #N, and the re-run guard's read of the PR (G7).
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: claims-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The recheck compares the branch with its merge base.
+          fetch-depth: 0
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: claims
+        run: node scripts/ci/flaky.mjs --rerun-guard
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: The checker's tests (a wrong, an unclaimed and a mis-cited number fail)
+        run: node scripts/claims/test-check.mjs
+      - name: Claims, and the recheck stamp on a pull request
+        env:
+          CLAIMS_ONLINE: "1"
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            node scripts/claims/check.mjs --recheck "origin/$BASE_REF" --branch "$HEAD_REF"
+          else
+            node scripts/claims/check.mjs
+          fi

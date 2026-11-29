@@ -1,0 +1,452 @@
+#!/usr/bin/env node
+// Tests for the CI gates of ADR 0121, each with a fixture that must fail: gate liveness (G4),
+// the merge audit (G3), the main-red issue (G5), the error-rate registry (G6), the flake
+// quarantine (G7) and the always-reporting path filter. Plus the committed workflows, ruleset,
+// docs/ci/gates.json and docs/ci/flaky.json. Run: node scripts/ci/test-ci.mjs (no network).
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  gatesProblems,
+  mainRedProblems,
+  offline,
+  onlineProblems,
+  structureProblems,
+} from "./gate-liveness.mjs";
+import { flakyProblems, rerunProblems } from "./flaky.mjs";
+import { loadWorkflows, parseWorkflow, requiredChecks } from "./lib.mjs";
+import { mainRedAction } from "./main-red.mjs";
+import { auditProblems } from "./merge-audit.mjs";
+import { decide, globToRegExp } from "./paths-changed.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+let passed = 0;
+function test(name, fn) {
+  fn();
+  passed++;
+  console.log(`ok - ${name}`);
+}
+
+const wf = (file, yaml) => ({ file, yaml, ...parseWorkflow(yaml) });
+const CI = wf(
+  "ci.yml",
+  "name: CI\non:\n  push:\n    branches: [main]\n  pull_request:\n\njobs:\n  ts:\n    runs-on: x\n  rust:\n    runs-on: x\n",
+);
+const TITLE = wf(
+  "pr-title.yml",
+  "name: PR title\non:\n  pull_request:\n    types: [opened, edited, synchronize, reopened]\njobs:\n  pr-title:\n    runs-on: x\n",
+);
+
+test("parseWorkflow: triggers, their filters and types, and the jobs' check names", () => {
+  const w = parseWorkflow(
+    "name: Lab\non:\n  pull_request:\n    paths:\n      - lab/**\n    types:\n      - opened\n      - synchronize\n  # a comment\n  schedule:\n    - cron: '1 2 * * 1'\njobs:\n  lab:\n    name: lab check\n    steps: []\n  other:\n    runs-on: x\n",
+  );
+  assert.equal(w.name, "Lab");
+  assert.deepEqual(Object.keys(w.on), ["pull_request", "schedule"]);
+  assert.deepEqual([...w.on.pull_request.keys], ["paths", "types"]);
+  assert.deepEqual(w.on.pull_request.types, ["opened", "synchronize"]);
+  assert.deepEqual(
+    w.jobs.map((j) => j.check),
+    ["lab check", "other"],
+  );
+  assert.deepEqual(Object.keys(parseWorkflow("on: [push, pull_request]\njobs:\n").on), [
+    "push",
+    "pull_request",
+  ]);
+});
+
+test("G4: the committed-shape fixture passes", () => {
+  assert.deepEqual(
+    structureProblems({ required: ["ts", "rust", "pr-title"], workflows: [CI, TITLE] }),
+    [],
+  );
+});
+
+test("G4: a required check two jobs report fails", () => {
+  const sweep = wf(
+    "sweep.yml",
+    "name: Sweep\non:\n  schedule:\n    - cron: x\njobs:\n  rust:\n    runs-on: x\n",
+  );
+  assert.match(
+    structureProblems({
+      required: ["ts", "rust", "pr-title"],
+      workflows: [CI, TITLE, sweep],
+    }).join(),
+    /`rust` is reported by more than one job: ci.yml:rust, sweep.yml:rust/,
+  );
+});
+
+test("G4: a required check no job reports, or one behind a path filter, fails", () => {
+  assert.match(
+    structureProblems({ required: ["ts", "rust", "nope"], workflows: [CI] }).join(),
+    /`nope`.*no job/,
+  );
+  const bench = wf(
+    "bench.yml",
+    "name: Benchmark\non:\n  pull_request:\n    paths:\n      - bench/**\njobs:\n  bench:\n    runs-on: x\n",
+  );
+  assert.match(
+    structureProblems({ required: ["bench"], workflows: [bench] }).join(),
+    /`bench`.*paths/,
+  );
+  const narrow = wf(
+    "t.yml",
+    "on:\n  pull_request:\n    types: [opened]\njobs:\n  t:\n    runs-on: x\n",
+  );
+  assert.match(structureProblems({ required: ["t"], workflows: [narrow] }).join(), /synchronize/);
+  const pushOnly = wf("p.yml", "on:\n  push:\njobs:\n  p:\n    runs-on: x\n");
+  assert.match(
+    structureProblems({ required: ["p"], workflows: [pushOnly] }).join(),
+    /pull_request/,
+  );
+});
+
+test("G4: a pull_request-only workflow whose check is not required fails", () => {
+  assert.match(
+    structureProblems({ required: ["ts", "rust"], workflows: [CI, TITLE] }).join(),
+    /pr-title.yml runs only on pull requests, but `pr-title` is not a required check/,
+  );
+});
+
+const now = Date.parse("2026-11-28T12:00:00Z");
+const ok = (name) => [name, "success"];
+
+test("G4 online: every merged PR's head commit passed every required check", () => {
+  const prs = [{ number: 7, head: "abc", checks: new Map([ok("ts"), ok("rust")]) }];
+  const scheduled = {
+    "bench.yml": [{ conclusion: "success", created_at: "2026-11-25T03:17:00Z" }],
+  };
+  assert.deepEqual(
+    onlineProblems({ required: ["ts", "rust"], mergedPrs: prs, scheduled, now }).problems,
+    [],
+  );
+  const missing = [{ number: 8, head: "def", checks: new Map([ok("ts"), ["rust", "failure"]]) }];
+  assert.match(
+    onlineProblems({
+      required: ["ts", "rust"],
+      mergedPrs: missing,
+      scheduled,
+      now,
+    }).problems.join(),
+    /#8 merged with `rust` failure/,
+  );
+});
+
+test("G4 online: a scheduled gate with no success in 8 days fails; one that never ran warns", () => {
+  const stale = { "lean.yml": [{ conclusion: "success", created_at: "2026-11-15T05:17:00Z" }] };
+  assert.match(
+    onlineProblems({ required: [], mergedPrs: [], scheduled: stale, now }).problems.join(),
+    /lean.yml has no successful scheduled run since 2026-11-20/,
+  );
+  const failing = { "lab.yml": [{ conclusion: "failure", created_at: "2026-11-27T04:41:00Z" }] };
+  assert.match(
+    onlineProblems({ required: [], mergedPrs: [], scheduled: failing, now }).problems.join(),
+    /lab.yml/,
+  );
+  const never = onlineProblems({
+    required: [],
+    mergedPrs: [],
+    scheduled: { "bench.yml": [] },
+    now,
+  });
+  assert.deepEqual(never.problems, []);
+  assert.match(never.warnings.join(), /bench.yml has never had a scheduled run/);
+});
+
+test("G5: an open main-red issue blocks an unrelated PR, unless it is labelled fix-main", () => {
+  const open = [{ number: 40, title: "main is red" }];
+  assert.match(mainRedProblems({ openIssues: open, prLabels: [] }).join(), /#40/);
+  assert.deepEqual(mainRedProblems({ openIssues: open, prLabels: ["fix-main"] }), []);
+  assert.deepEqual(mainRedProblems({ openIssues: [], prLabels: [] }), []);
+});
+
+test("G5: a failed run on main opens the issue, or updates it; a green main closes it", () => {
+  const run = {
+    workflow: "Benchmark",
+    conclusion: "failure",
+    url: "u1",
+    sha: "abc1234",
+    event: "schedule",
+  };
+  assert.equal(mainRedAction({ run, openIssue: null, latest: [] }).kind, "create");
+  assert.equal(mainRedAction({ run, openIssue: { number: 4 }, latest: [] }).kind, "comment");
+  const green = { ...run, conclusion: "success" };
+  assert.equal(mainRedAction({ run: green, openIssue: null, latest: [] }).kind, "none");
+  const stillRed = [
+    { workflow: "CI", conclusion: "failure" },
+    { workflow: "Benchmark", conclusion: "success" },
+  ];
+  assert.equal(
+    mainRedAction({ run: green, openIssue: { number: 4 }, latest: stillRed }).kind,
+    "comment",
+  );
+  const allGreen = [
+    { workflow: "CI", conclusion: "success" },
+    { workflow: "Benchmark", conclusion: "success" },
+  ];
+  assert.equal(
+    mainRedAction({ run: green, openIssue: { number: 4 }, latest: allGreen }).kind,
+    "close",
+  );
+  assert.equal(
+    mainRedAction({ run: { ...run, conclusion: "cancelled" }, openIssue: null, latest: [] }).kind,
+    "none",
+  );
+});
+
+const files = {
+  "lab/experiments/EXP-0001/math.md": "**Result 12 (the CI rule's law).** text\n",
+  "lab/experiments/EXP-0001/decision.md": "decided\n",
+};
+const gctx = { exists: (p) => p in files, read: (p) => files[p] ?? null, today: "2026-11-28" };
+const gates = (checks) => ({ schema: "gates-v1", checks });
+
+test("G6: exact, proven and live waivers pass; a proof must exist", () => {
+  const g = gates({
+    ts: { kind: "exact", why: "a type error is a type error" },
+    bench: {
+      kind: "parts",
+      parts: {
+        recall_at_2: { kind: "proven", proof: "lab/experiments/EXP-0001/math.md#Result 12" },
+        coverage: {
+          kind: "waived",
+          until: "EXP-0033",
+          why: "the tolerance is calibrated at 0.575",
+        },
+      },
+    },
+  });
+  const r = gatesProblems({ required: ["ts", "bench"], gates: g, ...gctx });
+  assert.deepEqual(r.problems, []);
+  assert.match(r.warnings.join(), /bench.coverage is waived until EXP-0033 decides/);
+  const badProof = gates({
+    ts: { kind: "proven", proof: "lab/experiments/EXP-0001/math.md#Result 99" },
+  });
+  assert.match(
+    gatesProblems({ required: ["ts"], gates: badProof, ...gctx }).problems.join(),
+    /Result 99/,
+  );
+});
+
+test("G6: an unproven gate without a waiver fails, and an expired waiver fails", () => {
+  const none = gatesProblems({
+    required: ["ts", "rust"],
+    gates: gates({ ts: { kind: "exact", why: "x" } }),
+    ...gctx,
+  });
+  assert.match(none.problems.join(), /`rust` is required but docs\/ci\/gates.json has no entry/);
+  const unproven = gates({ ts: { kind: "unproven", why: "nobody measured it" } });
+  assert.match(
+    gatesProblems({ required: ["ts"], gates: unproven, ...gctx }).problems.join(),
+    /unproven/,
+  );
+  const decided = gates({ ts: { kind: "waived", until: "EXP-0001", why: "x" } });
+  assert.match(
+    gatesProblems({ required: ["ts"], gates: decided, ...gctx }).problems.join(),
+    /waiver expired: EXP-0001 is decided/,
+  );
+  const dated = gates({
+    ts: { kind: "waived", until: "EXP-0033", expires: "2026-11-01", why: "x" },
+  });
+  assert.match(
+    gatesProblems({ required: ["ts"], gates: dated, ...gctx }).problems.join(),
+    /expired on 2026-11-01/,
+  );
+});
+
+const flaky = {
+  schema: "flaky-v1",
+  tests: [
+    { id: "charts.spec.ts > the overview renders", job: "e2e", issue: 140, expires: "2026-12-15" },
+  ],
+};
+
+test("G7: the quarantine list needs an issue and an expiry in the future", () => {
+  assert.deepEqual(flakyProblems(flaky, { required: ["e2e"], today: "2026-11-28" }), []);
+  assert.match(flakyProblems(flaky, { required: ["e2e"], today: "2026-12-16" }).join(), /expired/);
+  const bad = { schema: "flaky-v1", tests: [{ id: "x", job: "nope", expires: "2026-12-01" }] };
+  assert.match(
+    flakyProblems(bad, { required: ["e2e"], today: "2026-11-28" }).join(),
+    /issue.*nope/s,
+  );
+});
+
+test("G7: a rerun stays red unless the PR names a quarantined test of this job", () => {
+  const base = { job: "e2e", event: "pull_request", flaky, today: "2026-11-28" };
+  assert.deepEqual(rerunProblems({ ...base, attempt: 1, pr: null }), []);
+  const label = ["flake-rerun"];
+  assert.match(
+    rerunProblems({ ...base, attempt: 2, pr: { labels: [], body: "" } }).join(),
+    /flake-rerun/,
+  );
+  assert.match(
+    rerunProblems({
+      ...base,
+      attempt: 2,
+      pr: { labels: label, body: "flake-rerun: a new failing test" },
+    }).join(),
+    /not a quarantined test/,
+  );
+  assert.deepEqual(
+    rerunProblems({
+      ...base,
+      attempt: 2,
+      pr: { labels: label, body: "x\nflake-rerun: charts.spec.ts > the overview renders\n" },
+    }),
+    [],
+  );
+  assert.match(
+    rerunProblems({
+      ...base,
+      job: "rust",
+      attempt: 2,
+      pr: { labels: label, body: "flake-rerun: charts.spec.ts > the overview renders" },
+    }).join(),
+    /not a quarantined test/,
+  );
+  assert.match(rerunProblems({ ...base, event: "push", attempt: 2, pr: null }).join(), /push/);
+});
+
+const pr = (over = {}) => ({
+  number: 5,
+  merged_at: "2026-11-28T10:00:00Z",
+  merge_commit_sha: "m1",
+  head: { sha: "h1", ref: "feat/x" },
+  user: { login: "Terkea" },
+  ...over,
+});
+
+test("G3: a commit that reached main without a pull request fails the audit", () => {
+  const checks = () => new Map([ok("ts"), ok("rust")]);
+  assert.deepEqual(
+    auditProblems({
+      commits: [{ sha: "m1", pulls: [pr()] }],
+      checksFor: checks,
+      required: ["ts", "rust"],
+    }),
+    [],
+  );
+  assert.match(
+    auditProblems({
+      commits: [{ sha: "d1", pulls: [] }],
+      checksFor: checks,
+      required: ["ts"],
+    }).join(),
+    /d1 reached main without a pull request/,
+  );
+  // A PR that only contains the commit (not merged as it) does not count.
+  assert.match(
+    auditProblems({
+      commits: [{ sha: "d2", pulls: [pr()] }],
+      checksFor: checks,
+      required: ["ts"],
+    }).join(),
+    /d2 reached main without/,
+  );
+});
+
+test("G3: a PR merged past a failing or missing required check fails the audit (--admin too)", () => {
+  const red = () => new Map([ok("ts"), ["rust", "failure"]]);
+  assert.match(
+    auditProblems({
+      commits: [{ sha: "m1", pulls: [pr()] }],
+      checksFor: red,
+      required: ["ts", "rust"],
+    }).join(),
+    /#5 was merged as m1 with `rust` failure/,
+  );
+  const none = () => new Map([ok("ts")]);
+  assert.match(
+    auditProblems({
+      commits: [{ sha: "m1", pulls: [pr()] }],
+      checksFor: none,
+      required: ["ts", "rust"],
+    }).join(),
+    /`rust` never reported/,
+  );
+});
+
+test("G3: release-please's own PR is exempt (GITHUB_TOKEN PRs start no checks), and says so", () => {
+  const rel = pr({
+    head: { sha: "h2", ref: "release-please--branches--main" },
+    user: { login: "github-actions[bot]" },
+  });
+  assert.deepEqual(
+    auditProblems({
+      commits: [{ sha: "m1", pulls: [rel] }],
+      checksFor: () => new Map(),
+      required: ["ts"],
+    }),
+    [],
+  );
+  const fake = pr({ head: { sha: "h2", ref: "release-please--branches--main" } });
+  assert.match(
+    auditProblems({
+      commits: [{ sha: "m1", pulls: [fake] }],
+      checksFor: () => new Map(),
+      required: ["ts"],
+    }).join(),
+    /never reported/,
+  );
+});
+
+test("paths-changed: globs, and always running off pull requests and pushes", () => {
+  assert.ok(globToRegExp("backend/crates/bench/**").test("backend/crates/bench/src/a.rs"));
+  assert.ok(!globToRegExp("lab/lean/**").test("lab/leaderboard.json"));
+  assert.ok(globToRegExp(".github/workflows/lab.yml").test(".github/workflows/lab.yml"));
+  assert.ok(globToRegExp("apps/web/src/*.ts").test("apps/web/src/a.ts"));
+  assert.ok(!globToRegExp("apps/web/src/*.ts").test("apps/web/src/x/a.ts"));
+  const patterns = ["bench/**"];
+  assert.equal(decide({ event: "pull_request", files: ["README.md"], patterns }).run, false);
+  assert.equal(
+    decide({ event: "pull_request", files: ["bench/baseline.json"], patterns }).run,
+    true,
+  );
+  assert.equal(decide({ event: "push", files: null, patterns }).run, true);
+  assert.equal(decide({ event: "schedule", files: [], patterns }).run, true);
+  assert.equal(decide({ event: "workflow_dispatch", files: [], patterns }).run, true);
+});
+
+// ---- the committed files ----
+
+test("the committed workflows, ruleset and gates.json pass the offline gate", () => {
+  const r = offline(root);
+  assert.deepEqual(r.problems, []);
+});
+
+test("the ruleset requires the gates of ADR 0121", () => {
+  const ruleset = JSON.parse(
+    readFileSync(join(root, ".github/settings/rulesets/main.json"), "utf8"),
+  );
+  const req = requiredChecks(ruleset);
+  for (const c of ["lab", "bench", "lean", "sensitive-paths", "claims", "gate-liveness"]) {
+    assert.ok(req.includes(c), c);
+  }
+  assert.deepEqual(
+    ruleset.bypass_actors.map((a) => a.bypass_mode),
+    ["pull_request"],
+  );
+});
+
+test("every required job except the event-only ones runs the rerun guard (G7)", () => {
+  const ruleset = JSON.parse(
+    readFileSync(join(root, ".github/settings/rulesets/main.json"), "utf8"),
+  );
+  const req = new Set(requiredChecks(ruleset));
+  // pr-title reads only the event; sensitive-paths' designed re-run is a new `labeled` run.
+  const exempt = new Set(["pr-title", "sensitive-paths"]);
+  for (const w of loadWorkflows(root)) {
+    const lines = w.yaml.split("\n");
+    for (const j of w.jobs) {
+      if (!req.has(j.check) || exempt.has(j.check)) continue;
+      const start = lines.findIndex((l) => l === `  ${j.id}:`);
+      const end = lines.findIndex((l, i) => i > start && /^ {2}[A-Za-z0-9_-]+:\s*$/.test(l));
+      const body = lines.slice(start, end < 0 ? lines.length : end).join("\n");
+      assert.match(body, /node scripts\/ci\/flaky\.mjs --rerun-guard/, `${w.file}:${j.id}`);
+    }
+  }
+  assert.ok(existsSync(join(root, "docs/ci/flaky.json")));
+});
+
+console.log(`${passed} passed`);

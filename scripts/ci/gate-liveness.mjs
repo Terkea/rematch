@@ -1,0 +1,265 @@
+#!/usr/bin/env node
+// Gate liveness (ADR 0121, gates G4, G5 and G6): checks that the gates exist, report, and are
+// honest about their error rates.
+//
+// Offline (every pull request and push, in ci.yml's `gate-liveness` job):
+//   1. each required check of .github/settings/rulesets/main.json is the check name of exactly
+//      one workflow job, and that workflow triggers on every pull request (no paths,
+//      paths-ignore or branches-ignore filter; types, if listed, include opened, synchronize
+//      and reopened), so the check always reports;
+//   2. no workflow runs only on pull requests unless each of its checks is required;
+//   3. docs/ci/gates.json gives every required check (or each of its parts) an error rate:
+//      `exact` (a deterministic pass/fail), `proven` (a math.md result proving its false-alarm
+//      rate) or `waived` until an experiment decides (or a date). An unproven part, a missing
+//      entry, a missing proof or an expired waiver fails; a live waiver warns;
+//   4. docs/ci/flaky.json is valid (scripts/ci/flaky.mjs).
+// --main-red (pull requests): while an issue labelled main-red is open, every pull request fails
+// unless it is labelled fix-main (PR_LABELS, comma-separated).
+// --online (weekly, gate-liveness.yml): the head commit of every pull request merged in the last
+// 7 days passed every required check, and bench.yml, lab.yml and lean.yml each had a successful
+// scheduled run in the last 8 days (a workflow that never had a scheduled run only warns).
+//
+// Run: node scripts/ci/gate-liveness.mjs [--main-red] [--online]. Tests: node scripts/ci/test-ci.mjs.
+import { readFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { flakyProblems, FLAKY } from "./flaky.mjs";
+import { DAY_MS, ghApi, loadWorkflows, RULESET, repoName, requiredChecks } from "./lib.mjs";
+
+export const GATES = "docs/ci/gates.json";
+export const SCHEDULED = ["bench.yml", "lab.yml", "lean.yml"];
+const FILTERS = ["paths", "paths-ignore", "branches-ignore"];
+const NEEDED_TYPES = ["opened", "synchronize", "reopened"];
+
+/** Rules 1 and 2. */
+export function structureProblems({ required, workflows }) {
+  const out = [];
+  const req = new Set(required);
+  for (const r of required) {
+    const jobs = workflows.flatMap((w) =>
+      w.jobs.filter((j) => j.check === r).map((j) => ({ w, j })),
+    );
+    if (jobs.length === 0) {
+      out.push(`required check \`${r}\`: no job in .github/workflows reports it`);
+      continue;
+    }
+    if (jobs.length > 1) {
+      out.push(
+        `required check \`${r}\` is reported by more than one job: ${jobs.map(({ w, j }) => `${w.file}:${j.id}`).join(", ")}; give each a unique name`,
+      );
+    }
+    for (const { w } of jobs) {
+      const pr = w.on.pull_request;
+      if (!pr) {
+        out.push(
+          `required check \`${r}\` (${w.file}) never runs on pull_request, so it never reports on a PR`,
+        );
+        continue;
+      }
+      const filters = FILTERS.filter((f) => pr.keys.has(f));
+      if (filters.length) {
+        out.push(
+          `required check \`${r}\` (${w.file}) has a pull_request ${filters.join(" and ")} filter, so it does not report on every PR; decide in a first step instead (scripts/ci/paths-changed.mjs)`,
+        );
+      }
+      if (pr.types) {
+        const missing = NEEDED_TYPES.filter((t) => !pr.types.includes(t));
+        if (missing.length)
+          out.push(`required check \`${r}\` (${w.file}) does not run on ${missing.join(", ")}`);
+      }
+    }
+  }
+  for (const w of workflows) {
+    const events = Object.keys(w.on).filter((e) => e !== "workflow_dispatch");
+    if (events.length !== 1 || events[0] !== "pull_request") continue;
+    for (const j of w.jobs) {
+      if (!req.has(j.check)) {
+        out.push(
+          `${w.file} runs only on pull requests, but \`${j.check}\` is not a required check: require it or run it on main too`,
+        );
+      }
+    }
+  }
+  return out;
+}
+
+const KINDS = ["exact", "proven", "waived", "unproven", "parts"];
+
+/** Rule 3. Returns { problems, warnings }. */
+export function gatesProblems({ required, gates, exists, read, today }) {
+  const problems = [];
+  const warnings = [];
+  if (gates?.schema !== "gates-v1" || typeof gates.checks !== "object") {
+    return { problems: [`${GATES}: schema is not "gates-v1"`], warnings };
+  }
+  const one = (name, g) => {
+    if (!g || !KINDS.includes(g.kind))
+      return problems.push(`${GATES}: ${name} has no kind (${KINDS.join(", ")})`);
+    if (g.kind === "exact") {
+      if (!g.why) problems.push(`${GATES}: ${name} is exact but says not why`);
+    } else if (g.kind === "proven") {
+      const m = /^([^#]+\/math\.md)#(Result \d+)$/.exec(g.proof ?? "");
+      if (!m) return problems.push(`${GATES}: ${name}'s proof must be <path>/math.md#Result N`);
+      const text = read(m[1]);
+      if (text === null) return problems.push(`${GATES}: ${name}'s proof ${m[1]} does not exist`);
+      if (!new RegExp(`\\*\\*${m[2]}[ .(]`).test(text))
+        problems.push(`${GATES}: ${name}'s proof: ${m[1]} has no ${m[2]}`);
+    } else if (g.kind === "waived") {
+      if (!/^EXP-\d{4}$/.test(g.until ?? ""))
+        return problems.push(`${GATES}: ${name}'s waiver needs until: EXP-NNNN`);
+      if (!g.why) problems.push(`${GATES}: ${name}'s waiver says not why`);
+      if (exists(`lab/experiments/${g.until}/decision.md`)) {
+        problems.push(
+          `${GATES}: ${name}'s waiver expired: ${g.until} is decided; prove the gate, make it report-only or drop it`,
+        );
+      } else if (g.expires && g.expires < today) {
+        problems.push(`${GATES}: ${name}'s waiver expired on ${g.expires}`);
+      } else {
+        warnings.push(
+          `${name} is waived until ${g.until} decides${g.expires ? ` (at the latest ${g.expires})` : ""}: ${g.why}`,
+        );
+      }
+    } else if (g.kind === "unproven") {
+      problems.push(
+        `${GATES}: ${name} is unproven: its false-alarm rate is unknown, so it cannot be required without a waiver`,
+      );
+    } else if (g.kind === "parts") {
+      const parts = Object.entries(g.parts ?? {});
+      if (parts.length === 0) problems.push(`${GATES}: ${name} has kind parts but no parts`);
+      for (const [p, sub] of parts) {
+        if (sub?.kind === "parts") problems.push(`${GATES}: ${name}.${p}: parts do not nest`);
+        else one(`${name}.${p}`, sub);
+      }
+    }
+  };
+  for (const r of required) {
+    if (!(r in gates.checks))
+      problems.push(
+        `required check \`${r}\` is required but ${GATES} has no entry for its error rate`,
+      );
+    else one(r, gates.checks[r]);
+  }
+  for (const name of Object.keys(gates.checks)) {
+    if (!required.includes(name)) warnings.push(`${GATES}: ${name} is not a required check`);
+  }
+  return { problems, warnings };
+}
+
+/** G5: an open main-red issue fails every pull request but a fix-main one. */
+export function mainRedProblems({ openIssues, prLabels }) {
+  if (openIssues.length === 0 || prLabels.includes("fix-main")) return [];
+  return openIssues.map(
+    (i) =>
+      `main is red (#${i.number} ${i.title}): fix main first, or label this pull request fix-main if it is the fix`,
+  );
+}
+
+/** The online rules over fetched data. mergedPrs: [{ number, head, checks: Map }]. */
+export function onlineProblems({ required, mergedPrs, scheduled, now }) {
+  const problems = [];
+  const warnings = [];
+  for (const pr of mergedPrs) {
+    for (const r of required) {
+      const c = pr.checks.get(r);
+      if (c !== "success") {
+        problems.push(
+          `#${pr.number} merged with \`${r}\` ${c ?? "never reported"} on its head ${pr.head.slice(0, 12)}`,
+        );
+      }
+    }
+  }
+  const since = new Date(now - 8 * DAY_MS).toISOString().slice(0, 10);
+  for (const [file, runs] of Object.entries(scheduled)) {
+    if (runs.length === 0) {
+      warnings.push(`${file} has never had a scheduled run (report-only until its first one)`);
+      continue;
+    }
+    const ok = runs.some(
+      (r) => r.conclusion === "success" && Date.parse(r.created_at) >= now - 8 * DAY_MS,
+    );
+    if (!ok) problems.push(`${file} has no successful scheduled run since ${since}`);
+  }
+  return { problems, warnings };
+}
+
+/** Fetches what onlineProblems needs (gh api, read-only token). */
+export function fetchOnline(repo, required, now, gh = ghApi) {
+  const since = now - 7 * DAY_MS;
+  const pulls = gh(
+    `repos/${repo}/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100`,
+  );
+  const mergedPrs = [];
+  for (const p of pulls) {
+    if (!p.merged_at || Date.parse(p.merged_at) < since) continue;
+    // Release Please's PR is opened with GITHUB_TOKEN, which starts no workflow (ADR 0121).
+    if (p.user?.login === "github-actions[bot]" && p.head.ref.startsWith("release-please--"))
+      continue;
+    const runs = gh(`repos/${repo}/commits/${p.head.sha}/check-runs?per_page=100`).check_runs;
+    const checks = new Map();
+    for (const r of runs.sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at))) {
+      checks.set(r.name, r.conclusion);
+    }
+    mergedPrs.push({ number: p.number, head: p.head.sha, checks });
+  }
+  const scheduled = {};
+  for (const file of SCHEDULED) {
+    scheduled[file] = gh(
+      `repos/${repo}/actions/workflows/${file}/runs?event=schedule&status=completed&per_page=20`,
+    ).workflow_runs;
+  }
+  return { required, mergedPrs, scheduled, now };
+}
+
+/** Rules 1 to 4 on the repository. */
+export function offline(root) {
+  const read = (p) => {
+    try {
+      return readFileSync(join(root, p), "utf8");
+    } catch {
+      return null;
+    }
+  };
+  const required = requiredChecks(JSON.parse(read(RULESET)));
+  const problems = structureProblems({ required, workflows: loadWorkflows(root) });
+  const raw = read(GATES);
+  const today = new Date().toISOString().slice(0, 10);
+  const g =
+    raw === null
+      ? { problems: [`${GATES} does not exist`], warnings: [] }
+      : gatesProblems({
+          required,
+          gates: JSON.parse(raw),
+          exists: (p) => existsSync(join(root, p)),
+          read,
+          today,
+        });
+  problems.push(...g.problems);
+  const flaky = read(FLAKY);
+  if (flaky === null) problems.push(`${FLAKY} does not exist`);
+  else problems.push(...flakyProblems(JSON.parse(flaky), { required, today }));
+  return { problems, warnings: g.warnings, required };
+}
+
+function main() {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+  const args = process.argv.slice(2);
+  const { problems, warnings, required } = offline(root);
+  if (args.includes("--main-red")) {
+    const issues = ghApi(`repos/${repoName()}/issues?labels=main-red&state=open&per_page=20`);
+    const prLabels = (process.env.PR_LABELS ?? "").split(",").filter(Boolean);
+    problems.push(...mainRedProblems({ openIssues: issues, prLabels }));
+  }
+  if (args.includes("--online")) {
+    const r = onlineProblems(fetchOnline(repoName(), required, Date.now()));
+    problems.push(...r.problems);
+    warnings.push(...r.warnings);
+  }
+  for (const w of warnings) console.log(`warn ${w}`);
+  for (const p of problems) console.error(p);
+  console.log(
+    `gate liveness: ${required.length} required checks, ${problems.length} problems, ${warnings.length} warnings`,
+  );
+  if (problems.length) process.exit(1);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

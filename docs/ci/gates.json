@@ -1,0 +1,106 @@
+{
+  "schema": "gates-v1",
+  "note": "The error rate of every required check (ADR 0121, gate G6): exact (a deterministic pass/fail), proven (a math.md result proving its false-alarm rate) or waived until an experiment decides. scripts/ci/gate-liveness.mjs enforces it.",
+  "checks": {
+    "ts": {
+      "kind": "exact",
+      "why": "Format, lint, typecheck, the design ban lint and the unit tests are deterministic pass/fail; the flake quarantine (docs/ci/flaky.json) covers a test that is not."
+    },
+    "e2e": {
+      "kind": "exact",
+      "why": "Playwright specs and pinned visual baselines on a production build: a contract, with no statistical threshold. A flaky spec goes in docs/ci/flaky.json."
+    },
+    "e2e-fakes": {
+      "kind": "exact",
+      "why": "Playwright specs against the deterministic Lichess and chess.com fakes."
+    },
+    "rust": {
+      "kind": "exact",
+      "why": "fmt, clippy, cargo-deny, the crate-age rule and cargo test, including the replay goldens: byte-for-byte and deterministic."
+    },
+    "site": {
+      "kind": "exact",
+      "why": "The site's unit tests, its build, its internal links and the claims gate on the built pages."
+    },
+    "baseline-schema": {
+      "kind": "exact",
+      "why": "A diff of two generated schemas."
+    },
+    "schema-drift": {
+      "kind": "exact",
+      "why": "A diff of the regenerated Drizzle schema."
+    },
+    "pr-title": {
+      "kind": "exact",
+      "why": "A Conventional Commit pattern match on the title."
+    },
+    "lab": {
+      "kind": "parts",
+      "parts": {
+        "experiments": {
+          "kind": "exact",
+          "why": "Registration order, frozen sections, input hashes and byte-identical reruns of results.json."
+        },
+        "arena": {
+          "kind": "waived",
+          "until": "EXP-0034",
+          "why": "Each experiment's comparison rule has an error rate under its own registration, but no math.md proves the false-alarm rate of the arena's verdicts as a CI gate."
+        }
+      }
+    },
+    "bench": {
+      "kind": "parts",
+      "parts": {
+        "recall_at_2": {
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0001/math.md#Result 12",
+          "false_alarm_rate": 0.116
+        },
+        "coverage": {
+          "kind": "waived",
+          "until": "EXP-0033",
+          "why": "The 0.05 tolerance was calibrated at the pilot's coverage, not at the installed baseline of 0.8, where its false-alarm rate is higher (EXP-0001 math.md, Finding 2)."
+        },
+        "top1_precision": {
+          "kind": "waived",
+          "until": "EXP-0034",
+          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+        },
+        "plan_hit_rate": {
+          "kind": "waived",
+          "until": "EXP-0034",
+          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+        },
+        "top2_agreement": {
+          "kind": "waived",
+          "until": "EXP-0034",
+          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+        },
+        "clean_false_alarms": {
+          "kind": "exact",
+          "why": "The count of false top-1 alarms on the clean control may not rise: the same seeded data gives the same count."
+        },
+        "deterministic": {
+          "kind": "exact",
+          "why": "The same data must give the same weaknesses."
+        }
+      }
+    },
+    "lean": {
+      "kind": "exact",
+      "why": "A proof checks or it does not; sorry and non-standard axioms fail."
+    },
+    "sensitive-paths": {
+      "kind": "exact",
+      "why": "A path match on the diff, cleared by the maintainer's label."
+    },
+    "claims": {
+      "kind": "exact",
+      "why": "Each claim recomputes from its source within its stated rounding, and the recheck stamp's hash matches or not."
+    },
+    "gate-liveness": {
+      "kind": "exact",
+      "why": "Structural rules over the workflow files, this registry and the main-red issue."
+    }
+  }
+}

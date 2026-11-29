@@ -123,5 +123,20 @@
     "name": "experiment",
     "color": "1d76db",
     "description": "A pre-registered experiment on the algorithm (ADR 0106)"
+  },
+  {
+    "name": "main-red",
+    "color": "b60205",
+    "description": "A workflow failed on main; every PR but a fix-main one is blocked (ADR 0121)"
+  },
+  {
+    "name": "fix-main",
+    "color": "0e8a16",
+    "description": "This PR fixes a red main, so the main-red block does not apply (ADR 0121)"
+  },
+  {
+    "name": "flake-rerun",
+    "color": "fbca04",
+    "description": "A re-run for a quarantined flaky test named in the PR body (docs/ci/flaky.json, ADR 0121)"
   }
 ]

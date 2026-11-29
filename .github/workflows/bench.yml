@@ -4,28 +4,18 @@ name: Benchmark
 # runs on pull requests and pushes to main that touch the pipeline and fails on a regression against
 # bench/baseline.json; the full suite runs weekly and on demand, only reports, and records its KPIs
 # in bench-out/bench-history.json (ADR 0119).
+#
+# `bench` is a required check (ADR 0121), so it triggers on every pull request and push to main,
+# and its first step (scripts/ci/paths-changed.mjs) decides whether the pipeline changed; when it
+# did not, every later step is skipped and the check passes in seconds. Its error rates are in
+# docs/ci/gates.json: recall is proven (EXP-0001 math.md Result 12); coverage and the three
+# underived tolerances are waived until EXP-0033 and EXP-0034 decide.
 on:
   pull_request:
-    paths:
-      - backend/crates/enrich/**
-      - backend/crates/profile/**
-      - backend/crates/profile-core/**
-      - backend/crates/coaching-input/**
-      - backend/crates/bench/**
-      - bench/**
-      - .github/workflows/bench.yml
   # Changes also reach main by direct merge, which no pull_request event sees; without this the
   # smoke gate never ran (2026-11-28).
   push:
     branches: [main]
-    paths:
-      - backend/crates/enrich/**
-      - backend/crates/profile/**
-      - backend/crates/profile-core/**
-      - backend/crates/coaching-input/**
-      - backend/crates/bench/**
-      - bench/**
-      - .github/workflows/bench.yml
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -33,13 +23,14 @@ on:
       suite:
         description: smoke or full
         default: full
-
 env:
   COMPOSE_FILE: docker-compose.yml
 
 # Read-only, like CI. upload-artifact uses the runner's own token.
 permissions:
   contents: read
+  # The re-run guard (ADR 0121, G7) reads the pull request's live labels and body.
+  pull-requests: read
 
 concurrency:
   group: bench-${{ github.ref }}-${{ github.event_name }}
@@ -57,11 +48,38 @@ jobs:
       SUITE: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && 'smoke' || inputs.suite || 'full' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
+      - name: No re-run without a quarantined flake
+        if: github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: bench
+        run: node scripts/ci/flaky.mjs --rerun-guard
+      # A required check reports on every pull request (ADR 0121), so the path filter is a step:
+      # when none of its paths changed, every later step is skipped and the check passes.
+      - name: Does this change need the bench?
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: >-
+          node scripts/ci/paths-changed.mjs --event "$EVENT" --base "$BASE" --
+          'backend/crates/enrich/**'
+          'backend/crates/profile/**'
+          'backend/crates/profile-core/**'
+          'backend/crates/coaching-input/**'
+          'backend/crates/bench/**'
+          'bench/**'
+          '.github/workflows/bench.yml'
+          'scripts/ci/paths-changed.mjs'
       - name: Build the Rust dev image
+        if: steps.scope.outputs.run == 'true'
         run: $COMPOSE build rust-dev
       - name: Create the shared Rust cache volumes (ADR 0042)
+        if: steps.scope.outputs.run == 'true'
         run: sh scripts/rust-cache-init.sh
       - name: Run the ${{ env.SUITE }} suite
+        if: steps.scope.outputs.run == 'true'
         run: |
           mkdir -p bench-out
           # The single quotes are deliberate: $BENCH_SUITE and $base expand inside the container.
@@ -71,14 +89,14 @@ jobs:
             'if [ "$BENCH_SUITE" = smoke ]; then base="--baseline /work/bench/baseline.json"; else base="--record /work/bench-out/bench-history.json"; fi;
             cargo run --locked -p cli -- bench run --suite "$BENCH_SUITE" --out /work/bench-out $base'
       - name: Scorecard in the job summary
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         run: cat bench-out/bench-scorecard.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         with:
           name: bench-${{ env.SUITE }}
           path: bench-out/
           retention-days: 30
       - name: Stop the stack
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         run: $COMPOSE down -v

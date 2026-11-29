@@ -44,6 +44,8 @@ jobs:
     if: needs.release-please.outputs.release_created == 'true'
     permissions:
       contents: read
+      # lab.yml's re-run guard reads pull requests (ADR 0121); read-only.
+      pull-requests: read
     uses: ./.github/workflows/lab.yml
     with:
       scope: release

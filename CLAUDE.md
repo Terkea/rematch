@@ -57,6 +57,13 @@ TypeScript monorepo (pnpm workspaces + Turborepo, Node 22, ESM only). Packages u
 - Every decision gets an ADR in `docs/decisions/` (next number, add it to that README).
 - Commit messages follow Conventional Commits.
 
+## How changes reach main
+
+- Push a branch, open a PR on the owner's repo, enable auto-merge (squash). It merges when every required check is green. Never push to `main` and never `gh pr merge --admin`: the ruleset refuses pushes and `merge-audit` turns `main` red for a commit that skipped a check (ADR 0121).
+- Every number in a covered record (findings, an experiment's `summary`/`plain`/`decision`, section 11, progress, the CHANGELOG, the README's "How it works") needs a `<file>.claims.json` entry; `node scripts/claims/check.mjs` checks them, and `scripts/claims/claims-baseline.json` lists the files not yet backfilled.
+- A PR that changes claims needs `recheck/<branch>.json`, written by `node scripts/claims/check.mjs --recheck origin/main --write-stamp` from a fresh agent's recheck, never by the author. One record PR at a time.
+- Gates: `node scripts/claims/test-check.mjs`, `node scripts/ci/test-ci.mjs`, `node scripts/ci/gate-liveness.mjs` (error rates in `docs/ci/gates.json`, flakes in `docs/ci/flaky.json`). Never re-run a red job; while a `main-red` issue is open only a `fix-main` PR merges.
+
 ## Pointers
 
 - Spec: `docs/superpowers/specs/2026-11-21-chess-improver-design.md`

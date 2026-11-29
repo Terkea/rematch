@@ -1,0 +1,33 @@
+name: Gate liveness
+# The run-history half of gate liveness (ADR 0121, G4), weekly: the head commit of every pull
+# request merged in the last 7 days passed every required check, and the scheduled bench, lab
+# and lean runs each succeeded in the last 8 days. A failure here opens the main-red issue
+# (main-red.yml). The structural half runs on every pull request (ci.yml, gate-liveness).
+on:
+  schedule:
+    - cron: "29 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  pull-requests: read
+
+concurrency:
+  group: gate-liveness-online
+  cancel-in-progress: true
+
+jobs:
+  gate-liveness-online:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Required checks ran on every merged PR; the scheduled gates succeeded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/gate-liveness.mjs --online

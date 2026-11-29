@@ -1,0 +1,5 @@
+{
+  "schema": "flaky-v1",
+  "note": "Known flaky tests (ADR 0121, gate G7): id, the required job, the issue tracking the fix, and an expiry. A re-run of a required job passes only for a pull request labelled flake-rerun whose body names one of these with a line `flake-rerun: <id>`.",
+  "tests": []
+}
