@@ -327,13 +327,35 @@ def first_added(exp: Path, name: str) -> str | None:
     return log.splitlines()[-1] if log else None
 
 
+def frozen_before_results(exp: Path) -> bool:
+    """The freeze tag (`exp-NNNN-freeze`) is on a commit holding the pre-registration and the
+    analysis but no results.json. A squash merge puts the registration and the results in one
+    commit on main (EXP-0029, #149); the tag keeps the proof that one came before the other."""
+    tag = f"{exp.name.lower()}-freeze"
+    found = subprocess.run(
+        ["git", "-C", str(exp), "rev-parse", "--verify", "-q", f"{tag}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if found.returncode != 0:
+        return False
+    # ls-tree paths are relative to the folder git runs in, which is the experiment's.
+    listed = git(exp, "ls-tree", "-r", "--name-only", found.stdout.strip(), "--", ".")
+    names = {line.rsplit("/", 1)[-1] for line in listed.splitlines()}
+    return {"preregistration.md", "analysis.py"} <= names and "results.json" not in names
+
+
 def history_problems(exp: Path) -> list[str]:
     """Rule 1 and the frozen sections, from git."""
     added = first_added(exp, "results.json")
     if added is None:
         return [f"{exp.name}: results.json is not committed"]
     problems = []
+    tagged = frozen_before_results(exp)
     for name in ("preregistration.md", "analysis.py"):
+        if tagged:
+            continue
         reg = first_added(exp, name)
         if reg is None or reg == added:
             problems.append(f"{exp.name}: {name} was not committed before results.json")
