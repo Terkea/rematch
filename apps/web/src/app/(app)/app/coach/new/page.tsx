@@ -1,5 +1,6 @@
 import { CoachScopeSwitch } from "../../../../../components/coach-scope-switch";
 import { requireUser } from "../../../../../server/auth/session";
+import { requestNow } from "../../../../../server/clock";
 import { coachAllowance } from "../../../../../server/coach/allowance";
 import { askedColour, type ChatAnchor, decodeAnchor } from "../../../../../server/coach/anchor";
 import { coachStatus } from "../../../../../server/coach/status";
@@ -45,7 +46,7 @@ export default async function NewCoachPage({ searchParams }: { searchParams: Pro
   const decoded = raw ? decodeAnchor(raw) : null;
   const [view, allowance, status] = await Promise.all([
     decoded ? loadAnchorView(db, user.id, scope.accountId, decoded) : Promise.resolve(null),
-    coachAllowance(db, user.id, scope.accountId),
+    coachAllowance(db, user.id, scope.accountId, await requestNow()),
     coachStatus(db),
   ]);
   const anchor: ChatAnchor | null = view ? decoded : null;

@@ -56,7 +56,7 @@ describe("an unverified link sees analysis only", () => {
     expect((await getReport(db, owner, scope())).payload).not.toBeNull();
     expect(await changeNotes(db, owner, accountId)).toHaveLength(1);
     expect(await listWeeklyReviews(db, owner, scope())).toHaveLength(1);
-    expect(await coachAllowance(db, owner, accountId)).not.toBeNull();
+    expect(await coachAllowance(db, owner, accountId, new Date())).not.toBeNull();
   });
 
   it("gets no report, only the locked state", async () => {
@@ -69,7 +69,7 @@ describe("an unverified link sees analysis only", () => {
     expect(await changeNotes(db, stranger.id, accountId)).toEqual([]);
     expect(await changeNotes(db, stranger.id, accountId, ["W1"])).toEqual([]);
     expect(await listWeeklyReviews(db, stranger.id, scope())).toEqual([]);
-    expect(await coachAllowance(db, stranger.id, accountId)).toBeNull();
+    expect(await coachAllowance(db, stranger.id, accountId, new Date())).toBeNull();
   });
 
   it("cannot start a conversation through the API", async () => {
@@ -109,7 +109,7 @@ describe("an unverified link sees analysis only", () => {
         and(eq(accountLinks.userId, stranger.id), eq(accountLinks.linkedAccountId, accountId)),
       );
     expect((await getReport(db, stranger.id, scope())).payload).not.toBeNull();
-    expect(await coachAllowance(db, stranger.id, accountId)).not.toBeNull();
+    expect(await coachAllowance(db, stranger.id, accountId, new Date())).not.toBeNull();
   });
 });
 
@@ -133,7 +133,7 @@ describe("ALLOW_UNVERIFIED_LINKS (local only)", () => {
       expect((await getReport(db, stranger.id, scope())).payload).not.toBeNull();
       expect(await changeNotes(db, stranger.id, accountId)).toHaveLength(1);
       expect(await listWeeklyReviews(db, stranger.id, scope())).toHaveLength(1);
-      expect(await coachAllowance(db, stranger.id, accountId)).not.toBeNull();
+      expect(await coachAllowance(db, stranger.id, accountId, new Date())).not.toBeNull();
       const res = await threads.POST(
         post("/api/coach/threads", { accountId, timeClass: "rapid" }, stranger.cookie),
       );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CoachScopeSwitch } from "../../../../components/coach-scope-switch";
 import { VERIFY_ACTION, VERIFY_BODY, VERIFY_COACH_TITLE } from "../../../../lib/verify-copy";
 import { requireUser } from "../../../../server/auth/session";
+import { requestNow } from "../../../../server/clock";
 import { coachAllowance } from "../../../../server/coach/allowance";
 import { coachHref } from "../../../../server/coach/anchor";
 import { COACH_UNAVAILABLE_TITLE, coachStatus } from "../../../../server/coach/status";
@@ -50,7 +51,7 @@ export default async function CoachPage({ searchParams }: { searchParams: Promis
   }
   const [threads, allowance, status] = await Promise.all([
     listConversations(db, user.id, scope.accountId),
-    coachAllowance(db, user.id, scope.accountId),
+    coachAllowance(db, user.id, scope.accountId, await requestNow()),
     coachStatus(db),
   ]);
   const newHref = coachHref(null, scope);
