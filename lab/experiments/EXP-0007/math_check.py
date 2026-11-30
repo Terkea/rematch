@@ -102,6 +102,13 @@ def cell_s2(n11, n10, n, r):
     return np.where(n > 1, (sq - tot * tot / np.maximum(n, 1)) / np.maximum(n - 1, 1), 0.0)
 
 
+def strat_var(s2, n, pop):
+    """(E4)'s stratified SRSWOR variance of a total, sum N_h^2 (1 - f_h) s_h^2 / n_h, over the
+    last axis. Unbiased for Var of the HT total when s_h^2 is the cell's sample variance."""
+    fpc = 1 - n / pop
+    return (pop**2 * fpc * s2 / n).sum(-1)
+
+
 def ratio_from_counts(n11, n10, n, pop):
     """(E2) to (E5) from per-cell counts, arrays of shape (reps, cells): R-hat, the linearised
     variance, its effective size, and Kish's effective size."""
@@ -110,8 +117,7 @@ def ratio_from_counts(n11, n10, n, pop):
     big_x = (w * (n11 + n10)).sum(-1)
     r = np.where(big_x > 0, big_y / np.where(big_x > 0, big_x, 1), 0.0)
     s2 = cell_s2(n11, n10, n, r[..., None])
-    fpc = 1 - n / pop
-    var = (pop**2 * fpc * s2 / n).sum(-1) / np.where(big_x > 0, big_x, 1) ** 2
+    var = strat_var(s2, n, pop) / np.where(big_x > 0, big_x, 1) ** 2
     kish = np.where(big_x > 0, big_x**2 / np.maximum((w * w * (n11 + n10)).sum(-1), 1e-300), 0.0)
     lin = np.where((var > 0) & (r > 0) & (r < 1), r * (1 - r) / np.maximum(var, 1e-300), kish)
     return r, var, lin, kish, big_x, big_y
@@ -347,6 +353,15 @@ def sim_finite_population(seed: int = 20261128, reps: int = 40_000) -> None:
     se_var = dev2.std(ddof=1) / math.sqrt(reps)
     check("S Result 2: Var(X-hat) = sum N_h^2 (1 - f_h) S_h^2 / n_h within 4 SE", abs(xhat.var(ddof=1) - want) < 4 * se_var,
           f"{xhat.var(ddof=1):.1f} vs {want:.1f}")
+    # Result 2, the estimator: (E4)'s variance with the cells' sample variances is unbiased for
+    # Var(X-hat), exactly (not to first order), so its mean must match within 4 SE. Without the
+    # (1 - f_h) factor it is 3% high here and fails; S Result 4's 10% band cannot see that.
+    xn = s11 + s10
+    s2x = (xn - xn * xn / n) / (n - 1)
+    vhat = strat_var(s2x, n.astype(float), sizes.astype(float))
+    check("S Result 2: E[sum N_h^2 (1 - f_h) s_h^2 / n_h] = Var(X-hat) within 4 SE (the estimator is unbiased)",
+          abs(vhat.mean() - want) < 4 * vhat.std(ddof=1) / math.sqrt(reps),
+          f"{vhat.mean():.1f} vs {want:.1f}")
     r, var, lin, kish, bx, by = ratio_from_counts(s11, s10, n.astype(float), sizes.astype(float))
     # Result 3: E[R X-hat] = Y (so the exact bias identity), and the Hartley-Ross bound.
     rx = r * xhat

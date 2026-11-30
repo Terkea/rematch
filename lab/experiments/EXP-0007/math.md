@@ -245,4 +245,4 @@ Two smaller readings of `decision.md` are checked by `N by band`. Its "precision
 12. **Minor.** The remark after Result 1 says "unlikely to", since the precision share is estimated.
 13. **Minor.** Section 5 now says which numbers are recomputed and which are only checked for consistency.
 
-After these changes `math_check.py` runs 69 checks, all PASS.
+After these changes `math_check.py` runs 69 checks, all PASS. On 2026-11-30 the maths mutants (ADR 0121, G8) showed S Result 4's 10% band passes (E4) without its (1 - f_h) factor, so S Result 2 now also checks that (E4)'s estimator is unbiased for Var(X-hat), which it is exactly. It runs 70.

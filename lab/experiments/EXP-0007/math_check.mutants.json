@@ -64,6 +64,15 @@
       "must_fail": [
         "N Finding 1: FP-only shares up to 0.229 (hangingPiece/defensiveMove), 0.375 (deflection/attraction), 0.512 (sacrifice/attraction); fork 0.068, kingsideAttack 0.067, advancedPawn 0.053 exceed intermezzo 0.038"
       ]
+    },
+    {
+      "id": "finite-population-correction-dropped",
+      "why": "(E4)'s variance drops the (1 - f_h) factor, so it treats sampling without replacement as with replacement.",
+      "find": "    fpc = 1 - n / pop\n    return",
+      "replace": "    fpc = 1 + 0 * n / pop\n    return",
+      "must_fail": [
+        "S Result 2: E[sum N_h^2 (1 - f_h) s_h^2 / n_h] = Var(X-hat) within 4 SE (the estimator is unbiased)"
+      ]
     }
   ]
 }

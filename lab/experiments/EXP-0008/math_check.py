@@ -395,6 +395,11 @@ def sim_absolute(seed_: int = 12, reps: int = 40_000) -> None:
     var_want = n_conc**2 * (1 - 100 / n_conc) * y_conc.var(ddof=1) / 100
     check("S Result 11: E[stratified total] = true total within 4 SE, Var = N^2 (1-f) S^2/n within 5%",
           abs(est.mean() - total) < 4 * se and abs(est.var(ddof=1) / var_want - 1) < 0.05, f"{est.mean():.1f} vs {total}")
+    # The sample's count is hypergeometric, so the variance is exact: (N/100)^2 Var(K). The 5%
+    # band above cannot see a dropped (1 - f) at f = 100/9,651 (1%); this can.
+    exact = (n_conc / 100) ** 2 * float(stats.hypergeom(n_conc, int(y_conc.sum()), 100).var())
+    check("S Result 11: N^2 (1-f) S^2/n = (N/n)^2 Var(K), K hypergeometric, to 1e-9 (exact)",
+          abs(var_want / exact - 1) < 1e-9, f"{var_want:.3f} vs {exact:.3f}")
 
 
 # ---- 3. numbers --------------------------------------------------------------------------------
