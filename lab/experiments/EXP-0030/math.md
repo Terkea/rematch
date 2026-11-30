@@ -338,4 +338,4 @@ Two of `math_check.py`'s own checks failed on the first run, and the maths was c
 11. **Minor.** Result 10 no longer puts the 4% to 5% gap down to Jensen alone. It names both causes and says they are not separated.
 12. **Minor.** Finding 1 assumed an estimator. With EXP-0015's own estimator, the bias is 0.0185, and the model reproduces EXP-0015's 0.9655. The Finding was rewritten.
 
-After these changes `math_check.py` runs 95 checks, all PASS.
+After these changes `math_check.py` runs 95 checks, all PASS. On 2026-11-30 the maths mutants (ADR 0121, G8) showed S1's 4 SE band passes (E5) with its cross term one lag off (4% at 60 games), so S1 now also checks (E5) exactly against the quadratic form c' Sigma c. It runs 96.

@@ -327,6 +327,21 @@ def simulation() -> None:
                 abs(got - want) < 4 * se and abs(fall - 0.10) < 4 * se_p and abs(rise - 0.10) < 4 * se_p,
                 f"var {got:.1f} vs {want:.1f}, falling {fall:.4f}, rising {rise:.4f}",
             )
+    # (E5) exactly: Var(diff) = c' Sigma c with Sigma_ij = sigma^2 phi^|i-j|, c = +1/m_B on B
+    # and -1/m_A on A. The 4 SE band above cannot see a cross term off by one lag (4% at 60
+    # games, inside its 9%); this quadratic form shares nothing with (E5)'s closed form.
+    worst = 0.0
+    for rule in ("memory-halves", "memory-before"):
+        for n in CHECKS:
+            A, B = windows(rule, n)
+            c = np.zeros(n)
+            c[A[0] : A[1]] -= 1 / (A[1] - A[0])
+            c[B[0] : B[1]] += 1 / (B[1] - B[0])
+            idx = np.arange(n)
+            quad = float(c @ (sigma**2 * phi ** np.abs(idx[:, None] - idx[None, :])) @ c)
+            worst = max(worst, abs(diff_var(sigma**2, phi, A, B) / quad - 1))
+    check("S1 (E5): Var(diff) = c' Sigma c for both rules at 60, 120 and 250 games, to 1e-9 (exact)",
+          worst < 1e-9, f"worst relative gap {worst:.1e}")
     # Result 3: E d^2 = 2 a sigma^2 in the AR(1).
     per = np.mean(np.diff(e, axis=1) ** 2, axis=1)  # one mean per independent player
     d2, se = per.mean(), per.std(ddof=1) / math.sqrt(N)

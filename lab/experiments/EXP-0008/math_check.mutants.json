@@ -74,6 +74,15 @@
       "must_fail": [
         "S Result 7: section 6 rewritten from its text reproduces power.json's outcome rates (2 variances x n = 40, 160 x 5 scenarios) within 4 combined SE"
       ]
+    },
+    {
+      "id": "finite-population-correction-dropped",
+      "why": "Result 11's variance drops the (1 - f) factor of sampling 100 concordant moves without replacement.",
+      "find": "(1 - 100 / n_conc)",
+      "replace": "(1 - 0 / n_conc)",
+      "must_fail": [
+        "S Result 11: N^2 (1-f) S^2/n = (N/n)^2 Var(K), K hypergeometric, to 1e-9 (exact)"
+      ]
     }
   ]
 }

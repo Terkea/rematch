@@ -208,4 +208,4 @@ Every number below is checked by `math_check.py` `numbers`. The deciding contras
 13. **Minor.** The remark on the follow-up is now Finding 6: the procedure's error is up to 0.10 over two looks.
 14. **Minor.** Text fixes: (E5) in the docstring, the comment in `R Result 1`, the mean of 66.2 plies, and 21.15 CPU-seconds.
 
-After these changes `math_check.py` runs 56 checks, all PASS. The recheck of 2026-11-28 added one, for Finding 6's 0.0975, so it now runs 57.
+After these changes `math_check.py` runs 56 checks, all PASS. The recheck of 2026-11-28 added one, for Finding 6's 0.0975, so it now runs 57. On 2026-11-30 the maths mutants (ADR 0121, G8) showed Result 11's 5% band passes the variance without its (1 - f) factor (1% at f = 100/9,651), so S Result 11 now also checks it exactly against the hypergeometric variance. It runs 58.
