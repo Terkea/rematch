@@ -220,10 +220,10 @@
     },
     {
       "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
-      "value": 6,
-      "source": "literal:6",
+      "value": -6,
+      "source": "literal:-6",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0029/preregistration.md:39 (the registered −6% of the minimum); unsigned: the literal check reads its evidence without signs, the quote's is negative"
+      "note": "lab/experiments/EXP-0029/preregistration.md:39 (the registered −6% of the minimum)"
     },
     {
       "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
@@ -234,10 +234,9 @@
     },
     {
       "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
-      "value": 6.2,
+      "value": -6.2,
       "source": "math_check:EXP-0029:N11",
-      "rounding": "1dp",
-      "note": "unsigned: math_check.out's numbers read without their sign, the quote's is negative"
+      "rounding": "1dp"
     },
     {
       "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
