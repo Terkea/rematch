@@ -91,7 +91,7 @@ export type ChatAllowance = {
 export async function chatAllowance(
   db: Db,
   accountId: string,
-  now: Date = new Date(),
+  now: Date,
   plan: ChatPlan = aiPlan(),
 ): Promise<ChatAllowance> {
   const day = windowStart("day", now);
@@ -141,7 +141,7 @@ export async function coachAllowance(
   db: Db,
   userId: string,
   accountId: string,
-  now: Date = new Date(),
+  now: Date,
   plan: ChatPlan = aiPlan(),
 ): Promise<ChatAllowance | null> {
   if (!(await isVerifiedLink(db, userId, accountId))) return null;

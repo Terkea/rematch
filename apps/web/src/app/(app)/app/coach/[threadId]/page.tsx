@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { segmentGameIds } from "../../../../../lib/segment-href";
 import { requireUser } from "../../../../../server/auth/session";
+import { requestNow } from "../../../../../server/clock";
 import { coachAllowance } from "../../../../../server/coach/allowance";
 import { coachStatus } from "../../../../../server/coach/status";
 import { getThread, listConversations, type Thread } from "../../../../../server/coach/threads";
@@ -50,7 +51,7 @@ export default async function ThreadPage({ params }: Props) {
     ...m.streamed.flatMap((c) => segmentGameIds(c.segments)),
   ]);
   const [allowance, threads, anchor, ids, status] = await Promise.all([
-    coachAllowance(db, userId, thread.accountId),
+    coachAllowance(db, userId, thread.accountId, await requestNow()),
     listConversations(db, userId, thread.accountId),
     thread.anchor
       ? loadAnchorView(db, userId, thread.accountId, thread.anchor)
