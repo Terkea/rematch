@@ -168,6 +168,24 @@ export function mask(text) {
 }
 
 const CHUNK = /(?<![\w.])\d[\d.,]*\w*/g;
+
+/**
+ * The sign written before the number at `i`: -1 for "-" or U+2212, +1 for "+", 0 for none. A
+ * hyphen after a letter, digit or closing bracket ("EXP-0030", "0.01-0.03") is not a sign.
+ */
+function writtenSign(text, i) {
+  const ch = text[i - 1];
+  const before = text[i - 2];
+  if (before !== undefined && /[\w.)\]%]/.test(before)) return 0;
+  if (ch === "-" || ch === "−") return -1;
+  return ch === "+" ? 1 : 0;
+}
+
+/** A number read without its sign matches by size; one written with a sign must agree. */
+function sameNumber(chunk, v, rounding) {
+  if (!withinRounding(Math.abs(chunk.value), Math.abs(v), rounding)) return false;
+  return chunk.sign === 0 || v === 0 || Math.sign(v) === chunk.sign;
+}
 function chunks(text, offset = 0) {
   const out = [];
   for (const m of text.matchAll(CHUNK)) {
@@ -179,6 +197,7 @@ function chunks(text, offset = 0) {
       index: offset + m.index,
       text: t,
       value: Number.isFinite(value) ? value : Number.NaN,
+      sign: writtenSign(text, m.index),
     });
   }
   return out;
@@ -189,8 +208,8 @@ export function numericTokens(text, reg) {
   return chunks(mask(text).slice(reg.start, reg.end), reg.start);
 }
 
-/** Numbers in a quote, for the "the value is in its quote" check. */
-const quoteNumbers = (quote) => chunks(quote).map((c) => c.value);
+/** Numbers in a quote, with their written signs, for the "the value is in its quote" check. */
+const quoteNumbers = (quote) => chunks(quote);
 
 function lineIndex(text) {
   const starts = [0];
@@ -365,7 +384,10 @@ export function resolveSource(claim, ctx) {
       .find((l) => l.startsWith("PASS") && l.replace(/^PASS\s+/, "").startsWith(m[2]));
     if (!line) throw new Error(`${out} has no PASS line for ${JSON.stringify(m[2])}`);
     const rest = line.replace(/^PASS\s+/, "").slice(m[2].length);
-    return { kind: "math_check", values: chunks(rest).map((c) => c.value) };
+    return {
+      kind: "math_check",
+      values: chunks(rest).map((c) => (c.sign < 0 ? -c.value : c.value)),
+    };
   }
   if (s.startsWith("literal:")) {
     const v = Number(s.slice(8));
@@ -377,7 +399,7 @@ export function resolveSource(claim, ctx) {
     if (raw === null) throw new Error(`the literal's evidence ${ev[1]} does not exist`);
     // An ISO timestamp's T joins the date to the hour; split it so a log line's hour is a number.
     const line = raw.split(/\r?\n/)[Number(ev[2]) - 1]?.replace(/(\d)T(\d)/g, "$1 $2");
-    if (line === undefined || !chunks(line).some((c) => withinRounding(c.value, v, "exact"))) {
+    if (line === undefined || !chunks(line).some((c) => sameNumber(c, v, "exact"))) {
       throw new Error(`${ev[1]}:${ev[2]} does not show ${s.slice(8)}`);
     }
     return { kind: "literal", values: [v] };
@@ -581,13 +603,18 @@ export function checkFile(path, text, sidecar, ctx, part = "covered") {
       }
       covered.push(...occ);
       const nums = quoteNumbers(c.quote);
-      if (
-        nums.length &&
-        !nums.some((n) => withinRounding(Math.abs(n), Math.abs(c.value), "exact"))
-      ) {
+      const sameSize = nums.filter((n) =>
+        withinRounding(Math.abs(n.value), Math.abs(c.value), "exact"),
+      );
+      if (nums.length && !sameSize.length) {
         problems.push({
           line,
           msg: `claims[${i}]: the value ${c.value} is not a number in the quote ${JSON.stringify(c.quote)}`,
+        });
+      } else if (sameSize.length && !sameSize.some((n) => sameNumber(n, c.value, "exact"))) {
+        problems.push({
+          line,
+          msg: `claims[${i}]: the quote's sign does not match the value ${c.value} in ${JSON.stringify(c.quote)}`,
         });
       }
       if (occ.length) {

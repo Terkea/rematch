@@ -250,6 +250,42 @@ test("a quote that is not in the file, or whose value is not in the quote, fails
   );
 });
 
+test("a signed number in a quote must carry the value's sign; an unsigned one need not", () => {
+  const ctx = ctxOf({
+    "lab/experiments/EXP-0001/results.json": '{"delta":{"-0.03":-0.03,"0.03":0.03}}',
+  });
+  const one = (line, quote, value) =>
+    checkFile(
+      FINDINGS,
+      `| 2026-11-28 | EXP-0001 | ${line} |\n`,
+      sidecar([
+        {
+          quote,
+          value,
+          source: `json:lab/experiments/EXP-0001/results.json#/delta/${value}`,
+          rounding: "exact",
+        },
+      ]),
+      ctx,
+    ).problems.map((p) => p.msg);
+  // Signed and matching, with either minus character.
+  assert.deepEqual(one("It moved -0.03 a game.", "-0.03 a game", -0.03), []);
+  assert.deepEqual(one("It moved −0.03 a game.", "−0.03 a game", -0.03), []);
+  assert.deepEqual(one("It moved +0.03 a game.", "+0.03 a game", 0.03), []);
+  // Unsigned: the words carry the sign.
+  assert.deepEqual(one("It fell 0.03 a game.", "fell 0.03 a game", -0.03), []);
+  // Signed against the wrong sign, both ways.
+  for (const [line, quote, value] of [
+    ["It moved -0.03 a game.", "-0.03 a game", 0.03],
+    ["It moved −0.03 a game.", "−0.03 a game", 0.03],
+    ["It moved +0.03 a game.", "+0.03 a game", -0.03],
+  ]) {
+    assert.match(one(line, quote, value).join(), /the quote's sign does not match the value/);
+  }
+  // A hyphen between numbers or after a word is not a sign.
+  assert.deepEqual(one("It ran 0.01-0.03 a game.", "0.01-0.03 a game", 0.03), []);
+});
+
 test("a sidecar with the wrong schema or an unknown field fails", () => {
   assert.match(
     checkFile(FINDINGS, text, { schema: "claims-v0", claims: [] }, ctxOf(results)).problems[0].msg,

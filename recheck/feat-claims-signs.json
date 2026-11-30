@@ -1,0 +1,21 @@
+{
+  "schema": "recheck-v1",
+  "hash": "c26aa515b3fbb0b3e7b4959724753a67cf47560a5173da01e784304c89e96607",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0029/preregistration.md",
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": -6,
+      "source": "literal:-6",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/preregistration.md",
+      "quote": "\"+0.8 to +1.0\" holds at half the level effect, \"−6% against +33%\" at the whole (−6.2% against +29.8%)",
+      "value": -6.2,
+      "source": "math_check:EXP-0029:N11",
+      "rounding": "1dp"
+    }
+  ],
+  "files": []
+}
