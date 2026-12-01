@@ -828,7 +828,8 @@ def numbers() -> None:
     check("numbers: A13 example b 0.0029, peer 0.0026 gives 0.003", choose_target_v1(0.0029, 0.0026)["rate"] == 0.003)
     # focus-v2 (algo-7.0.0): on the same grid, with no peer and the worst peer, every target is a
     # step once shown, and a target is dropped only where no step fits.
-    bad, dropped = 0, []
+    # The counts are the CHANGELOG's and MATH.md's (algo-7.0.0, A13 (d), Findings 2).
+    bad, dropped, changed = 0, [], {None: [], "peer": []}
     for b in (np.arange(1, 1_000_001) / 1_000_000).tolist():
         for peer in (None, 0.9 * b):
             t = choose_target(b, peer)
@@ -836,7 +837,10 @@ def numbers() -> None:
                 dropped.append(b)
             elif not (0 < t["rate"] < b and shown_pct(t["rate"]) < shown_pct(b)):
                 bad += 1
-    check("numbers: A13 focus-v2, every target on the 10^6 grid is a step once shown", bad == 0 and max(dropped) < 0.01, f"{bad} bad, no target at {len(dropped)} (baseline, peer) pairs, all below {max(dropped):.4f}")
+            if t != choose_target_v1(b, peer):
+                changed[None if peer is None else "peer"].append(b)
+    check("numbers: A13 focus-v2, every target on the 10^6 grid is a step once shown; no target at 4,332 pairs, all below 0.0035", bad == 0 and len(dropped) == 4332 and max(dropped) < 0.0035, f"{bad} bad, no target at {len(dropped)} (baseline, peer) pairs, largest {max(dropped)}")
+    check("numbers: A13 focus-v2 moves 2,166 baselines without a peer and 5,055 with the worst, all at 0.0095 or below", len(changed[None]) == 2166 and len(changed["peer"]) == 5055 and max(changed["peer"]) <= 0.0095 and max(changed[None]) < 0.0035, f"{len(changed[None])} and {len(changed['peer'])}, largest {max(changed['peer'])}")
     # A7: model_baseline's min(0.15/e, 1) and its default e = 1, in the Rust.
     mb = re.search(r"pub fn model_baseline.*?\n\}", src(PRIORITY), re.S).group(0)
     check("constants: A7 model_baseline is min(0.15/e, 1), e defaulting to 1 and capped at 1", ".map_or(1.0, |e| e.min(1.0))" in mb and "(MODEL_LOSS_PER_WINNING_EPISODE / e).min(1.0)" in mb)

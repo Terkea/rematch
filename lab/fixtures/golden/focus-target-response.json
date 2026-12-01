@@ -41,6 +41,17 @@
     {
       "id": "already-zero",
       "target": null
+    },
+    {
+      "id": "too-low-for-a-step",
+      "target": null
+    },
+    {
+      "id": "peer-reads-as-the-baseline",
+      "target": {
+        "rate": 0.003,
+        "basis": "relative"
+      }
     }
   ]
 }
