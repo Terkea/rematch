@@ -1,6 +1,6 @@
 {
   "schema": "recheck-v1",
-  "hash": "1932b372930930be9c12db93dca83ffc27941f6bf19d1bcebfe96d29e0569ef1",
+  "hash": "8dd65f75b3fc3c8f89b527c67a6610ab83e70574f7ef9eb831205c372725d6e1",
   "claims": [
     {
       "path": "lab/experiments/EXP-0015/decision.md",
@@ -1672,7 +1672,7 @@
       "path": "lab/experiments/EXP-0015/plain.md",
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
       "value": 0.094,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_60/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value",
       "rounding": "3dp"
     },
     {
@@ -1686,7 +1686,7 @@
       "path": "lab/experiments/EXP-0015/plain.md",
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
       "value": 0.11,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_120/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value",
       "rounding": "3dp"
     },
     {
@@ -1700,7 +1700,7 @@
       "path": "lab/experiments/EXP-0015/plain.md",
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
       "value": 0.081,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_250/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value",
       "rounding": "3dp"
     },
     {
@@ -1714,7 +1714,7 @@
       "path": "lab/experiments/EXP-0015/plain.md",
       "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
       "value": 0.523,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/detection_100/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value",
       "rounding": "3dp"
     },
     {
@@ -1735,7 +1735,7 @@
       "path": "lab/experiments/EXP-0015/plain.md",
       "quote": "a 200-point fall 0.848 instead of 0.978",
       "value": 0.848,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/detection_200/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_200/value",
       "rounding": "3dp"
     },
     {
@@ -1756,7 +1756,7 @@
       "path": "lab/experiments/EXP-0015/plain.md",
       "quote": "it is about 0.27 before and 0.43 after",
       "value": 0.43,
-      "source": "expr:{json:lab/leaderboard.json#/records/32/metrics/detection_100/value} - ({json:lab/leaderboard.json#/records/32/metrics/false_alarm_60/value} + {json:lab/leaderboard.json#/records/32/metrics/false_alarm_120/value} + {json:lab/leaderboard.json#/records/32/metrics/false_alarm_250/value}) / 3",
+      "source": "expr:{json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value} - ({json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value} + {json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value} + {json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value}) / 3",
       "rounding": "2dp"
     },
     {
@@ -2057,7 +2057,7 @@
   "files": [
     {
       "path": "algorithm/CHANGELOG.md",
-      "text_sha256": "bbda7a767c3b7e3be1d2b57cf91beead790356c53c84d9952da949c56447165f"
+      "text_sha256": "c7181d7f6a144032020ccaeb893d3112c6b61244f2f581778e925075c4fcd76e"
     }
   ]
 }
