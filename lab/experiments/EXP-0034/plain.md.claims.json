@@ -1,0 +1,19 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "runs 16 synthetic",
+      "value": 16,
+      "source": "literal:16",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"over the 16 players\" (the suite's players)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 86%.",
+      "value": 86,
+      "source": "expr:100 * 83 / 96",
+      "rounding": "0dp",
+      "note": "83/96, the highest mean overlap the new tolerance fails (math_check N the lowest value)"
+    }
+  ]
+}

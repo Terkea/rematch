@@ -931,6 +931,39 @@ mod tests {
         assert!(regressions(&b, &within).is_empty());
     }
 
+    /// EXP-0034: the committed baseline carries the three calibrated tolerances, and each fails
+    /// exactly the falls the decision proved (lab/experiments/EXP-0034/decision.md): precision
+    /// 1/2 or lower (8/15 passes), plan hits 5 of 15 or fewer, agreement 83/96 or lower.
+    #[test]
+    fn exp_0034_tolerances_fail_exactly_the_proven_falls() {
+        let b: Baseline =
+            serde_json::from_str(include_str!("../../../../bench/baseline.json")).unwrap();
+        let t = &b.tolerance;
+        assert_eq!(
+            (t.top1_precision, t.plan_hit_rate, t.top2_agreement),
+            (0.126, 0.233, 0.057)
+        );
+        let at = |precision: f64, plan: f64, agreement: f64| {
+            let mut m = b.metrics.clone();
+            m.top1_precision = Some(precision);
+            m.plan_hit_rate = plan;
+            m.top2_agreement = Some(agreement);
+            named_regressions(&b, &m)
+                .into_iter()
+                .map(|r| r.metric)
+                .collect::<Vec<_>>()
+        };
+        let (precision, plan, agreement) = (8.0 / 15.0, 6.0 / 15.0, 84.0 / 96.0);
+        assert!(at(precision, plan, agreement).is_empty());
+        assert!(at(9.0 / 14.0, 9.0 / 15.0, 89.0 / 96.0).is_empty());
+        assert_eq!(at(0.5, plan, agreement), ["top1_precision"]);
+        assert_eq!(at(precision, 5.0 / 15.0, agreement), ["plan_hit_rate"]);
+        assert_eq!(at(precision, plan, 83.0 / 96.0), ["top2_agreement"]);
+        assert!(GATED.contains(&"top1_precision"));
+        assert!(GATED.contains(&"plan_hit_rate"));
+        assert!(GATED.contains(&"top2_agreement"));
+    }
+
     /// EXP-0033: coverage is reported, not gated. No move of coverage, nor its loss, is a
     /// regression, and no gated name is coverage's.
     #[test]

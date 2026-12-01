@@ -44,7 +44,7 @@
         },
         "arena": {
           "kind": "waived",
-          "until": "EXP-0034",
+          "until": "EXP-0037",
           "why": "Each experiment's comparison rule has an error rate under its own registration, but no math.md proves the false-alarm rate of the arena's verdicts as a CI gate."
         }
       }
@@ -59,19 +59,22 @@
           "false_alarm_rate": 0.116
         },
         "top1_precision": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0034/math.md#Result 6",
+          "false_alarm_rate": 0.198,
+          "why": "Proven under EXP-0034's registered null only: a redraw at churn 0.10, which no experiment has measured, with the player or the flaw as the unit, at the worst split of the baseline's states; a dependence between flaws is outside it. At churn 0.20 this part would not hold the rate."
         },
         "plan_hit_rate": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0034/math.md#Result 6",
+          "false_alarm_rate": 0.044,
+          "why": "Proven under EXP-0034's registered null only: a redraw at churn 0.10, which no experiment has measured, with the player or the flaw as the unit, at the worst split of the baseline's states; a dependence between flaws is outside it. Its tolerance 0.233 has the same pass set as the 0.2 it replaced."
         },
         "top2_agreement": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0034/math.md#Result 6",
+          "false_alarm_rate": 0.194,
+          "why": "Proven under EXP-0034's registered null only: a redraw at churn 0.10, which no experiment has measured, with the player or the flaw as the unit, at the worst split of the baseline's states; a dependence between flaws is outside it. The model draws only the baseline's overlaps; with an overlap of 0 allowed, the same tolerance trips 0.248 at the worst split (EXP-0034 decision.md)."
         },
         "clean_false_alarms": {
           "kind": "exact",

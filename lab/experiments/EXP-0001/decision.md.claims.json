@@ -916,20 +916,23 @@
     {
       "quote": "their tolerances stay at 0.2, 0.2 and 0.25",
       "value": 0.2,
-      "source": "json:bench/baseline.json#/tolerance/top1_precision",
-      "rounding": "exact"
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0034/preregistration.md@\"has none), tolerance 0.2;\" (the tolerance installed in bench/baseline.json before EXP-0034 replaced it)"
     },
     {
       "quote": "their tolerances stay at 0.2, 0.2 and 0.25",
       "value": 0.2,
-      "source": "json:bench/baseline.json#/tolerance/plan_hit_rate",
-      "rounding": "exact"
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0034/preregistration.md@\"baseline, tolerance 0.2, so\" (the tolerance installed in bench/baseline.json before EXP-0034 replaced it)"
     },
     {
       "quote": "their tolerances stay at 0.2, 0.2 and 0.25",
       "value": 0.25,
-      "source": "json:bench/baseline.json#/tolerance/top2_agreement",
-      "rounding": "exact"
+      "source": "literal:0.25",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0034/preregistration.md@\"third at the baseline, tolerance 0.25.\" (the tolerance installed in bench/baseline.json before EXP-0034 replaced it)"
     },
     {
       "quote": "Coverage of the target's 80% intervals over the checkpoints up to 80 games",
