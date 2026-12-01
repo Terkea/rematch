@@ -187,16 +187,16 @@
     {
       "quote": "caught 0.523 of the time",
       "value": 0.523,
-      "source": "literal:0.523333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12198 (EXP-0015 on algo-6.0.0+f40a2b27677a, detection_100)"
+      "note": "lab/leaderboard.json (EXP-0015 on algo-6.0.0+f40a2b27677a, detection_100)"
     },
     {
       "quote": "against 0.887 for the old rule",
       "value": 0.887,
-      "source": "literal:0.886667",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_100/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12081 (EXP-0015 on algo-5.0.0+3cabedf4c935, detection_100)"
+      "note": "lab/leaderboard.json (EXP-0015 on algo-5.0.0+3cabedf4c935, detection_100)"
     },
     {
       "quote": "up to 78% of steady players",
