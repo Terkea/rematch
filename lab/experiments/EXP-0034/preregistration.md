@@ -1,7 +1,7 @@
 # EXP-0034: the false-alarm rate of the three underived bench tolerances
 
 - Status: pre-registered
-- Issue: issue to be filed, from `.github/settings/roadmap-issues.json` ("EXP-0034: the false-alarm rate of the waived bench tolerances and the arena's verdicts")
+- Issue: #205
 - Author: the maintainer, with Claude (lane `exp/0034-gate-false-alarms`)
 - Kind: measurement (three rules: the smoke suite's comparisons of `top1_precision`, `plan_hit_rate` and `top2_agreement` in `bench::results::named_regressions`; no algorithm version is compared)
 - Follows: none. It answers the waivers ADR 0121 left on four gate parts until this experiment decides.
