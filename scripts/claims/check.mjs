@@ -9,6 +9,9 @@
 // `quote` occurs verbatim in the file (in its covered region); `value` is the number the quote
 // states; `source` is one of
 //   json:<path from the repo root>#<JSON pointer>
+//     a segment [field=value,…] picks the one array element with those fields, for files whose
+//     records move (lab/leaderboard.json): json:lab/leaderboard.json#/records/[experiment=EXP-0015,
+//     algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_200/value
 //   expr:<arithmetic over {json:...} refs: + - * / ( ) abs min max>     (parsed, never eval'd)
 //   math_check:<EXP-NNNN>:<check name>   a `PASS  <name>` line of a committed math_check.out
 //   literal:<number>                     only with a `note` naming the evidence as file:line
@@ -270,6 +273,28 @@ function jsonRef(ref, ctx) {
     if (!m[2].startsWith("/")) throw new Error(`pointer ${JSON.stringify(m[2])} must start with /`);
     for (const seg of m[2].slice(1).split("/")) {
       const key = seg.replaceAll("~1", "/").replaceAll("~0", "~");
+      // `[field=value,…]` picks the one element of an array whose fields equal those values, so
+      // a source stays put when records are inserted or reordered (lab/leaderboard.json's are).
+      if (key.startsWith("[") && key.endsWith("]")) {
+        const want = key
+          .slice(1, -1)
+          .split(",")
+          .map((p) => p.split("="));
+        if (want.some((p) => p.length !== 2 || p[0] === "")) {
+          throw new Error(`${path}: selector ${key} is not [field=value,…]`);
+        }
+        if (!Array.isArray(v)) throw new Error(`${path}: selector ${key} is not on an array`);
+        const hits = v.filter(
+          (e) => e && typeof e === "object" && want.every(([f, val]) => String(e[f]) === val),
+        );
+        if (hits.length !== 1) {
+          throw new Error(
+            `${path}: ${hits.length === 0 ? "no element" : `${hits.length} elements`} match ${key} in ${m[2]}`,
+          );
+        }
+        v = hits[0];
+        continue;
+      }
       if (v === null || typeof v !== "object" || !Object.hasOwn(v, key)) {
         throw new Error(`${path} has no value at ${m[2]}`);
       }
@@ -417,7 +442,7 @@ function sentences(text, reg) {
   const body = masked.slice(reg.start, reg.end);
   for (const m of body.matchAll(re)) {
     let start = 0;
-    for (const s of m[0].split(/(?<=[.!?])\s+(?=[A-Z*`"(\[])/)) {
+    for (const s of m[0].split(/(?<=[.!?])\s+(?=[A-Z*`"([])/)) {
       const at = m[0].indexOf(s, start);
       out.push({ text: s, index: reg.start + m.index + at });
       start = at + s.length;

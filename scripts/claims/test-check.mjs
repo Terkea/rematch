@@ -142,6 +142,28 @@ test("expr: arithmetic over json refs, with precedence, and nothing else", () =>
   assert.throws(() => evalExpr("1 +", ctx), /unexpected/);
 });
 
+test("sources: a json pointer selects an array element by its fields", () => {
+  const board = {
+    records: [
+      { experiment: "EXP-0015", algorithm_id: "algo-6.0.0+aa", metrics: { d: { value: 0.848 } } },
+      { experiment: "EXP-0015", algorithm_id: "algo-7.0.0+bb", metrics: { d: { value: 0.9 } } },
+      { experiment: "EXP-0002", algorithm_id: "algo-6.0.0+aa", metrics: { d: { value: 0.1 } } },
+    ],
+  };
+  const ctx = ctxOf({ "lab/leaderboard.json": JSON.stringify(board) });
+  const at = (p) => resolveSource({ source: `json:lab/leaderboard.json#${p}` }, ctx).values[0];
+  // Stable when records are inserted or reordered: the fields pick the record, not its index.
+  assert.equal(
+    at("/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+aa]/metrics/d/value"),
+    0.848,
+  );
+  assert.equal(at("/records/[algorithm_id=algo-7.0.0+bb]/metrics/d/value"), 0.9);
+  // None or several matches is an error, never a guess.
+  assert.throws(() => at("/records/[experiment=EXP-0009]/metrics/d/value"), /no element/);
+  assert.throws(() => at("/records/[experiment=EXP-0015]/metrics/d/value"), /2 elements/);
+  assert.throws(() => at("/records/[experiment]/metrics/d/value"), /selector/);
+});
+
 test("sources: json pointers, expr, literal with evidence, math_check output", () => {
   const ctx = ctxOf({
     ...results,
