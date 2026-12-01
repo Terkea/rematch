@@ -54,7 +54,7 @@
       }
     },
     "clean_tree": {
-      "description": "Whether git status --porcelain was empty before the run; null when git could not tell.",
+      "description": "Whether git status --porcelain --untracked-files=all listed nothing but the bench's own output (its files under --out and the --record history); null when git could not tell.",
       "type": ["boolean", "null"]
     },
     "inputs": {

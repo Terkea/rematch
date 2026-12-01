@@ -10,7 +10,7 @@
 //! keys are sorted and two records of the same run are byte-identical.
 
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use bench::kpi::Kpi;
 use bench::run::{RunOutput, Stage};
@@ -49,9 +49,10 @@ pub struct RunRecord {
     /// The whole algorithm manifest (`algorithm/manifest.json`, ADR 0105) the build carried.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub manifest: Option<Value>,
-    /// Whether the working tree had no change against the commit; null when git could not tell.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub clean_tree: Option<Option<bool>>,
+    /// Whether the working tree had no change against the commit, leaving out the run's own
+    /// output; null when git could not tell (or the record predates it). Always written.
+    #[serde(default)]
+    pub clean_tree: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inputs: Option<Inputs>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -149,7 +150,7 @@ pub fn record(out: &RunOutput, p: &Provenance, date: time::Date, engines: usize)
         nodes: out.suite.nodes,
         metrics: out.scorecard.kpis.clone(),
         manifest: Some(p.manifest.clone()),
-        clean_tree: Some(p.clean_tree),
+        clean_tree: p.clean_tree,
         inputs: Some(Inputs {
             seeds: out
                 .suite
@@ -249,9 +250,49 @@ pub fn os_name_of(os_release: &str) -> Option<String> {
     (!v.is_empty()).then(|| v.to_owned())
 }
 
-/// Whether `git status --porcelain` printed nothing (a clean tree).
-pub fn clean_of(porcelain: &str) -> bool {
-    porcelain.trim().is_empty()
+/// Whether `git status --porcelain -z --untracked-files=all` lists nothing but `own` (paths
+/// relative to the top of the repository): a clean tree, the run's own output aside.
+pub fn clean_of(porcelain_z: &str, own: &[String]) -> bool {
+    let mut entries = porcelain_z.split('\0').filter(|e| !e.is_empty());
+    while let Some(e) = entries.next() {
+        let (status, path) = (e.get(..2).unwrap_or(""), e.get(3..).unwrap_or(e));
+        if status.contains('R') || status.contains('C') {
+            // A rename or copy is followed by its source path.
+            entries.next();
+        }
+        if !own.iter().any(|o| o == path) {
+            return false;
+        }
+    }
+    true
+}
+
+/// The files a run writes into `out`: `bench-results.json`, `bench-scorecard.md` and
+/// `run-record.json`.
+pub fn own_outputs(out: &Path) -> Vec<PathBuf> {
+    [
+        bench::run::RESULTS_FILE,
+        bench::run::SCORECARD_FILE,
+        RUN_RECORD_FILE,
+    ]
+    .into_iter()
+    .map(|f| out.join(f))
+    .collect()
+}
+
+/// `path` relative to `top` with `/` separators, resolving the directory that holds it (which
+/// may not exist yet, nor the file).
+fn relative_to(top: &Path, path: &Path) -> Option<String> {
+    let abs = std::path::absolute(path).ok()?;
+    let (dir, name) = (abs.parent()?, abs.file_name()?);
+    let dir = dir.canonicalize().unwrap_or_else(|_| dir.to_path_buf());
+    let rel = dir.join(name).strip_prefix(top).ok()?.to_path_buf();
+    Some(
+        rel.components()
+            .map(|c| c.as_os_str().to_string_lossy().into_owned())
+            .collect::<Vec<_>>()
+            .join("/"),
+    )
 }
 
 fn read(path: &str) -> Option<String> {
@@ -277,7 +318,7 @@ pub fn machine() -> Machine {
 
 /// `git <args>` in `root`, its trimmed stdout when it succeeds. The checkout may belong to
 /// another user (a container's mount), so every directory is trusted for this read.
-fn git(root: &Path, args: &[&str]) -> Option<String> {
+fn git_raw(root: &Path, args: &[&str]) -> Option<String> {
     let out = std::process::Command::new("git")
         .arg("-c")
         .arg("safe.directory=*")
@@ -288,16 +329,34 @@ fn git(root: &Path, args: &[&str]) -> Option<String> {
         .ok()?;
     out.status
         .success()
-        .then(|| String::from_utf8_lossy(&out.stdout).trim().to_owned())
+        .then(|| String::from_utf8_lossy(&out.stdout).into_owned())
+}
+
+fn git(root: &Path, args: &[&str]) -> Option<String> {
+    git_raw(root, args).map(|s| s.trim().to_owned())
 }
 
 /// The commit (`GITHUB_SHA` when set, else `HEAD`) and whether the tree is clean, read in the
-/// repository at `root`; each is `None` when git cannot tell.
-pub fn git_state(root: &Path, github_sha: Option<String>) -> (Option<String>, Option<bool>) {
+/// repository at `root`; each is `None` when git cannot tell. The files in `own` (the run's own
+/// output, [`own_outputs`]) never count as changes.
+pub fn git_state(
+    root: &Path,
+    github_sha: Option<String>,
+    own: &[PathBuf],
+) -> (Option<String>, Option<bool>) {
     let commit = github_sha
         .filter(|s| !s.trim().is_empty())
         .or_else(|| git(root, &["rev-parse", "HEAD"]).filter(|s| !s.is_empty()));
-    let clean = git(root, &["status", "--porcelain"]).map(|s| clean_of(&s));
+    let clean = git(root, &["rev-parse", "--show-toplevel"])
+        .and_then(|t| Path::new(&t).canonicalize().ok())
+        .and_then(|top| {
+            let own: Vec<String> = own.iter().filter_map(|p| relative_to(&top, p)).collect();
+            git_raw(
+                &top,
+                &["status", "--porcelain", "-z", "--untracked-files=all"],
+            )
+            .map(|s| clean_of(&s, &own))
+        });
     (commit, clean)
 }
 
@@ -350,7 +409,7 @@ pub(crate) mod tests {
         assert_eq!(manifest["id"], rec.algorithm_id);
         assert!(manifest.get("components").is_some());
         assert_eq!(rec.commit.as_deref(), p.commit.as_deref());
-        assert_eq!(rec.clean_tree, Some(Some(true)));
+        assert_eq!(rec.clean_tree, Some(true));
         let inputs = rec.inputs.as_ref().unwrap();
         assert_eq!(inputs.seeds.len(), out.suite.players.len());
         for pl in &out.suite.players {
@@ -403,6 +462,78 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn an_unknown_tree_state_survives_a_parse_and_write() {
+        let mut fixture = repo_file("bench/run-record.example.json");
+        fixture["clean_tree"] = Value::Null;
+        let rec: RunRecord = serde_json::from_value(fixture.clone()).unwrap();
+        let again: Value = serde_json::from_str(&to_json(&rec).unwrap()).unwrap();
+        assert_eq!(again["clean_tree"], Value::Null);
+        assert_eq!(again, fixture);
+        assert_eq!(schema_errors(&again), Vec::<String>::new());
+    }
+
+    /// A throwaway repository with one commit, at `dir`.
+    fn repo(dir: &Path) {
+        let _ = std::fs::remove_dir_all(dir);
+        std::fs::create_dir_all(dir).unwrap();
+        std::fs::write(dir.join("tracked.txt"), "x\n").unwrap();
+        for args in [
+            &["init", "-q"][..],
+            &["add", "tracked.txt"],
+            &[
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@example.invalid",
+                "commit",
+                "-q",
+                "-m",
+                "init",
+            ],
+        ] {
+            assert!(
+                std::process::Command::new("git")
+                    .arg("-C")
+                    .arg(dir)
+                    .args(args)
+                    .status()
+                    .unwrap()
+                    .success()
+            );
+        }
+    }
+
+    #[test]
+    fn the_run_s_own_output_does_not_dirty_the_tree() {
+        let dir = std::env::temp_dir().join(format!("run-record-git-{}", std::process::id()));
+        repo(&dir);
+        // A previous run's output, written with the default `--out .` at the root.
+        for f in [
+            bench::run::RESULTS_FILE,
+            bench::run::SCORECARD_FILE,
+            RUN_RECORD_FILE,
+        ] {
+            std::fs::write(dir.join(f), "{}").unwrap();
+        }
+        let own = own_outputs(&dir);
+        assert_eq!(git_state(&dir, None, &own).1, Some(true));
+        // In a subdirectory too (`--out bench-out`).
+        let sub = dir.join("bench-out");
+        std::fs::create_dir_all(&sub).unwrap();
+        std::fs::write(sub.join(RUN_RECORD_FILE), "{}").unwrap();
+        let mut own2 = own.clone();
+        own2.extend(own_outputs(&sub));
+        assert_eq!(git_state(&dir, None, &own2).1, Some(true));
+        // Anything else still counts.
+        std::fs::write(dir.join("other.txt"), "y").unwrap();
+        assert_eq!(git_state(&dir, None, &own2).1, Some(false));
+        std::fs::remove_file(dir.join("other.txt")).unwrap();
+        std::fs::write(dir.join("tracked.txt"), "changed\n").unwrap();
+        assert_eq!(git_state(&dir, None, &own2).1, Some(false));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
     fn a_record_written_before_the_provenance_still_parses() {
         let old = r#"{"schema":"run-record-v1","suite":"full","date":"2026-11-26",
             "algorithm_id":"algo-5.0.0+3cabedf4c935","seeds":"fixture","tier":"synthetic",
@@ -446,9 +577,13 @@ pub(crate) mod tests {
             Some("Debian GNU/Linux 13 (trixie)")
         );
         assert_eq!(os_name_of("NAME=x\n"), None);
-        assert!(clean_of(""));
-        assert!(clean_of("\n"));
-        assert!(!clean_of(" M backend/crates/bench/src/run.rs\n"));
+        let own = ["bench-out/run-record.json".to_owned()];
+        assert!(clean_of("", &own));
+        assert!(clean_of("?? bench-out/run-record.json\0", &own));
+        assert!(!clean_of(" M backend/crates/bench/src/run.rs\0", &own));
+        assert!(!clean_of("?? bench-out/run-record.json\0?? x\0", &own));
+        // A rename's source path is not a change of its own.
+        assert!(!clean_of("R  new.rs\0bench-out/run-record.json\0", &own));
         let m = machine();
         assert!(!m.os.is_empty() && !m.arch.is_empty());
         assert!(m.cores.unwrap_or(1) >= 1);

@@ -36,7 +36,11 @@ async fn provenance(
     stockfish: &str,
     env: &dyn Fn(&str) -> Option<String>,
 ) -> Provenance {
-    let (commit, clean_tree) = crate::run_record::git_state(&algo::repo_root(), env("GITHUB_SHA"));
+    let (commit, clean_tree) = {
+        let mut own = crate::run_record::own_outputs(&args.out);
+        own.extend(args.record.clone());
+        crate::run_record::git_state(&algo::repo_root(), env("GITHUB_SHA"), &own)
+    };
     let mut files = BTreeMap::new();
     for (name, path) in [
         ("suite_file", &args.suite_file),
