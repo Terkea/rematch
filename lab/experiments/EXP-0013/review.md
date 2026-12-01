@@ -144,3 +144,54 @@ Accepted for freeze. Concerns 1 to 6 are addressed:
 The new Result 8 agrees with this review's independent computation: 0.0331 hold and 0.0339 raise at 0.05, and hold by default 0.836, 0.573 and 0.274 at 0.055, 0.06 and 0.065. The pooled cut points are 60 and 96. A second "need more data" is recorded as "hold by default: D3 not shown exceeded".
 
 `analysis.py` is untouched, and section 10's hash (`4ab45a3c…0202e7`) matches. `math_check.py` passes, identical to `math_check.out`. Mutants: 6, 0 problems.
+
+## Part two: the result
+
+The same critic read `results.json`, `figures/false-flags.png` and `run.out`, as committed in `c185dce4`, against the registration frozen at `exp-0013-freeze` (`5be2fc6a`).
+
+What it checked and found right:
+
+- **The frozen code.** Between the tag and the results commit, only `results.json`, `figures/` and `run.out` are added. `analysis.py`'s sha256 is still `4ab45a3c…0202e7`, the hash in section 10.
+- **Reproduction.** I ran it once in `rematch-lab:st` under `--memory=1g`. The image's cli reports `algo-7.0.1+e90f85190426`, the `algorithm_id` registered in section 3 and recorded in `results.json`. The run exits 0, and its `results.json` is byte-identical to the committed one. The compute is 2,322 profile calls and 2,322 rank calls of a 2,322 budget each.
+- **The primary, recomputed.** 120 of 774 is 0.1550. Beta quantiles give Clopper-Pearson [0.1302, 0.1825]. 120 is well past $r^\* = 52$ (`math.md`, Result 2), and $L = 0.130 > 0.05$, so `decide` says **raise**. Wilson [0.131, 0.182] agrees. No cell is near the line: the six cells run from 0.116 to 0.202.
+- **The image.** Using `rematch-lab:st` rather than `:main` is not a deviation. Section 3 registers the version measured, not an image, and says the run uses the cli of the commit it runs on. `:main`'s cli was the older `algo-6.0.0`, which the feasibility run used. Running on `:main` would have been the deviation. `run.out` should name the commit `:st` was built from (a nit; the `algorithm_id` already pins the cli's manifest).
+- **Deviations.** None. One run, no early look, no exclusion, and the budget was spent exactly. `run.out` is an extra record (G17's peak, 287.0 MB), not a change to the analysis.
+
+### What the numbers say, and what the decision record must say
+
+At 30 games the 120 flagged players carry 124 ranked weaknesses:
+
+| Key | Ranked | Credible but held back by the minimum |
+|---|---|---|
+| W1 | 43 | 0 |
+| W9b | 49 | 0 |
+| W5 | 27 | 87 |
+| W4.missed | 5 | 66 |
+| W7.traps | 0 | 55 |
+
+The share with any credible estimate is 0.363. At 60 games, once nearly every key clears its minimum, each key ranks on its own at between 47 and 94 of 774 players (W7.traps 47, W1 50, W9b 51, W4.missed 83, W5 93), and the share is 0.350.
+
+1. **Which raise.** The rule says raise. The figures say that raising the minimums cannot meet D3.
+   - At 30 games, W1 and W9b are already past their minimums, and they carry 92 of the 124 flags. They are 0.056 and 0.063 of clean players each, more than D3's 0.05 on their own.
+   - Removing every flag from the three keys the minimums hold back would remove at most 32 flags. That leaves the share near 0.12.
+   - At 60 games, every key clears its minimum and flags 6% to 12% of clean players on its own.
+
+   So the false flags come from the ranking floor (ADR 0101: the 80% range above the peers' median, and 0.02 points a game). This is the first rival of section 2, and section 0's branch for "W1 or W9b flag at 30 games".
+   - The minimums do work: they held back 208 credible estimates at 30 games, and the share would be about 0.36 without them.
+   - *The decision must say* that the next item is a comparison experiment on the floor (its interval level or its excess threshold), not on the minimums, and why. Raising the minimums can only postpone flags to 60 games, where the share is 0.350. "Raise the minimums", the issue's wording, would be the wrong conclusion. Keeping the minimums is supported.
+2. **Upper and lower bounds.** The lab path skips production's exemplar requirement, so 0.155 overstates what production shows, by an unmeasured amount. Exact peer rows and only five keys pull the other way. *The decision must say* that 0.155 is the lab path's share on five keys with perfect benchmarks. It must not be quoted as "15% of real players see a false weakness". The direction of D3's failure is not in doubt, though: the interval's lower end is 0.130, and the 60-game share is 0.350.
+3. **60 and 120 games.** Both are confirmatory secondaries at 97.5%, deciding nothing: 0.350 [0.312, 0.390] and 0.279 [0.243, 0.317]. The share ever flagged over the three checkpoints (0.532) and every per-key and per-cell figure are exploratory and uncorrected.
+   - *The decision must say* that a player who keeps playing is more likely than not to be told of a false weakness at one of the three builds in this model. It must not attach a precise or causal reading to the rise to 60 and the fall to 120, which is consistent with keys clearing their minimums and then with the 0.02-points floor binding as intervals narrow. That reading is exploratory.
+4. **D3 on the champion, and what follows.** This is D3's first measurement with enough players: on `algo-7.0.1`, the champion, the gate fails D3 at its first eligible build by about three times the target.
+   - For EXP-0010 and EXP-0026, D3 is a guard the champion already fails. Their registrations must set a non-inferiority margin against 0.155 at 30 games, and against 0.350 at 60 games for EXP-0026, as this registration requires. They must not set it against 0.05.
+   - EXP-0026 aims to make W4.missed and W7.traps rank more often. Those two keys already flag 11% and 6% of clean players at 60 games, so its guard is likely to bind.
+   - *The decision must say* that D3 is not met. It is not "awaiting measurement", and the KPI and the site should show the measured value and its interval.
+5. **What is not measured.** Detection: what a stricter floor costs flawed players is Tier 1's question, and the floor experiment's guard. Real peer rows, more keys, and production's exemplar filter are all also unmeasured.
+
+### Verdict, part two
+
+**The result stands: raise.** It is reproduced byte for byte on the registered `algorithm_id`, recomputed, and has no deviation. The decision record (`decision.md`, `plain.md`, the findings line, the D3 KPI) must state points 1 to 4:
+- the raise points at the ranking floor, not the minimums, which stay;
+- 0.155 is the lab path's figure on five keys, not production's;
+- the 60- and 120-game and ever-flagged figures are secondary or exploratory;
+- the champion fails D3, so EXP-0010 and EXP-0026 set their margins against the measured value.
