@@ -580,7 +580,7 @@ test("bench's parts in docs/ci/gates.json are the metrics the bench gates", () =
 });
 
 /** Every `curl` download in a Dockerfile, as [file, line] without --retry-all-errors. */
-export function curlWithoutRetry(files) {
+function curlWithoutRetry(files) {
   const out = [];
   for (const [file, text] of files) {
     text.split(/\r?\n/).forEach((line, i) => {
