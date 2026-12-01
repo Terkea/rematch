@@ -1,0 +1,705 @@
+{
+  "schema": "recheck-v1",
+  "hash": "5735fe303d6f7a9ff066bdaff33fc6a7c38cc781a666082edc3a68b2b4d1b6c3",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "false-alarm rate is at most 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "rate is at most 20% is $k^\\* = 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "most 20% is $k^\\* = 12$ intervals of 60",
+      "value": 60,
+      "source": "json:bench/baseline.json#/metrics/coverage_samples",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "$k^\\* = 12$ intervals of 60, tolerance 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "intervals of 60, tolerance 0.208, rate 0.063",
+      "value": 0.063,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "That is not below the band's 9",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "still reports coverage and its band [0.65",
+      "value": 0.65,
+      "source": "literal:0.65",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "reports coverage and its band [0.65, 0.95",
+      "value": 0.95,
+      "source": "literal:0.95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "calibration: the baseline still reads 0.8",
+      "value": 0.8,
+      "source": "json:bench/baseline.json#/metrics/coverage",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "The rule at $k = 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "would have failed any run at coverage 0.583",
+      "value": 0.583,
+      "source": "expr:({json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples} - {json:lab/experiments/EXP-0033/results.json#/decision/k} - 1) / {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "a fall of 0.05 to",
+      "value": -0.05,
+      "source": "literal:-0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "a fall of 0.05 to 0.15",
+      "value": -0.15,
+      "source": "literal:-0.15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "players flipping one by one, $k^\\* = 8",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "rule would have shipped a tolerance of 0.142",
+      "value": 0.142,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "shipped a tolerance of 0.142 (rate 0.099",
+      "value": 0.099,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/worst",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "three players moving together, $k^\\* = 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "not change it: the registered $k^\\* = 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "the registered $k^\\* = 12$ at churn 0.05",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "registered $k^\\* = 12$ at churn 0.05, 0.10",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "$k^\\* = 12$ at churn 0.05, 0.10 and 0.20",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "- Compute: 2,782",
+      "value": 2782,
+      "source": "json:lab/experiments/EXP-0033/results.json#/compute/actual/laws",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "- Compute: 2,782 `laws` of a budget of 2,782",
+      "value": 2782,
+      "source": "json:lab/experiments/EXP-0033/results.json#/compute/actual/laws",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "2,782 `laws` of a budget of 2,782 (cap 150",
+      "value": 150,
+      "source": "literal:150",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| player flips (EXP-0001's model) | 34",
+      "value": 34,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/splits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "player flips (EXP-0001's model) | 34 | 8",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "flips (EXP-0001's model) | 34 | 8 | 0.142",
+      "value": 0.142,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "(EXP-0001's model) | 34 | 8 | 0.142 | 0.099",
+      "value": 0.099,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/worst",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| flaw flips | 47",
+      "value": 47,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/splits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| flaw flips | 47 | 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| flaw flips | 47 | 12 | 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| flaw flips | 47 | 12 | 0.208 | 0.063",
+      "value": 0.063,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "registered: the worse of the two | – | 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "the worse of the two | – | 12 | 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "worse of the two | – | 12 | 0.208 | 0.063",
+      "value": 0.063,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| interval flips (reported) | 34",
+      "value": 34,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/interval/splits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| interval flips (reported) | 34 | 3",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/interval/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| interval flips (reported) | 34 | 3 | 0.058",
+      "value": 0.058,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/interval/rows/3/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "flips (reported) | 34 | 3 | 0.058 | 0.189",
+      "value": 0.189,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/interval/rows/3/worst",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "The flaw model's worst rate stays at 0.49",
+      "value": 0.49,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/rows/6/worst",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "worst rate stays at 0.49 from $k = 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/rows/6/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "rate stays at 0.49 from $k = 6$ to 11",
+      "value": 11,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/rows/11/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "and one with nothing, can jump by 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "all its misses, so no slack below 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "fall in expected coverage of | At $k = 8",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "player model's tolerance) | At $k = 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.05 | 0.040",
+      "value": 0.04,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=player]/rows/8/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=flaw]/rows/8/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=interval]/rows/8/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.05 | 0.040 to 0.552",
+      "value": 0.552,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=player]/rows/8/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=flaw]/rows/8/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=interval]/rows/8/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.05 | 0.040 to 0.552 | 0.002",
+      "value": 0.002,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=player]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=flaw]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=interval]/rows/12/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.05 | 0.040 to 0.552 | 0.002 to 0.148",
+      "value": 0.148,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=player]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=flaw]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=interval]/rows/12/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.10 | 0.225",
+      "value": 0.225,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=player]/rows/8/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=flaw]/rows/8/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=interval]/rows/8/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.10 | 0.225 to 0.616",
+      "value": 0.616,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=player]/rows/8/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=flaw]/rows/8/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=interval]/rows/8/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.10 | 0.225 to 0.616 | 0.029",
+      "value": 0.029,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=player]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=flaw]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=interval]/rows/12/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.10 | 0.225 to 0.616 | 0.029 to 0.254",
+      "value": 0.254,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=player]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=flaw]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~110,model=interval]/rows/12/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.15 | 0.435",
+      "value": 0.435,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=player]/rows/8/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=flaw]/rows/8/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=interval]/rows/8/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.15 | 0.435 to 0.679",
+      "value": 0.679,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=player]/rows/8/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=flaw]/rows/8/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=interval]/rows/8/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.15 | 0.435 to 0.679 | 0.163",
+      "value": 0.163,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=player]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=flaw]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=interval]/rows/12/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.15 | 0.435 to 0.679 | 0.163 to 0.369",
+      "value": 0.369,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=player]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=flaw]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-3~120,model=interval]/rows/12/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "would have to start from: $k^\\*$ from 6",
+      "value": 6,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/table/0/k}, {json:lab/experiments/EXP-0033/results.json#/table/1/k}, {json:lab/experiments/EXP-0033/results.json#/table/2/k}, {json:lab/experiments/EXP-0033/results.json#/table/3/k}, {json:lab/experiments/EXP-0033/results.json#/table/4/k}, {json:lab/experiments/EXP-0033/results.json#/table/5/k}, {json:lab/experiments/EXP-0033/results.json#/table/6/k}, {json:lab/experiments/EXP-0033/results.json#/table/7/k}, {json:lab/experiments/EXP-0033/results.json#/table/8/k}, {json:lab/experiments/EXP-0033/results.json#/table/9/k}, {json:lab/experiments/EXP-0033/results.json#/table/10/k}, {json:lab/experiments/EXP-0033/results.json#/table/11/k}, {json:lab/experiments/EXP-0033/results.json#/table/12/k}, {json:lab/experiments/EXP-0033/results.json#/table/13/k}, {json:lab/experiments/EXP-0033/results.json#/table/14/k})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "have to start from: $k^\\*$ from 6 to 11",
+      "value": 11,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/table/0/k}, {json:lab/experiments/EXP-0033/results.json#/table/1/k}, {json:lab/experiments/EXP-0033/results.json#/table/2/k}, {json:lab/experiments/EXP-0033/results.json#/table/3/k}, {json:lab/experiments/EXP-0033/results.json#/table/4/k}, {json:lab/experiments/EXP-0033/results.json#/table/5/k}, {json:lab/experiments/EXP-0033/results.json#/table/6/k}, {json:lab/experiments/EXP-0033/results.json#/table/7/k}, {json:lab/experiments/EXP-0033/results.json#/table/8/k}, {json:lab/experiments/EXP-0033/results.json#/table/9/k}, {json:lab/experiments/EXP-0033/results.json#/table/10/k}, {json:lab/experiments/EXP-0033/results.json#/table/11/k}, {json:lab/experiments/EXP-0033/results.json#/table/12/k}, {json:lab/experiments/EXP-0033/results.json#/table/13/k}, {json:lab/experiments/EXP-0033/results.json#/table/14/k})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "from: $k^\\*$ from 6 to 11 for counts 39",
+      "value": 39,
+      "source": "json:lab/experiments/EXP-0033/results.json#/table/0/baseline_hits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "$k^\\*$ from 6 to 11 for counts 39 to 54",
+      "value": 54,
+      "source": "json:lab/experiments/EXP-0033/results.json#/table/14/baseline_hits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.05 |",
+      "value": -0.05,
+      "source": "literal:-0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.10 |",
+      "value": -0.1,
+      "source": "literal:-0.1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/decision.md",
+      "quote": "| 0.15 |",
+      "value": -0.15,
+      "source": "literal:-0.15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "Rematch gives each weakness an 80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "and the benchmark counts how often 15",
+      "value": 15,
+      "source": "json:lab/experiments/EXP-0033/results.json#/design/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "players' ranges hold the true rate: 48",
+      "value": 48,
+      "source": "expr:{json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "ranges hold the true rate: 48 of 60",
+      "value": 60,
+      "source": "json:bench/baseline.json#/metrics/coverage_samples",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "and failed when it moved too far from 80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "move on their own, a margin of about 14",
+      "value": 14,
+      "source": "expr:{json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance} * 100",
+      "rounding": 0.5
+    },
+    {
+      "path": "lab/experiments/EXP-0033/plain.md",
+      "quote": "Then nothing tighter than about 21",
+      "value": 21,
+      "source": "expr:{json:lab/experiments/EXP-0033/results.json#/decision/tolerance} * 100",
+      "rounding": 0.5
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "than the scorecard's band holds a 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "under the registered model ($k^\\*$ 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "registered model ($k^\\*$ 12, tolerance 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "($k^\\*$ 12, tolerance 0.208, rate 0.063",
+      "value": 0.063,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "would have failed any run at coverage 0.583",
+      "value": 0.583,
+      "source": "expr:({json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples} - {json:lab/experiments/EXP-0033/results.json#/decision/k} - 1) / {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "moving one by one, would have shipped 0.142",
+      "value": 0.142,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0033/summary.md",
+      "quote": "- What it cost: an exact computation, 2,782",
+      "value": 2782,
+      "source": "json:lab/experiments/EXP-0033/results.json#/compute/actual/laws",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "null law under EXP-0001's churn of 0.10",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "of 0.10, every split of the baseline's 48",
+      "value": 48,
+      "source": "expr:{json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the baseline's 48 covered intervals of 60",
+      "value": 60,
+      "source": "json:bench/baseline.json#/metrics/coverage_samples",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Here $k^*$ is 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Here $k^*$ is 12, tolerance 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.208, worst-split false-alarm rate 0.063",
+      "value": 0.063,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Player flips alone give 8",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Player flips alone give 8 (tolerance 0.142",
+      "value": 0.142,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "alone give 8 (tolerance 0.142, rate 0.099",
+      "value": 0.099,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/worst",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.142, rate 0.099), flaw flips 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/flaw/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.099), flaw flips 12, interval flips 3",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/interval/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The registered $k^*$ is 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The registered $k^*$ is 12 at churn 0.05",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "$k^*$ is 12 at churn 0.05 and 0.20",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "A fall of 0.05",
+      "value": -0.05,
+      "source": "literal:-0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "of 0.05 in coverage would be caught 0.002",
+      "value": 0.002,
+      "source": "expr:min({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=player]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=flaw]/rows/12/lowest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=interval]/rows/12/lowest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "in coverage would be caught 0.002 to 0.148",
+      "value": 0.148,
+      "source": "expr:max({json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=player]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=flaw]/rows/12/highest}, {json:lab/experiments/EXP-0033/results.json#/detection/[change=-1~120,model=interval]/rows/12/highest})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "caught 0.002 to 0.148 of the time at 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "it gives up failing a run at coverage 0.583",
+      "value": 0.583,
+      "source": "expr:({json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples} - {json:lab/experiments/EXP-0033/results.json#/decision/k} - 1) / {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "one by one it would have shipped 0.142",
+      "value": 0.142,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    }
+  ],
+  "files": [
+    {
+      "path": "lab/experiments/EXP-0033/preregistration.md",
+      "text_sha256": "adf5877195f9b0a9d3fc00cfaa6ca3812a34184edbd87337f86f288bdc93efe1"
+    }
+  ]
+}
