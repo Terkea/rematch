@@ -244,7 +244,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": ".github/settings/roadmap-issues.json:4914 (the epic's title, \"Epic: what 1.0 means\")"
+      "note": ".github/settings/roadmap-issues.json@\"\\\"title\\\": \\\"Epic: what 1.0 means\\\"\" (the epic's title)"
     }
   ]
 }

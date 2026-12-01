@@ -803,7 +803,7 @@
       "value": 22,
       "source": "literal:22",
       "rounding": "exact",
-      "note": ".github/settings/roadmap-issues.json:4478 (EXP-0028's issue: about 22 CPU-seconds a game)"
+      "note": ".github/settings/roadmap-issues.json@\"about 22 CPU-seconds\" (EXP-0028's issue: about 22 CPU-seconds a game)"
     },
     {
       "quote": "the mates in 1 to 4+",
