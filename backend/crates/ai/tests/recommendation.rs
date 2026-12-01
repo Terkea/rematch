@@ -142,16 +142,24 @@ fn a_weaknesses_section_that_names_nothing_fails() {
 }
 
 #[test]
-fn a_lead_dropped_by_another_check_is_not_a_mismatch() {
-    // The model led with W1, but its text leaks a number: only that is wrong.
+fn a_lead_dropped_by_another_check_takes_what_follows_with_it() {
+    // The model led with W1, but its text leaks a number. W3 must not lead in its place, so it
+    // goes too, and the repair gets both errors.
     let mut bad = w1();
     bad["text"] = json!(format!(
         "{WINDOW} you left 3 pieces loose, as with {{{{move:li-w1-0:5}}}}."
     ));
     let v = weaknesses(&input("b2-rapid"), vec![bad, w3()]);
-    assert_eq!(kept(&v), ["W3"]);
-    assert_eq!(v.item_errors.len(), 1);
-    assert!(v.item_errors[0].errors.iter().all(|e| e.code != M));
+    assert!(kept(&v).is_empty());
+    let d = dropped(&v);
+    assert_eq!(d.len(), 2);
+    assert_eq!(d[0].0, "weaknesses.items[0]");
+    assert!(!d[0].1.contains(&M));
+    assert_eq!(d[1], ("weaknesses.items[1]".to_owned(), vec![M]));
+    assert_eq!(
+        v.item_errors[1].errors[0].detail,
+        "W3 would lead in place of the computed lead W1, which was dropped"
+    );
 }
 
 fn general_focus(id: &str) -> Value {
@@ -209,6 +217,52 @@ fn a_climb_plan_leads_with_the_first_computed_focus() {
     );
 }
 
+fn focus_with(id: &str, drill: &str, cite: (&str, u32)) -> Value {
+    json!({
+        "weaknessId": id,
+        "why": {
+            "text": format!("{WINDOW} forks slipped past you, as with {{{{move:{}:{}}}}}.", cite.0, cite.1),
+            "citations": [{"gameId": cite.0, "ply": cite.1}],
+        },
+        "drills": [{"drillType": drill, "rationale": "Go through your own games."}],
+        "habit": {"text": "Sit on your hands before each move.", "citations": []},
+    })
+}
+
+#[test]
+fn a_climb_plan_whose_lead_focus_is_dropped_keeps_nothing_after_it() {
+    let i = input("b2-rapid");
+    // Both valid: W1 leads, W3 follows.
+    let ok = climb_plan(
+        &i,
+        vec![
+            focus_with("W1", "own_game_analysis", ("li-w1-0", 5)),
+            focus_with("W3", "own_game_analysis", ("li-w3-0", 16)),
+        ],
+    );
+    assert!(ok.item_errors.is_empty(), "{:?}", ok.item_errors);
+    // W1 asks for a drill it does not allow: W3 must not lead in its place.
+    let v = climb_plan(
+        &i,
+        vec![
+            focus_with("W1", "mate_patterns", ("li-w1-0", 5)),
+            focus_with("W3", "own_game_analysis", ("li-w3-0", 16)),
+        ],
+    );
+    let cp = v.content.as_ref().unwrap().climb_plan().unwrap();
+    assert!(cp.focuses.is_empty());
+    assert_eq!(
+        dropped(&v),
+        [
+            (
+                "climbPlan.focuses[0]".to_owned(),
+                vec![ValidationCode::DrillNotAllowed]
+            ),
+            ("climbPlan.focuses[1]".to_owned(), vec![M]),
+        ]
+    );
+}
+
 #[test]
 fn a_climb_plan_that_names_nothing_fails() {
     let v = climb_plan(&input("early-read"), vec![]);
@@ -250,7 +304,13 @@ fn chat_codes(text: &str) -> Vec<ValidationCode> {
 fn the_plan_recommends_its_focus_then_its_trainer_sources() {
     let p = plan_fixture();
     assert_eq!(focus_subject(&p).as_deref(), Some("W4"));
-    assert_eq!(plan_recommendations(&p), ["W4", "blunder"]);
+    // ADR 0094 §7: the focus, and the trainer sources not working yet (`isItWorking` without
+    // `lower`). The fixture's blunder positions are practised but have no verdict row.
+    assert_eq!(plan_recommendations(&p), ["W4"]);
+    let mut working = p.clone();
+    working.is_it_working[0].verdict = ai::plan::EfficacyVerdict::Lower;
+    working.focus = None;
+    assert!(plan_recommendations(&working).is_empty());
 }
 
 #[test]
@@ -262,18 +322,17 @@ fn a_chat_suggestion_that_names_the_plans_focus_passes() {
         ),
         []
     );
-    // A trainer source of the plan is fine too.
+    // A trainer source the plan suggests is fine too.
     assert_eq!(
         chat_codes(
-            "Practise the {{num:plan.training.lastWeek.bySource.blunder.attempts|int}} blunder \
-             positions again."
+            "Practice the source next: {{num:plan.isItWorking.W4_missed.after.rate|pct0}} so far."
         ),
         []
     );
-    // Naming another weakness beside the focus still names the plan's.
+    // The first subject after the cue is the plan's; another one later is fine.
     assert_eq!(
         chat_codes(
-            "Focus on your focus at {{num:plan.focus.progress.rate|pct0}} before loose pieces at \
+            "Focus on your goal at {{num:plan.focus.progress.rate|pct0}} before loose pieces at \
              {{num:weaknesses.W1.posteriorRate|pct0}}."
         ),
         []
@@ -297,13 +356,47 @@ fn a_chat_suggestion_that_names_another_weakness_mismatches() {
         "chat.0",
     )
     .unwrap_err();
-    assert_eq!(e[0].detail, "suggests W3, not the plan's W4, blunder");
+    assert_eq!(e[0].detail, "suggests W3, not the plan's W4");
+    // The first subject after the cue decides: the plan's focus later does not save it.
+    assert_eq!(
+        chat_codes(
+            "Focus on loose pieces at {{num:weaknesses.W1.posteriorRate|pct0}} rather than your \
+             goal at {{num:plan.focus.progress.rate|pct0}}."
+        ),
+        [M]
+    );
+    // A trainer source the plan lists but does not suggest is no recommendation of it.
+    assert_eq!(
+        chat_codes(
+            "Practise the {{num:plan.training.lastWeek.bySource.blunder.attempts|int}} blunder \
+             positions again."
+        ),
+        [M]
+    );
 }
 
 #[test]
 fn a_chat_paragraph_that_names_nothing_or_suggests_nothing_passes() {
     // A suggestion with no weakness token names nothing a token could check.
     assert_eq!(chat_codes("Practise in the trainer every day."), []);
+    // A noun, a negation or "drill down" is no suggestion.
+    assert_eq!(
+        chat_codes("Your work on loose pieces shows: {{num:weaknesses.W1.posteriorRate|pct0}}."),
+        []
+    );
+    assert_eq!(
+        chat_codes("Don't practise loose pieces yet: {{num:weaknesses.W1.posteriorRate|pct0}}."),
+        []
+    );
+    assert_eq!(
+        chat_codes("Let's drill down into loose pieces: {{num:weaknesses.W1.posteriorRate|pct0}}."),
+        []
+    );
+    // A subject in the sentence before the cue is not what the cue suggests.
+    assert_eq!(
+        chat_codes("Loose pieces are at {{num:weaknesses.W1.posteriorRate|pct0}}. Practise daily."),
+        []
+    );
     // A weakness named without a suggestion is an answer, not a recommendation.
     assert_eq!(
         chat_codes("Loose pieces cost you {{num:weaknesses.W1.posteriorRate|pct0}} of chances."),
@@ -425,5 +518,34 @@ fn a_weekly_review_drops_mismatched_advice() {
     assert_eq!(
         dropped[0].errors[0].detail,
         "leads with W3, not the running focus W4"
+    );
+}
+
+#[test]
+fn a_get_weakness_result_names_its_weakness() {
+    // The chat's usual path: the model cites the numbers of a `get_weakness` result.
+    let plan = plan_fixture();
+    let mut ev = chat_ev(&plan);
+    ev.put_number_path("tools.0.weakness.posteriorRate", 0.31);
+    ev.add_rate_path("tools.0.weakness.posteriorRate");
+    ev.put_path_subject("tools.0.weakness", "W1");
+    let r = validate_text(
+        "Work on loose pieces: {{num:tools.0.weakness.posteriorRate|pct0}} of chances.",
+        &[],
+        &ev,
+        &chat_rules(&plan),
+        "chat.0",
+    );
+    assert_eq!(r.unwrap_err()[0].code, M);
+    ev.put_path_subject("tools.0.weakness", "W4");
+    assert!(
+        validate_text(
+            "Work on it: {{num:tools.0.weakness.posteriorRate|pct0}} of chances.",
+            &[],
+            &ev,
+            &chat_rules(&plan),
+            "chat.0",
+        )
+        .is_ok()
     );
 }

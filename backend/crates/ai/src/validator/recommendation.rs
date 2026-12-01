@@ -7,97 +7,103 @@
 //! model, and nothing re-ranks.
 //!
 //! - **Report.** The weaknesses section leads with [`lead_weakness`] and the climb plan with
-//!   [`lead_focus`]. Every returned item before the first one that names the lead is dropped with
-//!   `recommendation_mismatch` (all of them when the lead is not returned at all), and a section
-//!   that returns no item names nothing and fails at its list path. `validator::section` applies
-//!   it.
-//! - **Chat.** A paragraph that suggests something ([`is_suggestion`]) and names a weakness or a
-//!   trainer source by a token must name one of the plan context's ([`plan_recommendations`]):
-//!   the running focus, or a source the player has in the trainer
+//!   [`lead_focus`]. The kept items must start with the lead: every returned item before it is
+//!   dropped with `recommendation_mismatch`, and so is every item after it when the lead itself
+//!   is dropped or missing; a section that returns no item names nothing and fails at its list
+//!   path. `validator::section` applies it.
+//! - **Chat.** After each suggestion cue ([`suggestion_cues`]), the first weakness or trainer
+//!   source a token names in that sentence must be one the plan suggests
+//!   ([`plan_recommendations`]: the running focus and the trainer sources not working yet)
 //!   ([`names_plan_recommendation`]).
 //! - **Weekly review.** Next week's advice that names a weakness or source by a token leads with
-//!   the running focus. [`leads_with_focus`].
+//!   the running focus ([`leads_with_focus`]).
 //!
 //! A chat paragraph or next week's advice that names nothing by a token passes: neither is
 //! obliged to cite a weakness, and words are not read as names (only the suggestion cue is).
+//!
+//! Subjects are compared in one form: an id or key goes through the evidence's path-segment
+//! mapping ([`path_segment`]) and then keeps its weakness id ([`subject_of`]), so a focus key
+//! `W4.missed` and a path segment `W4_missed` are both `W4`.
 
+use super::evidence::{Evidence, path_segment};
 use super::focus::GENERAL_FOCUS;
-use super::language::folded_words;
 use super::text::{TextCtx, TextRule};
 use super::tokens::{Token, TokenBody};
 use crate::input::types::CoachingInput;
 use crate::output::codes::ValidationCode;
-use crate::plan::PlanContext;
+use crate::plan::{EfficacyVerdict, PlanContext};
 
 /// What a reference path names.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Named {
-    /// A weakness id (`W4`, `W7a`), a trainer source that is no weakness (`blunder`) or an
-    /// opening focus's series key.
+    /// A subject in [`subject_of`]'s form.
     Subject(String),
     /// Anything under `plan.focus`: the running focus, whatever it is.
     PlanFocus,
 }
 
-/// The subject of a series key or its path segment: the weakness id before the variant
-/// (`W4.missed` and `W4_missed` give `W4`, `W9b` stays `W9b`), else the key itself (`blunder`,
-/// `opening:white:<lineKey>`).
-pub fn subject_of_series(key: &str) -> String {
-    let b = key.as_bytes();
+/// The one form subjects are compared in: the key's path segment ([`path_segment`]), cut to
+/// its weakness id when it starts with one (`W4.missed` and `W4_missed` give `W4`, `W9b` stays
+/// `W9b`), else the whole segment (`blunder`, `opening_white_<lineKey>`).
+pub fn subject_of(key: &str) -> String {
+    let seg = path_segment(key);
+    let b = seg.as_bytes();
     if b.first() == Some(&b'W') {
         let digits = b[1..].iter().take_while(|c| c.is_ascii_digit()).count();
         if digits > 0 {
             let mut end = 1 + digits;
             if b.get(end).is_some_and(u8::is_ascii_lowercase)
-                && b.get(end + 1).is_none_or(|c| matches!(c, b'.' | b'_'))
+                && b.get(end + 1).is_none_or(|c| *c == b'_')
             {
                 end += 1;
             }
-            if b.get(end).is_none_or(|c| matches!(c, b'.' | b'_')) {
-                return key[..end].to_owned();
+            if b.get(end).is_none_or(|c| *c == b'_') {
+                return seg[..end].to_owned();
             }
         }
     }
-    key.to_owned()
+    seg
 }
 
 /// What a `num` or `date` path names, if anything: a weakness row (`weaknesses.<id>`,
 /// `focusUpdates.<id>`, `byColor.<colour>.weaknesses.<series>`,
-/// `trajectory.thenVsNow.weaknesses.<series>`), a trainer source
+/// `trajectory.thenVsNow.weaknesses.<series>`), a chat tool's weakness
+/// (`tools.<k>.weakness.…`, by the id `get_weakness` recorded in `ev`), a trainer source
 /// (`plan.isItWorking.<source>`, `plan.training.<window>.bySource.<source>`) or the running
 /// focus (`plan.focus.…`). Timeline changes, metrics and openings name no recommendation.
-pub fn named_by_path(path: &str) -> Option<Named> {
+pub fn named_by_path(path: &str, ev: &Evidence) -> Option<Named> {
     let p: Vec<&str> = path.split('.').collect();
     match p.as_slice() {
         ["plan", "focus", ..] => Some(Named::PlanFocus),
+        ["tools", k, "weakness", ..] => ev
+            .path_subjects
+            .get(&format!("tools.{k}.weakness"))
+            .map(|id| Named::Subject(subject_of(id))),
         ["weaknesses" | "focusUpdates", id, ..]
         | ["byColor", _, "weaknesses", id, ..]
         | ["trajectory", "thenVsNow", "weaknesses", id, ..]
         | ["plan", "isItWorking", id, ..]
-        | ["plan", "training", _, "bySource", id, ..] => {
-            Some(Named::Subject(subject_of_series(id)))
-        }
+        | ["plan", "training", _, "bySource", id, ..] => Some(Named::Subject(subject_of(id))),
         _ => None,
     }
 }
 
-/// The subjects the tokens name, in token order, each once; `plan.focus` paths resolve to
-/// `focus` (and name nothing without one).
-pub fn named_subjects(tokens: &[Token], focus: Option<&str>) -> Vec<String> {
+/// The subject one token names; `plan.focus` paths resolve to `focus` (nothing without one).
+fn subject_of_token(t: &Token, ev: &Evidence, focus: Option<&str>) -> Option<String> {
+    let path = match &t.body {
+        TokenBody::Num { path, .. } | TokenBody::Date { path } => path,
+        _ => return None,
+    };
+    match named_by_path(path, ev)? {
+        Named::Subject(s) => Some(s),
+        Named::PlanFocus => focus.map(str::to_owned),
+    }
+}
+
+/// The subjects the tokens name, in token order, each once.
+pub fn named_subjects(tokens: &[Token], ev: &Evidence, focus: Option<&str>) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
-    for t in tokens {
-        let path = match &t.body {
-            TokenBody::Num { path, .. } | TokenBody::Date { path } => path,
-            _ => continue,
-        };
-        let s = match named_by_path(path) {
-            Some(Named::Subject(s)) => s,
-            Some(Named::PlanFocus) => match focus {
-                Some(f) => f.to_owned(),
-                None => continue,
-            },
-            None => continue,
-        };
+    for s in tokens.iter().filter_map(|t| subject_of_token(t, ev, focus)) {
         if !out.contains(&s) {
             out.push(s);
         }
@@ -127,23 +133,20 @@ pub fn lead_focus(focuses: &[String]) -> &str {
 
 /// The running focus's subject.
 pub fn focus_subject(plan: &PlanContext) -> Option<String> {
-    plan.focus
-        .as_ref()
-        .map(|f| subject_of_series(&f.series_key))
+    plan.focus.as_ref().map(|f| subject_of(&f.series_key))
 }
 
-/// What a chat suggestion may name (ADR 0094): the running focus, then every trainer source the
-/// plan lists (`isItWorking`, then the practice windows' `bySource`), each once. So every
-/// subject a `plan.…` token names is one of them. Empty: the plan recommends nothing.
+/// What the plan suggests (ADR 0094 §7: "suggest the next drill in the trainer for the focus or
+/// a source that is not working yet"): the running focus, then each `isItWorking` source whose
+/// verdict is not `lower`, each once. Empty: the plan suggests nothing.
 pub fn plan_recommendations(plan: &PlanContext) -> Vec<String> {
     let mut out: Vec<String> = focus_subject(plan).into_iter().collect();
-    let sources = plan.is_it_working.iter().map(|s| &s.source).chain(
-        [&plan.training.last_week, &plan.training.last_month]
-            .into_iter()
-            .flat_map(|w| w.by_source.iter().map(|s| &s.source)),
-    );
-    for s in sources {
-        let s = subject_of_series(s);
+    for s in plan
+        .is_it_working
+        .iter()
+        .filter(|s| s.verdict != EfficacyVerdict::Lower)
+    {
+        let s = subject_of(&s.source);
         if !out.contains(&s) {
             out.push(s);
         }
@@ -151,59 +154,207 @@ pub fn plan_recommendations(plan: &PlanContext) -> Vec<String> {
     out
 }
 
-/// The phrases that make a paragraph a suggestion: "focus on", "work on", "practise" and
-/// "drill" ("drills" folds to it). Past forms ("practised", "worked on") report practice and
-/// are not cues.
-pub const SUGGESTION_CUES: [&str; 4] = ["focus on", "work on", "practise", "drill"];
+// ---- suggestion cues ----------------------------------------------------------------------
 
-/// The paragraph suggests a drill or a focus: its stripped text holds a [`SUGGESTION_CUES`]
-/// phrase as whole words, both sides folded alike ([`folded_words`]).
-pub fn is_suggestion(stripped: &str) -> bool {
-    let words = folded_words(stripped);
-    SUGGESTION_CUES.iter().any(|cue| {
-        let cue = folded_words(cue);
-        words.windows(cue.len()).any(|w| w == cue.as_slice())
-    })
+/// A piece of a paragraph, for the cue rules.
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum Piece {
+    /// A lowercased word, apostrophes kept as `'`.
+    Word(String),
+    /// A reference token: its index in the paragraph's tokens.
+    Tok(usize),
+    /// `,`, `;`, `:`, a bracket or a dash: the clause ends.
+    Clause,
+    /// `.`, `!` or `?`: the sentence ends.
+    Sentence,
 }
 
-fn listed(xs: &[String]) -> String {
-    xs.join(", ")
+fn pieces(canonical: &str, tokens: &[Token]) -> Vec<Piece> {
+    let mut out = Vec::new();
+    let mut word = String::new();
+    let flush = |w: &mut String, out: &mut Vec<Piece>| {
+        let t = w.trim_matches('\'');
+        if !t.is_empty() {
+            out.push(Piece::Word(t.to_owned()));
+        }
+        w.clear();
+    };
+    let mut toks: Vec<(usize, usize)> = tokens
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.index, i))
+        .collect();
+    toks.sort_unstable();
+    let mut next = toks.into_iter().peekable();
+    let mut i = 0;
+    while i < canonical.len() {
+        if let Some(&(at, k)) = next.peek()
+            && at == i
+        {
+            flush(&mut word, &mut out);
+            out.push(Piece::Tok(k));
+            i += tokens[k].raw.len();
+            next.next();
+            continue;
+        }
+        let Some(c) = canonical[i..].chars().next() else {
+            break;
+        };
+        i += c.len_utf8();
+        if c.is_alphanumeric() {
+            word.extend(c.to_lowercase());
+        } else if matches!(c, '\'' | '\u{2019}') {
+            word.push('\'');
+        } else {
+            flush(&mut word, &mut out);
+            match c {
+                '.' | '!' | '?' => out.push(Piece::Sentence),
+                ',' | ';' | ':' | '(' | ')' | '\u{2013}' | '\u{2014}' => out.push(Piece::Clause),
+                _ => {}
+            }
+        }
+    }
+    flush(&mut word, &mut out);
+    out
 }
 
-/// Chat (ADR 0123): a suggestion that names a subject by a token names one of `allowed`
-/// ([`plan_recommendations`], the running focus first) (`recommendation_mismatch`).
+/// The verbs of a suggestion, one word each: "practise" in both spellings and its "-ing"
+/// forms, "drill" and "drills".
+const CUE_WORDS: [&str; 6] = [
+    "practise",
+    "practice",
+    "practising",
+    "practicing",
+    "drill",
+    "drills",
+];
+/// The two-word cues: "focus on", "work on".
+const CUE_PAIRS: [(&str, &str); 2] = [("focus", "on"), ("work", "on")];
+/// A word before a cue that makes it a noun ("your work on", "the drills"), not a verb.
+const DETERMINERS: [&str; 13] = [
+    "your", "my", "our", "their", "his", "her", "its", "the", "a", "an", "this", "that", "these",
+];
+/// A word earlier in the clause that negates a cue ("don't", "never"); "do not" and "not yet"
+/// are the two-word negations.
+const NEGATIONS: [&str; 3] = ["don't", "dont", "never"];
+
+fn word(p: Option<&Piece>) -> Option<&str> {
+    match p {
+        Some(Piece::Word(w)) => Some(w),
+        _ => None,
+    }
+}
+
+/// The piece indexes where a suggestion cue ends. A cue is a [`CUE_WORDS`] word or a
+/// [`CUE_PAIRS`] pair, used as a verb: not right after a [`DETERMINERS`] word, "drill" not
+/// followed by "down", and no negation ([`NEGATIONS`], "do not", "not yet") earlier in its
+/// clause.
+fn cue_ends(ps: &[Piece]) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut clause_start = 0;
+    for (i, p) in ps.iter().enumerate() {
+        let w = match p {
+            Piece::Word(w) => w.as_str(),
+            Piece::Clause | Piece::Sentence => {
+                clause_start = i + 1;
+                continue;
+            }
+            Piece::Tok(_) => continue,
+        };
+        let end = if CUE_WORDS.contains(&w) {
+            if w.starts_with("drill") && word(ps.get(i + 1)) == Some("down") {
+                continue;
+            }
+            i
+        } else if CUE_PAIRS
+            .iter()
+            .any(|(a, b)| *a == w && word(ps.get(i + 1)) == Some(*b))
+        {
+            i + 1
+        } else {
+            continue;
+        };
+        if i > 0 && word(ps.get(i - 1)).is_some_and(|d| DETERMINERS.contains(&d)) {
+            continue;
+        }
+        let before: Vec<&str> = ps[clause_start..i]
+            .iter()
+            .filter_map(|p| word(Some(p)))
+            .collect();
+        let negated = before.iter().any(|w| NEGATIONS.contains(w))
+            || before
+                .windows(2)
+                .any(|b| b == ["do", "not"] || b == ["not", "yet"]);
+        if !negated {
+            out.push(end);
+        }
+    }
+    out
+}
+
+/// The cue phrases of a paragraph's text, as [`names_plan_recommendation`] reads them (for
+/// tests and the ADR's examples): each cue's words.
+pub fn suggestion_cues(text: &str) -> Vec<String> {
+    let parsed = super::tokens::parse_tokens(text);
+    let canonical = super::tokens::canonical_for_tokens(text);
+    let ps = pieces(&canonical, &parsed.tokens);
+    cue_ends(&ps)
+        .into_iter()
+        .filter_map(|e| {
+            let w = word(ps.get(e))?;
+            Some(match word(ps.get(e.wrapping_sub(1))) {
+                Some(a) if w == "on" => format!("{a} on"),
+                _ => w.to_owned(),
+            })
+        })
+        .collect()
+}
+
+/// Chat (ADR 0123): after each suggestion cue, the first subject a token names before the
+/// sentence ends is one of `allowed` ([`plan_recommendations`]) (`recommendation_mismatch`).
+/// A cue followed by no subject in its sentence names nothing and passes.
 pub fn names_plan_recommendation(allowed: Vec<String>, focus: Option<String>) -> TextRule {
-    Box::new(move |stripped: &str, ctx: &TextCtx| {
-        if allowed.is_empty() || !is_suggestion(stripped) {
+    Box::new(move |_: &str, ctx: &TextCtx| {
+        if allowed.is_empty() {
             return Vec::new();
         }
-        let named = named_subjects(ctx.tokens, focus.as_deref());
-        if named.is_empty() || named.iter().any(|s| allowed.contains(s)) {
-            return Vec::new();
+        let ps = pieces(ctx.canonical, ctx.tokens);
+        let mut out = Vec::new();
+        for end in cue_ends(&ps) {
+            let first = ps[end + 1..]
+                .iter()
+                .take_while(|p| **p != Piece::Sentence)
+                .find_map(|p| match p {
+                    Piece::Tok(k) => {
+                        subject_of_token(&ctx.tokens[*k], ctx.evidence, focus.as_deref())
+                    }
+                    _ => None,
+                });
+            if let Some(s) = first
+                && !allowed.contains(&s)
+            {
+                let detail = format!("suggests {s}, not the plan's {}", allowed.join(", "));
+                if !out.iter().any(|(_, d)| *d == detail) {
+                    out.push((ValidationCode::RecommendationMismatch, detail));
+                }
+            }
         }
-        vec![(
-            ValidationCode::RecommendationMismatch,
-            format!(
-                "suggests {}, not the plan's {}",
-                listed(&named),
-                listed(&allowed)
-            ),
-        )]
+        out
     })
 }
 
 /// Weekly review (ADR 0123): the first subject the tokens name, if any, is the running focus
 /// `focus` (`recommendation_mismatch`).
 pub fn leads_with_focus(focus: String) -> TextRule {
-    Box::new(
-        move |_: &str, ctx: &TextCtx| match named_subjects(ctx.tokens, Some(&focus)).first() {
+    Box::new(move |_: &str, ctx: &TextCtx| {
+        match named_subjects(ctx.tokens, ctx.evidence, Some(&focus)).first() {
             Some(first) if *first != focus => vec![(
                 ValidationCode::RecommendationMismatch,
                 format!("leads with {first}, not the running focus {focus}"),
             )],
             _ => Vec::new(),
-        },
-    )
+        }
+    })
 }
 
 #[cfg(test)]
@@ -221,58 +372,66 @@ mod tests {
             ("W12", "W12"),
             ("W9a_x", "W9a"),
             ("blunder", "blunder"),
-            ("opening:white:italian", "opening:white:italian"),
+            ("opening:white:italian", "opening_white_italian"),
             ("Wx", "Wx"),
             ("W4ab", "W4ab"),
         ] {
-            assert_eq!(subject_of_series(k), s, "{k}");
+            assert_eq!(subject_of(k), s, "{k}");
         }
     }
 
     #[test]
     fn paths_that_name_a_recommendation() {
+        let mut ev = Evidence::default();
+        ev.put_path_subject("tools.2.weakness", "W9b");
         let s = |x: &str| Some(Named::Subject(x.to_owned()));
-        assert_eq!(named_by_path("weaknesses.W1.posteriorRate"), s("W1"));
-        assert_eq!(named_by_path("focusUpdates.W3.pImp"), s("W3"));
+        let n = |p: &str| named_by_path(p, &ev);
+        assert_eq!(n("weaknesses.W1.posteriorRate"), s("W1"));
+        assert_eq!(n("focusUpdates.W3.pImp"), s("W3"));
+        assert_eq!(n("byColor.white.weaknesses.W4_missed.rate"), s("W4"));
+        assert_eq!(n("trajectory.thenVsNow.weaknesses.W9b.now"), s("W9b"));
+        assert_eq!(n("plan.isItWorking.W3_shallow.after.rate"), s("W3"));
         assert_eq!(
-            named_by_path("byColor.white.weaknesses.W4_missed.rate"),
-            s("W4")
-        );
-        assert_eq!(
-            named_by_path("trajectory.thenVsNow.weaknesses.W9b.now"),
-            s("W9b")
-        );
-        assert_eq!(
-            named_by_path("plan.isItWorking.W3_shallow.after.rate"),
-            s("W3")
-        );
-        assert_eq!(
-            named_by_path("plan.training.lastWeek.bySource.blunder.attempts"),
+            n("plan.training.lastWeek.bySource.blunder.attempts"),
             s("blunder")
         );
-        assert_eq!(
-            named_by_path("plan.focus.progress.rate"),
-            Some(Named::PlanFocus)
-        );
+        assert_eq!(n("tools.2.weakness.posteriorRate"), s("W9b"));
+        assert_eq!(n("plan.focus.progress.rate"), Some(Named::PlanFocus));
         for p in [
             "basis.analysedGames",
             "changes.W4_missed.rateAfter",
             "plan.training.lastWeek.daysPractised",
             "plan.patterns.drilled.rate",
             "metricDeltas.accuracy.after.value",
+            "tools.3.weakness.posteriorRate",
+            "tools.2.games.0.accuracy",
         ] {
-            assert_eq!(named_by_path(p), None, "{p}");
+            assert_eq!(n(p), None, "{p}");
         }
     }
 
     #[test]
-    fn suggestion_cues_are_whole_words() {
-        assert!(is_suggestion("Focus on § this week."));
-        assert!(is_suggestion("Let's work on it."));
-        assert!(is_suggestion("Practise the § positions."));
-        assert!(is_suggestion("The next drills are short."));
-        assert!(!is_suggestion("You practised on § days."));
-        assert!(!is_suggestion("You worked on it, and your focus held."));
-        assert!(!is_suggestion("A drilling rig."));
+    fn suggestion_cues_are_verbs_in_a_positive_clause() {
+        let cues = |t: &str| suggestion_cues(t);
+        assert_eq!(cues("Focus on this week."), ["focus on"]);
+        assert_eq!(cues("Let's work on it."), ["work on"]);
+        assert_eq!(cues("Practise the positions."), ["practise"]);
+        assert_eq!(cues("Practice them daily."), ["practice"]);
+        assert_eq!(
+            cues("Keep practising, and keep practicing."),
+            ["practising", "practicing"]
+        );
+        assert_eq!(cues("Next, drill the endings."), ["drill"]);
+        assert!(cues("You practised on most days.").is_empty());
+        assert!(cues("Your work on it shows, and your focus on it held.").is_empty());
+        assert!(cues("The drills went well.").is_empty());
+        assert!(cues("Let's drill down into that game.").is_empty());
+        assert!(cues("Don't practise that yet.").is_empty());
+        assert!(cues("Do not focus on it now.").is_empty());
+        assert!(cues("It is not yet time to work on it.").is_empty());
+        assert!(cues("Never drill it twice.").is_empty());
+        // A negation ends with its clause.
+        assert_eq!(cues("Don't rush, practise the positions."), ["practise"]);
+        assert!(cues("A drilling rig.").is_empty());
     }
 }

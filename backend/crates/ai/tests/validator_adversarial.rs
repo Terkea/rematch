@@ -320,13 +320,29 @@ fn case_16_focus_rules() {
         [
             ("climbPlan.focuses[0]".to_owned(), vec![C::DrillNotAllowed]),
             ("climbPlan.focuses[1]".to_owned(), vec![C::FocusNotSelected]),
+            // ADR 0123: W3 would lead in place of the dropped lead W1.
+            (
+                "climbPlan.focuses[2]".to_owned(),
+                vec![C::RecommendationMismatch]
+            ),
         ]
     );
     let content = v.content.expect("content");
     let cp = content.climb_plan().expect("climb plan");
-    assert_eq!(cp.focuses.len(), 1);
-    assert_eq!(cp.focuses[0].weakness_id, "W3");
-    assert!(cp.focuses[0].why.is_some() && cp.focuses[0].habit.is_some());
+    assert!(cp.focuses.is_empty());
+
+    // With a valid lead, the valid W3 behind a failing one is kept.
+    let env = plan(vec![
+        focus("W1", "themed_puzzles", w1),
+        focus("W5", "convert_vs_engine", w1),
+        focus("W3", "themed_puzzles", w3),
+    ]);
+    let v = validate_section(SectionKey::ClimbPlan, &env, &ctx);
+    let content = v.content.expect("content");
+    let cp = content.climb_plan().expect("climb plan");
+    let ids: Vec<_> = cp.focuses.iter().map(|f| f.weakness_id.as_str()).collect();
+    assert_eq!(ids, ["W1", "W3"]);
+    assert!(cp.focuses[1].why.is_some() && cp.focuses[1].habit.is_some());
 }
 
 #[test]
@@ -880,12 +896,30 @@ mod subject_bound {
             [
                 ("weaknesses.items[0]".to_owned(), vec![C::UnrelatedCitation]),
                 ("weaknesses.items[2]".to_owned(), vec![C::UnknownWeakness]),
+                // ADR 0123: W3 would lead in place of the dropped lead W1.
+                (
+                    "weaknesses.items[1]".to_owned(),
+                    vec![C::RecommendationMismatch]
+                ),
             ]
         );
         let content = v.content.expect("content");
+        assert!(content.weaknesses().expect("weaknesses").items.is_empty());
+        // Led by a valid W1, the W3 item is kept with the computed label.
+        let env = envelope(
+            "weaknesses",
+            "weaknesses",
+            json!({"items": [
+                weakness("W1", "li-w1-0", 5),
+                weakness("W3", "li-w3-0", 16),
+            ]}),
+        );
+        let v = validate_section(SectionKey::Weaknesses, &env, &ctx);
+        assert!(v.item_errors.is_empty(), "{:?}", v.item_errors);
+        let content = v.content.expect("content");
         let items = &content.weaknesses().expect("weaknesses").items;
-        assert_eq!(items.len(), 1);
-        assert_eq!(items[0].title, i.weaknesses[1].label);
+        assert_eq!(items.len(), 2);
+        assert_eq!(items[1].title, i.weaknesses[1].label);
     }
 
     #[test]
@@ -971,14 +1005,20 @@ mod subject_bound {
         let v = validate_section(SectionKey::ClimbPlan, &env, &ctx);
         assert_eq!(
             dropped(&v),
-            [(
-                "climbPlan.focuses[0]".to_owned(),
-                vec![C::UnrelatedCitation]
-            )]
+            [
+                (
+                    "climbPlan.focuses[0]".to_owned(),
+                    vec![C::UnrelatedCitation]
+                ),
+                // ADR 0123: W3 would lead in place of the dropped lead W1.
+                (
+                    "climbPlan.focuses[1]".to_owned(),
+                    vec![C::RecommendationMismatch]
+                ),
+            ]
         );
         let content = v.content.expect("content");
         let cp = content.climb_plan().expect("plan");
-        let ids: Vec<_> = cp.focuses.iter().map(|f| f.weakness_id.as_str()).collect();
-        assert_eq!(ids, ["W3"]);
+        assert!(cp.focuses.is_empty());
     }
 }

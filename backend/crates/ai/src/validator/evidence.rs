@@ -114,6 +114,9 @@ pub struct Evidence {
     /// Fix D (N1): number paths whose unit the input states (a metric's `unit`). Every other
     /// path takes its unit from its field name ([`NumUnit::of_field`]).
     pub unit_paths: HashMap<String, NumUnit>,
+    /// ADR 0123: a path prefix whose subject the path itself does not name, mapped to that
+    /// weakness id (`tools.3.weakness` → `W4`, from a `get_weakness` result).
+    pub path_subjects: HashMap<String, String>,
     num_seen: HashSet<u64>,
     ratio_seen: HashSet<u64>,
 }
@@ -274,6 +277,11 @@ pub fn create_evidence() -> Evidence {
 }
 
 impl Evidence {
+    /// ADR 0123: every path under `prefix` names the weakness `id`.
+    pub fn put_path_subject(&mut self, prefix: &str, id: &str) {
+        self.path_subjects.insert(prefix.to_owned(), id.to_owned());
+    }
+
     pub fn add_game(&mut self, game_id: &str) {
         self.game_ids.insert(game_id.to_owned());
     }

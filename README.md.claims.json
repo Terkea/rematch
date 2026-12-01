@@ -3112,14 +3112,14 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/ai/src/validator/evidence.rs:718 (a rate path holds a number in 0.0..=1.0)"
+      "note": "backend/crates/ai/src/validator/evidence.rs@\".is_some_and(|v| (0.0..=1.0).contains(v))\" (a rate path holds a number in 0.0..=1.0)"
     },
     {
       "quote": "on a rate in [0, 1]",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/ai/src/validator/evidence.rs:718 (a rate path holds a number in 0.0..=1.0)"
+      "note": "backend/crates/ai/src/validator/evidence.rs@\".is_some_and(|v| (0.0..=1.0).contains(v))\" (a rate path holds a number in 0.0..=1.0)"
     },
     {
       "quote": "\"likely\" only from 0.85",

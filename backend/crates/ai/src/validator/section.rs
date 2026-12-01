@@ -14,10 +14,12 @@
 //! strengths and areas may have none, and then cannot use position tokens.
 //!
 //! The recommendation leads (ADR 0123, `recommendation_mismatch`): the weaknesses section's
-//! first item names [`lead_weakness`] and the climb plan's first focus [`lead_focus`]. Every
-//! returned item before the first one that names the lead is dropped (all of them when none
-//! does), and a section that returns no item names nothing and is listed at its list path
-//! (`weaknesses.items`, `climbPlan.focuses`), so it is repaired like any other failure.
+//! kept items start with [`lead_weakness`] and the climb plan's kept focuses with
+//! [`lead_focus`]. Every returned item before the first one that names the lead is dropped, and
+//! every kept item after it too when the lead itself is dropped by another check (or is not
+//! returned): nothing leads in its place. A section that returns no item names nothing and is
+//! listed at its list path (`weaknesses.items`, `climbPlan.focuses`). Each is repaired like any
+//! other failure.
 //!
 //! A weakness item's `title` is rendered from the computed weakness label, never from the model's
 //! text. A drill `rationale` is model text that is shown, so it is validated with the `Item`
@@ -256,6 +258,25 @@ impl V<'_, '_> {
         ids.iter().position(|id| *id == lead).unwrap_or(ids.len())
     }
 
+    /// ADR 0123: the kept entries must start with `lead`. When the lead was dropped by another
+    /// check (or never returned), each kept entry would lead in its place, so each is dropped
+    /// with `recommendation_mismatch` and the section is repaired. Returns whether they were.
+    fn drop_unled(&mut self, kept: &[(String, &str)], lead: Option<&str>) -> bool {
+        let Some(lead) = lead else { return false };
+        if kept.first().is_none_or(|(_, id)| *id == lead) {
+            return false;
+        }
+        for (path, id) in kept {
+            let e = err(
+                ValidationCode::RecommendationMismatch,
+                &format!("{path}.weaknessId"),
+                format!("{id} would lead in place of the computed lead {lead}, which was dropped"),
+            );
+            self.drop_item(path, vec![e]);
+        }
+        true
+    }
+
     fn mismatch(path: &str, id: &str, lead: Option<&str>) -> ValidationError {
         err(
             ValidationCode::RecommendationMismatch,
@@ -270,6 +291,7 @@ impl V<'_, '_> {
         let lead = lead_weakness(self.ctx.input);
         let ids: Vec<&str> = w.items.iter().map(|it| it.weakness_id.as_str()).collect();
         let cutoff = self.lead_cutoff(&ids, lead, "weaknesses.items");
+        let mut kept: Vec<(String, &str)> = Vec::new();
         for (i, it) in w.items.iter().enumerate() {
             let path = format!("weaknesses.items[{i}]");
             let id_path = format!("{path}.weaknessId");
@@ -316,6 +338,7 @@ impl V<'_, '_> {
             ) {
                 Ok(segments) => {
                     seen.insert(it.weakness_id.clone());
+                    kept.push((path.clone(), it.weakness_id.as_str()));
                     items.push(ValidatedWeaknessItem {
                         text: it.text.clone(),
                         citations: it.citations.clone(),
@@ -327,6 +350,9 @@ impl V<'_, '_> {
                 }
                 Err(e) => self.drop_item(&path, e),
             }
+        }
+        if self.drop_unled(&kept, lead) {
+            items.clear();
         }
         ValidatedPart::Weaknesses(ValidatedWeaknessesSection { items })
     }
@@ -426,6 +452,7 @@ impl V<'_, '_> {
         let lead = Some(lead_focus(self.ctx.focuses));
         let ids: Vec<&str> = c.focuses.iter().map(|f| f.weakness_id.as_str()).collect();
         let cutoff = self.lead_cutoff(&ids, lead, "climbPlan.focuses");
+        let mut kept: Vec<(String, &str)> = Vec::new();
         for (i, f) in c.focuses.iter().enumerate() {
             let path = format!("climbPlan.focuses[{i}]");
             let id = f.weakness_id.as_str();
@@ -498,12 +525,16 @@ impl V<'_, '_> {
                 RuleMeta::default(),
                 &format!("{path}.habit"),
             );
+            kept.push((path.clone(), f.weakness_id.as_str()));
             focuses.push(ValidatedFocus {
                 weakness_id: f.weakness_id.clone(),
                 why: Some(why),
                 drills: f.drills.clone(),
                 habit,
             });
+        }
+        if self.drop_unled(&kept, lead) {
+            focuses.clear();
         }
         let weekly_rhythm = self.item(
             &c.weekly_rhythm,
