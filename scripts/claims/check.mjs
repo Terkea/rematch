@@ -723,7 +723,6 @@ export function changedClaims(changes) {
   return { claims, files };
 }
 
-/** The stamp for what changed: its hash covers every claim and file entry. */
 /**
  * The new or edited claims of the site sidecars a branch changed (site/claims/<page>.claims.json),
  * keyed by page as site:<page>. The built page is not in git, so every claim not in the base
@@ -756,6 +755,7 @@ export function siteChangedClaims(changedPaths, readBase, readHead) {
   return out;
 }
 
+/** The stamp for what changed: its hash covers every claim and file entry. */
 export function stampOf(changed) {
   const body = { claims: changed.claims, files: changed.files };
   return { schema: STAMP_SCHEMA, hash: sha256(JSON.stringify(body)), ...body };
