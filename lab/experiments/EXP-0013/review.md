@@ -1,0 +1,119 @@
+# EXP-0013: review
+
+## Part one: the pre-registration, before the run
+
+A fresh critic (an agent with no part in the design) read `preregistration.md`, `analysis.py`, `power.py`, `power.json`, `feasibility.out`, `math.md`, `math_check.py`, `math_check.out` and the mutants, as committed in `be4fb565` and `84d3ae86`. It also read:
+- issue #108;
+- step 3 of `lab/experiments/README.md` and `docs/experiments/TEMPLATE.md`;
+- the gate as the lab path reaches it: `bench::lab::rank_player`, and `claimable_weakness` and `ranked_weakness` in `backend/crates/profile/src/coaching/mapping.rs`;
+- the production report path (`backend/crates/profile/src/coaching/builder.rs`);
+- `MIN_GAMES` in `priority.rs`;
+- EXP-0002's generator (`facts`, `peer_rate`);
+- ADR 0121's G16 and G17, EXP-0002's and EXP-0015's `summary.md`, and `algorithm/CHANGELOG.md` (6.0.0 to 7.0.1).
+
+This was on 2026-12-01, before any run was committed.
+
+What it checked and found right:
+
+- **The frozen code and its checks.** Section 10's hash matches `analysis.py` (`4ab45a3c…0202e7`). `math_check.py` in `rematch-lab:main` passes all 23 checks, and its output is byte-identical to `math_check.out`. Mutants (`python -m rematch_lab.mutants experiments/EXP-0013`): 5 mutants, 0 problems.
+- **The design-time numbers, recomputed with scipy.** These are independent of `power.py`:
+  - $B(26; 774, 0.05) = 0.0178$ and $1 - B(51; 774, 0.05) = 0.0208$;
+  - $B(26; 774, 0.025) = 0.9446$ and $1 - B(51; 774, 0.075) = 0.8133$.
+
+  All four are as stated.
+- **The proofs.** Results 1 to 7, line by line:
+  - Result 2's equivalence between the Clopper-Pearson bounds and the binomial tests is the standard identity, and its $c^\* < r^\*$ argument is right.
+  - Result 4 uses Hoeffding (1956, Theorem 4) within its conditions. The checks are $27 \le 37.7$, $39.7 \le 51$, $20.35 \le 26$ and $52 \le 57.05$. Its one assumption, independence between players, holds: EXP-0002's `facts` takes each peer row from the constant `peer_rate(key, band)`, not from the other players. R4 also checks the inequalities on 40 exact Poisson-binomial laws. Cell-level heterogeneity is the only kind there is (players within a cell are i.i.d.), so "unequal cells only help" is proven, not assumed.
+  - Result 7's minimum-evidence probabilities follow from (M3), which matches the generator.
+- **The rule reads the real gate.** `analysis.py` calls `lab.profile` and `lab.rank` (`cli lab profile`, `cli lab rank`), and a flag is `bool(r.ranked)`. `rank_player` passes every estimate through `ranked_weakness`, which applies `claimable_weakness`:
+  - `reason == Ok`, which carries `MIN_GAMES`;
+  - `min_evidence_met`;
+  - `priority > 0`, which carries the ADR 0101 floor;
+  - a benchmark.
+
+  Nothing is re-implemented. One difference from production is in concern 4.
+- **The disclosure, against git.** Only the two commits touch `lab/experiments/EXP-0013`. No `results.json` or `figures/` exists anywhere in history (`git log --all`). `feasibility.out` holds exactly the four lines it describes: exit, compute, peak and seconds, with no share. `power.json` is binomial arithmetic, with no algorithm call. `math_check.out` prints no flag share; R7 is about the minimum evidence, from the generator's chances, not from a run. The freeze claims quote no share. The CHANGELOG confirms that 7.0.0 changed only the web's focus target and 7.0.1 only worker shutdown, both outside this path.
+- **G16 and G17.** G16: EXP-0002 (0.44) and EXP-0015 (0.03) give 0.47 CPU-hours a pull request, as ADR 0121 says. This run's 62.5 s of one core adds about 0.017, so 0.49 against the cap of 1, and the release scope stays inside its 2.98 hours of room. G17: 284.5 MB is the measured VmHWM. It must be re-read from the registered run (on `algo-7.0.1`) before `summary.md` declares it, since a rerun above 1.1 times the declared figure fails.
+
+### The questions put to this review
+
+**1. The dropped "lower" branch: sound, and it does not tilt the rule.** The issue's "lower" branch needs two things this design cannot give:
+- flags below 30 games, where `MIN_GAMES` lets nothing rank;
+- detection, which is Tier 1's.
+
+Dropping it changes no outcome's probability. `decide` is symmetric at 0.05 (errors 0.0178 and 0.0208), and the two remaining outcomes are the issue's other two. The exploratory credible-but-below-minimum shares keep the information a later "lower" proposal would need. Section 0 says so. No change required.
+
+**2. What the rule reads: coherent, but one consequence is unstated.** The primary is unambiguous (30 games, one interval, no correction needed), and the issue itself made 60 and 120 games secondaries. The Bonferroni 97.5% on the two secondaries is sound by Result 6. It costs nothing, since they decide nothing. "Confirmatory" is the template's word for secondaries named in `decision.md` whatever they show, not a second decision.
+
+But Result 7 shows what the 30-game primary measures. At 30 games:
+- W7.traps can never rank;
+- W4.missed reaches its minimum 4.6% of the time and W5 17.5%;
+- so the share is almost entirely W1's and W9b's floor error.
+
+Two things follow.
+- **(a)** A raise driven by W1 and W9b is a floor problem, which the first rival says, while section 0's raise branch proposes raising "the minimums of the keys that flag".
+- **(b)** Section 0 makes this the guard for EXP-0026, whose purpose is to make W4.missed and W7.traps rank more often. The 30-game share is nearly blind to both.
+
+*Required* (concern 1).
+
+**3. The clean model: fair as a definition, with three biases, one not named.**
+- $\rho = 1$ on all five keys, at exact peer rows, is the sharpest "no weakness", and every flag is false by construction. As a definition that is right.
+- The peer row's noise and the number of keys are named, each as making the measured share a lower bound.
+- Two bounds pull the other way, and only one is in the registration.
+  - Real rows can be low-sample, and then no key ranks ("no peer benchmark"). That suppresses flags, so "lower bound in this respect" holds for a row's noise, not for its sample size.
+  - `rank_player` passes `Vec::new()` exemplars and never applies the production builder's rule (`builder.rs`: "an item without an exemplar cannot be cited", `continue`). So the lab flags estimates that production could drop for want of an exemplar, which makes the measured share an upper bound in that respect.
+
+  The measured share is therefore not a clean lower bound for real profiles. *Required* (concern 4).
+
+**4. "Need more data", then hold: defensible as a status-quo default, but its error is not what section 9 says.** I computed the two-stage procedure exactly: a follow-up of another 774, the pooled rule at $N = 1{,}548$ (hold at $\le 60$, raise at $\ge 96$), and a second "need more data" read as hold.
+
+| True share | Hold (by the rule) | Raise | Hold by default |
+|---|---|---|---|
+| 0.04 | 0.468 | 0.000 | 0.532 |
+| 0.05 | 0.033 | 0.034 | 0.933 |
+| 0.055 | 0.005 | 0.159 | 0.836 |
+| 0.06 | 0.001 | 0.427 | 0.573 |
+| 0.065 | 0.000 | 0.726 | 0.274 |
+| 0.075 | 0.000 | 0.982 | 0.018 |
+
+Two problems follow.
+- **(a)** Two looks raise each side's error at the target to about 0.033 to 0.034. Section 9's "each outcome's error is at most 0.025" holds for one run, not for the procedure it registers.
+- **(b)** At a true share of 0.06, a fifth above D3, the procedure ends with the minimums kept 57% of the time. So the default hold is not evidence that D3 is met. "Within about the minimum effect of the target" is right only loosely: the pooled interval's half-width is about 0.011, but a hold by default happens up to about 0.065.
+
+The fallback does not postpone the decision indefinitely: it ends after two runs. That is defensible if it is labelled for what it is. *Required* (concern 2).
+
+**5. Design-time numbers: correct.** 0.9446 and 0.8133 are recomputed above. The Hoeffding claim for unequal cells is proven within its conditions and checked numerically, and the simulation's 0.9411 and 0.8107 match their bounds within its error. The saw-tooth statement (744 the first, 774 the first stable) is checked by R5. One caveat: the power is for the one-run rule, and the two-stage figures above are not in `power.json`.
+
+**6. Disclosure: honest and checkable.** No share was printed or committed. One point to state:
+- The feasibility run used the registered seed namespace, so the results the registered run will produce existed once, unread, in a discarded directory. That is the same practice EXP-0034 accepted, and the run's profile path is unchanged by 7.0.x, so the flags would be identical.
+- The half-finished hand count of W1's flag chance, dropped before any number was reached, is disclosed.
+
+*Required:* one sentence in section 6 saying the feasibility run used the registered seeds.
+
+**7. The usual.**
+- **Leakage:** none. Nothing is predicted, and the seeds are new.
+- **Pseudoreplication:** none. The player is the unit, the checkpoints are never pooled (M2), and peer rows don't depend on other players.
+- **p-hacking room:** small. There is one count and one interval, no early stopping, and the cells are fixed. The per-key and per-cell shares are exploratory and uncorrected, and they cannot move the outcome.
+- **A rule that cannot fail:** both decisive outcomes are reachable with high power at the minimum effect.
+- **The value case:** honest on cost. On impact, see concern 1(b): the "guard" value applies only if the guard reads a checkpoint where the guarded keys can rank.
+
+### Concerns, and what is required
+
+1. **What the 30-game primary can see.**
+   - *Required:* section 0's raise branch says its next item is a change to whichever gate the per-key secondaries implicate. That is the minimums when keys held back at 30 games flag at 60. It is the floor when W1 or W9b flag at 30, as the first rival already says. Hold "the minimums" as the only lever, and the raise outcome cannot fix the case the primary mostly measures.
+   - *Required:* section 0's paragraph on EXP-0010 and EXP-0026 says that the 30-game share cannot see W7.traps and seldom sees W4.missed or W5. So this experiment's `arena.py`, when it goes live, must compare the 60-game share as well, and that guard's sample size is set by those registrations. This is text, and it changes no decision here.
+2. **The two-stage rule's operating characteristics.**
+   - *Required:* section 9 says the 0.025 bound is per run. It gives the procedure's error at the target (about 0.034 a side, assuming a follow-up of 774) and the chance of a hold by default at 0.055, 0.06 and 0.065, or states that the follow-up's registration must compute them for its $N$.
+   - *Required:* a second "need more data" is recorded as **hold by default: D3 not shown to be exceeded**, not as "hold" or "D3 met". `decision.md` and the D3 KPI must use that wording. The table above may be quoted, or recomputed in `math_check.py`.
+3. **D3's "first measured value".** A hold at 30 games is D3 for five keys, exact peer rows and the lab path, at 30 games. *Required:* section 0's hold branch says so, and does not present it as D3 for real profiles.
+4. **The bounds go both ways.** *Required:* section 2's rivals and section 9's trade-offs add two items:
+   - the exemplar requirement the lab path skips, which makes the share an upper bound in that respect;
+   - low-sample peer rows, which suppress flags.
+
+   They correct "a lower bound in this respect" to apply to row noise and key count only.
+5. **The disclosure** (question 6): one sentence on the seeds.
+6. **G17:** section 0 says the declared `run_peak_mem_mb` will be the registered run's figure, not the feasibility run's (`algo-6.0.0`).
+
+### Verdict
+
+**Accept with changes:** concerns 1 to 6, in their own commit before the run, with each edit listed under this part. All of them are text: none changes `decide`, a constant, the primary or the sample size, so section 10's hash does not move. If the author chooses to recompute concern 2's table in `math_check.py`, it is a new check with its output committed.
