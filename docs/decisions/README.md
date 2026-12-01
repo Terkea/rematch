@@ -122,6 +122,7 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 - [0118. The maths is written, proved and checked](0118-the-maths-is-written-proved-and-checked.md)
 - [0119. What success means for the engine](0119-what-success-means-for-the-engine.md)
 - [0121. Claims are checked and changes reach main through gates](0121-claims-are-checked-and-changes-reach-main-through-gates.md)
+- [0122. The dev-server e2e compiles its routes before the specs, and keeps them](0122-e2e-compiles-its-routes-before-the-specs.md)
 
 ## Records with placeholder numbers
 
