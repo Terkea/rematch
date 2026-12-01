@@ -39,6 +39,7 @@ function ctxOf(files = {}, extra = {}) {
   return {
     read: (p) => (p in files ? files[p] : null),
     exists: (p) => p in files || Object.keys(files).some((f) => f.startsWith(`${p}/`)),
+    isFile: (p) => p in files,
     required: new Set(extra.required ?? []),
     checkNames: new Set(extra.checkNames ?? extra.required ?? []),
     catalogue: new Set(extra.catalogue ?? []),
@@ -480,6 +481,56 @@ test("the built site: a generated marker must name a file in the repository", ()
   assert.equal(r.text, "3");
   assert.match(r.problems[0], /"generated:lab\/nowhere\.json" names no file/);
   assert.match(r.problems[1], /data-claims="hand" is not generated:<source>/);
+});
+
+test("the built site: a marked element that is never closed fails", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const r = siteText(
+    '<main><div data-claims="generated:lab/leaderboard.json"><p>0.83</p><p>after 7</p></main>',
+    ctxOf(files),
+  );
+  assert.match(
+    r.problems.join("\n"),
+    /<div data-claims="generated:lab\/leaderboard\.json"> is never closed/,
+  );
+});
+
+test("the built site: more than one <main> fails", () => {
+  const r = siteText("<main><p>1</p></main><main><p>2</p></main>", ctxOf());
+  assert.match(r.problems.join("\n"), /2 <main> elements/);
+});
+
+test("the built site: a marker inside a marked element is still checked", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const html =
+    '<main><div data-claims="generated:lab/leaderboard.json"><span data-claims="generated:lab/nowhere.json">3</span></div></main>';
+  const r = siteText(html, ctxOf(files));
+  assert.equal(r.text, "");
+  assert.match(r.problems.join("\n"), /"generated:lab\/nowhere\.json" names no file/);
+});
+
+test("the built site: a marker's source is a file, never a directory", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const r = siteText('<main><p data-claims="generated:lab">3</p></main>', ctxOf(files));
+  assert.match(r.problems.join("\n"), /"generated:lab" names no file/);
+});
+
+test("the built site: a marker's source has no backslash and no .. in any form", () => {
+  const files = { "lab/leaderboard.json": "{}", "x/../lab/leaderboard.json": "{}" };
+  for (const src of [
+    "x/../lab/leaderboard.json",
+    "../lab/leaderboard.json",
+    "lab\\leaderboard.json",
+    "lab/..\\leaderboard.json",
+    "lab/x..json",
+    "lab/%2e%2e/leaderboard.json",
+    "lab/&#46;&#46;/leaderboard.json",
+    "/lab/leaderboard.json",
+    "C:/lab/leaderboard.json",
+  ]) {
+    const r = siteText(`<main><p data-claims="generated:${src}">3</p></main>`, ctxOf(files));
+    assert.match(r.problems.join("\n"), /is not a plain repository path/, src);
+  }
 });
 
 const change = (over = {}) => ({

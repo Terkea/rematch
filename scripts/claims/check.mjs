@@ -45,7 +45,7 @@
 // Its tests: node scripts/claims/test-check.mjs. No dependencies.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -836,7 +836,21 @@ function repoContext(root) {
     }
   const checkNames = workflowCheckNames(root);
   for (const r of required) checkNames.add(r);
-  return { read, exists: (p) => existsSync(join(root, p)), required, checkNames, catalogue };
+  const isFile = (p) => {
+    try {
+      return statSync(join(root, p)).isFile();
+    } catch {
+      return false;
+    }
+  };
+  return {
+    read,
+    exists: (p) => existsSync(join(root, p)),
+    isFile,
+    required,
+    checkNames,
+    catalogue,
+  };
 }
 
 /**
@@ -921,7 +935,10 @@ const VOID_TAGS = new Set(
   "area base br col embed hr img input link meta source track wbr".split(" "),
 );
 
-/** The index just past the element whose opening tag starts at `start` (its tag is `name`). */
+/**
+ * The index just past the element whose opening tag starts at `start` (its tag is `name`), or -1
+ * when it is never closed.
+ */
 function elementEnd(html, start, name) {
   const open = html.indexOf(">", start) + 1;
   if (VOID_TAGS.has(name) || html[open - 2] === "/") return open;
@@ -933,39 +950,71 @@ function elementEnd(html, start, name) {
     else if (!m[2]) depth++;
     if (depth === 0) return m.index + m[0].length;
   }
-  return html.length;
+  return -1;
 }
 
 /**
- * The text the site check reads from a built page: its <main> element only (the docs sidebar and
+ * A marker's source: a plain relative path of letters, digits, "_", "-" and ".", with no ".."
+ * anywhere and no "." segment, so no backslash, escape, drive or absolute path gets through.
+ */
+const PLAIN_PATH = /^[\w.-]+(\/[\w.-]+)*$/;
+
+/** What is wrong with a data-claims value, or null. */
+function markerProblem(value, ctx) {
+  const gen = /^generated:(.*)$/.exec(value);
+  if (!gen) return `data-claims="${value}" is not generated:<source>`;
+  const source = gen[1];
+  if (!PLAIN_PATH.test(source) || source.includes("..") || source.split("/").includes("."))
+    return `data-claims="generated:${source}" is not a plain repository path`;
+  if (!(ctx.isFile ?? ctx.exists)(source))
+    return `data-claims="generated:${source}" names no file in the repository`;
+  return null;
+}
+
+const MARKED = /<([a-z][\w-]*)(?![\w-])[^>]*?\sdata-claims\s*=\s*(["'])(.*?)\2[^>]*>/gi;
+
+/**
+ * The text the site check reads from a built page: its one <main> element (the docs sidebar and
  * the footer are navigation), less every element marked data-claims="generated:<source>" with
  * its descendants. Those numbers are rendered from committed data, checked where it lives, and
  * the generator's own tests pin the rendering; `<source>` must name a file in the repository, so
- * a marker is never a free pass. Returns { text, problems }.
+ * a marker is never a free pass. Every marker is checked, nested ones too. Returns
+ * { text, problems }.
  */
 export function siteText(html, ctx) {
   const page = html.replace(/<!--[\s\S]*?-->/g, " ");
-  const main = /<main(?![\w-])[^>]*>/i.exec(page);
-  if (!main) return { text: "", problems: ["no <main> element: the site check reads only <main>"] };
-  let body = page.slice(main.index + main[0].length, elementEnd(page, main.index, "main"));
-  body = body.replace(/<\/main>\s*$/i, "");
+  const mains = [...page.matchAll(/<main(?![\w-])[^>]*>/gi)];
+  if (!mains.length)
+    return { text: "", problems: ["no <main> element: the site check reads only <main>"] };
   const problems = [];
-  const marked = /<([a-z][\w-]*)(?![\w-])[^>]*?\sdata-claims\s*=\s*(["'])(.*?)\2[^>]*>/gi;
+  if (mains.length > 1) problems.push(`${mains.length} <main> elements: a page has exactly one`);
+  const main = mains[0];
+  const mainEnd = elementEnd(page, main.index, "main");
+  if (mainEnd < 0) problems.push("<main> is never closed");
+  let body = page
+    .slice(main.index + main[0].length, mainEnd < 0 ? page.length : mainEnd)
+    .replace(/<\/main>\s*$/i, "");
+  for (const m of body.matchAll(MARKED)) {
+    const bad = markerProblem(m[3], ctx);
+    if (bad) problems.push(bad);
+  }
+  const marked = new RegExp(MARKED.source, "gi");
   let from = 0;
   for (;;) {
     marked.lastIndex = from;
     const m = marked.exec(body);
     if (!m) break;
-    const gen = /^generated:(.+)$/.exec(m[3]);
-    if (!gen) {
-      problems.push(`data-claims="${m[3]}" is not generated:<source>`);
+    if (!m[3].startsWith("generated:")) {
       from = m.index + m[0].length;
       continue;
     }
-    const source = gen[1];
-    if (source.startsWith("/") || source.split("/").includes("..") || !ctx.exists(source))
-      problems.push(`data-claims="generated:${source}" names no file in the repository`);
-    body = body.slice(0, m.index) + body.slice(elementEnd(body, m.index, m[1].toLowerCase()));
+    const end = elementEnd(body, m.index, m[1].toLowerCase());
+    if (end < 0) {
+      problems.push(`<${m[1]} data-claims="${m[3]}"> is never closed`);
+      body = body.slice(0, m.index);
+      break;
+    }
+    body = body.slice(0, m.index) + body.slice(end);
     from = m.index;
   }
   return { text: htmlText(body), problems };
