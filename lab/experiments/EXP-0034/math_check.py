@@ -367,6 +367,7 @@ def enumeration() -> None:
         * sum(analysis.redraw(PARTS[p][0], b) is not None for b in (B, *analysis.SENSITIVITY_CHURN))
         for p in PARTS
     )
+    laws += total["top2_agreement"]  # the overlap-0 variant: the same splits, churn 0.10 only
     check(
         "R5 the compute budget is one law per split, part and feasible churn",
         laws == analysis.BUDGET["laws"],
@@ -420,6 +421,40 @@ def agreement() -> None:
     check("R2 churn 0.20 is infeasible for top2_agreement (rho > 1)", infeasible)
 
 
+def zero() -> None:
+    """Result 9: the overlap-0 variant keeps the baseline mean, and its law is this file's."""
+    spec = analysis.PARTS["top2_agreement_zero"]
+    fresh = [Fraction(1) - Fraction(1, 16) - 2 * Fraction(1, 112), Fraction(1, 112)]
+    fresh += [Fraction(1, 112), Fraction(1, 16)]
+    values = (*JACCARD, Fraction(0))
+    counts = (14, 1, 1, 0)
+    mean = sum(v * p for v, p in zip(values, fresh))
+    base = sum(v * n for v, n in zip(values, counts)) / sum(counts)
+    rho = own_rho(PARTS["top2_agreement"][0], B)
+    # E[mean after] = (1 - rho) * base + rho * mean, which is base exactly when mean is.
+    ok = (
+        tuple(fresh) == spec["fresh"]
+        and sum(fresh) == 1
+        and mean == base == Fraction(89, 96)
+        and spec["rho"] == rho
+        and spec["counts"] == counts
+    )
+    splits = {
+        tuple((*c, 0) for c in s)
+        for unit in ("player", "flaw")
+        for s in own_splits("top2_agreement", unit)
+    }
+    same = all(
+        analysis.law(s, rho, tuple(fresh), analysis.Budget({"laws": 10**6}))
+        == own_law(s, rho, fresh)
+        for s in splits
+    )
+    check(
+        "R9 the overlap-0 variant keeps the expected mean, and its law is this file's",
+        ok and same,
+    )
+
+
 def main() -> int:
     source()
     lattice()
@@ -427,6 +462,7 @@ def main() -> int:
     enumeration()
     simulation()
     agreement()
+    zero()
     print(f"\n{len(FAILURES)} failed" if FAILURES else "\nall passed")
     return 1 if FAILURES else 0
 

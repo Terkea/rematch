@@ -101,3 +101,15 @@ If the owner wants the arena to keep blocking, as the champion/challenger rule s
 ### Verdict
 
 **Accept with changes:** concerns 1 to 6, in their own commit before the run, with each edit listed under this part. Concerns 1, 3, 5 and 6 are text. Concern 2 is text, unless the plan case changes `decide`. Concern 4 adds an exploratory secondary. If either touches `analysis.py`, section 10's hash and the budget are recomputed in that commit. No registered constant, primary or ship/drop line changes. Section 6's disclosure adds that this review computed and reported the expected outcome, so later readers know the edits were made with the answer in the record.
+
+### Edits made in answer, before any run
+
+Made in one commit after this review, on the coordinator's instructions.
+
+1. **The ship condition (concern 1).** Section 9 now says ship means the installed tolerance already holds 0.20, and that by Result 6 this is the same as $t^\* \le t^\text{inst}$, so no number in the line is free. "The fall the gate was installed to catch" stays as the second reading. `decide`'s docstring says the same.
+2. **What shipping tightens (concern 2).** Section 0's "If ship" and section 9 now say that ship can tighten a tolerance up to the part's rate, quoting this review's figures: `top1_precision` from 0.2 to about 0.126, `top2_agreement` from 0.25 to about 0.057, and the union bound from about 0.216 to about 0.436. Section 9's trade-offs name the prove-and-keep alternative and say why it was not registered. The plan case is settled: when $t^\*$ equals $t^\text{inst}$, `decide` keeps the installed tolerance (the same pass set). That changed `analysis.py`, so section 10's hash is recomputed.
+3. **Churn (concern 3).** Section 9's trade-offs say `top1_precision`'s outcome is the one that depends on the unmeasured churn and on dependence between flaws.
+4. **Overlap 0 (concern 4).** An exploratory zero-overlap variant of `top2_agreement` (`math.md`, (E7) and Result 9; `math_check.py` `R9`, with a seventh mutant). Its fresh distribution gives overlap 0 a sixteenth, restores the mean, and keeps the registered redraw rate, so a unit at full overlap leaves it with probability about 0.064. It decides nothing. The budget rises from 67 to 72 laws.
+5. **The arena's follow-up (concern 5).** Section 0 names EXP-0037 and says the arena waiver's `until` must move from EXP-0034 to EXP-0037, with a line in ADR 0121, before EXP-0034's `decision.md`. The roadmap entry and `docs/ci/gates.json` are the coordinator's.
+6. **The title (concern 6).** It now reads "the false-alarm rate of the three underived bench tolerances". On the coordinator's instruction, the issue line is left as it is; the issue text is updated separately.
+7. **The disclosure.** Section 6 records that this review computed the outcomes at churn 0.10 after registration, so these edits were made with the answer in the record. After them the author reran `math_check.py` and ran `analysis.py` once into a discarded directory, printing only exit 0 and the 72 laws spent.

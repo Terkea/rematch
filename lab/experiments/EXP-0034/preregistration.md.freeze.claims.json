@@ -6,7 +6,7 @@
       "value": 6,
       "rounding": "exact",
       "source": "literal:6",
-      "note": "lab/experiments/EXP-0034/math.md:97 (math.md, Result 6)"
+      "note": "lab/experiments/EXP-0034/math.md:98 (math.md, Result 6)"
     },
     {
       "quote": "impact 2 × uncertainty",
@@ -58,8 +58,8 @@
       "note": "lab/rematch_lab/arena.py:727 (the arena's exit status)"
     },
     {
-      "quote": "Compute budget: 67 `laws`",
-      "value": 67,
+      "quote": "Compute budget: 72 `laws`",
+      "value": 72,
       "rounding": "exact",
       "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
     },
@@ -103,14 +103,14 @@
       "value": 5,
       "rounding": "exact",
       "source": "literal:5",
-      "note": "lab/experiments/EXP-0034/math.md:103 (math.md, Result 7)"
+      "note": "lab/experiments/EXP-0034/math.md:104 (math.md, Result 7)"
     },
     {
       "quote": "or fewer (`math.md`, Result 7);",
       "value": 7,
       "rounding": "exact",
       "source": "literal:7",
-      "note": "lab/experiments/EXP-0034/math.md:103 (math.md, Result 7)"
+      "note": "lab/experiments/EXP-0034/math.md:104 (math.md, Result 7)"
     },
     {
       "quote": "flaw: 9 of 14 at",
@@ -159,28 +159,28 @@
       "value": 20,
       "rounding": "exact",
       "source": "literal:20",
-      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
     },
     {
       "quote": "rate at or under 20% at",
       "value": 20,
       "rounding": "exact",
       "source": "literal:20",
-      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
     },
     {
       "quote": "trips more than 20% of null",
       "value": 20,
       "rounding": "exact",
       "source": "literal:20",
-      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
     },
     {
       "quote": "(`math.md`, Result 3: for plan",
       "value": 3,
       "rounding": "exact",
       "source": "literal:3",
-      "note": "lab/experiments/EXP-0034/math.md:77 (math.md, Result 3)"
+      "note": "lab/experiments/EXP-0034/math.md:78 (math.md, Result 3)"
     },
     {
       "quote": "EXP-0001 assumed 0.10 and",
@@ -215,28 +215,28 @@
       "value": 2,
       "rounding": "exact",
       "source": "literal:2",
-      "note": "lab/experiments/EXP-0034/math.md:71 (math.md, Result 2)"
+      "note": "lab/experiments/EXP-0034/math.md:72 (math.md, Result 2)"
     },
     {
       "quote": "an overlap of 0 is outside",
       "value": 0,
       "rounding": "exact",
       "source": "literal:0",
-      "note": "lab/experiments/EXP-0034/math.md:117 (math.md, section 6)"
+      "note": "lab/experiments/EXP-0034/math.md:122 (math.md, section 6)"
     },
     {
       "quote": "`math.md`, Result 1 shows",
       "value": 1,
       "rounding": "exact",
       "source": "literal:1",
-      "note": "lab/experiments/EXP-0034/math.md:67 (math.md, Result 1)"
+      "note": "lab/experiments/EXP-0034/math.md:68 (math.md, Result 1)"
     },
     {
       "quote": "rate is at most 20% at the worst split under both registered units",
       "value": 20,
       "rounding": "exact",
       "source": "literal:20",
-      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
     },
     {
       "quote": "flaw), at churn 0.10; with",
@@ -250,14 +250,14 @@
       "value": 4,
       "rounding": "exact",
       "source": "literal:4",
-      "note": "lab/experiments/EXP-0034/math.md:83 (math.md, Result 4)"
+      "note": "lab/experiments/EXP-0034/math.md:84 (math.md, Result 4)"
     },
     {
       "quote": "Results 4 and 8).",
       "value": 8,
       "rounding": "exact",
       "source": "literal:8",
-      "note": "lab/experiments/EXP-0034/math.md:107 (math.md, Result 8)"
+      "note": "lab/experiments/EXP-0034/math.md:108 (math.md, Result 8)"
     },
     {
       "quote": "churn 0.05 and 0.20, the",
@@ -285,7 +285,7 @@
       "value": 8,
       "rounding": "exact",
       "source": "literal:8",
-      "note": "lab/experiments/EXP-0034/math.md:107 (math.md, Result 8)"
+      "note": "lab/experiments/EXP-0034/math.md:108 (math.md, Result 8)"
     },
     {
       "quote": "their total: 7, 12",
@@ -309,7 +309,8 @@
       "quote": "at 0.20, 67 in all",
       "value": 67,
       "rounding": "exact",
-      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+      "source": "literal:67",
+      "note": "lab/experiments/EXP-0034/review.md:19 (the first budget, recomputed by the critic)"
     },
     {
       "quote": "`top2_agreement` at 0.20, 67",
@@ -323,19 +324,21 @@
       "value": 0,
       "rounding": "exact",
       "source": "literal:0",
-      "note": "lab/experiments/EXP-0034/preregistration.md:82 (the feasibility run's exit status, disclosed)"
+      "note": "lab/experiments/EXP-0034/preregistration.md:83 (the feasibility run's exit status, disclosed)"
     },
     {
       "quote": "exit 0, 67 laws",
       "value": 67,
       "rounding": "exact",
-      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+      "source": "literal:67",
+      "note": "lab/experiments/EXP-0034/review.md:19 (the first budget, recomputed by the critic)"
     },
     {
       "quote": "laws of 67. The",
       "value": 67,
       "rounding": "exact",
-      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+      "source": "literal:67",
+      "note": "lab/experiments/EXP-0034/review.md:19 (the first budget, recomputed by the critic)"
     },
     {
       "quote": "every law at churn 0.10 to compare",
@@ -356,7 +359,7 @@
       "value": 0.2,
       "rounding": "exact",
       "source": "literal:0.2",
-      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
     },
     {
       "quote": "`plan_hit_rate`, 9 hits and 6 misses",
@@ -440,21 +443,21 @@
       "value": 2,
       "rounding": "exact",
       "source": "literal:2",
-      "note": "lab/experiments/EXP-0034/math.md:71 (math.md, Result 2)"
+      "note": "lab/experiments/EXP-0034/math.md:72 (math.md, Result 2)"
     },
     {
       "quote": "flaw flips (`math.md`, Result 3).",
       "value": 3,
       "rounding": "exact",
       "source": "literal:3",
-      "note": "lab/experiments/EXP-0034/math.md:77 (math.md, Result 3)"
+      "note": "lab/experiments/EXP-0034/math.md:78 (math.md, Result 3)"
     },
     {
-      "quote": "`math.md`, Result 7). The",
+      "quote": "(`math.md`, Result 7), the form",
       "value": 7,
       "rounding": "exact",
       "source": "literal:7",
-      "note": "lab/experiments/EXP-0034/math.md:103 (math.md, Result 7)"
+      "note": "lab/experiments/EXP-0034/math.md:104 (math.md, Result 7)"
     },
     {
       "quote": "(`math.md`, section 1) goes",
@@ -468,7 +471,7 @@
       "value": 6,
       "rounding": "exact",
       "source": "literal:6",
-      "note": "lab/experiments/EXP-0034/math.md:97 (math.md, Result 6)"
+      "note": "lab/experiments/EXP-0034/math.md:98 (math.md, Result 6)"
     },
     {
       "quote": "model at churn 0.10, player or flaw",
@@ -489,7 +492,185 @@
       "value": 20,
       "rounding": "exact",
       "source": "literal:20",
-      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
+    },
+    {
+      "quote": "critic's computation at churn 0.10 (",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "`top1_precision` from 0.2 to",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "bench/baseline.json:18 (the installed tolerance)"
+    },
+    {
+      "quote": "from 0.2 to about 0.126",
+      "value": 0.126,
+      "rounding": "exact",
+      "source": "literal:0.126",
+      "note": "lab/experiments/EXP-0034/review.md:31 (the critic's tolerance for top1_precision)"
+    },
+    {
+      "quote": "`top2_agreement` from 0.25 to",
+      "value": 0.25,
+      "rounding": "exact",
+      "source": "literal:0.25",
+      "note": "bench/baseline.json:21 (the installed tolerance)"
+    },
+    {
+      "quote": "to about 0.057, and",
+      "value": 0.057,
+      "rounding": "exact",
+      "source": "literal:0.057",
+      "note": "lab/experiments/EXP-0034/review.md:32 (the critic's tolerance for top2_agreement)"
+    },
+    {
+      "quote": "from about 0.216 at",
+      "value": 0.216,
+      "rounding": "exact",
+      "source": "literal:0.216",
+      "note": "lab/experiments/EXP-0034/review.md:34 (the critic's union bound)"
+    },
+    {
+      "quote": "to about 0.436, roughly",
+      "value": 0.436,
+      "rounding": "exact",
+      "source": "literal:0.436",
+      "note": "lab/experiments/EXP-0034/review.md:34 (the critic's union bound)"
+    },
+    {
+      "quote": "an overlap of 0 is outside the model and",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py:86 (the overlap-0 state)"
+    },
+    {
+      "quote": "variant that can draw 0 is",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py:86 (the overlap-0 state)"
+    },
+    {
+      "quote": "with an overlap of 0: a",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py:86 (the overlap-0 state)"
+    },
+    {
+      "quote": "redrawn unit takes 0 with",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py:86 (the overlap-0 state)"
+    },
+    {
+      "quote": "(`math.md`, Result 9). Its",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0034/math.md:112 (math.md, Result 9)"
+    },
+    {
+      "quote": "outcome at churn 0.10 with",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "budget from 67 to",
+      "value": 67,
+      "rounding": "exact",
+      "source": "literal:67",
+      "note": "lab/experiments/EXP-0034/review.md:19 (the first budget, recomputed by the critic)"
+    },
+    {
+      "quote": "from 67 to 72 laws",
+      "value": 72,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "(its 5 splits)",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 analysis.splits lists every split once, every part, both units"
+    },
+    {
+      "quote": "(exit 0, 72",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/preregistration.md:86 (the second feasibility run's exit status, disclosed)"
+    },
+    {
+      "quote": "exit 0, 72 laws",
+      "value": 72,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "laws of 72)",
+      "value": 72,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "rate is at most 0.20. Since",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
+    },
+    {
+      "quote": "non-increasing in the fall (`math.md`, Result 6)",
+      "value": 6,
+      "rounding": "exact",
+      "source": "literal:6",
+      "note": "lab/experiments/EXP-0034/math.md:98 (math.md, Result 6)"
+    },
+    {
+      "quote": "about 0.233 against",
+      "value": 0.233,
+      "rounding": "exact",
+      "source": "literal:0.233",
+      "note": "lab/experiments/EXP-0034/review.md:30 (the critic's tolerance for plan_hit_rate)"
+    },
+    {
+      "quote": "0.233 against 0.2)",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "bench/baseline.json:19 (the installed tolerance)"
+    },
+    {
+      "quote": "about 0.166 against",
+      "value": 0.166,
+      "rounding": "exact",
+      "source": "literal:0.166",
+      "note": "lab/experiments/EXP-0034/review.md:31 (the critic's installed rate for top1_precision)"
+    },
+    {
+      "quote": "against the 0.20, so",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:98 (the registered rate)"
+    },
+    {
+      "quote": "drops at churn 0.20 (",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
     }
   ]
 }

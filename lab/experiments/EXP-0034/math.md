@@ -60,7 +60,8 @@ Nothing is estimated: every quantity is computed exactly.
 - **(E3) The thresholds** (`thresholds`): $\mathcal T_\pi = \{v^0_\pi - v_\pi(\mathbf x) > 0\}$ over every count vector $\mathbf x$ with $|\mathbf x| = N_\pi$.
 - **(E4) The trip rate** (`trip_rates`): $P(T_t \mid \mathbf c) = \sum_{\mathbf x} P(\mathbf x)\,\mathbf 1\{v_\pi(\mathbf x) \text{ defined},\ v^0_\pi - v_\pi(\mathbf x) \ge t\}$ for each $t \in \mathcal T_\pi$.
 - **(E5) Over splits and models** (`over_splits`, `registered_worst`): $W^u_t = \max_{\mathbf c} P(T_t \mid \mathbf c)$, $B^u_t = \min_{\mathbf c} P(T_t \mid \mathbf c)$, $W_t = \max_u W^u_t$.
-- **(E6) The decision** (`decide`): $t^\* = \min\{t \in \mathcal T_\pi : W_t \le \alpha\}$ if the set is non-empty; ship when $t^\*$ exists and $t^\* \le t^\text{inst}_\pi$, else drop.
+- **(E6) The decision** (`decide`): $t^\* = \min\{t \in \mathcal T_\pi : W_t \le \alpha\}$ if the set is non-empty; ship when $t^\*$ exists and $t^\* \le t^\text{inst}_\pi$, which by Result 6 is $W_{t^\text{inst}_\pi} \le \alpha$, else drop. A ship writes $\tau(t^\*)$ when $t^\* < t^\text{inst}_\pi$ and keeps $\tau^\text{inst}_\pi$ when they are equal (the same pass set, Result 1).
+- **(E7) The overlap-0 variant** (exploratory; `PARTS["top2_agreement_zero"]`): agree with a fourth state, overlap 0, absent at the baseline; the fresh state distribution $\varphi' = (\tfrac{103}{112}, \tfrac{1}{112}, \tfrac{1}{112}, \tfrac{1}{16})$ in place of the baseline's shares, at the registered $\rho = 4/5$; then (E1) to (E5), and $t^\*$ as in (E6), deciding nothing.
 
 ## 4. Derivations and proofs
 
@@ -107,6 +108,10 @@ $t^\*$ need not exist: if even the largest fall trips more than $\alpha$ of null
 **Result 8 (the decision has no error but the model's).** $t^\*$, $\tau(t^\*)$, $W_{t^\*}$ and the outcome are deterministic functions of the registered constants. The rule has no Monte Carlo or sampling error, and there is no power to compute.
 
 *Proof.* (E1) to (E6) are finite sums of products of rationals, in exact arithmetic, with maxima and minima over finite sets (Result 5). $\blacksquare$ Checked by `R8`: `analysis.py`'s rates and laws equal `math_check.py`'s own, written from this section and not imported, fraction for fraction.
+
+**Result 9 (the overlap-0 variant keeps the expected mean).** Under (E7), $\varphi'$ is a distribution, its mean overlap is $89/96$, the baseline's, and so $E[v_\text{agree}(\mathbf x)] = v^0_\text{agree}$ for every model and split. A unit at full overlap leaves it with probability $\rho(1 - \varphi'_1) = \tfrac45 \cdot \tfrac{9}{112}$, about $0.064$, not $b$. Expected counts are not kept: state 0 has none at the baseline.
+
+*Proof.* $\tfrac{103}{112} + \tfrac{2}{112} + \tfrac{7}{112} = 1$. Its mean is $\tfrac{103}{112} + \tfrac{1}{2}\cdot\tfrac{1}{112} + \tfrac13\cdot\tfrac{1}{112} = \tfrac{618 + 3 + 2}{672} = \tfrac{623}{672} = \tfrac{89}{96}$. As in Result 2, unit $j$'s expected sum of overlaps is $(1 - \rho)\sum_s c_{js}w_s + \rho|\mathbf c_j|\bar w'$ with $w$ the overlaps and $\bar w' = 89/96$; summing over units gives $(1 - \rho)\,89/6 + \rho\,(p+1)\,89/96 = 89/6$, since $p + 1 = 16$. $\blacksquare$ Checked by `R9` (exact arithmetic, and the law against this file's own).
 
 ## 5. Numbers
 
