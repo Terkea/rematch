@@ -31,5 +31,5 @@ With all three, no compile runs while a spec renders, so no render can read a ha
 ## Consequences
 
 - `e2e-fakes` (and any e2e run on the dev server) compiles 16 routes before the first spec; the specs then run without compile pauses on those routes. Checked twice on a cold `.next` in compose: the warmup took 97 s and 84 s, the three `@fakes` specs passed, and the manifest reader caught no truncated read after the first spec's first request.
-- A spec that reaches a route not in `E2E_ROUTES` still passes, but that route compiles on its first visit, and that visit can meet the race again. A new `@fakes` route belongs in the list.
+- A `@fakes` spec that reaches a route not in `E2E_ROUTES` fails on the dev server, naming the route: the specs take `test` from `e2e/support/route-guard.ts`, a fixture that records every request the browser sends the app (redirect hops, RSC and API calls, in every context) and maps each path to its route. A unit test also scans the specs' literal `goto`, `gotoSettled`, `request` and `toHaveURL`/`waitForURL` paths, which covers API calls no browser makes.
 - The e2e dev server keeps every route it compiles in memory for the run.
