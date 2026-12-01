@@ -1,0 +1,154 @@
+{
+  "schema": "recheck-v1",
+  "hash": "ede48232a8c70e92a32178ff0623ee9e2fe9aa7c46f83faf803f64b9431effe2",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "Compute: 3,365,927 `observe_games` of a budget of 3,700,000 (91%), and 1,000,000 `engine_nodes`",
+      "value": 3365927,
+      "source": "json:lab/experiments/EXP-0029/results.json#/compute/actual/observe_games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "Compute: 3,365,927 `observe_games` of a budget of 3,700,000 (91%), and 1,000,000 `engine_nodes`",
+      "value": 3700000,
+      "source": "json:lab/experiments/EXP-0029/results.json#/compute/budget/observe_games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "Compute: 3,365,927 `observe_games` of a budget of 3,700,000 (91%), and 1,000,000 `engine_nodes`",
+      "value": 91,
+      "source": "expr:100 * {json:lab/experiments/EXP-0029/results.json#/compute/actual/observe_games} / {json:lab/experiments/EXP-0029/results.json#/compute/budget/observe_games}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "Compute: 3,365,927 `observe_games` of a budget of 3,700,000 (91%), and 1,000,000 `engine_nodes`",
+      "value": 1000000,
+      "source": "json:lab/experiments/EXP-0029/results.json#/compute/actual/engine_nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "One run took 3.45 CPU-hours and 3.86 hours of wall time, peaking at 5.9 GB of memory",
+      "value": 3.45,
+      "source": "literal:3.45",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "One run took 3.45 CPU-hours and 3.86 hours of wall time, peaking at 5.9 GB of memory",
+      "value": 3.86,
+      "source": "literal:3.863",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "One run took 3.45 CPU-hours and 3.86 hours of wall time, peaking at 5.9 GB of memory",
+      "value": 5.9,
+      "source": "literal:5.85",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "pass b took the remaining 3.345 of 6.795 CPU-hours and 3.56 hours",
+      "value": 3.345,
+      "source": "expr:6.795 - 3.45",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "pass b took the remaining 3.345 of 6.795 CPU-hours and 3.56 hours",
+      "value": 6.795,
+      "source": "literal:6.795",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "pass b took the remaining 3.345 of 6.795 CPU-hours and 3.56 hours",
+      "value": 3.56,
+      "source": "literal:3.556",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "with the streaming (2.9 CPU-hours)",
+      "value": 2.9,
+      "source": "json:lab/experiments/EXP-0029/power.json#/sizing/measured/streaming_cpu_hours",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "(13 CPU-minutes)",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "(2.04 CPU-hours), about 11.9 CPU-hours of the 25-hour cap",
+      "value": 2.04,
+      "source": "literal:2.041",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "(2.04 CPU-hours), about 11.9 CPU-hours of the 25-hour cap",
+      "value": 11.9,
+      "source": "expr:{json:lab/experiments/EXP-0029/power.json#/sizing/measured/streaming_cpu_hours} + 13 / 60 + 2.04 + 6.795",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "(2.04 CPU-hours), about 11.9 CPU-hours of the 25-hour cap",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "From the sizing commit (11:54 UTC)",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "From the sizing commit (11:54 UTC)",
+      "value": 54,
+      "source": "literal:54",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "(18:54 UTC)",
+      "value": 18,
+      "source": "literal:18",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "(18:54 UTC)",
+      "value": 54,
+      "source": "literal:54",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "was 7.0 hours of the 24-hour cap",
+      "value": 7,
+      "source": "expr:(18 * 60 + 54 - (11 * 60 + 54)) / 60",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0029/decision.md",
+      "quote": "was 7.0 hours of the 24-hour cap",
+      "value": 24,
+      "source": "literal:24",
+      "rounding": "exact"
+    }
+  ],
+  "files": []
+}

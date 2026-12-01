@@ -345,7 +345,7 @@ Every number below is read from the committed `results.json` and recomputed or c
 | blunder rate +0.27 [−0.64, 1.19]; outcome SD 61.7 | – | `exploratory`, `rating_change_sd` | 0.2730, 61.70 | `N-results` |
 | games 3,365,927 read (91% of the budget), 3,365,555 observed, 372 failed, 256,095 shared, 1,080,987 outside | – | `games`, `compute` | as quoted | `N-results` |
 | stage 2 about 5,130 players, 13,400 CPU-hours, 670 × 20 | Result 12 | `stage2` | 5,126.7; 13,363.7; 668.2 | `N-results`, `N8` |
-| about 11.9 CPU-hours in all; pass b 3.35; one run 232 minutes | streaming + 13/60 + 2.04 + 6.795 | `sizing.measured.streaming_cpu_hours`, `.run/log.txt` (not committed) | 11.94; 3.345 | `N-results` |
+| about 11.9 CPU-hours in all; pass b 3.35; one run 232 minutes | streaming + 13/60 + 2.04 + 6.795 | `sizing.measured.streaming_cpu_hours`, `run/log.txt` | 11.94; 3.345 | `N-results` |
 
 **The next experiment's feasibility (decision, Next 1).** A direct measurement of the luck bias on accuracy, at the same 19,117 players, has power $\pi(B) = \Phi(|B|/\mathrm{se} - z_{0.975}) + \Phi(-|B|/\mathrm{se} - z_{0.975})$ to find a bias $B$ at 0.05, two-sided. With its standard error taken as the primary's for accuracy, $\mathrm{se} = 0.4806$ (an assumption: the change in a coefficient when a luck term is added is usually estimated more precisely than either coefficient, but that is not shown here), $\pi(-1.46) = 0.859$ against no bias, $\Phi((1.46 - 0.30)/\mathrm{se} - z_{0.975}) = 0.67$ against the registered size, $\pi(-0.30) = 0.096$ and $\pi(-0.60) = 0.240$: it reaches 0.80 for a bias that would explain the control's failure against none, about 0.67 against the registered size, and cannot tell the registered size from twice it. Checked by `N-results`.
 
