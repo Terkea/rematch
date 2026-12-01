@@ -1,0 +1,49 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Rematch gives each weakness an 80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/benchmark.md@\"(b) 80% intervals holding the true rate\""
+    },
+    {
+      "quote": "and the benchmark counts how often 15",
+      "value": 15,
+      "source": "json:lab/experiments/EXP-0033/results.json#/design/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "players' ranges hold the true rate: 48",
+      "value": 48,
+      "source": "expr:{json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "ranges hold the true rate: 48 of 60",
+      "value": 60,
+      "source": "json:bench/baseline.json#/metrics/coverage_samples",
+      "rounding": "exact"
+    },
+    {
+      "quote": "and failed when it moved too far from 80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/benchmark.md@\"(b) 80% intervals holding the true rate\""
+    },
+    {
+      "quote": "move on their own, a margin of about 14",
+      "value": 14,
+      "source": "expr:{json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance} * 100",
+      "rounding": 0.5
+    },
+    {
+      "quote": "Then nothing tighter than about 21",
+      "value": 21,
+      "source": "expr:{json:lab/experiments/EXP-0033/results.json#/decision/tolerance} * 100",
+      "rounding": 0.5
+    }
+  ]
+}

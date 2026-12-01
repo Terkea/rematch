@@ -630,8 +630,6 @@ pub struct Tolerance {
     pub recall_at_2: f64,
     pub top1_precision: f64,
     pub plan_hit_rate: f64,
-    /// Allowed growth of the distance between coverage and 0.8.
-    pub coverage: f64,
     pub top2_agreement: f64,
 }
 
@@ -643,12 +641,14 @@ pub struct KnownGap {
 }
 
 /// The bench's gated metrics, named as the parts of `bench` in docs/ci/gates.json (ADR 0121).
-pub const GATED: [&str; 7] = [
+/// Coverage is not among them: EXP-0033 found no paired tolerance tighter than the scorecard's
+/// band that holds a 20% false-alarm rate under its registered churn model, so it is reported in
+/// the scorecard, never gated (lab/experiments/EXP-0033/decision.md).
+pub const GATED: [&str; 6] = [
     "recall_at_2",
     "top1_precision",
     "plan_hit_rate",
     "top2_agreement",
-    "coverage",
     "clean_false_alarms",
     "deterministic",
 ];
@@ -700,22 +700,6 @@ pub fn named_regressions(b: &Baseline, now: &Metrics) -> Vec<Regression> {
     );
     if let (Some(was), Some(is)) = (base.top2_agreement, now.top2_agreement) {
         fell("top2_agreement", was, is, t.top2_agreement, &mut out);
-    }
-    match (base.coverage, now.coverage) {
-        (Some(was), Some(is)) if (is - 0.8).abs() > (was - 0.8).abs() + t.coverage + 1e-9 => {
-            out.push(Regression {
-                metric: "coverage",
-                message: format!(
-                    "coverage moved from {was:.3} to {is:.3}, further from 0.8 (tolerance {})",
-                    t.coverage
-                ),
-            });
-        }
-        (Some(_), None) => out.push(Regression {
-            metric: "coverage",
-            message: "coverage is no longer computed".to_owned(),
-        }),
-        _ => {}
     }
     if now.clean_top1_false_alarms > base.clean_top1_false_alarms {
         out.push(Regression {
@@ -920,7 +904,6 @@ mod tests {
                 recall_at_2: 0.2,
                 top1_precision: 0.2,
                 plan_hit_rate: 0.2,
-                coverage: 0.15,
                 top2_agreement: 0.25,
             },
             known_gaps: vec![],
@@ -932,25 +915,57 @@ mod tests {
         worse.coverage = Some(0.4);
         worse.deterministic = false;
         let r = regressions(&b, &worse);
-        assert_eq!(r.len(), 4, "{r:?}");
+        assert_eq!(r.len(), 3, "{r:?}");
         let names: Vec<&str> = named_regressions(&b, &worse)
             .iter()
             .map(|r| r.metric)
             .collect();
         assert_eq!(
             names,
-            [
-                "recall_at_2",
-                "coverage",
-                "clean_false_alarms",
-                "deterministic"
-            ]
+            ["recall_at_2", "clean_false_alarms", "deterministic"]
         );
         assert!(names.iter().all(|n| GATED.contains(n)));
         let mut within = m;
         within.recall_at_2 = 0.4;
         within.coverage = Some(0.9);
         assert!(regressions(&b, &within).is_empty());
+    }
+
+    /// EXP-0033: coverage is reported, not gated. No move of coverage, nor its loss, is a
+    /// regression, and no gated name is coverage's.
+    #[test]
+    fn coverage_is_not_gated() {
+        assert!(!GATED.contains(&"coverage"));
+        let m = Metrics {
+            recall_at_2: 0.6,
+            recall_at_1: 0.6,
+            top1_precision: Some(0.6),
+            clean_top1_false_alarms: 0,
+            clean_players: 1,
+            coverage: Some(0.8),
+            coverage_samples: 60,
+            plan_hit_rate: 0.6,
+            mean_games_to_detection: Some(42.0),
+            deterministic: true,
+            top2_agreement: Some(0.9),
+        };
+        let b = Baseline {
+            suite: "smoke".to_owned(),
+            metrics: m.clone(),
+            tolerance: Tolerance {
+                recall_at_2: 0.1,
+                top1_precision: 0.2,
+                plan_hit_rate: 0.2,
+                top2_agreement: 0.25,
+            },
+            known_gaps: vec![],
+        };
+        for cov in [Some(0.0), Some(0.5), Some(1.0), None] {
+            let mut now = m.clone();
+            now.coverage = cov;
+            now.coverage_samples = if cov.is_some() { 60 } else { 0 };
+            assert!(named_regressions(&b, &now).is_empty(), "{cov:?}");
+        }
     }
 
     #[test]

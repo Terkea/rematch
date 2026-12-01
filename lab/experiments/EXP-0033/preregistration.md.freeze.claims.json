@@ -1,0 +1,858 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "false-alarm rate and `math.md#Result 7",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0033/math.md:112 (math.md, Result 7)"
+    },
+    {
+      "quote": "model alone gives, a real fall of 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "lab/experiments/EXP-0033/analysis.py:55 (the detection changes)"
+    },
+    {
+      "quote": "in coverage fails the comparison only 0.040",
+      "value": 0.04,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
+    },
+    {
+      "quote": "fails the comparison only 0.040 to 0.194",
+      "value": 0.194,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
+    },
+    {
+      "quote": "need, which the rule does not install, 0.036",
+      "value": 0.036,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
+    },
+    {
+      "quote": "the rule does not install, 0.036 to 0.148",
+      "value": 0.148,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
+    },
+    {
+      "quote": "move under `algo-2.0.0`, coverage 0.65",
+      "value": 0.65,
+      "rounding": "exact",
+      "source": "literal:0.65",
+      "note": "algorithm/CHANGELOG.md:87 (the smoke suite's coverage under algo-2.0.0)"
+    },
+    {
+      "quote": "under `algo-2.0.0`, coverage 0.65 to 0.80",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "literal:0.8",
+      "note": "algorithm/CHANGELOG.md:87 (the smoke suite's coverage under algo-2.0.0)"
+    },
+    {
+      "quote": "- Value score: impact 2",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0033/preregistration.md:16 (the value score as registered)"
+    },
+    {
+      "quote": "- Value score: impact 2 × uncertainty 1",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0033/preregistration.md:16 (the value score as registered)"
+    },
+    {
+      "quote": "score: impact 2 × uncertainty 1 ÷ cost 1",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0033/preregistration.md:16 (the value score as registered)"
+    },
+    {
+      "quote": "impact 2 × uncertainty 1 ÷ cost 1 = 2",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0033/preregistration.md:16 (the value score as registered)"
+    },
+    {
+      "quote": "- Why uncertainty 1",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0033/preregistration.md:16 (the value score as registered)"
+    },
+    {
+      "quote": "under a stated model, in place of 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/tolerance/coverage"
+    },
+    {
+      "quote": "covered intervals with one smoke run (1,280",
+      "value": 1280,
+      "rounding": "exact",
+      "source": "literal:1280",
+      "note": "docs/benchmark.md:156 (the smoke suite's games)"
+    },
+    {
+      "quote": "- Compute budget: 2,782",
+      "value": 2782,
+      "rounding": "exact",
+      "source": "literal:2782",
+      "note": "lab/experiments/EXP-0033/analysis.py:65 (the registered budget in laws)"
+    },
+    {
+      "quote": "over a split's units); cap 150",
+      "value": 150,
+      "rounding": "exact",
+      "source": "literal:150",
+      "note": "lab/experiments/README.md:59 (the default budget cap)"
+    },
+    {
+      "quote": "smoke suite's coverage is the share of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "is the share of 60 target intervals (15",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "lab/experiments/EXP-0033/analysis.py:39 (the smoke suite's flawed players)"
+    },
+    {
+      "quote": "each with one interval at each of 4",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (intervals a player, one a checkpoint)"
+    },
+    {
+      "quote": "when the new coverage is further from 0.8",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage"
+    },
+    {
+      "quote": "tolerance in `bench/baseline.json` (0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/tolerance/coverage"
+    },
+    {
+      "quote": "at its pilot's coverage, about 0.575",
+      "value": 0.575,
+      "rounding": "exact",
+      "source": "literal:0.575",
+      "note": "lab/experiments/EXP-0001/math.md:263 (EXP-0001's pilot coverage, Finding 2)"
+    },
+    {
+      "quote": "0.575, so that churn alone exceeds it 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "CI actually compares with has coverage 0.8",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage"
+    },
+    {
+      "quote": "two-sided: under churn alone it trips 0.19",
+      "value": 0.19,
+      "rounding": "exact",
+      "source": "literal:0.19",
+      "note": "lab/findings.md@\"EXP-0001 maths audit: the smoke suite's coverage rule\" (EXP-0001 maths audit row: interval flips)"
+    },
+    {
+      "quote": "with interval-by-interval flips and 0.40",
+      "value": 0.4,
+      "rounding": "exact",
+      "source": "literal:0.4",
+      "note": "lab/findings.md@\"EXP-0001 maths audit: the smoke suite's coverage rule\" (EXP-0001 maths audit row: player flips)"
+    },
+    {
+      "quote": "interval-by-interval flips and 0.40 to 0.70",
+      "value": 0.7,
+      "rounding": "exact",
+      "source": "literal:0.7",
+      "note": "lab/findings.md@\"EXP-0001 maths audit: the smoke suite's coverage rule\" (EXP-0001 maths audit row: player flips)"
+    },
+    {
+      "quote": "Finding 2). And the committed 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/tolerance/coverage"
+    },
+    {
+      "quote": "So: at the installed baseline, 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "So: at the installed baseline, 48 of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "alone fails the comparison at most 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "null (section 7), some k below 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "keeps the false-alarm rate at or under 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "- H1: every k below 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "- H1: every k below 9 trips more than 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "depend on the split (`math.md`, Result 4",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0033/math.md:92 (math.md, Result 4)"
+    },
+    {
+      "quote": "- the churn: EXP-0001 assumed 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "assumed 0.10 and never measured it; 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "lab/experiments/EXP-0033/analysis.py:54 (the lower sensitivity churn)"
+    },
+    {
+      "quote": "0.10 and never measured it; 0.05 and 0.20",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0033/analysis.py:54 (the upper sensitivity churn)"
+    },
+    {
+      "quote": "the lattice edges: `math.md`, Result 1",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0033/math.md:72 (math.md, Result 1)"
+    },
+    {
+      "quote": "the null false-alarm rate is at most 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "models (player and flaw flips), at 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "(player and flaw flips), at 48 of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "flips), at 48 of 60 covered, churn 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "+ \\tfrac12)/60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "+ \\tfrac12)/60, 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0033/analysis.py:149 (the tolerance is rounded to three decimals)"
+    },
+    {
+      "quote": "computed exactly (`math.md`, Results 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0033/math.md:80 (math.md, Result 3)"
+    },
+    {
+      "quote": "exactly (`math.md`, Results 3 and 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/math.md:120 (math.md, Result 9)"
+    },
+    {
+      "quote": "false-alarm rate at every k up to 12",
+      "value": 12,
+      "rounding": "exact",
+      "source": "literal:12",
+      "note": "lab/experiments/EXP-0033/analysis.py:58 (the k rows reported)"
+    },
+    {
+      "quote": "  - churn 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "lab/experiments/EXP-0033/analysis.py:54 (the lower sensitivity churn)"
+    },
+    {
+      "quote": "  - churn 0.05 and 0.20",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0033/analysis.py:54 (the upper sensitivity churn)"
+    },
+    {
+      "quote": "run whose expected coverage moved by −0.15",
+      "value": -0.15,
+      "rounding": "exact",
+      "source": "literal:-0.15",
+      "note": "lab/experiments/EXP-0033/analysis.py:55 (the detection changes)"
+    },
+    {
+      "quote": "expected coverage moved by −0.15, −0.10",
+      "value": -0.1,
+      "rounding": "exact",
+      "source": "literal:-0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:55 (the detection changes)"
+    },
+    {
+      "quote": "coverage moved by −0.15, −0.10, −0.05",
+      "value": -0.05,
+      "rounding": "exact",
+      "source": "literal:-0.05",
+      "note": "lab/experiments/EXP-0033/analysis.py:55 (the detection changes)"
+    },
+    {
+      "quote": "moved by −0.15, −0.10, −0.05, +0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "lab/experiments/EXP-0033/analysis.py:55 (the detection changes)"
+    },
+    {
+      "quote": "by −0.15, −0.10, −0.05, +0.05 or +0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:55 (the detection changes)"
+    },
+    {
+      "quote": "+0.05 or +0.10, at every k up to 12",
+      "value": 12,
+      "rounding": "exact",
+      "source": "literal:12",
+      "note": "lab/experiments/EXP-0033/analysis.py:58 (the k rows reported)"
+    },
+    {
+      "quote": "inside the band where the null exists (39",
+      "value": 39,
+      "rounding": "exact",
+      "source": "literal:39",
+      "note": "lab/experiments/EXP-0033/analysis.py:57 (the table's baseline counts)"
+    },
+    {
+      "quote": "the band where the null exists (39 to 54",
+      "value": 54,
+      "rounding": "exact",
+      "source": "literal:54",
+      "note": "lab/experiments/EXP-0033/analysis.py:57 (the table's baseline counts)"
+    },
+    {
+      "quote": "the null exists (39 to 54 covered of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "the half-width of the target band [0.75",
+      "value": 0.75,
+      "rounding": "exact",
+      "source": "literal:0.75",
+      "note": "lab/experiments/EXP-0001/preregistration.md:53 (the target band EXP-0001 registered)"
+    },
+    {
+      "quote": "half-width of the target band [0.75, 0.85",
+      "value": 0.85,
+      "rounding": "exact",
+      "source": "literal:0.85",
+      "note": "lab/experiments/EXP-0001/preregistration.md:53 (the target band EXP-0001 registered)"
+    },
+    {
+      "quote": "Monte Carlo error (`math.md`, Result 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/math.md:120 (math.md, Result 9)"
+    },
+    {
+      "quote": "under player flips. It gave $k^\\* = 8",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D1 the scratch run"
+    },
+    {
+      "quote": "It gave $k^\\* = 8$, worst-split rate 0.0988",
+      "value": 0.0988,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D1 the scratch run"
+    },
+    {
+      "quote": "flaw flips, which give $k^\\* = 12",
+      "value": 12,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D1 the scratch run"
+    },
+    {
+      "quote": "give $k^\\* = 12$, worst-split rate 0.0626",
+      "value": 0.0626,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:D1 the scratch run"
+    },
+    {
+      "quote": "a tolerance looser than the band for $9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "looser than the band for $9 \\le k^\\* < 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "< 48$, with drop only at $k^\\* \\ge 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "after either computation: churn 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "churn 0.10, the player model and the 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "- Unit of analysis: the suite's 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "the suite's 60 target intervals, in 15",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "lab/experiments/EXP-0033/analysis.py:39 (the smoke suite's flawed players)"
+    },
+    {
+      "quote": "60 target intervals, in 15 players of 4",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (intervals a player, one a checkpoint)"
+    },
+    {
+      "quote": "intervals, in 15 players of 4, in 5",
+      "value": 5,
+      "rounding": "exact",
+      "source": "literal:5",
+      "note": "lab/experiments/EXP-0033/analysis.py:41 (flaws in the smoke suite)"
+    },
+    {
+      "quote": "in 15 players of 4, in 5 flaws of 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0033/analysis.py:41 (three players a flaw)"
+    },
+    {
+      "quote": "its covered intervals with probability 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "version's coverage flags for the same 30",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "flags for the same 30 pilot players (6",
+      "value": 6,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "the same 30 pilot players (6 a flaw, 4",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (intervals a player)"
+    },
+    {
+      "quote": "players (6 a flaw, 4 intervals up to 80",
+      "value": 80,
+      "rounding": "exact",
+      "source": "literal:80",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (the checkpoints)"
+    },
+    {
+      "quote": "one before, `math_check.py` `E1`. Of 7",
+      "value": 7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "change of EXP-0006. Players moved of 6",
+      "value": 6,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "Players moved of 6 a flaw: hang 5",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "of 6 a flaw: hang 5, low_clock_blunder 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "low_clock_blunder 3, opening_blunder 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "3, opening_blunder 3, miss_mate 0",
+      "value": 0,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "3, miss_mate 0, no_convert 0",
+      "value": 0,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "3, miss_mate 0, no_convert 0; 11",
+      "value": 11,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "3, miss_mate 0, no_convert 0; 11 of 30",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "0, no_convert 0; 11 of 30 in all, and 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0033:E1 the arena records"
+    },
+    {
+      "quote": "  - the baseline count (48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "  - the baseline count (48 of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "three players a flaw, checkpoints at 30",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (the checkpoints)"
+    },
+    {
+      "quote": "players a flaw, checkpoints at 30, 45",
+      "value": 45,
+      "rounding": "exact",
+      "source": "literal:45",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (the checkpoints)"
+    },
+    {
+      "quote": "players a flaw, checkpoints at 30, 45, 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (the checkpoints)"
+    },
+    {
+      "quote": "a flaw, checkpoints at 30, 45, 60 and 80",
+      "value": 80,
+      "rounding": "exact",
+      "source": "literal:80",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (the checkpoints)"
+    },
+    {
+      "quote": "  - the rule's text and the band [0.65",
+      "value": 0.65,
+      "rounding": "exact",
+      "source": "literal:0.65",
+      "note": "backend/crates/bench/src/results.rs:218 (the scorecard's band, coverage_min)"
+    },
+    {
+      "quote": "  - the rule's text and the band [0.65, 0.95",
+      "value": 0.95,
+      "rounding": "exact",
+      "source": "literal:0.95",
+      "note": "backend/crates/bench/src/results.rs:219 (the scorecard's band, coverage_max)"
+    },
+    {
+      "quote": "  - the number of samples, 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "for every split of 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "split of 48 covered intervals over 15",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "lab/experiments/EXP-0033/analysis.py:39 (the smoke suite's flawed players)"
+    },
+    {
+      "quote": "intervals over 15 players with at most 4",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0033/analysis.py:40 (intervals a player, one a checkpoint)"
+    },
+    {
+      "quote": "players with at most 4 each, and over 5",
+      "value": 5,
+      "rounding": "exact",
+      "source": "literal:5",
+      "note": "lab/experiments/EXP-0033/analysis.py:41 (flaws in the smoke suite)"
+    },
+    {
+      "quote": "4 each, and over 5 flaws with at most 12",
+      "value": 12,
+      "rounding": "exact",
+      "source": "literal:12",
+      "note": "lab/experiments/EXP-0033/math.md:16 (intervals a flaw, the flaw unit)"
+    },
+    {
+      "quote": "- Exclusions and missing data: none at 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "and missing data: none at 48 of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "at 48 of 60. Baseline counts above 54",
+      "value": 54,
+      "rounding": "exact",
+      "source": "literal:54",
+      "note": "lab/experiments/EXP-0033/analysis.py:57 (the table's baseline counts)"
+    },
+    {
+      "quote": "the expected coverage under churn 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "- Ship: $k^\\* < 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "+ \\tfrac12)/60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "+ \\tfrac12)/60, 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0033/analysis.py:149 (the tolerance is rounded to three decimals)"
+    },
+    {
+      "quote": "/EXP-0033/math.md#Result 7",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0033/math.md:112 (math.md, Result 7)"
+    },
+    {
+      "quote": "under EXP-0001's churn model (churn 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "- Drop: $k^\\* \\ge 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "gate in CI. The scorecard's band [0.65",
+      "value": 0.65,
+      "rounding": "exact",
+      "source": "literal:0.65",
+      "note": "backend/crates/bench/src/results.rs:218 (the scorecard's band, coverage_min)"
+    },
+    {
+      "quote": "in CI. The scorecard's band [0.65, 0.95",
+      "value": 0.95,
+      "rounding": "exact",
+      "source": "literal:0.95",
+      "note": "backend/crates/bench/src/results.rs:219 (the scorecard's band, coverage_max)"
+    },
+    {
+      "quote": "not make the band blocking instead: at 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "the band blocking instead: at 48 of 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "json:bench/baseline.json#/metrics/coverage_samples"
+    },
+    {
+      "quote": "the runs the rule passes at k = 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "passes at k = 9 (`math.md`, Result 8",
+      "value": 8,
+      "rounding": "exact",
+      "source": "literal:8",
+      "note": "lab/experiments/EXP-0033/math.md:116 (math.md, Result 8)"
+    },
+    {
+      "quote": "Result 8). So whenever $k^\\* > 9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "9$ its null false-alarm rate is above 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    },
+    {
+      "quote": "across all flaws together, at churn 0.10",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
+    },
+    {
+      "quote": "baseline's real rate may be well under 20",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (EXP-0001's registered rate: churn alone exceeds the tolerance 20% of the time)"
+    }
+  ]
+}

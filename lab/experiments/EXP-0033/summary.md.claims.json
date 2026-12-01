@@ -1,0 +1,48 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "than the scorecard's band holds a 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0033/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)"
+    },
+    {
+      "quote": "under the registered model ($k^\\*$ 12",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/k",
+      "rounding": "exact"
+    },
+    {
+      "quote": "registered model ($k^\\*$ 12, tolerance 0.208",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "($k^\\*$ 12, tolerance 0.208, rate 0.063",
+      "value": 0.063,
+      "source": "json:lab/experiments/EXP-0033/results.json#/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "would have failed any run at coverage 0.583",
+      "value": 0.583,
+      "source": "expr:({json:bench/baseline.json#/metrics/coverage} * {json:bench/baseline.json#/metrics/coverage_samples} - {json:lab/experiments/EXP-0033/results.json#/decision/k} - 1) / {json:bench/baseline.json#/metrics/coverage_samples}",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "moving one by one, would have shipped 0.142",
+      "value": 0.142,
+      "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "- What it cost: an exact computation, 2,782",
+      "value": 2782,
+      "source": "json:lab/experiments/EXP-0033/results.json#/compute/actual/laws",
+      "rounding": "exact"
+    }
+  ]
+}
