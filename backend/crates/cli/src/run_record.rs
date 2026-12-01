@@ -12,7 +12,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use bench::kpi::Kpi;
+use bench::kpi::{Kpi, Unit};
 use bench::run::{RunOutput, Stage};
 use bench::suite::Suite;
 use serde::{Deserialize, Serialize};
@@ -62,6 +62,10 @@ pub struct RunRecord {
     /// Each stage of the run in order, with its wall-clock seconds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stages: Option<Vec<Stage>>,
+    /// One row per player, what the KPIs are computed from (`bench::kpi::Unit`), so
+    /// `cli bench compare` can bootstrap two records over their players (ADR 0119 Amendment 2).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<Vec<Unit>>,
 }
 
 /// What the run read: every player's seed and the sha256 of each input.
@@ -164,7 +168,43 @@ pub fn record(out: &RunOutput, p: &Provenance, date: time::Date, engines: usize)
         machine: Some(p.machine.clone()),
         stockfish: Some(p.stockfish.clone()),
         stages: Some(out.stages.clone()),
+        units: Some(bench::results::units(&out.players)),
     }
+}
+
+/// A path part made safe: anything but ASCII letters, digits, `.`, `_`, `+` and `-` becomes `-`.
+fn path_part(s: &str) -> String {
+    s.chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '+' | '-') {
+                c
+            } else {
+                '-'
+            }
+        })
+        .collect()
+}
+
+/// Where a record lives on the `bench-history` branch (#58, ADR 0119 Amendment 2):
+/// `runs/<date>-<suite>-<algorithm_id>.json`.
+pub fn history_path(rec: &RunRecord) -> String {
+    format!(
+        "runs/{}-{}-{}.json",
+        path_part(&rec.date),
+        path_part(&rec.suite),
+        path_part(&rec.algorithm_id)
+    )
+}
+
+/// Writes the record under `dir` at its [`history_path`] and returns that path, so a workflow
+/// can copy `dir` onto the `bench-history` branch as it is.
+pub fn write_history(dir: &Path, rec: &RunRecord) -> Result<PathBuf, String> {
+    let path = dir.join(history_path(rec));
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+    }
+    std::fs::write(&path, to_json(rec)?).map_err(|e| format!("{}: {e}", path.display()))?;
+    Ok(path)
 }
 
 /// The record's JSON: two-space pretty, sorted keys, a final newline.
@@ -395,6 +435,45 @@ pub(crate) mod tests {
             },
             files: BTreeMap::from([("baseline".to_owned(), "cd".repeat(32))]),
         }
+    }
+
+    #[test]
+    fn a_record_carries_its_players_units_and_names_its_history_path() {
+        let out = crate::bench_cmd::tests::output([Some(1), Some(1), None, Some(2)]);
+        let date = time::Date::from_calendar_date(2026, time::Month::December, 1).unwrap();
+        let mut rec = record(&out, &provenance(), date, 4);
+        assert_eq!(
+            rec.units.as_deref(),
+            Some(bench::results::units(&out.players).as_slice())
+        );
+        rec.algorithm_id = "algo-7.0.0+0123456789ab".into();
+        assert_eq!(
+            history_path(&rec),
+            "runs/2026-12-01-smoke-algo-7.0.0+0123456789ab.json"
+        );
+        rec.suite = "full".into();
+        assert_eq!(
+            history_path(&rec),
+            "runs/2026-12-01-full-algo-7.0.0+0123456789ab.json"
+        );
+        // A lab suite's name cannot leave runs/ or make a path git refuses.
+        rec.suite = "../exp 6/x".into();
+        assert_eq!(
+            history_path(&rec),
+            "runs/2026-12-01-..-exp-6-x-algo-7.0.0+0123456789ab.json"
+        );
+        let dir = std::env::temp_dir().join(format!("bench-hist-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        rec.suite = "full".into();
+        let path = write_history(&dir, &rec).unwrap();
+        assert_eq!(
+            path,
+            dir.join("runs/2026-12-01-full-algo-7.0.0+0123456789ab.json")
+        );
+        let back: RunRecord =
+            serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        assert_eq!(back, rec);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
@@ -641,6 +720,7 @@ pub(crate) mod tests {
             "inputs",
             "stages",
             "clean_tree",
+            "units",
         ] {
             let mut bad = fixture.clone();
             bad.as_object_mut().unwrap().remove(key);

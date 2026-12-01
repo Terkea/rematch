@@ -8,10 +8,11 @@
 //! lab's experiments (ADR 0106). `--record FILE` appends the run's KPIs (ADR 0119) as a
 //! `run-record-v1` to the `bench-history-v1` JSON at FILE, creating it when missing. Every run
 //! also writes that record, with its provenance, to `run-record.json` in `--out` (`run_record`).
+//! `--history DIR` also writes it to `DIR/runs/<date>-<suite>-<algorithm_id>.json`, the layout
+//! of the `bench-history` branch (#58, ADR 0119 Amendment 2).
 //!
-//! `cli bench compare A.json B.json [--json]` differences two `bench-results.json` files metric
-//! by metric (B minus A), with paired bootstrap intervals when both ran the same players on the
-//! same seeds, and a verdict read from each interval.
+//! `cli bench compare A B [--json] [--force] [--history-ref REF]` differences two runs (records,
+//! `bench-results.json` files or `bench-history` ids) metric by metric: `bench_compare`.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -84,45 +85,10 @@ pub fn compare_runs(a: &RunOutput, b: &RunOutput) -> kpi::Comparison {
     )
 }
 
-fn read_run(path: &str) -> Result<RunOutput, String> {
-    std::fs::read_to_string(path)
-        .map_err(|e| e.to_string())
-        .and_then(|s| serde_json::from_str(&s).map_err(|e| e.to_string()))
-        .map_err(|e| format!("reading {path}: {e}"))
-}
-
-/// `cli bench compare A.json B.json [--json]`. Exit codes: 0 done, 1 usage or input error.
+/// `cli bench compare A B [--json] [--force] [--history-ref REF]` (`bench_compare`). Exit codes: 0
+/// done, 1 usage, input error or refused, 2 a guarded KPI clearly worse in B.
 pub fn run_compare(argv: &[String], print: &dyn Fn(&str), print_error: &dyn Fn(&str)) -> i32 {
-    let json = argv.iter().any(|a| a == "--json");
-    let pos: Vec<&String> = argv.iter().filter(|a| *a != "--json").collect();
-    let [_, _, a, b] = pos.as_slice() else {
-        print_error(BENCH_USAGE);
-        return 1;
-    };
-    if a.starts_with("--") || b.starts_with("--") {
-        print_error(BENCH_USAGE);
-        return 1;
-    }
-    let (ra, rb) = match (read_run(a), read_run(b)) {
-        (Ok(x), Ok(y)) => (x, y),
-        (Err(e), _) | (_, Err(e)) => {
-            print_error(&e);
-            return 1;
-        }
-    };
-    let c = compare_runs(&ra, &rb);
-    if json {
-        match serde_json::to_string_pretty(&c) {
-            Ok(j) => print(&j),
-            Err(e) => {
-                print_error(&e.to_string());
-                return 1;
-            }
-        }
-    } else {
-        print(&kpi::compare_markdown(&c, a, b));
-    }
-    0
+    crate::bench_compare::run(argv, &crate::bench_compare::git_show, print, print_error)
 }
 
 fn command() -> Command {
@@ -139,6 +105,7 @@ fn command() -> Command {
         .arg(Arg::new("baseline").long("baseline"))
         .arg(Arg::new("waive").long("waive"))
         .arg(Arg::new("record").long("record"))
+        .arg(Arg::new("history").long("history"))
         .arg(Arg::new("engines").long("engines"))
         .arg(Arg::new("nodes").long("nodes"))
         .arg(
@@ -160,6 +127,8 @@ pub struct BenchArgs {
     pub waive: Vec<String>,
     /// Append the run's KPIs to this bench history (`bench-history-v1`).
     pub record: Option<PathBuf>,
+    /// Write the record under this directory at its `bench-history` path (`runs/<...>.json`).
+    pub history: Option<PathBuf>,
     pub engines: usize,
     pub nodes: Option<u64>,
     pub keep_db: bool,
@@ -229,6 +198,7 @@ pub fn parse(argv: &[String]) -> Result<BenchArgs, String> {
         baseline: m.get_one::<String>("baseline").map(PathBuf::from),
         waive,
         record: m.get_one::<String>("record").map(PathBuf::from),
+        history: m.get_one::<String>("history").map(PathBuf::from),
         engines: positive(m.get_one::<String>("engines"), "engines")?.unwrap_or(4),
         nodes: positive(m.get_one::<String>("nodes"), "nodes")?,
         keep_db: m.get_flag("keep-db"),
@@ -353,6 +323,15 @@ pub async fn run_bench(
         }
         eprintln!("bench: recorded the run in {}", path.display());
     }
+    if let Some(dir) = &args.history {
+        match crate::run_record::write_history(dir, &rec) {
+            Ok(p) => eprintln!("bench: wrote the history record {}", p.display()),
+            Err(e) => {
+                print_error(&format!("bench: writing the history record: {e}"));
+                return 1;
+            }
+        }
+    }
     if let Some(b) = baseline {
         let (waived, failing) =
             split_waived(named_regressions(&b, &out.scorecard.metrics), &args.waive);
@@ -412,6 +391,9 @@ pub(crate) mod tests {
         assert_eq!((a.engines, a.nodes), (2, Some(5000)));
         let r = parse(&argv("bench run --suite full --record /tmp/h.json")).unwrap();
         assert_eq!(r.record, Some(PathBuf::from("/tmp/h.json")));
+        assert_eq!(r.history, None);
+        let h = parse(&argv("bench run --suite full --history /tmp/hist")).unwrap();
+        assert_eq!(h.history, Some(PathBuf::from("/tmp/hist")));
     }
 
     #[test]
@@ -617,8 +599,9 @@ pub(crate) mod tests {
         let code = run_compare(&args, &|l| printed.borrow_mut().push_str(l), &|_| {});
         assert_eq!(code, 0);
         let j: serde_json::Value = serde_json::from_str(&printed.borrow()).unwrap();
-        assert_eq!(j["schema"], "bench-compare-v1");
-        assert_eq!(j["paired"], true);
+        assert_eq!(j["schema"], "bench-compare-v2");
+        assert_eq!(j["comparison"]["schema"], "bench-compare-v1");
+        assert_eq!(j["comparison"]["paired"], true);
         assert_eq!(
             run_compare(&argv("bench compare only-one.json"), &|_| {}, &|_| {}),
             1

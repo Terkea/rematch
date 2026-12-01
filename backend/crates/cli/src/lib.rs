@@ -5,6 +5,7 @@
 pub mod algo_cmd;
 pub mod analyse;
 pub mod bench_cmd;
+pub mod bench_compare;
 pub mod db_cmd;
 pub mod format;
 pub mod lab_cmd;
