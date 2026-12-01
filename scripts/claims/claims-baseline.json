@@ -3,7 +3,6 @@
   "note": "Covered files not backfilled yet (ADR 0121): their problems are warnings. Remove a file once its sidecar passes.",
   "files": [
     "README.md",
-    "algorithm/CHANGELOG.md",
     "lab/experiments/EXP-0019/plain.md",
     "lab/experiments/EXP-0019/preregistration.md",
     "lab/experiments/EXP-0019/summary.md",
