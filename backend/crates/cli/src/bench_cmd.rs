@@ -6,7 +6,8 @@
 //! a warning and do not fail. `--suite-file`
 //! runs a suite read from JSON (the `bench::suite::Suite` shape) instead of a named one, for the
 //! lab's experiments (ADR 0106). `--record FILE` appends the run's KPIs (ADR 0119) as a
-//! `run-record-v1` to the `bench-history-v1` JSON at FILE, creating it when missing.
+//! `run-record-v1` to the `bench-history-v1` JSON at FILE, creating it when missing. Every run
+//! also writes that record, with its provenance, to `run-record.json` in `--out` (`run_record`).
 //!
 //! `cli bench compare A.json B.json [--json]` differences two `bench-results.json` files metric
 //! by metric (B minus A), with paired bootstrap intervals when both ran the same players on the
@@ -15,99 +16,46 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use bench::kpi::{self, Kpi};
+use bench::kpi;
 use bench::results::{Baseline, GATED, named_regressions};
 use bench::run::{RunOptions, RunOutput, run};
 use bench::suite::Suite;
 use clap::{Arg, ArgAction, Command};
-use serde::{Deserialize, Serialize};
 
 pub const BENCH_USAGE: &str = "usage: cli bench run [--suite smoke|full | --suite-file FILE] [--json] [--out DIR] [--baseline FILE] [--waive M,M] [--record FILE] [--engines N] [--nodes N] [--keep-db]\n       cli bench compare A.json B.json [--json]";
 
-/// The bench history's schemas (`site/scripts/kpi-charts.mjs` reads them).
-pub const HISTORY_SCHEMA: &str = "bench-history-v1";
-pub const RUN_SCHEMA: &str = "run-record-v1";
+use crate::run_record::Provenance;
+pub use crate::run_record::{
+    HISTORY_SCHEMA, RUN_SCHEMA, RunRecord, append_record, record, seeds_digest, write_record,
+};
 
-/// One run of the bench history: the leaderboard's `{value, interval, level}` per metric.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct RunRecord {
-    pub schema: String,
-    pub suite: String,
-    /// `YYYY-MM-DD`, UTC.
-    pub date: String,
-    pub algorithm_id: String,
-    /// The git commit of the build, when known (`GITHUB_SHA`).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub commit: Option<String>,
-    /// The suite's players and seeds, digested: two runs with the same value ran the same players.
-    pub seeds: String,
-    /// `synthetic`: Tier 1 players.
-    pub tier: String,
-    pub engines: usize,
-    pub nodes: u64,
-    pub metrics: BTreeMap<String, Kpi>,
-}
-
-/// FNV-1a 64 of the suite's `name=seed;` list, with its name: `smoke:0123456789abcdef`.
-pub fn seeds_digest(s: &Suite) -> String {
-    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-    for p in &s.players {
-        for b in format!("{}={};", p.name, p.seed).bytes() {
-            h ^= u64::from(b);
-            h = h.wrapping_mul(0x0000_0100_0000_01b3);
+/// The run's provenance: the build's manifest, the commit and tree state of the checkout the
+/// build came from, the machine, the Stockfish build and the input files' checksums.
+async fn provenance(
+    args: &BenchArgs,
+    stockfish: &str,
+    env: &dyn Fn(&str) -> Option<String>,
+) -> Provenance {
+    let (commit, clean_tree) = crate::run_record::git_state(&algo::repo_root(), env("GITHUB_SHA"));
+    let mut files = BTreeMap::new();
+    for (name, path) in [
+        ("suite_file", &args.suite_file),
+        ("baseline", &args.baseline),
+    ] {
+        if let Some(sum) = path.as_deref().and_then(crate::run_record::file_sha256) {
+            files.insert(name.to_owned(), sum);
         }
     }
-    format!("{}:{h:016x}", s.name)
-}
-
-/// The record of a finished run.
-pub fn record(
-    out: &RunOutput,
-    algorithm_id: &str,
-    date: time::Date,
-    commit: Option<String>,
-    engines: usize,
-) -> RunRecord {
-    RunRecord {
-        schema: RUN_SCHEMA.to_owned(),
-        suite: out.suite.name.clone(),
-        date: format!(
-            "{:04}-{:02}-{:02}",
-            date.year(),
-            u8::from(date.month()),
-            date.day()
-        ),
-        algorithm_id: algorithm_id.to_owned(),
-        commit: commit.filter(|c| !c.trim().is_empty()),
-        seeds: seeds_digest(&out.suite),
-        tier: "synthetic".to_owned(),
-        engines,
-        nodes: out.suite.nodes,
-        metrics: out.scorecard.kpis.clone(),
+    Provenance {
+        algorithm_id: common::algorithm::id().to_owned(),
+        manifest: serde_json::from_str(common::algorithm::manifest())
+            .unwrap_or(serde_json::Value::Null),
+        commit,
+        clean_tree,
+        machine: crate::run_record::machine(),
+        stockfish: crate::run_record::stockfish(Path::new(stockfish)).await,
+        files,
     }
-}
-
-/// Appends `rec` to the history at `path` (a new history when the file is missing). The runs
-/// already there are kept as they are.
-pub fn append_record(path: &Path, rec: &RunRecord) -> Result<(), String> {
-    let mut h: serde_json::Value = match std::fs::read_to_string(path) {
-        Ok(s) => serde_json::from_str(&s).map_err(|e| format!("{}: {e}", path.display()))?,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            serde_json::json!({ "schema": HISTORY_SCHEMA, "runs": [] })
-        }
-        Err(e) => return Err(format!("{}: {e}", path.display())),
-    };
-    if h.get("schema").and_then(|v| v.as_str()) != Some(HISTORY_SCHEMA) {
-        return Err(format!("{}: not a {HISTORY_SCHEMA}", path.display()));
-    }
-    let runs = h
-        .get_mut("runs")
-        .and_then(|r| r.as_array_mut())
-        .ok_or_else(|| format!("{}: runs is not a list", path.display()))?;
-    runs.push(serde_json::to_value(rec).map_err(|e| e.to_string())?);
-    let mut text = serde_json::to_string_pretty(&h).map_err(|e| e.to_string())?;
-    text.push('\n');
-    std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 /// Whether two runs drew the same players on the same seeds (so a comparison can pair them).
@@ -348,6 +296,9 @@ pub async fn run_bench(
     if let Some((name, _)) = &variant {
         eprintln!("bench: algorithm variant {name} side by side");
     }
+    // Read before the run, so its own output cannot make the tree look changed (ADR 0119
+    // Amendment 1).
+    let provenance = provenance(&args, &stockfish, env).await;
     let opts = RunOptions {
         database_url,
         stockfish: PathBuf::from(stockfish),
@@ -381,14 +332,17 @@ pub async fn run_bench(
         out.memo_hits,
         args.out.display()
     );
+    let rec = record(
+        &out,
+        &provenance,
+        time::OffsetDateTime::now_utc().date(),
+        args.engines,
+    );
+    if let Err(e) = write_record(&args.out, &rec) {
+        print_error(&format!("bench: writing the run record: {e}"));
+        return 1;
+    }
     if let Some(path) = &args.record {
-        let rec = record(
-            &out,
-            common::algorithm::id(),
-            time::OffsetDateTime::now_utc().date(),
-            env("GITHUB_SHA"),
-            args.engines,
-        );
         if let Err(e) = append_record(path, &rec) {
             print_error(&format!("bench: recording the run: {e}"));
             return 1;
@@ -429,7 +383,7 @@ pub fn split_waived(
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     fn argv(s: &str) -> Vec<String> {
@@ -549,7 +503,7 @@ mod tests {
         }
     }
 
-    fn output(ranks: [Option<u32>; 4]) -> RunOutput {
+    pub(crate) fn output(ranks: [Option<u32>; 4]) -> RunOutput {
         let mut suite = bench::suite::smoke();
         suite.players.truncate(4);
         let players: Vec<PlayerResult> = suite
@@ -566,6 +520,13 @@ mod tests {
             seconds: 1.0,
             players,
             variant: None,
+            stages: ["database", "engines", "players", "score", "teardown"]
+                .into_iter()
+                .map(|name| bench::run::Stage {
+                    name: name.to_owned(),
+                    seconds: 0.5,
+                })
+                .collect(),
         }
     }
 
@@ -577,7 +538,7 @@ mod tests {
         let _ = std::fs::remove_file(&path);
         let out = output([Some(1), Some(1), None, Some(2)]);
         let date = time::Date::from_calendar_date(2026, time::Month::November, 28).unwrap();
-        let rec = record(&out, "algo-6.0.0+f40a2b27677a", date, Some("abc".into()), 4);
+        let rec = record(&out, &crate::run_record::tests::provenance(), date, 4);
         assert_eq!(rec.date, "2026-11-28");
         assert_eq!(rec.tier, "synthetic");
         assert!(rec.seeds.starts_with("smoke:"));

@@ -1,0 +1,53 @@
+{
+  "algorithm_id": "algo-7.0.0+0123456789ab",
+  "clean_tree": true,
+  "commit": "0000000000000000000000000000000000000000",
+  "date": "2026-12-01",
+  "engines": 4,
+  "inputs": {
+    "checkpoints": [30, 80, 150, 250],
+    "checksums": {
+      "baseline": "1111111111111111111111111111111111111111111111111111111111111111",
+      "suite": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "seeds": {
+      "clean-1": 101,
+      "hang-1": 202
+    }
+  },
+  "machine": {
+    "arch": "x86_64",
+    "cores": 4,
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "kernel": "6.8.0-1017-azure",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "ram_bytes": 16772423680
+  },
+  "manifest": {
+    "components": {
+      "facts": { "stockfish": "sf_19" }
+    },
+    "id": "algo-7.0.0+0123456789ab",
+    "version": "7.0.0"
+  },
+  "metrics": {
+    "deterministic": { "interval": null, "level": "exact", "n": 2, "value": 1.0 },
+    "recall_at_2": { "interval": [0.55, 0.69], "level": 0.8, "n": 2, "value": 0.5 }
+  },
+  "nodes": 1000000,
+  "schema": "run-record-v1",
+  "seeds": "smoke:0123456789abcdef",
+  "stages": [
+    { "name": "database", "seconds": 0.4 },
+    { "name": "engines", "seconds": 0.2 },
+    { "name": "players", "seconds": 512.7 },
+    { "name": "score", "seconds": 0.3 },
+    { "name": "teardown", "seconds": 0.1 }
+  ],
+  "stockfish": {
+    "banner": "Stockfish 19 by the Stockfish developers (see AUTHORS file)",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "suite": "smoke",
+  "tier": "synthetic"
+}

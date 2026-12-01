@@ -46,7 +46,8 @@ pub fn canonical(v: &Value) -> String {
     v.to_string()
 }
 
-fn sha256_hex(bytes: &[u8]) -> String {
+/// The sha256 of `bytes`, lowercase hex.
+pub fn sha256_hex(bytes: &[u8]) -> String {
     hex::encode(Sha256::digest(bytes))
 }
 

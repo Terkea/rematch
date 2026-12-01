@@ -42,6 +42,43 @@ pub struct RunOutput {
     /// The side-by-side variant's scorecard, from its own checkpoints.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub variant: Option<VariantRun>,
+    /// Each stage of the run in order with its wall-clock seconds (ADR 0119 Amendment 1):
+    /// `database` (create and migrate), `engines` (start Stockfish), `players` (the harness),
+    /// `score` (stop the engines, score) and `teardown` (drop the database).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub stages: Vec<Stage>,
+}
+
+/// One stage of a run and how long it took.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Stage {
+    pub name: String,
+    pub seconds: f64,
+}
+
+/// Times the stages of a run, one after another.
+struct Stages {
+    at: std::time::Instant,
+    done: Vec<Stage>,
+}
+
+impl Stages {
+    fn new() -> Self {
+        Self {
+            at: std::time::Instant::now(),
+            done: Vec::new(),
+        }
+    }
+
+    /// Ends the current stage as `name`; the next starts now.
+    fn end(&mut self, name: &str) {
+        let now = std::time::Instant::now();
+        self.done.push(Stage {
+            name: name.to_owned(),
+            seconds: now.duration_since(self.at).as_secs_f64(),
+        });
+        self.at = now;
+    }
 }
 
 /// The side-by-side variant of a run (`ALGO_VARIANT`).
@@ -128,14 +165,18 @@ pub async fn run(
 ) -> anyhow::Result<RunOutput> {
     enrich::install_crypto_provider();
     let started = std::time::Instant::now();
+    let mut stages = Stages::new();
     let db = Throwaway::create(
         &o.database_url,
         u32::try_from(o.engines * 2 + 4).unwrap_or(16),
         &*log,
     )
     .await?;
+    stages.end("database");
+    let stages = &mut stages;
     let outcome = async {
         let (engines, memo) = memo_engines(&o.stockfish, o.engines, suite.nodes).await?;
+        stages.end("engines");
         let harness = Harness {
             pool: db.pool.clone(),
             memo: memo.clone(),
@@ -144,6 +185,7 @@ pub async fn run(
             variant: o.variant.clone(),
         };
         let players = harness.run(suite).await;
+        stages.end("players");
         EnginePool::close(&engines).await;
         let players = players?;
         let (engine_searches, memo_hits) = memo.counts();
@@ -157,19 +199,24 @@ pub async fn run(
                 scorecard: score(&suite.name, suite.nodes, &side),
             }
         });
+        let scorecard = score(&suite.name, suite.nodes, &players);
+        stages.end("score");
         anyhow::Ok(RunOutput {
-            scorecard: score(&suite.name, suite.nodes, &players),
+            scorecard,
             suite: suite.clone(),
             engine_searches,
             memo_hits,
             seconds: started.elapsed().as_secs_f64(),
             players,
             variant,
+            stages: Vec::new(),
         })
     }
     .await;
     db.finish(o.keep_db).await?;
-    let out = outcome?;
+    let mut out = outcome?;
+    stages.end("teardown");
+    out.stages = std::mem::take(&mut stages.done);
     write_outputs(&out, &o.out_dir)?;
     Ok(out)
 }
