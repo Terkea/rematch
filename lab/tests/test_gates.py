@@ -264,6 +264,34 @@ def test_a_clean_freeze_passes(tmp_path: Path) -> None:
     assert gates.freeze_claims_problems(tmp_path, EMPTY) == ([], [])
 
 
+CITED = LOOSE
+
+
+@needs_node
+@pytest.mark.parametrize(
+    "note",
+    ["lab/experiments/EXP-0099/math.md:3 (the rate)", 'lab/experiments/EXP-0099/math.md@"rate is" ok'],
+)
+def test_a_literal_s_evidence_is_read_at_the_tag(tmp_path: Path, note: str) -> None:
+    """A literal cites a file by line or anchor; the check reads it as the tag has it, so a
+    checkout without the experiment's folder (any other pull request) still passes."""
+    exp = tmp_path / "lab" / "experiments" / "EXP-0099"
+    exp.mkdir(parents=True)
+    (exp / "preregistration.md").write_text(CITED, encoding="utf-8")
+    (exp / "math.md").write_text("# Maths\n\nThe rate is 0.44 here.\n", encoding="utf-8")
+    claim = {"quote": "The rate is 0.44", "value": 0.44, "source": "literal:0.44"}
+    claim |= {"rounding": "exact", "note": note}
+    (exp / "preregistration.md.freeze.claims.json").write_text(
+        json.dumps({"schema": "claims-v1", "claims": [claim]}), encoding="utf-8"
+    )
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "register")
+    git(tmp_path, "tag", "exp-0099-freeze")
+    shutil.rmtree(exp)  # the checkout CI runs on has no EXP-0099 yet
+    assert gates.freeze_claims_problems(tmp_path, EMPTY) == ([], [])
+
+
 @needs_node
 def test_a_baselined_freeze_warns(tmp_path: Path) -> None:
     freeze_repo(tmp_path, LOOSE)
