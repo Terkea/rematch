@@ -398,23 +398,23 @@
     {
       "quote": "`clean_false_alarms` 1.0 [0.55, 1.0]",
       "value": 1,
-      "source": "literal:1",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/clean_false_alarms/value",
       "rounding": "1dp",
-      "note": "lab/leaderboard.json:2653 (the EXP-0001 record for algo-6.0.0+f40a2b27677a, metrics.clean_false_alarms.value = 1; the same in every EXP-0001 record, algo-1.1.0 to algo-6.0.0)"
+      "note": "lab/leaderboard.json (the EXP-0001 record for algo-6.0.0+f40a2b27677a, metrics.clean_false_alarms.value = 1; the same in every EXP-0001 record, algo-1.1.0 to algo-6.0.0)"
     },
     {
       "quote": "`clean_false_alarms` 1.0 [0.55, 1.0]",
       "value": 0.55,
-      "source": "literal:0.549092",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/clean_false_alarms/interval/0",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:2649 (the EXP-0001 record for algo-6.0.0+f40a2b27677a, metrics.clean_false_alarms.interval.0 = 0.549092; the same in every EXP-0001 record, algo-1.1.0 to algo-6.0.0)"
+      "note": "lab/leaderboard.json (the EXP-0001 record for algo-6.0.0+f40a2b27677a, metrics.clean_false_alarms.interval.0 = 0.549092; the same in every EXP-0001 record, algo-1.1.0 to algo-6.0.0)"
     },
     {
       "quote": "`clean_false_alarms` 1.0 [0.55, 1.0]",
       "value": 1,
-      "source": "literal:1",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/clean_false_alarms/interval/1",
       "rounding": "1dp",
-      "note": "lab/leaderboard.json:2650 (the EXP-0001 record for algo-6.0.0+f40a2b27677a, metrics.clean_false_alarms.interval.1 = 1; the same in every EXP-0001 record, algo-1.1.0 to algo-6.0.0)"
+      "note": "lab/leaderboard.json (the EXP-0001 record for algo-6.0.0+f40a2b27677a, metrics.clean_false_alarms.interval.1 = 1; the same in every EXP-0001 record, algo-1.1.0 to algo-6.0.0)"
     },
     {
       "quote": "the baseline's 0 of 1",
@@ -449,44 +449,44 @@
     {
       "quote": "false `falling` 0.443 → 0.094",
       "value": 0.443,
-      "source": "literal:0.442857",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_60/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12113 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.false_alarm_60.value = 0.442857)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.false_alarm_60.value = 0.442857)"
     },
     {
       "quote": "false `falling` 0.443 → 0.094",
       "value": 0.094,
-      "source": "literal:0.094286",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12230 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.false_alarm_60.value = 0.094286)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.false_alarm_60.value = 0.094286)"
     },
     {
       "quote": "0.621 → 0.110",
       "value": 0.621,
-      "source": "literal:0.621429",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_120/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12097 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.false_alarm_120.value = 0.621429)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.false_alarm_120.value = 0.621429)"
     },
     {
       "quote": "0.621 → 0.110",
       "value": 0.11,
-      "source": "literal:0.11",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12214 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.false_alarm_120.value = 0.11)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.false_alarm_120.value = 0.11)"
     },
     {
       "quote": "0.784 → 0.081",
       "value": 0.784,
-      "source": "literal:0.784286",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_250/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12105 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.false_alarm_250.value = 0.784286)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.false_alarm_250.value = 0.784286)"
     },
     {
       "quote": "0.784 → 0.081",
       "value": 0.081,
-      "source": "literal:0.081429",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12222 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.false_alarm_250.value = 0.081429)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.false_alarm_250.value = 0.081429)"
     },
     {
       "quote": "0.081 at 60, 120 and 250 games",
@@ -515,65 +515,65 @@
     {
       "quote": "fall 0.887 [0.869, 0.902] →",
       "value": 0.887,
-      "source": "literal:0.886667",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_100/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12081 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_100.value = 0.886667)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_100.value = 0.886667)"
     },
     {
       "quote": "fall 0.887 [0.869, 0.902] →",
       "value": 0.869,
-      "source": "literal:0.869015",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_100/interval/0",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12077 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_100.interval.0 = 0.869015)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_100.interval.0 = 0.869015)"
     },
     {
       "quote": "fall 0.887 [0.869, 0.902] →",
       "value": 0.902,
-      "source": "literal:0.902207",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_100/interval/1",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12078 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_100.interval.1 = 0.902207)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_100.interval.1 = 0.902207)"
     },
     {
       "quote": "→ 0.523 [0.497, 0.549]",
       "value": 0.523,
-      "source": "literal:0.523333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12198 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_100.value = 0.523333)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_100.value = 0.523333)"
     },
     {
       "quote": "→ 0.523 [0.497, 0.549]",
       "value": 0.497,
-      "source": "literal:0.497174",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/interval/0",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12194 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_100.interval.0 = 0.497174)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_100.interval.0 = 0.497174)"
     },
     {
       "quote": "→ 0.523 [0.497, 0.549]",
       "value": 0.549,
-      "source": "literal:0.549365",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/interval/1",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12195 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_100.interval.1 = 0.549365)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_100.interval.1 = 0.549365)"
     },
     {
       "quote": "(effect −0.36 [−0.39, −0.34], 80%",
       "value": -0.36,
-      "source": "literal:-0.363333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_100/effect",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12127 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_100.effect = -0.363333)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_100.effect = -0.363333)"
     },
     {
       "quote": "(effect −0.36 [−0.39, −0.34], 80%",
       "value": -0.39,
-      "source": "literal:-0.388258",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_100/interval/0",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12129 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_100.interval.0 = -0.388258)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_100.interval.0 = -0.388258)"
     },
     {
       "quote": "(effect −0.36 [−0.39, −0.34], 80%",
       "value": -0.34,
-      "source": "literal:-0.337937",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_100/interval/1",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12130 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_100.interval.1 = -0.337937)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_100.interval.1 = -0.337937)"
     },
     {
       "quote": "(effect −0.36 [−0.39, −0.34], 80%",
@@ -591,51 +591,51 @@
     {
       "quote": "of a 200-point fall 0.978 → 0.848",
       "value": 0.978,
-      "source": "literal:0.978333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_200/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12089 (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_200.value = 0.978333)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-5.0.0+3cabedf4c935, metrics.detection_200.value = 0.978333)"
     },
     {
       "quote": "of a 200-point fall 0.978 → 0.848",
       "value": 0.848,
-      "source": "literal:0.848333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_200/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12206 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_200.value = 0.848333)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, metrics.detection_200.value = 0.848333)"
     },
     {
       "quote": "its upper end at 0.866 against the 0.50 floor",
       "value": 0.866,
-      "source": "literal:0.866148",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_200/challenger_interval/1",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:12138 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.challenger_interval.1 = 0.866148)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.challenger_interval.1 = 0.866148)"
     },
     {
       "quote": "its upper end at 0.866 against the 0.50 floor",
       "value": 0.5,
-      "source": "literal:0.5",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_200/floor",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12141 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.floor = 0.5)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.floor = 0.5)"
     },
     {
       "quote": "paired change of −0.13 [−0.15, −0.11]",
       "value": -0.13,
-      "source": "literal:-0.13",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_200/effect",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12140 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.effect = -0.13)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.effect = -0.13)"
     },
     {
       "quote": "paired change of −0.13 [−0.15, −0.11]",
       "value": -0.15,
-      "source": "literal:-0.148462",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_200/interval/0",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12143 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.interval.0 = -0.148462)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.interval.0 = -0.148462)"
     },
     {
       "quote": "paired change of −0.13 [−0.15, −0.11]",
       "value": -0.11,
-      "source": "literal:-0.1131",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/comparison/detection_200/interval/1",
       "rounding": "2dp",
-      "note": "lab/leaderboard.json:12144 (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.interval.1 = -0.1131)"
+      "note": "lab/leaderboard.json (the EXP-0015 record for algo-6.0.0+f40a2b27677a, comparison.detection_200.interval.1 = -0.1131)"
     },
     {
       "quote": "about 0.27 before and 0.43 after",
