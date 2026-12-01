@@ -18,7 +18,7 @@ See also the [experiments](/rematch/docs/experiments/) and the [roadmap](/rematc
 ## 2026-11-27: algo-6.0.0 calls the rating's direction again, with a range that counts its memory
 
 - The trajectory compares your first 30 rated games with your last 30 and says whether your rating moved by more than its own wander, from a rule that counts how a rating carries its error from one game to the next ([ADR 0117](decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md), [EXP-0030](https://github.com/Terkea/rematch/blob/main/lab/experiments/EXP-0030/decision.md)). The headline compares the two averages and states the peak as a plain fact: "Your rapid rating averaged 1,492 over your last 30 games, down from 1,560 over your first 30 (−68). It is 1,488 now. Your highest was 1,610, in April 2026."
-- On 2,000 fresh simulated players whose strength never changed it said "falling" to 10% to 12% and "rising" to 8% to 10% at 60, 120 and 250 rated games, against the old rule's 46% to 79% "falling", and it caught a 200-point fall 72% to 99% of the time. With breaks, streaks and tilt it ran at 13% to 14%.
+- On 2,000 fresh simulated players whose strength never changed it said "falling" to 10% to 12% and "rising" to 8% to 9% at 60, 120 and 250 rated games, against the old rule's 46% to 79% "falling", and it caught a 200-point fall 72% to 99% of the time. With breaks, streaks and tilt it ran at 13% to 14%.
 - On real Lichess players over a month, 36% were flagged either way against the model's 20%: real ratings wander, or really change, more than the model allows, so the rate on real players is not yet known. EXP-0031 (long histories and new accounts) and EXP-0032 (real series at the product's windows) are next.
 - An input the coach stored before this version keeps its verdict withheld: the trajectory now names the rule that computed it, and only the cleared rule's verdict is stated.
 
@@ -44,7 +44,7 @@ See also the [experiments](/rematch/docs/experiments/) and the [roadmap](/rematc
 ## 2026-11-24: algo-4.0.0 analyses every position at 1 million nodes
 
 - Every position is now searched at 1 million **Stockfish 19** nodes instead of 300,000, the count EXP-0008 chose: 7.45% of move labels change, mostly fewer inaccuracies, and game accuracy falls by 0.42 of a point on average ([ADR 0113](decisions/0113-analyse-at-1-million-nodes.md), #128).
-- The engine costs 39.1 CPU-seconds a game instead of 11.8, so a 300-game import is about 3.3 CPU-hours: about 49 minutes on 4 engines and 25 on 8. Games analysed before keep their 300,000-node labels until EXP-0027 says whether they are worth redoing.
+- The engine costs 39.1 CPU-seconds a game instead of 11.8, so a 300-game import is about 3.3 CPU-hours: about 49 minutes on 4 engines and 24 on 8. Games analysed before keep their 300,000-node labels until EXP-0027 says whether they are worth redoing.
 - The release arena against `algo-3.0.0`: EXP-0008 better (the version ships the count its rule chooses), and no clear difference on EXP-0001 (recall at 2 0.633 on both sides), EXP-0002 (worst coverage 0.835) or EXP-0007 (the same 9 of 15 tags trusted), 2.8 CPU-hours in all.
 
 ## 2026-11-24: EXP-0008, 300,000 nodes falls short of 1 million
@@ -70,7 +70,7 @@ See also the [experiments](/rematch/docs/experiments/) and the [roadmap](/rematc
 
 ## 2026-11-24: EXP-0007, the motif tags against the Lichess puzzle themes
 
-- We ran the real Rust tagger on 54,987 Lichess puzzles (CC0, many thanks to Lichess and its players), each solution standing in for the engine's best line, and scored it against Lichess's themes. Fork is right 98% of the time and finds 72% of the labelled forks; discovered attack 99% and 86%; promotion and smothered mate match almost exactly ([EXP-0007](https://github.com/Terkea/rematch/tree/main/lab/experiments/EXP-0007)).
+- We ran the real Rust tagger on 54,987 Lichess puzzles (CC0, many thanks to Lichess and its players), each solution standing in for the engine's best line, and scored it against Lichess's themes. Fork is right 98% of the time and finds 72% of the labelled forks; discovered attack 99% and 86%; promotion is right 99.8% of the time and finds 82%, and smothered mate matches exactly ([EXP-0007](https://github.com/Terkea/rematch/tree/main/lab/experiments/EXP-0007)).
 - Six tags can't be shown to be right four times in five: deflection (56%, mostly attraction) is ours to fix; skewer (81%, not shown to clear 80%), back-rank mate, hanging piece, sacrifice and pin wait for a blind human audit, since the themes don't name every motif in a puzzle. Pin also finds only 20% of the labelled pins.
 - Next: stop naming those six to players until they clear, the audit (EXP-0019), fixes for deflection and pin (EXP-0020, EXP-0021), motifs after the first capture (EXP-0022), and the engine's own line (EXP-0023).
 
@@ -117,7 +117,7 @@ See also the [experiments](/rematch/docs/experiments/) and the [roadmap](/rematc
 
 - The repository went public as Rematch under the AGPL-3.0, with a README, community files, a contributing guide and a release process ([ADR 0096](decisions/0096-public-face-readme-and-site.md)).
 - This site went live on GitHub Pages at terkea.github.io/rematch, built from `site/` on every push to `main`.
-- `main` is protected by a ruleset: changes arrive by pull request with the required checks passing, and the repository settings live in `.github/settings` as code ([ADR 0095](decisions/0095-open-source-sdlc-and-releases.md)).
+- `main` is protected by a ruleset: changes arrive by pull request once every check the ruleset requires has passed, and the repository settings live in `.github/settings` as code ([ADR 0095](decisions/0095-open-source-sdlc-and-releases.md)).
 
 ## 2026-11-23: Self-hosting in one script
 
