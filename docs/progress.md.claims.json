@@ -546,9 +546,9 @@
     {
       "quote": "(recall at 2 0.633",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-4.0.0+51733d23895f]/metrics/recall_at_2/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:1523 (EXP-0001 on algo-4.0.0+51733d23895f, recall_at_2); algo-3.0.0's is the same"
+      "note": "lab/leaderboard.json (EXP-0001 on algo-4.0.0+51733d23895f, recall_at_2); algo-3.0.0's is the same"
     },
     {
       "quote": "(recall at 2 0.633",
@@ -560,9 +560,9 @@
     {
       "quote": "(worst coverage 0.835)",
       "value": 0.835,
-      "source": "literal:0.835",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-4.0.0+51733d23895f]/metrics/worst_coverage/value",
       "rounding": "3dp",
-      "note": "lab/leaderboard.json:3668 (EXP-0002 on algo-4.0.0+51733d23895f, worst_coverage)"
+      "note": "lab/leaderboard.json (EXP-0002 on algo-4.0.0+51733d23895f, worst_coverage)"
     },
     {
       "quote": "the same 9 of 15 tags trusted), 2.8",
