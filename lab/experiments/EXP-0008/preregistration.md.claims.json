@@ -1,0 +1,389 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "about 19.5 CPU-hours against section 0's plan of 11.6",
+      "value": 19.5,
+      "source": "literal:19.5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:124 (unverified: no committed source: the run's cache timings; math.md:143)"
+    },
+    {
+      "quote": "about 19.5 CPU-hours against section 0's plan of 11.6",
+      "value": 11.6,
+      "source": "json:lab/experiments/EXP-0008/power.json#/planned_cpu_hours/160",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "under its 150% cap",
+      "value": 150,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/compute/cap}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "300,000",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1 million",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "100,000",
+      "value": 100000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n100k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "50,000",
+      "value": 50000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n50k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "disagreed on 7.4% of moves",
+      "value": 7.4,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "against 5.3% in the pilot",
+      "value": 5.3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/pilot/pilot.json#/with_production/n1m/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the reference searched 1,797 positions (planned about 1,536)",
+      "value": 1797,
+      "source": "json:lab/experiments/EXP-0008/results.json#/reference_positions",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the reference searched 1,797 positions (planned about 1,536)",
+      "value": 1536,
+      "source": "expr:{json:lab/experiments/EXP-0008/power.json#/chosen_n} * {json:lab/experiments/EXP-0008/power.json#/reference_positions_per_game_step_up} + 40 * {json:lab/experiments/EXP-0008/power.json#/reference_positions_per_game_step_down_extra} + 2 * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "the deep check 336 (planned 258)",
+      "value": 336,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/compute/actual/branch_nodes} / {json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the deep check 336 (planned 258)",
+      "value": 258,
+      "source": "expr:40 * {json:lab/experiments/EXP-0008/power.json#/reference_positions_per_game_step_up}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(step up 0.0099 in the pilot, 0.0246 here; step down 0.032 and 0.012)",
+      "value": 0.0099,
+      "source": "json:lab/experiments/EXP-0008/pilot/pilot.json#/primary/n300k-n1m/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "(step up 0.0099 in the pilot, 0.0246 here; step down 0.032 and 0.012)",
+      "value": 0.0246,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "(step up 0.0099 in the pilot, 0.0246 here; step down 0.032 and 0.012)",
+      "value": 0.032,
+      "source": "json:lab/experiments/EXP-0008/pilot/pilot.json#/primary/n100k-n300k/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(step up 0.0099 in the pilot, 0.0246 here; step down 0.032 and 0.012)",
+      "value": 0.012,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n100k-n300k/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "came from 20 skewed games",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0008/power.json#/pilot_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "only in the 40 step-down games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/analysis.py:98 (STEP_DOWN_GAMES = 40)"
+    },
+    {
+      "quote": "rest on its 100 sampled moves",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0008/results.json#/concordant_sampled",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`analysis.py`'s grid includes 180 games",
+      "value": 180,
+      "source": "json:lab/experiments/EXP-0008/power.json#/table/7/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "180 is past the ceiling, so the sample stays 160",
+      "value": 180,
+      "source": "json:lab/experiments/EXP-0008/power.json#/table/7/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "180 is past the ceiling, so the sample stays 160",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/power.json#/chosen_n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`decision.md`'s \"0.86 a player and game\"",
+      "value": 0.86,
+      "source": "literal:0.86",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:131 (decision.md's old figure, Finding 1)"
+    },
+    {
+      "quote": "7.45% of a player's moves is 2.47 a player and game",
+      "value": 7.45,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "7.45% of a player's moves is 2.47 a player and game",
+      "value": 2.47,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate} * {json:lab/experiments/EXP-0008/results.json#/moves} / {json:lab/experiments/EXP-0008/results.json#/games} / 2",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.86 is 0.0246 × 35",
+      "value": 0.86,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate} * 35",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.86 is 0.0246 × 35",
+      "value": 0.0246,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "0.86 is 0.0246 × 35",
+      "value": 35,
+      "source": "literal:35",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:64 (section 5's player game of about 35 moves)"
+    },
+    {
+      "quote": "lower end of 1.2 is 1.149, which rounds to 1.1",
+      "value": 1.2,
+      "source": "literal:1.2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:133 (summary.md's old figure, Finding 2)"
+    },
+    {
+      "quote": "lower end of 1.2 is 1.149, which rounds to 1.1",
+      "value": 1.149,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/0}",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "lower end of 1.2 is 1.149, which rounds to 1.1",
+      "value": 1.1,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/0}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "The \"120 of 5,398\" dropped",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:81 (quotes section 7's text)"
+    },
+    {
+      "quote": "The \"120 of 5,398\" dropped",
+      "value": 5398,
+      "source": "json:lab/experiments/EXP-0008/results.json#/population",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the player rule drops 2,291 over the whole order and 5 before the 180th kept game",
+      "value": 2291,
+      "source": "literal:2291",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:135 (Finding 3, math_check.py N Finding 3; no math_check.out is committed)"
+    },
+    {
+      "quote": "the player rule drops 2,291 over the whole order and 5 before the 180th kept game",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:135 (Finding 3, math_check.py N Finding 3; no math_check.out is committed)"
+    },
+    {
+      "quote": "The step-up's boundary error is 0.001 to 0.0205 (0.0035 at 160 games)",
+      "value": 0.001,
+      "source": "expr:min({json:lab/experiments/EXP-0008/power.json#/table/0/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/1/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/2/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/3/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/4/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/5/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/6/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/7/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/8/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/9/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/10/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/11/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/12/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/13/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/14/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/15/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/16/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/17/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/18/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/19/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/20/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/21/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/22/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/23/boundary 1M/300k falls short})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The step-up's boundary error is 0.001 to 0.0205 (0.0035 at 160 games)",
+      "value": 0.0205,
+      "source": "expr:max({json:lab/experiments/EXP-0008/power.json#/table/0/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/1/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/2/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/3/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/4/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/5/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/6/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/7/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/8/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/9/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/10/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/11/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/12/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/13/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/14/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/15/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/16/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/17/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/18/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/19/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/20/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/21/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/22/boundary 1M/300k falls short}, {json:lab/experiments/EXP-0008/power.json#/table/23/boundary 1M/300k falls short})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The step-up's boundary error is 0.001 to 0.0205 (0.0035 at 160 games)",
+      "value": 0.0035,
+      "source": "json:lab/experiments/EXP-0008/power.json#/table/6/boundary 1M/300k falls short",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The step-up's boundary error is 0.001 to 0.0205 (0.0035 at 160 games)",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/power.json#/table/6/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "not 0.002 to 0.004",
+      "value": 0.002,
+      "source": "literal:0.002",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:75 (quotes section 6's text)"
+    },
+    {
+      "quote": "not 0.002 to 0.004",
+      "value": 0.004,
+      "source": "literal:0.004",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:75 (quotes section 6's text)"
+    },
+    {
+      "quote": "The reference budget is 47 billion nodes against the 46.1 billion the plan implies",
+      "value": 47,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/compute/budget/reference_nodes} / 1000000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The reference budget is 47 billion nodes against the 46.1 billion the plan implies",
+      "value": 46.1,
+      "source": "expr:({json:lab/experiments/EXP-0008/power.json#/chosen_n} * {json:lab/experiments/EXP-0008/power.json#/reference_positions_per_game_step_up} + 40 * {json:lab/experiments/EXP-0008/power.json#/reference_positions_per_game_step_down_extra} + 2 * 100) * {json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000000",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the worst case is 17.18, quoted as 17.1",
+      "value": 17.18,
+      "source": "expr:{json:lab/experiments/EXP-0008/power.json#/planned_cpu_hours/160} + {json:lab/experiments/EXP-0008/power.json#/branch_cpu_hours}",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the worst case is 17.18, quoted as 17.1",
+      "value": 17.1,
+      "source": "literal:17.1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:139 (decision.md's old figure, Finding 5)"
+    },
+    {
+      "quote": "bounded by 0.10 (union bound; at most 0.0975), not shown to stay at 0.05",
+      "value": 0.1,
+      "source": "expr:2 * (1 - {json:lab/experiments/EXP-0008/results.json#/level})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "bounded by 0.10 (union bound; at most 0.0975), not shown to stay at 0.05",
+      "value": 0.0975,
+      "source": "expr:(1 - {json:lab/experiments/EXP-0008/results.json#/level}) + (1 - (1 - {json:lab/experiments/EXP-0008/results.json#/level})) * (1 - {json:lab/experiments/EXP-0008/results.json#/level})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "bounded by 0.10 (union bound; at most 0.0975), not shown to stay at 0.05",
+      "value": 0.05,
+      "source": "expr:1 - {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "section 0's plan of 11.6 (17.2 with the branch)",
+      "value": 17.2,
+      "source": "expr:{json:lab/experiments/EXP-0008/power.json#/planned_cpu_hours/160} + {json:lab/experiments/EXP-0008/power.json#/branch_cpu_hours}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "2.47 changed labels a player and game (not 0.86) and 17.2 CPU-hours with the branch (not 17.1, here too)",
+      "value": 2.47,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate} * {json:lab/experiments/EXP-0008/results.json#/moves} / (2 * {json:lab/experiments/EXP-0008/results.json#/games})",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "2.47 changed labels a player and game (not 0.86) and 17.2 CPU-hours with the branch (not 17.1, here too)",
+      "value": 0.86,
+      "source": "literal:0.86",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:131 (the old figure, Finding 1)"
+    },
+    {
+      "quote": "2.47 changed labels a player and game (not 0.86) and 17.2 CPU-hours with the branch (not 17.1, here too)",
+      "value": 17.2,
+      "source": "expr:{json:lab/experiments/EXP-0008/power.json#/planned_cpu_hours/160} + {json:lab/experiments/EXP-0008/power.json#/branch_cpu_hours}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "2.47 changed labels a player and game (not 0.86) and 17.2 CPU-hours with the branch (not 17.1, here too)",
+      "value": 17.1,
+      "source": "literal:17.1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:139 (the old figure, Finding 5)"
+    },
+    {
+      "quote": "deep check's interval as [1.1, 3.3] (not [1.2, 3.3])",
+      "value": 1.1,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/0}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "deep check's interval as [1.1, 3.3] (not [1.2, 3.3])",
+      "value": 3.3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/1}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "deep check's interval as [1.1, 3.3] (not [1.2, 3.3])",
+      "value": 1.2,
+      "source": "literal:1.2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:133 (the old figure, Finding 2)"
+    },
+    {
+      "quote": "min(cores − 2, 8). It now says \"on 4 engines\"",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/worker/src/config.rs:41 (cores - 2, at most 8)"
+    },
+    {
+      "quote": "min(cores − 2, 8). It now says \"on 4 engines\"",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "backend/crates/worker/src/config.rs:41 (cores - 2, at most 8)"
+    },
+    {
+      "quote": "min(cores − 2, 8). It now says \"on 4 engines\"",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/summary.md:16 (the timings' scenario)"
+    },
+    {
+      "quote": "`decision.md` said a worker runs 4 engines",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/summary.md:16 (the timings' scenario, 4 engines)"
+    }
+  ]
+}

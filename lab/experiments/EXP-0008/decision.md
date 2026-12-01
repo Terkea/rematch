@@ -17,7 +17,7 @@ By rating band (exploratory), the step up is above zero in every band: 0.034 [0.
 
 ## What changes for a player, 1 million against 300,000
 
-- Labels: 7.45% of moves change their label, 95% [6.75%, 8.14%], about five of a game's 66 moves, 0.86 a player and game, for 3.3 times the engine time. A player's game shows, on average, 2.59 blunders, 1.51 mistakes and 2.75 inaccuracies at 1 million, against 2.56, 1.46 and 3.04 at 300,000: fewer inaccuracies, the same blunders.
+- Labels: 7.45% of moves change their label, 95% [6.75%, 8.14%], about five of a game's 66 moves, 2.47 a player and game, for 3.3 times the engine time. A player's game shows, on average, 2.59 blunders, 1.51 mistakes and 2.75 inaccuracies at 1 million, against 2.56, 1.46 and 3.04 at 300,000: fewer inaccuracies, the same blunders.
 - Accuracy: 0.42 of a point lower on average, 95% [0.22, 0.62]; 1.06 points in absolute terms [0.93, 1.19]; 45% of a player's games [39%, 51%] move by a point or more.
 - Exploratory, against the reference (stratified, bootstrap 95%): label disagreement 12.3% [7.9%, 17.5%] at 300,000 and 9.8% [5.7%, 14.6%] at 1 million; the best move agrees 80.7% and 83.8% of the time; the mover's win% before the move is off by 2.3 and 1.9 points. These absolute shares, and every absolute figure for 50,000, 100,000 and Lichess, rest on the 100 sampled moves of the unreferenced remainder, each weighing about 96.5, which is why 100,000's (12.6%) sits close to 300,000's while the exact contrast on the 40 step-down games separates them.
 - Top weaknesses: not measured. A ranking reads every game of a player and the enrichment's MultiPV and threat searches; it is EXP-0027 (Next, item 3).
@@ -25,7 +25,7 @@ By rating band (exploratory), the step up is above zero in every band: 0.034 [0.
 
 ## What it costs
 
-Measured engine CPU, one thread, per game of this sample (62.5 positions): 4.0 seconds at 100,000 nodes, 11.8 at 300,000 and 39.1 at 1 million, 3.3 times as much. A 90-day import of 300 rapid games is 1.0 CPU-hour at 300,000 and 3.3 at 1 million: about 15 and 49 minutes of wall time on the 4 engines a worker runs, the engine stage only (the enrichment's own searches come on top and are not re-costed here). The ETA and the queue-lag advice need re-costing with the change.
+Measured engine CPU, one thread, per game of this sample (62.5 positions): 4.0 seconds at 100,000 nodes, 11.8 at 300,000 and 39.1 at 1 million, 3.3 times as much. A 90-day import of 300 rapid games is 1.0 CPU-hour at 300,000 and 3.3 at 1 million: about 15 and 49 minutes of wall time on 4 engines, the engine stage only (the enrichment's own searches come on top and are not re-costed here). The ETA and the queue-lag advice need re-costing with the change.
 
 ## The cheaper middle option
 
@@ -37,7 +37,7 @@ Not settled by this experiment, and not choosable by it: section 9 chooses only 
 ## Deviations and process
 
 - None from sections 0 to 10 as frozen at commit 1cf0520b. The design changed after the pilot and after the pre-run critique, before any confirmatory search (`review.md`, part one, commits d8951e09 and 3012b7ab); the revised design had no second independent critique before the run.
-- The compute plan in section 0 was exceeded in CPU-hours (19.5 against 17.1 with the branch), within every node unit's cap.
+- The compute plan in section 0 was exceeded in CPU-hours (19.5 against 17.2 with the branch), within every node unit's cap.
 - The step down was not read: rule 1 decides first. Its estimate, 0.0122 on 40 games, is reported for the record.
 - The cache is keyed by the engine crate's source digest. The 1 million protocol changes `ENGINE_NODES` in that crate without changing a search at a stated node count, so the arena's first re-run on it searches everything again (about 19.5 CPU-hours) unless the cache files are copied to the new key; the run's own re-searches then check them.
 

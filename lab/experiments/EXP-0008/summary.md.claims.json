@@ -1,0 +1,193 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "No: 1 million nodes",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1 million",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "**Stockfish 19**",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:53 (the registered reference, Stockfish 19)"
+    },
+    {
+      "quote": "at 30 million nodes",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "disagrees on 2.5 moves in 100",
+      "value": 2.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "disagrees on 2.5 moves in 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:154 (the summary's figures are per 100 moves, x100 of the fractions)"
+    },
+    {
+      "quote": "300,000",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(95% [2.0, 3.0])",
+      "value": 95,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(95% [2.0, 3.0])",
+      "value": 2,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/0}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "(95% [2.0, 3.0])",
+      "value": 3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/1}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the tolerance of 1 in 100",
+      "value": 1,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/delta}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the tolerance of 1 in 100",
+      "value": 100,
+      "source": "expr:1 / {json:lab/experiments/EXP-0008/results.json#/delta}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "against 100 million nodes on 40 of the games",
+      "value": 100,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "against 100 million nodes on 40 of the games",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "2.2 fewer [",
+      "value": 2.2,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": ", 3.3].",
+      "value": 3.3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/1}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "Measured on 160 rated rapid Lichess games",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/results.json#/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "7.4% of move labels change",
+      "value": 7.4,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "game accuracy falls by 0.4 of a point",
+      "value": 0.4,
+      "source": "expr:abs({json:lab/experiments/EXP-0008/results.json#/accuracy/n1m/mean_difference/estimate})",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "39 CPU-seconds a game instead of 12",
+      "value": 39,
+      "source": "literal:39",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/summary.md:16 (unverified: no committed source: cache timings, decision.md:28 gives 39.1; math.md:143)"
+    },
+    {
+      "quote": "39 CPU-seconds a game instead of 12",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/summary.md:16 (unverified: no committed source: cache timings, decision.md:28 gives 11.8; math.md:143)"
+    },
+    {
+      "quote": "a 300-game import",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (a scenario figure: a 90-day import of 300 rapid games)"
+    },
+    {
+      "quote": "from about 15 to 49 minutes on 4 engines",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (unverified: no committed source: arithmetic on the cache timings, 300 x 11.8 s / 4 engines = 14.8 min; math.md:174)"
+    },
+    {
+      "quote": "from about 15 to 49 minutes on 4 engines",
+      "value": 49,
+      "source": "literal:49",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (unverified: no committed source: arithmetic on the cache timings, 300 x 39.1 s / 4 engines = 48.9 min; math.md:174)"
+    },
+    {
+      "quote": "from about 15 to 49 minutes on 4 engines",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (unverified: no committed source: the engines a worker runs; the worker's default is min(cores - 2, 8), backend/crates/worker/src/config.rs:41)"
+    },
+    {
+      "quote": "12% of its labels changed again",
+      "value": 12,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/reference_label_changed}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "between 30 and 100 million nodes",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "between 30 and 100 million nodes",
+      "value": 100,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the step up shrank by 12%",
+      "value": 12,
+      "source": "expr:100 * (1 - {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/estimate} / (({json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/2} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/6} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/7} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/11} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/15} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/18} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/21} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/26} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/27} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/29} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/47} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/50} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/54} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/55} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/56} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/59} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/61} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/62} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/63} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/76} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/77} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/78} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/97} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/100} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/105} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/111} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/117} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/122} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/123} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/125} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/126} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/134} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/136} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/138} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/142} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/143} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/149} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/152} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/153} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/e/157}) / ({json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/2} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/6} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/7} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/11} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/15} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/18} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/21} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/26} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/27} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/29} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/47} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/50} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/54} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/55} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/56} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/59} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/61} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/62} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/63} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/76} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/77} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/78} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/97} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/100} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/105} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/111} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/117} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/122} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/123} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/125} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/126} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/134} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/136} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/138} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/142} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/143} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/149} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/152} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/153} + {json:lab/experiments/EXP-0008/results.json#/totals/n300k-n1m/m/157})))",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "2.2 fewer [1.1, 3.3]",
+      "value": 1.1,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/0}",
+      "rounding": "1dp"
+    }
+  ]
+}
