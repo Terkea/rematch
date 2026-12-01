@@ -1,7 +1,7 @@
 # EXP-0033: how wide must the bench's coverage tolerance be at the baseline it compares with?
 
 - Status: pre-registered
-- Issue: issue to be filed (owner approval pending)
+- Issue: #204
 - Author: the maintainer, with Claude (lane `exp/0033-coverage-tolerance`)
 - Kind: measurement (one rule: the smoke suite's coverage comparison in `bench::results::regressions`; no algorithm version is compared)
 - Follows: none. It answers EXP-0001's `math.md`, Findings 1 and 2.
