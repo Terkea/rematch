@@ -58,13 +58,6 @@
       "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
     },
     {
-      "quote": "flag clean players at 30 games",
-      "value": 30,
-      "rounding": "exact",
-      "source": "literal:30",
-      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
-    },
-    {
       "quote": "(the whole interval at or below 0.05)",
       "value": 0.05,
       "rounding": "exact",
@@ -119,7 +112,7 @@
       "note": "lab/experiments/EXP-0013/feasibility.out@\"peak_mb 284.5\" (the run before registration)"
     },
     {
-      "quote": "memory, 284.5 MB on the run above",
+      "quote": "provisional: 284.5 MB on the run above",
       "value": 284.5,
       "rounding": "exact",
       "source": "literal:284.5",
@@ -958,27 +951,20 @@
       "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
     },
     {
-      "quote": "either side of 0.05 put it",
-      "value": 0.05,
-      "rounding": "exact",
-      "source": "literal:0.05",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
-    },
-    {
-      "quote": "at most 0.025 at the boundary (`math.md`, Results 3 and 4)",
+      "quote": "at most 0.025 at the boundary for one run (`math.md`, Results 3 and 4)",
       "value": 0.025,
       "rounding": "exact",
       "source": "math_check:EXP-0013:R3 hold at p >= t and raise at p <= t each at most"
     },
     {
-      "quote": "at most 0.025 at the boundary (`math.md`, Results 3 and 4)",
+      "quote": "at most 0.025 at the boundary for one run (`math.md`, Results 3 and 4)",
       "value": 3,
       "rounding": "exact",
       "source": "literal:3",
       "note": "lab/experiments/EXP-0013/math.md@\"**Result 3 (\" (math.md, Result 3)"
     },
     {
-      "quote": "at most 0.025 at the boundary (`math.md`, Results 3 and 4)",
+      "quote": "at most 0.025 at the boundary for one run (`math.md`, Results 3 and 4)",
       "value": 4,
       "rounding": "exact",
       "source": "literal:4",
@@ -1025,6 +1011,158 @@
       "rounding": "exact",
       "source": "literal:0.05",
       "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "when keys held back at 30 games flag once they clear them at 60",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "when keys held back at 30 games flag once they clear them at 60",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "flag at 30 games, which is most of what the 30-game share can see (`math.md`, Result 7)",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "flag at 30 games, which is most of what the 30-game share can see (`math.md`, Result 7)",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (math.md, Result 7)"
+    },
+    {
+      "quote": "the lab path, at 30 games, not for real profiles",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "The 30-game share cannot see W7.traps",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "held back by their minimums at 30 games (`math.md`, Result 7), so the guard must read the 60-game share",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "held back by their minimums at 30 games (`math.md`, Result 7), so the guard must read the 60-game share",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (math.md, Result 7)"
+    },
+    {
+      "quote": "held back by their minimums at 30 games (`math.md`, Result 7), so the guard must read the 60-game share",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "with a follow-up of another 774 players",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "it holds with probability 0.033 and raises with 0.034 at a true share of 0.05",
+      "value": 0.033,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: at 0.05 the procedure holds"
+    },
+    {
+      "quote": "it holds with probability 0.033 and raises with 0.034 at a true share of 0.05",
+      "value": 0.034,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: at 0.05 the procedure holds"
+    },
+    {
+      "quote": "it holds with probability 0.033 and raises with 0.034 at a true share of 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: hold by default at"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 0.573,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: hold by default at"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 0.055,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: hold by default at"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 0.836,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: hold by default at"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 0.065,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: hold by default at"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 0.274,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R8 two looks: hold by default at"
+    },
+    {
+      "quote": "at a true share of 0.06 a hold by default has probability 0.573, at 0.055 0.836 and at 0.065 0.274 (`math.md`, Result 8)",
+      "value": 8,
+      "rounding": "exact",
+      "source": "literal:8",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 8 (\" (math.md, Result 8)"
+    },
+    {
+      "quote": "on the lab path, at 30 games, not for every profile",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "The 30-game primary mostly measures W1's and W9b's floor error; it cannot see W7.traps (`math.md`, Result 7)",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "The 30-game primary mostly measures W1's and W9b's floor error; it cannot see W7.traps (`math.md`, Result 7)",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (math.md, Result 7)"
     }
   ]
 }

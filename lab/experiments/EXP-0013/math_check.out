@@ -21,4 +21,6 @@ PASS  R6 each secondary errs at most 0.0125 a side, the two at most 0.025: 0.011
 PASS  R7 at 30 games: W4.missed 0.0463, W5 0.1754, W1 and W9b short below 1e-4, W7.traps never: 0.0463, 0.1754, 3.1e-57, 7.7e-05
 PASS  R7 at 60 games every key reaches its minimum with probability above 0.99: 0.9950
 PASS  R7 the chances are EXP-0002's generator's
+PASS  R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the minimums by default: 0.0331, 0.0339, 0.5728
+PASS  R8 two looks: hold by default at 0.055, 0.06 and 0.065 is: 0.836, 0.573, 0.274
 PASS: 0 failed

@@ -117,3 +117,16 @@ The fallback does not postpone the decision indefinitely: it ends after two runs
 ### Verdict
 
 **Accept with changes:** concerns 1 to 6, in their own commit before the run, with each edit listed under this part. All of them are text: none changes `decide`, a constant, the primary or the sample size, so section 10's hash does not move. If the author chooses to recompute concern 2's table in `math_check.py`, it is a new check with its output committed.
+
+### Edits made in answer, before any run
+
+Made in one commit after this review. `analysis.py` is unchanged, so section 10's hash stands.
+
+1. **What the primary can see (concern 1).** Section 0's raise branch now names the part of the gate the per-key secondaries implicate: the minimums when keys held back at 30 games flag at 60, the ranking floor when W1 or W9b flag at 30. Section 0's paragraph on EXP-0010 and EXP-0026 says the 30-game share cannot see W7.traps, so the live `arena.py` compares the 60-game share too, with the guard's size set by those registrations. Section 9's trade-offs say the same.
+2. **Two looks (concern 2).** `math.md` gains Result 8 and `math_check.py` gains `R8` (with a sixth mutant): at a true 0.05 the procedure holds 0.033 and raises 0.034; a hold by default has probability 0.836, 0.573 and 0.274 at 0.055, 0.06 and 0.065, matching the table above. Section 9 says the 0.025 bound is per run, quotes these, and records a second need more data as "hold by default: D3 not shown exceeded", never as hold or D3 met. Section 0 uses the same words.
+3. **D3's first value (concern 3).** Section 0's hold branch says it is D3 for five keys, exact peer rows and the lab path, at 30 games, not for real profiles.
+4. **Bounds both ways (concern 4).** Section 2 adds low-sample peer rows (which suppress flags) and the exemplar requirement the lab path skips (an upper bound in that respect), and narrows "lower bound" to the rows' noise and the key count. Section 9's trade-offs say the bounds run both ways.
+5. **The seeds (concern 5).** Section 6 says the feasibility run drew the registered seeds.
+6. **G17 (concern 6).** Section 0 marks 284.5 MB as provisional; `summary.md` will declare the registered run's figure.
+
+The freeze claims were regenerated (`check.mjs --prereg EXP-0013`: 0 failures).

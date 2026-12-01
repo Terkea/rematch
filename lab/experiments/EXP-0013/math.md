@@ -113,6 +113,17 @@ Its condition is independence, which (M1) gives. (a) Take $b = c^\* + 1 = 27$. F
 
 *Proof.* W1's chances in $g$ games are $\operatorname{Poisson}(53g)$, and W4.missed's $\operatorname{Poisson}(g)$, sums of independent Poisson counts. W5's are $\operatorname{Bin}(g, 0.4)$. W9b's are $\operatorname{Poisson}(31.8K)$ given $K \sim \operatorname{Bin}(g, \tfrac13)$ games that reach the low clock, so $P(\text{below } 40) = \sum_k P(K = k)\, P(\operatorname{Poisson}(31.8k) < 40)$. Each probability is then a finite sum. $\blacksquare$ Checked by `math_check.py` `R7`. This is why the pre-registration's rivals read the per-key shares: at 30 games only W1 and W9b are past the minimum evidence, and three keys are held back by it.
 
+**Result 8 (the rule with its one follow-up).** Section 9 allows one follow-up of another $N = 774$ players on new seeds, the rule applied to the pooled $2N = 1{,}548$ (it holds at a pooled count of at most 60 and raises from 96), and a second need more data recorded as hold by default. With every cell at one rate $p$, the procedure's outcomes have probabilities
+
+```math
+P(\text{hold}) = B(c^*; N, p) + \sum_{x = c^* + 1}^{r^* - 1} b(x; N, p)\, B(c_2 - x; N, p), \qquad
+P(\text{raise}) = 1 - B(r^* - 1; N, p) + \sum_{x = c^* + 1}^{r^* - 1} b(x; N, p)\, \big(1 - B(r_2 - x - 1; N, p)\big),
+```
+
+where $b$ is the binomial probability, $c_2 = 60$ and $r_2 = 96$, and hold by default takes the rest. At $p = t$ these are 0.033 and 0.034: two looks spend more than one run's 0.025 a side. Hold by default has probability 0.836 at $p = 0.055$, 0.573 at 0.06 and 0.274 at 0.065. So a hold by default is not evidence that D3 is met.
+
+*Proof.* The first run's count decides at $x \le c^\*$ or $x \ge r^\*$ (Result 2). Otherwise the second run's count $y$ is independent of it (new seeds, (M1)), and the pooled rule is Result 2 at $2N$, so it holds when $x + y \le c_2$ and raises when $x + y \ge r_2$. Summing over $x$ gives the formulas. $\blacksquare$ Checked by `math_check.py` `R8`, which computes $c_2$ and $r_2$ and the sums exactly.
+
 ## 5. Numbers
 
 Due with the decision.

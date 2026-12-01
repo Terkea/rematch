@@ -40,6 +40,15 @@
       "must_fail": [
         "R7 at 30 games: W4.missed 0.0463, W5 0.1754, W1 and W9b short below 1e-4, W7.traps never"
       ]
+    },
+    {
+      "id": "pooled-rule-wrong-size",
+      "why": "The pooled rule cuts at the one-run counts, as if the follow-up added no players, so the two-look errors move.",
+      "find": "    c2, r2 = cut_points(2 * N, ALPHA)",
+      "replace": "    c2, r2 = cut_points(N, ALPHA)",
+      "must_fail": [
+        "R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the minimums by default"
+      ]
     }
   ]
 }

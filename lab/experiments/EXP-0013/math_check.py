@@ -308,6 +308,39 @@ def r7_minimums() -> None:
     check("R7 the chances are EXP-0002's generator's", same)
 
 
+def r8_two_looks() -> None:
+    """Section 9 with its one follow-up: a second run of N on new seeds, the rule on the pooled
+    2N, and a second need more data recorded as hold by default (D3 not shown exceeded)."""
+    c1, r1 = cut_points(N, ALPHA)
+    c2, r2 = cut_points(2 * N, ALPHA)
+
+    def stages(p: float) -> tuple[float, float, float]:
+        f1 = stats.binom.pmf(np.arange(N + 1), N, p)
+        f2 = stats.binom.pmf(np.arange(N + 1), N, p)
+        hold, rais = float(f1[: c1 + 1].sum()), float(f1[r1:].sum())
+        pooled = np.convolve(f1[c1 + 1 : r1], f2)  # first count c1 + 1 .. r1 - 1, then the second
+        offset = c1 + 1
+        totals = np.arange(pooled.size) + offset
+        hold += float(pooled[totals <= c2].sum())
+        rais += float(pooled[totals >= r2].sum())
+        return hold, rais, 1 - hold - rais
+
+    h05, r05, _ = stages(T)
+    _, _, d06 = stages(0.06)
+    check(
+        "R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the "
+        "minimums by default",
+        round(h05, 3) == 0.033 and round(r05, 3) == 0.034 and (c2, r2) == (60, 96),
+        f"{h05:.4f}, {r05:.4f}, {d06:.4f}",
+    )
+    rows = {p: stages(p) for p in (0.055, 0.06, 0.065)}
+    check(
+        "R8 two looks: hold by default at 0.055, 0.06 and 0.065 is",
+        [round(rows[p][2], 3) for p in rows] == [0.836, 0.573, 0.274],
+        ", ".join(f"{rows[p][2]:.3f}" for p in rows),
+    )
+
+
 if __name__ == "__main__":
     r0_design()
     r1_symbolic()
@@ -317,6 +350,7 @@ if __name__ == "__main__":
     r5_size()
     r6_secondaries()
     r7_minimums()
+    r8_two_looks()
     print(
         f"{'FAIL' if FAILURES else 'PASS'}: {len(FAILURES)} failed {', '.join(FAILURES)}".rstrip()
     )
