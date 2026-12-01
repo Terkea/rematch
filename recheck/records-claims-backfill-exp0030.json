@@ -1,6 +1,6 @@
 {
   "schema": "recheck-v1",
-  "hash": "778a2c599faa7e2955c069b4902b05bc73b1c7ee041ccd362808e8d49873fc2b",
+  "hash": "ea8dbadb50e431a35362854cb42e4bd92f1c7f9509a0f902077f96a9c78fb057",
   "claims": [
     {
       "path": "lab/experiments/EXP-0030/decision.md",
@@ -2008,14 +2008,14 @@
       "path": "lab/experiments/EXP-0030/plain.md",
       "quote": "caught 0.523 of the time",
       "value": 0.523,
-      "source": "literal:0.523333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value",
       "rounding": "3dp"
     },
     {
       "path": "lab/experiments/EXP-0030/plain.md",
       "quote": "against 0.887 for the old rule",
       "value": 0.887,
-      "source": "literal:0.886667",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_100/value",
       "rounding": "3dp"
     },
     {
