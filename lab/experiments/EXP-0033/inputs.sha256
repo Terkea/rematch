@@ -1,0 +1,3 @@
+# No file inputs: the computation is exact, and its constants (the baseline count, the suite's shape,
+# the churn and the rate) are registered in section 7 and held to bench/baseline.json and the bench
+# crate by math_check.py.
