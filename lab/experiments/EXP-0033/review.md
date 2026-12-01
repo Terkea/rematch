@@ -72,3 +72,32 @@ Made in one commit after this review. The coordinator's instructions settled con
 8. **The issue (concern 8).** It stays "to be filed (owner approval pending)". The coordinator's instruction is that it is filed before the run.
 9. **The disclosure.** Section 6 states the scratch run's $k^\* = 8$ (0.0988) under player flips, the critic's $k^\* = 12$ (0.0626) under flaw flips, recomputed by `D1`, and that the flaw model joined the primary after the review, by the conservative rule. That moves the expected outcome from ship to tripwire.
 10. **Checks.** `math_check.py` covers the flaw unit (R3, R6, R7, R9, the simulation) and adds `E1`, `D1` and `D2`, with its output committed as `math_check.out` for the claims. A fifth mutant cuts the flaw splits short. The claims sidecar is the name `check.mjs` reads (`freezeSidecar`).
+
+### Second round: the answer in `5e63a7a1`
+
+The same critic read the commit that answers part one: `preregistration.md`, `analysis.py` (section 10's hash, `b214b788…62086`, matches), `math.md`, `math_check.py`, `math_check.out` and the edits listed above. It reran `math_check.py` in the lab image (all checks PASS, `E1`, `D1` and `D2` included) and the mutants (5 mutants, 0 problems), and recomputed the numbers below without `analysis.py`.
+
+**The tripwire branch: not accepted.** The rule registered in `42d61073` had two outcomes, ship at $k^\* < 9$ and drop at $k^\* \ge 9$, and was registered before anyone had computed flaw flips. The new rule was written after the author knew that the conservative model gives $k^\* = 12$. It keeps ship, moves drop to $k^\* \ge 48$, and calls everything between a tripwire that is "installed exactly as for a ship".
+
+- **Drop can no longer happen.** $k^\* \ge 48$ needs $W_{47} > 0.20$, and $T_{47}$ is the single run $I = 0$. Its worst probability is $6 \times 10^{-5}$ under flaw flips and $2 \times 10^{-13}$ under player flips. So at 48 of 60 the three-way rule installs a gate whatever the computation returns, and the threshold 9 now only picks a label, since both installing outcomes do the same thing. That is a decision rule that cannot fail, which step 3 asks the critic to reject.
+- **Nothing committed before this branch defines a tripwire.** ADR 0119 plans to retire the gate after EXP-0033, which fits either branch as the next item. It does not say a looser-than-band gate should be installed. ADR 0121's `proven` says what a gate's false-alarm rate is, not whether the gate is worth keeping. EXP-0001 asked for a recalibration at the baseline, not for a fallback.
+- **I would not have accepted it blind.** Without knowing $k^\*$, I would have accepted ship/drop at 9 with drop's text corrected, which is what concern 1 asked for. I would not have accepted a third branch whose only effect is to make drop unreachable. In fairness to the author, concern 1's example ("the paired rule at $\tau_{k^\*}$ whatever $k^\*$ is") invited this. That example was mine, and it was wrong for the same reason: it removes the outcome in which the experiment says no.
+- **What the tripwire would install.** At $k = 12$ (tolerance 0.208) the rule passes $36 \le I \le 60$. It can never fail a rise, and it fails a fall only to coverage 0.583 or below. That may be worth having until EXP-0002 gates coverage, but it is a new policy question. Deciding it with a branch fitted to a known answer is the forking path this review exists to stop.
+
+*Required:* restore the two-way rule as first registered: ship at $k^\* < 9$; drop at $k^\* \ge 9$, keeping the corrected text (no blocking coverage gate in CI, the band stays report-only, ADR 0119's retirement and EXP-0002 next). `decide` loses `REACH`, R9's cases follow, and section 10's hash is recomputed. Section 6's disclosure records that a tripwire branch was added after $k^\* = 12$ was known and was removed on review. Section 9's trade-offs say that the expected outcome, drop, gives up a gate that would catch coverage falling to 0.583 or below. If the owner wants that gate, it goes in its own ADR, not this experiment's rule.
+
+**The worse of player and flaw flips: accepted.** The arena evidence (`E1`: 5, 3, 3, 0 and 0 players moved of 6 a flaw, 11 of 30) rejects player independence within a flaw. Against one common rate of 11/30 its dispersion statistic is 13.5 on 4 degrees of freedom, a Monte Carlo p of about 0.006. It also rejects whole-flaw flips, since three flaws moved in part. The truth lies between the two models, and with one version pair, a real change rather than a null, the evidence cannot say where. Registering the worse of the two extremes is the right conservative choice, and it was made for a reason the evidence supplies, not for the answer. Two qualifications:
+- the maximum of the two extremes is not proven to bound an intermediate model, such as a flaw-level rate with players flipping independently within it, at every $k$: the lattice can make a mixture trip more at a given $k$;
+- the change on record moved three of five flaws together, a between-flaw dependence that neither model holds, as Result 7 now says.
+
+*Required:* one sentence in section 9's trade-offs giving the first qualification. The second is already there.
+
+**The other changes.**
+- Concern 1: the corrected drop text is right and stays.
+- Concern 3: done. Uncertainty 1, ADR 0119 cited, and the detection figures (0.040 to 0.194 at $k = 8$, 0.036 to 0.148 at $k = 12$) match `D2`. The paragraph must be rewritten for the two-way rule, since its "tripwire" clause goes.
+- Concern 4: done. Result 7 and section 9 make `proven` conditional, and Result 8 now says the equality is of pass sets, not of gates.
+- Concerns 5 to 7: done as asked.
+- Concern 8: still open. The issue must be filed before the run.
+- The disclosure: done, apart from the tripwire episode above.
+
+**Verdict: accept with changes**: the two-way rule restored, the intermediate-model sentence, the issue filed, and the disclosure completed, in their own commit before the run. Under the registered model the expected outcome is then drop.
