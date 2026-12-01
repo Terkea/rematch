@@ -31,3 +31,7 @@ The repository is public, and outside pull requests have started to arrive (#85,
 - Each outside pull request needs one approval click before its workflows run, and one label before the sensitive-paths check turns green.
 - `.github/settings/labels.json` gains `sensitive-reviewed`. Until `apply-settings.sh` runs after the merge, the settings drift check reports that label and the approval policy as drift.
 - A new kind of sensitive file needs a rule in `sensitive-paths.mjs`, a fixture in its test and a line in CODEOWNERS.
+
+## Amendment 1 (2026-12-01): Actions may open the release pull request
+
+Release has failed on every push to `main`: release-please opens its release pull request with the job's `GITHUB_TOKEN`, and `can_approve_pull_request_reviews: false` forbids any workflow to create a pull request. The owner chose to allow it (`can_approve_pull_request_reviews: true`) rather than store a token. The default token stays read-only, and only `release.yml`'s release-please job asks for `pull-requests: write`. An approval from Actions counts for nothing on `main`: the ruleset merges a pull request only when every required check is green (ADR 0121), and a fork's workflows still wait for the maintainer's approval.
