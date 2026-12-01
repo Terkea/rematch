@@ -1,6 +1,6 @@
 {
   "schema": "recheck-v1",
-  "hash": "041cb3a0e0e8d5fb8c86959984f882465c872edd5075714a1739438ddddb78b2",
+  "hash": "d9a0e689b4366a91c1776433effaca3fdcf8fdbc60540dd635ca254f5a03d6c1",
   "claims": [
     {
       "path": "docs/progress.md",
@@ -594,7 +594,7 @@
       "path": "docs/progress.md",
       "quote": "(recall at 2 0.633",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-4.0.0+51733d23895f]/metrics/recall_at_2/value",
       "rounding": "3dp"
     },
     {
@@ -608,14 +608,14 @@
       "path": "docs/progress.md",
       "quote": "(worst coverage 0.835)",
       "value": 0.835,
-      "source": "literal:0.835",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-4.0.0+51733d23895f]/metrics/worst_coverage/value",
       "rounding": "3dp"
     },
     {
       "path": "docs/progress.md",
       "quote": "the same 9 of 15 tags trusted), 2.8",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-4.0.0+51733d23895f]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
@@ -902,7 +902,7 @@
       "path": "docs/progress.md",
       "quote": "the same 9 of 15 tags trusted and every",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
