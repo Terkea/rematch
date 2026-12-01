@@ -340,6 +340,8 @@ SOURCE_REFS = (
     re.compile(r"json:([^#\s{}]+)#"),
     re.compile(r"math_check:(EXP-\d{4}):"),
 )
+# A literal's evidence: its note starts `<file>:<line>` or `<file>@"<anchor>"` (check.mjs).
+NOTE_EVIDENCE = re.compile(r'^\s*([^\s:@"]+)(?::\d+|@")')
 FREEZE_TIMEOUT = 120
 
 
@@ -377,6 +379,15 @@ def materialise(repo: Path, rev: str, exp: str, root: Path) -> None:
         text = sidecar.decode("utf-8", "replace")
         paths |= set(SOURCE_REFS[0].findall(text))
         paths |= {f"lab/experiments/{e}/math_check.out" for e in SOURCE_REFS[1].findall(text)}
+        try:
+            claims = json.loads(text).get("claims", [])
+        except (ValueError, AttributeError):
+            claims = []
+        for claim in claims if isinstance(claims, list) else []:
+            note = claim.get("note") if isinstance(claim, dict) else None
+            m = NOTE_EVIDENCE.match(note) if isinstance(note, str) else None
+            if m:
+                paths.add(m.group(1))
     listed = _git("ls-tree", "-r", "--name-only", rev, "--", ".github/workflows", cwd=repo)
     paths |= set(listed.stdout.split()) if listed.returncode == 0 else set()
     for p in sorted(paths):
