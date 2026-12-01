@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
-import { expect, test } from "@playwright/test";
 import { enterAge, FAKES, gotoSettled, hydrated, signInByMagicLink } from "./support/mail";
+import { expect, test } from "./support/route-guard";
 
 // Runs against the compose stack with the fakes:
 //   docker compose -f docker-compose.yml -f docker-compose.e2e.yml --profile e2e up -d

@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
 import { enterAge, FAKES, hydrated, signInByMagicLink } from "./support/mail";
+import { expect, test } from "./support/route-guard";
 
 // The cookie allow-list (M4 Task 28): after a full sign-in and linking flow, every cookie the
 // browser holds is the app's own (its name starts `ci.` or `ci_`), and none is set for another
