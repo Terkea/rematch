@@ -1,0 +1,1030 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "(1,000 chances for W1",
+      "value": 1000,
+      "rounding": "exact",
+      "source": "literal:1000",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W1 | W2 | W11 => 1000.0,\" (min_evidence of W1)"
+    },
+    {
+      "quote": "15 for W5, and",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W5 | W6 => 15.0,\" (min_evidence of W5)"
+    },
+    {
+      "quote": "which is 40 for W4.missed",
+      "value": 40,
+      "rounding": "exact",
+      "source": "literal:40",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0,\" (n0 of W4.missed, the minimum where none is listed)"
+    },
+    {
+      "quote": "priority.rs` (30 games)",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "at most 0.05, which needs 32 clean controls",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "at most 0.05, which needs 32 clean controls",
+      "value": 32,
+      "rounding": "exact",
+      "source": "literal:32",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05, which needs 32\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "a weakness at 30 games is above 0.05",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "a weakness at 30 games is above 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "flag clean players at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "(the whole interval at or below 0.05)",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "rank players below 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "774 clean players at three checkpoints",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "is 2,322 profile builds",
+      "value": 2322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,"
+    },
+    {
+      "quote": "measured 49,600 profile computations in 1,592 seconds",
+      "value": 49600,
+      "rounding": "exact",
+      "source": "literal:49600",
+      "note": "lab/experiments/EXP-0002/decision.md@\"- Compute: 6,000 simulated players\" (EXP-0002's run record)"
+    },
+    {
+      "quote": "measured 49,600 profile computations in 1,592 seconds",
+      "value": 1592,
+      "rounding": "exact",
+      "source": "literal:1592",
+      "note": "lab/experiments/EXP-0002/decision.md@\"- Compute: 6,000 simulated players\" (EXP-0002's run record)"
+    },
+    {
+      "quote": "took 62.5 seconds of one core",
+      "value": 62.5,
+      "rounding": "exact",
+      "source": "literal:62.5",
+      "note": "lab/experiments/EXP-0013/feasibility.out@\"seconds 62.5\" (the run before registration)"
+    },
+    {
+      "quote": "peaked at 284.5 MB",
+      "value": 284.5,
+      "rounding": "exact",
+      "source": "literal:284.5",
+      "note": "lab/experiments/EXP-0013/feasibility.out@\"peak_mb 284.5\" (the run before registration)"
+    },
+    {
+      "quote": "memory, 284.5 MB on the run above",
+      "value": 284.5,
+      "rounding": "exact",
+      "source": "literal:284.5",
+      "note": "lab/experiments/EXP-0013/feasibility.out@\"peak_mb 284.5\" (the run before registration)"
+    },
+    {
+      "quote": "re-run 0.47 CPU-hours a pull request today",
+      "value": 0.47,
+      "rounding": "exact",
+      "source": "literal:0.47",
+      "note": "docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md@\"**Today.** The live experiments re-run 0.47\" (ADR 0121, G16)"
+    },
+    {
+      "quote": "against a cap of 1.",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/rematch_lab/arena.py@\"MAX_CPU_HOURS = {\" (the per-pr cap)"
+    },
+    {
+      "quote": "impact 3 × uncertainty",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "× uncertainty 2 ÷",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "÷ cost 1 = 6",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "÷ cost 1 = 6",
+      "value": 6,
+      "rounding": "exact",
+      "source": "literal:6",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "Why: impact 3,",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "Uncertainty 2:",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "Cost 1:",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0013/preregistration.md@\"- Value score: impact 3 × uncertainty 2 ÷ cost 1 = 6\" (the value score)"
+    },
+    {
+      "quote": "and 20 added in EXP-0006's Tier 1 run",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0006/preregistration.md@\"and 20 new clean controls\" (EXP-0006's Tier 1 run)"
+    },
+    {
+      "quote": "D3 needs 32 to show 0.05",
+      "value": 32,
+      "rounding": "exact",
+      "source": "literal:32",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05, which needs 32\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "D3 needs 32 to show 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "Compute budget: 2,322 `profile_calls` and 2,322 `rank_calls`",
+      "value": 2322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,"
+    },
+    {
+      "quote": "cap 150%",
+      "value": 150,
+      "rounding": "exact",
+      "source": "literal:150",
+      "note": "lab/experiments/README.md@\"it stops the run at the cap (150% unless\" (the default cap)"
+    },
+    {
+      "quote": "At 30 games, the first build",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "And at 60 and 120 games?",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "And at 60 and 120 games?",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "bind differently at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "`MIN_GAMES` (30) in the window, so 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "against a minimum of 40, so it cannot rank at 30 games",
+      "value": 40,
+      "rounding": "exact",
+      "source": "literal:40",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0,\" (n0 of W4.missed, the minimum where none is listed)"
+    },
+    {
+      "quote": "against a minimum of 40, so it cannot rank at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "minimum 40) and W5",
+      "value": 40,
+      "rounding": "exact",
+      "source": "literal:40",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0,\" (n0 of W4.missed, the minimum where none is listed)"
+    },
+    {
+      "quote": "minimum 15) usually",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W5 | W6 => 15.0,\" (min_evidence of W5)"
+    },
+    {
+      "quote": "about 53 chances a game, minimum 1,000",
+      "value": 53,
+      "rounding": "exact",
+      "source": "literal:53",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"\\\"W1\\\": {\\\"chances\\\": (\\\"poisson\\\", 53.0)\" (EXP-0002's W1 chances)"
+    },
+    {
+      "quote": "about 53 chances a game, minimum 1,000",
+      "value": 1000,
+      "rounding": "exact",
+      "source": "literal:1000",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W1 | W2 | W11 => 1000.0,\" (min_evidence of W1)"
+    },
+    {
+      "quote": "about 10.6 a game, minimum 40",
+      "value": 10.6,
+      "rounding": "exact",
+      "source": "literal:10.6",
+      "note": "lab/experiments/EXP-0002/preregistration.md@\"(10.6 a game on average\" (EXP-0002's W9b chances)"
+    },
+    {
+      "quote": "about 10.6 a game, minimum 40",
+      "value": 40,
+      "rounding": "exact",
+      "source": "literal:40",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W9b => 40.0,\" (n0 of W9b)"
+    },
+    {
+      "quote": "past their minimums by 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "By 60 games nearly every key is (`math.md`, Result 7)",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "By 60 games nearly every key is (`math.md`, Result 7)",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (math.md, Result 7)"
+    },
+    {
+      "quote": "the 80% range lies above",
+      "value": 80,
+      "rounding": "exact",
+      "source": "literal:80",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"`credible` (ADR 0101): its 80% interval\" (the ranking floor)"
+    },
+    {
+      "quote": "at least 0.02 points a game",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the excess floor)"
+    },
+    {
+      "quote": "The 80% range of a player at the peers' rate",
+      "value": 80,
+      "rounding": "exact",
+      "source": "literal:80",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"`credible` (ADR 0101): its 80% interval\" (the ranking floor)"
+    },
+    {
+      "quote": "H0: at 30 games, more than 0.05",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "H0: at 30 games, more than 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "H1: at most 0.05 are.",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "the flags at 30 games come from",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "ranked shares at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "above zero at 30 games, and the flag share rises at 60 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "above zero at 30 games, and the flag share rises at 60 games",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "and the 60-game secondary",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "the player's true rate, 40 players",
+      "value": 40,
+      "rounding": "exact",
+      "source": "literal:40",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"n_players=40, n_games=1200\" (EXP-0002's peer rows)"
+    },
+    {
+      "quote": "design effect of 1.5",
+      "value": 1.5,
+      "rounding": "exact",
+      "source": "literal:1.5",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"DESIGN_EFFECT = 1.5\" (EXP-0002's design effect)"
+    },
+    {
+      "quote": "the share of the 774 clean players",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "at 30 games, with its two-sided 95% Clopper-Pearson interval",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "at 30 games, with its two-sided 95% Clopper-Pearson interval",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "one-sided claim at 0.05 in each direction",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "at most 0.025 for every true share (`math.md`, Result 3)",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R3 hold at p >= t and raise at p <= t each at most"
+    },
+    {
+      "quote": "at most 0.025 for every true share (`math.md`, Result 3)",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 3 (\" (math.md, Result 3)"
+    },
+    {
+      "quote": "The Wilson 95% interval is reported",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "the same share at 60 and at 120 games, each with its two-sided 97.5%",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "the same share at 60 and at 120 games, each with its two-sided 97.5%",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "the same share at 60 and at 120 games, each with its two-sided 97.5%",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "Dropped from the issue: 250 games.",
+      "value": 250,
+      "rounding": "exact",
+      "source": "literal:250",
+      "note": ".github/settings/roadmap-issues.json@\"at 30 games, with a Wilson 95% interval; 60, 120 and 250 games are\" (issue #108)"
+    },
+    {
+      "quote": "by 120 games every key here clears",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "Minimum effect: 0.025 either side of the target 0.05.",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/effect"
+    },
+    {
+      "quote": "Minimum effect: 0.025 either side of the target 0.05.",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "a share of 0.025, half the target",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/hold_at"
+    },
+    {
+      "quote": "0.075 misses it",
+      "value": 0.075,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/raise_at"
+    },
+    {
+      "quote": "the count at 30 games is binomial",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "(`math.md`, Results 2 and 3)",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 2 (\" (math.md, Result 2)"
+    },
+    {
+      "quote": "(`math.md`, Results 2 and 3)",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 3 (\" (math.md, Result 3)"
+    },
+    {
+      "quote": "Inputs: the target 0.05 (ADR 0119)",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "the minimum effect 0.025 (section 5)",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/effect"
+    },
+    {
+      "quote": "power 0.80 at both ends",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/power_target"
+    },
+    {
+      "quote": "a multiple of 6 players",
+      "value": 6,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/cells"
+    },
+    {
+      "quote": "Result: 774 players, 129 a cell.",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "Result: 774 players, 129 a cell.",
+      "value": 129,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "holds at most 26 flagged players and raises from 52",
+      "value": 26,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/registered/hold_at_most"
+    },
+    {
+      "quote": "holds at most 26 flagged players and raises from 52",
+      "value": 52,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/registered/raise_from"
+    },
+    {
+      "quote": "At a true share of 0.025 it holds with probability 0.9446",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/hold_at"
+    },
+    {
+      "quote": "At a true share of 0.025 it holds with probability 0.9446",
+      "value": 0.9446,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/at_registered/hold_power"
+    },
+    {
+      "quote": "at 0.075 it raises with probability 0.8133",
+      "value": 0.075,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/raise_at"
+    },
+    {
+      "quote": "at 0.075 it raises with probability 0.8133",
+      "value": 0.8133,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/at_registered/raise_power"
+    },
+    {
+      "quote": "At 0.05 it holds with probability 0.0178 and raises with 0.0208",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/registered/rows/6/p"
+    },
+    {
+      "quote": "At 0.05 it holds with probability 0.0178 and raises with 0.0208",
+      "value": 0.0178,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/registered/rows/6/hold"
+    },
+    {
+      "quote": "At 0.05 it holds with probability 0.0178 and raises with 0.0208",
+      "value": 0.0208,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/registered/rows/6/raise"
+    },
+    {
+      "quote": "each at most 0.025 (`math.md`, Result 3)",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R3 hold at p >= t and raise at p <= t each at most"
+    },
+    {
+      "quote": "each at most 0.025 (`math.md`, Result 3)",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 3 (\" (math.md, Result 3)"
+    },
+    {
+      "quote": "744 is the smallest $N$ on the grid that reaches 0.80",
+      "value": 744,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/smallest"
+    },
+    {
+      "quote": "744 is the smallest $N$ on the grid that reaches 0.80",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/power_target"
+    },
+    {
+      "quote": "774 is the smallest from which",
+      "value": 774,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/smallest_stable"
+    },
+    {
+      "quote": "in the ratio 0.5 to 1.5 around the mean",
+      "value": 0.5,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/ratios/0"
+    },
+    {
+      "quote": "in the ratio 0.5 to 1.5 around the mean",
+      "value": 1.5,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/ratios/5"
+    },
+    {
+      "quote": "holds 0.9482 of the time at 0.025",
+      "value": 0.9482,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/rows/1/hold"
+    },
+    {
+      "quote": "holds 0.9482 of the time at 0.025",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/rows/1/p"
+    },
+    {
+      "quote": "raises 0.81 of the time at 0.075",
+      "value": 0.81,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/rows/5/raise"
+    },
+    {
+      "quote": "raises 0.81 of the time at 0.075",
+      "value": 0.075,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/rows/5/p"
+    },
+    {
+      "quote": "(20,000 draws, standard errors under 0.003)",
+      "value": 20000,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/sims"
+    },
+    {
+      "quote": "(20,000 draws, standard errors under 0.003)",
+      "value": 0.003,
+      "rounding": 0.0005,
+      "source": "json:lab/experiments/EXP-0013/power.json#/simulation/rows/4/raise_se"
+    },
+    {
+      "quote": "against 0.9446 and 0.8133 for the binomial",
+      "value": 0.9446,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/at_registered/hold_power"
+    },
+    {
+      "quote": "against 0.9446 and 0.8133 for the binomial",
+      "value": 0.8133,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/at_registered/raise_power"
+    },
+    {
+      "quote": "as `math.md`, Result 4 says",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 4 (\" (math.md, Result 4)"
+    },
+    {
+      "quote": "a minimum effect of 0.02 would need 1,158 players, and 0.03 would need 552",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/0/effect"
+    },
+    {
+      "quote": "a minimum effect of 0.02 would need 1,158 players, and 0.03 would need 552",
+      "value": 1158,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/0/smallest_stable"
+    },
+    {
+      "quote": "a minimum effect of 0.02 would need 1,158 players, and 0.03 would need 552",
+      "value": 0.03,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/2/effect"
+    },
+    {
+      "quote": "a minimum effect of 0.02 would need 1,158 players, and 0.03 would need 552",
+      "value": 552,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/2/smallest_stable"
+    },
+    {
+      "quote": "secondaries at 97.5% is not computed",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "and with 774, the smallest stable",
+      "value": 774,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0013/power.json#/sensitivity/1/smallest_stable"
+    },
+    {
+      "quote": "exit 0, every budgeted call spent",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0013/feasibility.out@\"exit 0\" (the run before registration)"
+    },
+    {
+      "quote": "284.5 MB, 62.5 seconds",
+      "value": 284.5,
+      "rounding": "exact",
+      "source": "literal:284.5",
+      "note": "lab/experiments/EXP-0013/feasibility.out@\"peak_mb 284.5\" (the run before registration)"
+    },
+    {
+      "quote": "284.5 MB, 62.5 seconds",
+      "value": 62.5,
+      "rounding": "exact",
+      "source": "literal:62.5",
+      "note": "lab/experiments/EXP-0013/feasibility.out@\"seconds 62.5\" (the run before registration)"
+    },
+    {
+      "quote": "old prior strength of 300 chances",
+      "value": 300,
+      "rounding": "exact",
+      "source": "literal:300",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W1 => 300.0,\" (n0 of W1)"
+    },
+    {
+      "quote": "the first 30, 60 and 120 of the same games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "the first 30, 60 and 120 of the same games",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "the first 30, 60 and 120 of the same games",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "design at $\\rho = 1$ only",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"RHO = 1.0\" (rho)"
+    },
+    {
+      "quote": "(the peers' odds times 1.25, 1 and 0.8)",
+      "value": 1.25,
+      "rounding": "exact",
+      "source": "literal:1.25",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"BANDS = {\\\"B1\\\": 1.25\" (EXP-0002's bands)"
+    },
+    {
+      "quote": "(the peers' odds times 1.25, 1 and 0.8)",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"BANDS = {\\\"B1\\\": 1.25\" (EXP-0002's bands)"
+    },
+    {
+      "quote": "(the peers' odds times 1.25, 1 and 0.8)",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "literal:0.8",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"BANDS = {\\\"B1\\\": 1.25\" (EXP-0002's bands)"
+    },
+    {
+      "quote": "a design effect of 1.5 for W1 and W9b",
+      "value": 1.5,
+      "rounding": "exact",
+      "source": "literal:1.5",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"DESIGN_EFFECT = 1.5\" (EXP-0002's design effect)"
+    },
+    {
+      "quote": "Six cells of 129 players.",
+      "value": 129,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "peer rows (exact, 40 players",
+      "value": 40,
+      "rounding": "exact",
+      "source": "literal:40",
+      "note": "lab/experiments/EXP-0002/analysis.py@\"n_players=40, n_games=1200\" (EXP-0002's peer rows)"
+    },
+    {
+      "quote": "flagged players out of 774",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 "
+    },
+    {
+      "quote": "the share at 30 games with its two-sided 95% Clopper-Pearson interval, which decides",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "the share at 30 games with its two-sided 95% Clopper-Pearson interval, which decides",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "and its Wilson 95% interval, reported",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "The 60- and 120-game shares with 97.5% Clopper-Pearson intervals",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "The 60- and 120-game shares with 97.5% Clopper-Pearson intervals",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "The 60- and 120-game shares with 97.5% Clopper-Pearson intervals",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "The exploratory shares with 95%",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "the 30-game count",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES)"
+    },
+    {
+      "quote": "D3 target of 0.05:",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "the two-sided 95% Clopper-Pearson interval lies wholly above 0.05",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "the two-sided 95% Clopper-Pearson interval lies wholly above 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "Hold: its upper end is at most 0.05.",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "either side of 0.05 put it",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "at most 0.025 at the boundary (`math.md`, Results 3 and 4)",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R3 hold at p >= t and raise at p <= t each at most"
+    },
+    {
+      "quote": "at most 0.025 at the boundary (`math.md`, Results 3 and 4)",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 3 (\" (math.md, Result 3)"
+    },
+    {
+      "quote": "at most 0.025 at the boundary (`math.md`, Results 3 and 4)",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 4 (\" (math.md, Result 4)"
+    },
+    {
+      "quote": "The 60- and 120-game secondaries and",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "The 60- and 120-game secondaries and",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "The primary is at 30 games. A gate that holds at 30 and fails at 60 or 120",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "The primary is at 30 games. A gate that holds at 30 and fails at 60 or 120",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "The primary is at 30 games. A gate that holds at 30 and fails at 60 or 120",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the checkpoints)"
+    },
+    {
+      "quote": "at a share near 0.05",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    }
+  ]
+}

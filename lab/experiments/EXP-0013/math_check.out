@@ -1,0 +1,24 @@
+PASS  R0 774 players in 6 cells of 129
+PASS  R0 the budget is one profile and one ranking a player and checkpoint, 2,322 of each
+PASS  R0 the checkpoints are 30, 60 and 120
+PASS  R0 the target is 0.05, the decision level 95% and the secondaries' 97.5%
+PASS  R0 MIN_GAMES is 30 in priority.rs
+PASS  R0 min_evidence is 1,000 for W1, 15 for W5 and n0 = 40 for W4.missed, W7.traps, W9b
+PASS  R1 the variance gap is the sum of squared deviations
+PASS  R2 B(x; n, p) = 1 - I_p(x + 1, n - x): largest gap 5.6e-17
+PASS  R2 analysis.py's bounds invert the binomial tests at every count: 1.9e-14
+PASS  R2 c* = 26 and r* = 52 at N = 774: 26, 52
+PASS  R2 decide holds exactly at x <= c* and raises exactly at x >= r*
+PASS  R3 the boundary errors are 0.0178 and 0.0208: 0.0178, 0.0208
+PASS  R3 hold at p >= t and raise at p <= t each at most 0.025
+PASS  R4 Hoeffding's two inequalities on 40 random Poisson-binomial laws: 0 violations
+PASS  R4 the four conditions hold at N = 774: [True, True, True, True]
+PASS  R4 simulation of six unequal cells against the binomial bounds: hold@0.05 0.0172 at most 0.0178; raise@0.05 0.0205 at most 0.0208; hold@0.025 0.9411 at least 0.9446; raise@0.075 0.8107 at least 0.8133
+PASS  R5 the power at 774 is 0.9446 to hold and 0.8133 to raise: 0.9446, 0.8133
+PASS  R5 the smallest N is 744, stably 774; 1,158 for 0.02 and 552 for 0.03: {0.02: (1080, 1158), 0.025: (744, 774), 0.03: (522, 552)}
+PASS  R5 power.json agrees with the binomial law
+PASS  R6 each secondary errs at most 0.0125 a side, the two at most 0.025: 0.0111
+PASS  R7 at 30 games: W4.missed 0.0463, W5 0.1754, W1 and W9b short below 1e-4, W7.traps never: 0.0463, 0.1754, 3.1e-57, 7.7e-05
+PASS  R7 at 60 games every key reaches its minimum with probability above 0.99: 0.9950
+PASS  R7 the chances are EXP-0002's generator's
+PASS: 0 failed
