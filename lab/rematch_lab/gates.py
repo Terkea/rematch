@@ -83,11 +83,11 @@ def load_baseline(path: Path | None = None) -> dict[str, Any]:
     """lab/gates-baseline.json: the items that predate G9 to G11 and warn."""
     path = path or BASELINE
     if not path.is_file():
-        return {"rule_copies": [], "freezes": [], "next": []}
+        return {"rule_copies": [], "freezes": [], "next": [], "peak_memory": []}
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != BASELINE_SCHEMA:
         raise SystemExit(f'{path}: "schema" is not "{BASELINE_SCHEMA}"')
-    for key in ("rule_copies", "freezes", "next"):
+    for key in ("rule_copies", "freezes", "next", "peak_memory"):
         for item in data.get(key, []):
             if not str(item.get("reason", "")).strip():
                 raise SystemExit(f"{path}: every {key} entry gives its reason")

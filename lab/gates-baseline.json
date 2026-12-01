@@ -1,6 +1,6 @@
 {
   "schema": "lab-gates-baseline-v1",
-  "note": "Items that predate ADR 0121's G9 to G11: `experiments check` prints them as warnings, and anything not listed fails. Remove an entry once its item is fixed. Never add one for a new experiment.",
+  "note": "Items that predate ADR 0121's G9 to G11 and G17: `experiments check` prints them as warnings, and anything not listed fails. Remove an entry once its item is fixed. Never add one for a new experiment.",
   "rule_copies": [
     {
       "experiment": "EXP-0006",
@@ -125,6 +125,36 @@
       "experiment": "EXP-0029",
       "names": "EXP-0017",
       "reason": "decided 2026-11-29, before G11 merged; item 2 hands the question to the learning experiments, whose sizing is EXP-0017's own job"
+    }
+  ],
+  "peak_memory": [
+    {
+      "experiment": "EXP-0001",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+    },
+    {
+      "experiment": "EXP-0002",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+    },
+    {
+      "experiment": "EXP-0007",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+    },
+    {
+      "experiment": "EXP-0008",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+    },
+    {
+      "experiment": "EXP-0009",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+    },
+    {
+      "experiment": "EXP-0015",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+    },
+    {
+      "experiment": "EXP-0030",
+      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
     }
   ]
 }

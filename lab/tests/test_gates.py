@@ -396,3 +396,12 @@ def test_the_committed_live_experiments_fit_their_budgets() -> None:
     from rematch_lab.arena import budget_problems
 
     assert budget_problems() == []
+def test_the_peak_memory_baseline_is_exactly_the_live_experiments_without_one() -> None:
+    listed = {e["experiment"] for e in gates.load_baseline()["peak_memory"]}
+    lacking = {
+        exp.name
+        for exp in experiments.experiments(None)
+        if experiments.summary_meta(exp).get("live") == "true"
+        and not experiments._positive(experiments.summary_meta(exp).get("run_peak_mem_mb"))
+    }
+    assert listed == lacking
