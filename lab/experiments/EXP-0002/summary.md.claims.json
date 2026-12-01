@@ -1,0 +1,119 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "whether the 80% range Rematch shows",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "about 80% of the time (#13)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "30 to 250 games, 6,000 players",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "30 to 250 games, 6,000 players",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "30 to 250 games, 6,000 players",
+      "value": 6000,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 5 * 2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/outside",
+      "rounding": "exact"
+    },
+    {
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the set of 20 weakness × checkpoint coverages)"
+    },
+    {
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band [0.75, 0.85])"
+    },
+    {
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band [0.75, 0.85])"
+    },
+    {
+      "quote": "the worst is W4.missed at 30 games, 0.10 [0.09, 0.11]",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the worst is W4.missed at 30 games, 0.10 [0.09, 0.11]",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the worst is W4.missed at 30 games, 0.10 [0.09, 0.11]",
+      "value": 0.09,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the worst is W4.missed at 30 games, 0.10 [0.09, 0.11]",
+      "value": 0.11,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 at 30 games is 0.64 [0.61, 0.66]",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W1 at 30 games is 0.64 [0.61, 0.66]",
+      "value": 0.64,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 at 30 games is 0.64 [0.61, 0.66]",
+      "value": 0.61,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 at 30 games is 0.64 [0.61, 0.66]",
+      "value": 0.66,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "so the 80% ranges are not calibrated",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    }
+  ]
+}

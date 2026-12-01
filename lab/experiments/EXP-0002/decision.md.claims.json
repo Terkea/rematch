@@ -1,0 +1,1409 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/4",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/outside",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the set of 20 weakness × checkpoint coverages)"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band [0.75, 0.85])"
+    },
+    {
+      "quote": "(ρ in {2, 4, 8}), 12 of the 20 weakness × checkpoint coverages of the 80% range lie wholly outside [0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band [0.75, 0.85])"
+    },
+    {
+      "quote": "2 lie inside and 6 are undecided",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/within",
+      "rounding": "exact"
+    },
+    {
+      "quote": "2 lie inside and 6 are undecided",
+      "value": 6,
+      "source": "expr:20 - {json:lab/experiments/EXP-0002/results.json#/primary/outside} - {json:lab/experiments/EXP-0002/results.json#/primary/within}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The 80% ranges are not calibrated for players",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "6,000 simulated players on two schedules and the #13 cell, 49,600 profile computations through `cli lab profile`, 1,592 seconds",
+      "value": 6000,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 5 * 2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "6,000 simulated players on two schedules and the #13 cell, 49,600 profile computations through `cli lab profile`, 1,592 seconds",
+      "value": 49600,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 5 * 2 * 2 * 4 + 2 * {json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 4",
+      "rounding": "exact"
+    },
+    {
+      "quote": "6,000 simulated players on two schedules and the #13 cell, 49,600 profile computations through `cli lab profile`, 1,592 seconds",
+      "value": 1592,
+      "source": "literal:1592",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/decision.md:5 (unverified: no committed source; math.md:224 says the run time is prose, not in results.json)"
+    },
+    {
+      "quote": "Coverage of the production 80% interval, ρ in {2, 4, 8}, two games a day, pooled over band and dispersion (3,600 players a coverage), with the Bonferroni interval for 20",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "Coverage of the production 80% interval, ρ in {2, 4, 8}, two games a day, pooled over band and dispersion (3,600 players a coverage), with the Bonferroni interval for 20",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Coverage of the production 80% interval, ρ in {2, 4, 8}, two games a day, pooled over band and dispersion (3,600 players a coverage), with the Bonferroni interval for 20",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Coverage of the production 80% interval, ρ in {2, 4, 8}, two games a day, pooled over band and dispersion (3,600 players a coverage), with the Bonferroni interval for 20",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/4",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Coverage of the production 80% interval, ρ in {2, 4, 8}, two games a day, pooled over band and dispersion (3,600 players a coverage), with the Bonferroni interval for 20",
+      "value": 3600,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Coverage of the production 80% interval, ρ in {2, 4, 8}, two games a day, pooled over band and dispersion (3,600 players a coverage), with the Bonferroni interval for 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the set of 20 weakness × checkpoint coverages)"
+    },
+    {
+      "quote": "| Key (prior strength) | 30 games | 60 | 120 | 250 |",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Key (prior strength) | 30 games | 60 | 120 | 250 |",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Key (prior strength) | 30 games | 60 | 120 | 250 |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Key (prior strength) | 30 games | 60 | 120 | 250 |",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W1 300)"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.64,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.61,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.66,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.71,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/1/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.69,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/1/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/1/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.76,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/2/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/2/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/2/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 (300 chances) | 0.64 [0.61, 0.66] | 0.71 [0.69, 0.73] | 0.76 [0.74, 0.78] | 0.80 [0.78, 0.82]",
+      "value": 0.82,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W4.missed 40, W7.traps 40, W9b 40)"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.09,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.11,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/5/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.14,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/5/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.17,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/5/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.21,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/6/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/6/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.23,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/6/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.26,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/7/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.24,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/7/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed (40) | 0.10 [0.09, 0.11] | 0.15 [0.14, 0.17] | 0.21 [0.20, 0.23] | 0.26 [0.24, 0.28]",
+      "value": 0.28,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/7/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W4.missed 40, W7.traps 40, W9b 40)"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.19,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.22,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.27,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/9/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.26,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/9/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.29,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/9/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.36,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/10/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.34,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/10/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.38,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/10/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.43,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/11/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.41,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/11/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps (40) | 0.20 [0.19, 0.22] | 0.27 [0.26, 0.29] | 0.36 [0.34, 0.38] | 0.43 [0.41, 0.45]",
+      "value": 0.45,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/11/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W4.missed 40, W7.traps 40, W9b 40)"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.71,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/12/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.69,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/12/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/12/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.75,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/13/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/13/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/13/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.76,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/15/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.82,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/15/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b (40) | 0.71 [0.69, 0.73] | 0.75 [0.73, 0.78] | 0.78 [0.76, 0.81] | 0.84 [0.82, 0.86]",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/15/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/16/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.82,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/16/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.85,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/16/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.85,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/17/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/17/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/17/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/18/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/18/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.87,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/18/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.9,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/19/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.89,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/19/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 (flat) | 0.83 [0.82, 0.85] | 0.85 [0.83, 0.86] | 0.86 [0.84, 0.87] | 0.90 [0.89, 0.92]",
+      "value": 0.92,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/19/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 at 30 and 60 games, W4.missed",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W1 at 30 and 60 games, W4.missed",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W9b at 30 games (all too low)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/12/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W5 at 250 games (too high)",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/19/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Within: W1 at 250 games and W9b at 120.",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Within: W1 at 250 games and W9b at 120.",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "is 0.572 [0.568, 0.575]",
+      "value": 0.572,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/pooled_coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "is 0.572 [0.568, 0.575]",
+      "value": 0.568,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/pooled_ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "is 0.572 [0.568, 0.575]",
+      "value": 0.575,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/pooled_ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the true rate lies above the interval 80% of the time",
+      "value": 80,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/credible/1/below} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "a B2 W4.missed player at ρ = 4 (true rate 0.63)",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a B2 W4.missed player at ρ = 4 (true rate 0.63)",
+      "value": 0.63,
+      "source": "json:lab/experiments/EXP-0002/results.json#/cells/374/theta",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "is 0.69 of the truth at 30 games and still 0.88 at 250",
+      "value": 0.69,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/374/mean_ratio} + {json:lab/experiments/EXP-0002/results.json#/cells/382/mean_ratio}) / 2",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "is 0.69 of the truth at 30 games and still 0.88 at 250",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/cells/374/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "is 0.69 of the truth at 30 games and still 0.88 at 250",
+      "value": 0.88,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/373/mean_ratio} + {json:lab/experiments/EXP-0002/results.json#/cells/381/mean_ratio}) / 2",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "is 0.69 of the truth at 30 games and still 0.88 at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/cells/373/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "against a prior worth 40",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W4.missed 40, W7.traps 40, W9b 40)"
+    },
+    {
+      "quote": "as much as a player's first 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W4.missed 40, W7.traps 40, W9b 40)"
+    },
+    {
+      "quote": "W1 has 53 chances a game against 300",
+      "value": 53,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/keys/W1/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W1 has 53 chances a game against 300",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W1 300)"
+    },
+    {
+      "quote": "is still outside the band at 30 and 60 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "is still outside the band at 30 and 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W1 at 250 games falls from 0.80 to 0.73",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W1 at 250 games falls from 0.80 to 0.73",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 at 250 games falls from 0.80 to 0.73",
+      "value": 0.73,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/33/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/41/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/49/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/57/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/65/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/73/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/113/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/121/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/129/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/137/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/145/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/153/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/193/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/201/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/209/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/217/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/225/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/233/coverage}) / 18",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b at 120 from 0.78 to 0.73",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W9b at 120 from 0.78 to 0.73",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b at 120 from 0.78 to 0.73",
+      "value": 0.73,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/992/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1000/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1008/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1016/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1024/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1032/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1072/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1080/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1088/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1096/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1104/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1112/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1152/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1160/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1168/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1176/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1184/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/1192/coverage}) / 18",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 at 250 from 0.90 to 0.80",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/19/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W5 at 250 from 0.90 to 0.80",
+      "value": 0.9,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/19/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 at 250 from 0.90 to 0.80",
+      "value": 0.8,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/513/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/521/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/529/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/537/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/545/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/553/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/593/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/601/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/609/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/617/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/625/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/633/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/673/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/681/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/689/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/697/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/705/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/713/coverage}) / 18",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed at 250 rises from 0.26 to 0.39",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/7/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W4.missed at 250 rises from 0.26 to 0.39",
+      "value": 0.26,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/7/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed at 250 rises from 0.26 to 0.39",
+      "value": 0.39,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/273/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/281/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/289/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/297/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/305/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/313/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/353/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/361/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/369/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/377/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/385/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/393/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/433/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/441/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/449/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/457/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/465/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/473/coverage}) / 18",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps from 0.43 to 0.54",
+      "value": 0.43,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/11/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps from 0.43 to 0.54",
+      "value": 0.54,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/753/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/761/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/769/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/777/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/785/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/793/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/833/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/841/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/849/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/857/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/865/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/873/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/913/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/921/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/929/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/937/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/945/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/953/coverage}) / 18",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "puts W1 at 250 and W9b at 120 inside the band",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "puts W1 at 250 and W9b at 120 inside the band",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/14/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "## The confirmatory margins (Holm, 21; Bonferroni intervals)",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:41 (secondary metrics, confirmatory (21, Holm))"
+    },
+    {
+      "quote": "W1 0.73 [0.71, 0.74] outside",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 0.73 [0.71, 0.74] outside",
+      "value": 0.71,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/0/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 0.73 [0.71, 0.74] outside",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/0/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.18 [0.17, 0.19] outside",
+      "value": 0.18,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/1/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.18 [0.17, 0.19] outside",
+      "value": 0.17,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/1/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.18 [0.17, 0.19] outside",
+      "value": 0.19,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/1/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps 0.32 [0.30, 0.33] outside",
+      "value": 0.32,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/2/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps 0.32 [0.30, 0.33] outside",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/2/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W7.traps 0.32 [0.30, 0.33] outside",
+      "value": 0.33,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/2/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b 0.77 [0.76, 0.79] within",
+      "value": 0.77,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/3/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b 0.77 [0.76, 0.79] within",
+      "value": 0.76,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/3/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W9b 0.77 [0.76, 0.79] within",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/3/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 0.86 [0.85, 0.87] undecided",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 0.86 [0.85, 0.87] undecided",
+      "value": 0.85,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/4/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 0.86 [0.85, 0.87] undecided",
+      "value": 0.87,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/4/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.5 0.78 within",
+      "value": 0.5,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/14/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.5 0.78 within",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/14/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "1 0.87 [0.86, 0.88] outside",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/15/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1 0.87 [0.86, 0.88] outside",
+      "value": 0.87,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/15/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "1 0.87 [0.86, 0.88] outside",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/15/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "1 0.87 [0.86, 0.88] outside",
+      "value": 0.88,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/15/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "covered more than 80% of the time",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "2 0.72 outside",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/16/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "2 0.72 outside",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/16/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "4 0.54 outside",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/17/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "4 0.54 outside",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/17/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "8 0.46 outside",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/18/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "8 0.46 outside",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/18/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "by about 20%)",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:67 (a rate about 20% higher or lower)"
+    },
+    {
+      "quote": "B1 0.56, B2 0.57, B3 0.58",
+      "value": 0.56,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/5/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "B1 0.56, B2 0.57, B3 0.58",
+      "value": 0.57,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/6/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "B1 0.56, B2 0.57, B3 0.58",
+      "value": 0.58,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/7/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.50 at 30 games",
+      "value": 0.5,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/8/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.50 at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/8/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.55 at 60",
+      "value": 0.55,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/9/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.55 at 60",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/9/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.60 at 120",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/10/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.60 at 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/10/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.65 at 250",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/11/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.65 at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/11/level",
+      "rounding": "exact"
+    },
+    {
+      "quote": "none 0.59, de1.5 0.56",
+      "value": 0.59,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/12/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "none 0.59, de1.5 0.56",
+      "value": 0.56,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/13/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "two games a day 0.572, every game in the last day 0.566",
+      "value": 0.572,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/19/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "two games a day 0.572, every game in the last day 0.566",
+      "value": 0.566,
+      "source": "json:lab/experiments/EXP-0002/results.json#/margins/20/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "All 21 Holm-adjusted p values are below 0.001",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:41 (secondary metrics, confirmatory (21, Holm))"
+    },
+    {
+      "quote": "All 21 Holm-adjusted p values are below 0.001",
+      "value": 0.001,
+      "source": "literal:0.001",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:216 (all 21 Holm p below 0.001; margins[].p_holm all 0 at 6 dp)"
+    },
+    {
+      "quote": "with 1,200 to 3,600 players a margin",
+      "value": 1200,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "with 1,200 to 3,600 players a margin",
+      "value": 3600,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "coverage is W1 0.73, W4.missed 0.20, W7.traps 0.25, W9b 0.77, W5 0.83 (Wilson 95% intervals",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0002/results.json#/credible/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage is W1 0.73, W4.missed 0.20, W7.traps 0.25, W9b 0.77, W5 0.83 (Wilson 95% intervals",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/credible/1/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage is W1 0.73, W4.missed 0.20, W7.traps 0.25, W9b 0.77, W5 0.83 (Wilson 95% intervals",
+      "value": 0.25,
+      "source": "json:lab/experiments/EXP-0002/results.json#/credible/2/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage is W1 0.73, W4.missed 0.20, W7.traps 0.25, W9b 0.77, W5 0.83 (Wilson 95% intervals",
+      "value": 0.77,
+      "source": "json:lab/experiments/EXP-0002/results.json#/credible/3/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage is W1 0.73, W4.missed 0.20, W7.traps 0.25, W9b 0.77, W5 0.83 (Wilson 95% intervals",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0002/results.json#/credible/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage is W1 0.73, W4.missed 0.20, W7.traps 0.25, W9b 0.77, W5 0.83 (Wilson 95% intervals",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:80 (Wilson 95% intervals)"
+    },
+    {
+      "quote": "(W1, peers 0.0008, true rate 0.023; Wilson 95%)",
+      "value": 0.0008,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/case/peer",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(W1, peers 0.0008, true rate 0.023; Wilson 95%)",
+      "value": 0.023,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/case/theta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(W1, peers 0.0008, true rate 0.023; Wilson 95%)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:80 (Wilson 95% intervals)"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.53,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/1/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/2/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/3/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.66,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/3/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/3/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "coverage 0.53 [0.46, 0.60] at 30 games, 0.65 at 60, 0.65 at 120 and 0.73 [0.66, 0.79] at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "with de1.5, 0.53, 0.615, 0.675 and 0.755",
+      "value": 0.53,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "with de1.5, 0.53, 0.615, 0.675 and 0.755",
+      "value": 0.615,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/5/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "with de1.5, 0.53, 0.615, 0.675 and 0.755",
+      "value": 0.675,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/6/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "with de1.5, 0.53, 0.615, 0.675 and 0.755",
+      "value": 0.755,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/7/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the posterior mean is 0.83 of the truth at 30 games",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/mean_ratio",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the posterior mean is 0.83 of the truth at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "under-read (0.019 against 0.023, `docs/benchmark.md`)",
+      "value": 0.019,
+      "source": "literal:0.019",
+      "rounding": "exact",
+      "note": "docs/benchmark.md:31 (bench-hang: injected 0.023, measured 0.019)"
+    },
+    {
+      "quote": "under-read (0.019 against 0.023, `docs/benchmark.md`)",
+      "value": 0.023,
+      "source": "literal:0.023",
+      "rounding": "exact",
+      "note": "docs/benchmark.md:31 (bench-hang: injected 0.023, measured 0.019)"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/4",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 50,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/levels/4} * 100",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 34,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/empirical/4} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 80,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/levels/7} * 100",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 57,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/empirical/7} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 95,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/levels/9} * 100",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Calibration curve (central Beta interval, ρ in {2, 4, 8}): the 50% interval holds the truth 34% of the time, the 80% 57%, the 95% 74%.",
+      "value": 74,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/empirical/9} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "the schedule margins pool 7,200 players; analysis.py pools them within cells of 200 players and the margins hold 1,200 (band, ρ), 1,800 (dispersion) or 3,600 players",
+      "value": 7200,
+      "source": "literal:7200",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (the schedule margins 7,200)"
+    },
+    {
+      "quote": "the schedule margins pool 7,200 players; analysis.py pools them within cells of 200 players and the margins hold 1,200 (band, ρ), 1,800 (dispersion) or 3,600 players",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/players_per_cell",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the schedule margins pool 7,200 players; analysis.py pools them within cells of 200 players and the margins hold 1,200 (band, ρ), 1,800 (dispersion) or 3,600 players",
+      "value": 1200,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the schedule margins pool 7,200 players; analysis.py pools them within cells of 200 players and the margins hold 1,200 (band, ρ), 1,800 (dispersion) or 3,600 players",
+      "value": 1800,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the schedule margins pool 7,200 players; analysis.py pools them within cells of 200 players and the margins hold 1,200 (band, ρ), 1,800 (dispersion) or 3,600 players",
+      "value": 3600,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "narrower than 0.025 a side",
+      "value": 0.025,
+      "source": "literal:0.025",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:217 (every interval narrower than 0.025 a side; widest 0.0140)"
+    },
+    {
+      "quote": "(at ρ = 1 they are covered 0.93 of the time)",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(at ρ = 1 they are covered 0.93 of the time)",
+      "value": 0.93,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/260/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/261/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/262/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/263/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/268/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/269/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/270/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/271/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/340/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/341/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/342/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/343/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/348/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/349/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/350/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/351/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/420/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/421/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/422/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/423/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/428/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/429/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/430/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/431/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/740/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/741/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/742/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/743/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/748/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/749/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/750/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/751/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/820/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/821/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/822/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/823/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/828/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/829/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/830/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/831/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/900/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/901/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/902/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/903/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/908/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/909/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/910/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/911/coverage}) / 48",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "EXP-0001's end-to-end W4.missed coverage was 0.79",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/per_flaw/miss_mate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "reads a range as \"80%\" at all",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "fix the 80% ranges' prior and weighting",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "(W1 is outside the band at 30 and 60 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(W1 is outside the band at 30 and 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the worst of the 20 coverages above",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the set of 20 weakness × checkpoint coverages)"
+    },
+    {
+      "quote": "the ρ = 1 coverage",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/rhos/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Tier 1 recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:3 (recall at 2)"
+    }
+  ]
+}
