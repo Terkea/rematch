@@ -16,7 +16,7 @@ Each entry says what changed, why, the ADR, and the benchmark delta (the scoreca
 - Why: rounding to a tenth of a percentage point let `focus-v1` set a target at or above the baseline, or at 0. Without a peer, that happened at 335 of 10^6 baselines, all at 0.2% or less. With a peer median just under 0.9 of the baseline, it happened at 1,115, up to 0.5%. A player was told to get a 0.08% rate "down to 0.1%", or to reach exactly what they already had. Rates that low happen on the per-move keys (W1, W10, W11). Which rounding the target should use is still EXP-0011's question.
 - ADRs: 0091 (the focus), 0121 (G14, a property test for every user-facing target), 0105 (the version policy), 0109 (the arena).
 - Benchmark: the replay goldens change only in their header: no replay fixture has a focus. The lab's focus golden responses change only in `focus_version`, since none of their six items has a baseline under 1%. `apps/web/test/focus/target.property.test.ts` checks 2 x 10^5 seeded baselines, with and without a peer, against the card's own `pctText`. `algorithm/math_check.py` `numbers` finds no bad target on the 10^6 grid.
-- Arena (per pull request, against `algo-6.0.0`): ARENA_PLACEHOLDER
+- Arena (per pull request, against `algo-6.0.0`): no clear difference on EXP-0002 (worst coverage 0.835 and coverage at the peers' rate 0.797 on both sides) or EXP-0015 (told "falling" 0.094, 0.110 and 0.081 at 60, 120 and 250 games, and a 200-point fall caught 0.848, on both sides). Neither measures the focus, which no live experiment does; the per-pull-request scope took 0.47 CPU-hours.
 
 ## algo-6.0.0+f40a2b27677a
 
