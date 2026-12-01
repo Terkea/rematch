@@ -1,0 +1,2107 @@
+{
+  "schema": "recheck-v1",
+  "hash": "9a05661453d2f71253d1d8617d1112f119fe50b9ce38a722d72405cda72e335c",
+  "claims": [
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the first 12 hex characters",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "once shown: above 0,",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "only below a baseline of 0.35%",
+      "value": 0.35,
+      "source": "expr:100 * 0.0035",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "Up to 0.95%, a peer target",
+      "value": 0.95,
+      "source": "expr:100 * 0.0095",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "Nothing changes above 0.95%",
+      "value": 0.95,
+      "source": "expr:100 * 0.0095",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "happened at 2,166 of 10^6",
+      "value": 2166,
+      "source": "literal:2166",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "2,166 of 10^6 baselines",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "of 10^6 baselines, all under",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "all under 0.35%: 335",
+      "value": 0.35,
+      "source": "expr:100 * 0.0035",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "335 at or above the baseline",
+      "value": 335,
+      "source": "literal:335",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "666 at 0 and",
+      "value": 666,
+      "source": "literal:666",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "666 at 0 and",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "1,165 that read the same as it",
+      "value": 1165,
+      "source": "literal:1165",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "median, 0.9 of the baseline",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "it happened at 5,055",
+      "value": 5055,
+      "source": "literal:5055",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at 5,055, up to 0.95%",
+      "value": 0.95,
+      "source": "expr:100 * 0.0095",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "get a 0.08% rate",
+      "value": 0.08,
+      "source": "expr:100 * {json:lab/fixtures/focus-target-request.json#/items/6/baseline}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"down to 0.1%\"",
+      "value": 0.1,
+      "source": "expr:100 * 0.001",
+      "rounding": "1dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`too-low-for-a-step` (0.08%, no target)",
+      "value": 0.08,
+      "source": "expr:100 * {json:lab/fixtures/focus-target-request.json#/items/6/baseline}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(0.449% with a peer",
+      "value": 0.449,
+      "source": "expr:100 * {json:lab/fixtures/focus-target-request.json#/items/7/baseline}",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "with a peer of 0.4041%",
+      "value": 0.4041,
+      "source": "expr:100 * {json:lab/fixtures/focus-target-request.json#/items/7/peer}",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the relative 0.3%)",
+      "value": 0.3,
+      "source": "expr:100 * {json:lab/fixtures/golden/focus-target-response.json#/items/7/target/rate}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "a positive baseline under 1%",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "checks 2 x 10^5 seeded baselines",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "checks 2 x 10^5 seeded baselines",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "checks 2 x 10^5 seeded baselines",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "no bad target on the 10^6 grid",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "no bad target on the 10^6 grid",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
+      "value": 0.633,
+      "source": "literal:0.633333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
+      "value": 0.775,
+      "source": "literal:0.775",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002's worst coverage 0.835 and coverage at the peers' rate 0.797;",
+      "value": 0.835,
+      "source": "literal:0.835",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002's worst coverage 0.835 and coverage at the peers' rate 0.797;",
+      "value": 0.797,
+      "source": "literal:0.797167",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0007 trusts the same 9 of 15 tags; EXP-0008's",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0007 trusts the same 9 of 15 tags; EXP-0008's",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0009's mean split-half reliability is 0.465;",
+      "value": 0.465,
+      "source": "literal:0.465246",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
+      "value": 0.11,
+      "source": "literal:0.11",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
+      "value": 0.117,
+      "source": "literal:0.117",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "The five release-scope runs were planned at about 4.6 CPU-hours",
+      "value": 4.6,
+      "source": "expr:2.44 + 0.02 + 0.35 + 1.5 + 0.24",
+      "rounding": "1dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`W = min(30, n / 2)`",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`W = min(30, n / 2)`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "The rating row's 80% interval",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`a = min(q s / 2, 1)`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`a = min(q s / 2, 1)`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`q = ln 10 / 400`",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`q = ln 10 / 400`",
+      "value": 400,
+      "source": "literal:400",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`φ = 1 − a`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`σ² = s² / (a (2 − a))`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "averaged 1,492 over",
+      "value": 1492,
+      "source": "literal:1492",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "over your last 30 games, down",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "down from 1,560",
+      "value": 1560,
+      "source": "literal:1560",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "over your first 30 (",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(−68)",
+      "value": -68,
+      "source": "literal:-68",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "It is 1,488 now",
+      "value": 1488,
+      "source": "literal:1488",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "Your highest was 1,610",
+      "value": 1610,
+      "source": "literal:1610",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 2,000 fresh simulated players",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "said \"falling\" to 0.103, 0.117 and 0.105",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "said \"falling\" to 0.103, 0.117 and 0.105",
+      "value": 0.117,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "said \"falling\" to 0.103, 0.117 and 0.105",
+      "value": 0.105,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"rising\" to 0.089, 0.084 and 0.095 at 60, 120 and 250 rated games",
+      "value": 0.089,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"rising\" to 0.089, 0.084 and 0.095 at 60, 120 and 250 rated games",
+      "value": 0.084,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"rising\" to 0.089, 0.084 and 0.095 at 60, 120 and 250 rated games",
+      "value": 0.095,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"rising\" to 0.089, 0.084 and 0.095 at 60, 120 and 250 rated games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"rising\" to 0.089, 0.084 and 0.095 at 60, 120 and 250 rated games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "\"rising\" to 0.089, 0.084 and 0.095 at 60, 120 and 250 rated games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "within the bound of 0.15",
+      "value": 0.15,
+      "source": "literal:0.15",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at 1 − 0.025/2",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at 1 − 0.025/2",
+      "value": 0.025,
+      "source": "literal:0.025",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at 1 − 0.025/2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(the worst upper end 0.136)",
+      "value": 0.136,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the old rule's 0.46 to 0.79",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the old rule's 0.46 to 0.79",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "caught a 200-point fall 0.72, 0.84 and 0.99 of the time",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "caught a 200-point fall 0.72, 0.84 and 0.99 of the time",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "caught a 200-point fall 0.72, 0.84 and 0.99 of the time",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "caught a 200-point fall 0.72, 0.84 and 0.99 of the time",
+      "value": 0.99,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "rough-world (0.125 to 0.144)",
+      "value": 0.125,
+      "source": "expr:min(min(min(min(min(min(1, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "rough-world (0.125 to 0.144)",
+      "value": 0.144,
+      "source": "expr:max(max(max(max(max(max(0, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "chess.com-like (0.086 to 0.107)",
+      "value": 0.086,
+      "source": "expr:min(min(min(min(min(min(1, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/1/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/2/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/4/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "chess.com-like (0.086 to 0.107)",
+      "value": 0.107,
+      "source": "expr:max(max(max(max(max(max(0, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/1/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/2/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/4/share}), {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "flagged 36% of settled players",
+      "value": 36,
+      "source": "literal:36",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "against the model's 20%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(no replay fixture account has 20 rated games",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 0.094,
+      "source": "literal:0.094286",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 0.11,
+      "source": "literal:0.11",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 0.081,
+      "source": "literal:0.081429",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 250,
+      "source": "literal:250",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 0.443,
+      "source": "literal:0.442857",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 0.621,
+      "source": "literal:0.621429",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
+      "value": 0.784,
+      "source": "literal:0.784286",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "A 200-point fall was caught 0.848 of the time, against 0.978",
+      "value": 200,
+      "source": "literal:200",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "A 200-point fall was caught 0.848 of the time, against 0.978",
+      "value": 0.848,
+      "source": "literal:0.848333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "A 200-point fall was caught 0.848 of the time, against 0.978",
+      "value": 0.978,
+      "source": "literal:0.978333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
+      "value": 0.633,
+      "source": "literal:0.633333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
+      "value": 0.775,
+      "source": "literal:0.775",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0007 trusts the same 9 of 15 tags. EXP-0009",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0007 trusts the same 9 of 15 tags. EXP-0009",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "The four release-only experiments were planned at about 4.3 CPU-hours",
+      "value": 4.3,
+      "source": "expr:2.44 + 0.02 + 0.35 + 1.5",
+      "rounding": "1dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "of 700 simulated players",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games",
+      "value": 62,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games",
+      "value": 78,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "against a bound of 15%",
+      "value": 15,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/bound}",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "44% and 30% that it was rising at 60 and 120 games",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "44% and 30% that it was rising at 60 and 120 games",
+      "value": 30,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "44% and 30% that it was rising at 60 and 120 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "44% and 30% that it was rising at 60 and 120 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(lag-1 correlation 0.97)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(lag-1 correlation 0.97)",
+      "value": 0.97,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "against `algo-4.0.1` (4.78 CPU-hours planned)",
+      "value": 4.78,
+      "source": "expr:2.44 + 0.44 + 0.02 + 0.35 + 1.5 + 0.03",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
+      "value": 0.633,
+      "source": "literal:0.633333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
+      "value": 0.775,
+      "source": "literal:0.775",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "pilot rerun in 1,360 seconds",
+      "value": 1360,
+      "source": "literal:1360",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
+      "value": 0.835,
+      "source": "literal:0.835",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
+      "value": 0.797,
+      "source": "literal:0.797167",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(mean split-half reliability 0.465, no key",
+      "value": 0.465,
+      "source": "literal:0.465246",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(told \"falling\" 0.443, 0.621 and 0.784, unchanged",
+      "value": 0.443,
+      "source": "literal:0.442857",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(told \"falling\" 0.443, 0.621 and 0.784, unchanged",
+      "value": 0.621,
+      "source": "literal:0.621429",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(told \"falling\" 0.443, 0.621 and 0.784, unchanged",
+      "value": 0.784,
+      "source": "literal:0.784286",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "no replay fixture account has 20 rated games in a time class, so",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "searched at 1 million nodes instead of 300,000",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "searched at 1 million nodes instead of 300,000",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`engine::ENGINE_NODES` is 1,000,000",
+      "value": 1000000,
+      "source": "json:algorithm/manifest.json#/components/facts/engine_nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "16 MB of hash and `ucinewgame` before every search, as measured",
+      "value": 16,
+      "source": "json:algorithm/manifest.json#/components/facts/engine_options/hash_mb",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "keeps 300,000 nodes under",
+      "value": 300000,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/multipv_nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is 39,000 ms",
+      "value": 39000,
+      "source": "literal:39000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "against **Stockfish 19** at 30 million nodes on 160",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at 30 million nodes on 160",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 160 rated rapid Lichess games",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/results.json#/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "games, 1 million disagrees on 0.0246",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "disagrees on 0.0246 of moves",
+      "value": 0.0246,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "fewer than 300,000, 95%",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "300,000, 95% [0.0197, 0.0296]",
+      "value": 95,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "95% [0.0197, 0.0296]",
+      "value": 0.0197,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "95% [0.0197, 0.0296]",
+      "value": 0.0296,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 0.0221 fewer [0.0115, 0.0327]",
+      "value": 0.0221,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 0.0221 fewer [0.0115, 0.0327]",
+      "value": 0.0115,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 0.0221 fewer [0.0115, 0.0327]",
+      "value": 0.0327,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "against 100 million nodes on 40 of them",
+      "value": 100,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "against 100 million nodes on 40 of them",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the tolerance of 0.01",
+      "value": 0.01,
+      "source": "json:lab/experiments/EXP-0008/results.json#/delta",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "section 9, rule 1)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "7.45% of move labels change",
+      "value": 7.45,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "falls by 0.42 of a point",
+      "value": 0.42,
+      "source": "expr:abs({json:lab/experiments/EXP-0008/results.json#/accuracy/n1m/mean_difference/estimate})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "costs 39.1 CPU-seconds a game",
+      "value": 39.1,
+      "source": "literal:39.1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "instead of 11.8:",
+      "value": 11.8,
+      "source": "literal:11.8",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "a 300-game import is about 3.3 CPU-hours",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "a 300-game import is about 3.3 CPU-hours",
+      "value": 3.3,
+      "source": "literal:3.3",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "about 49 minutes on 4 engines.",
+      "value": 49,
+      "source": "literal:49",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "about 49 minutes on 4 engines.",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "both contrasts unchanged at 0.012 and 0.025",
+      "value": 0.012,
+      "source": "literal:0.012226",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "both contrasts unchanged at 0.012 and 0.025",
+      "value": 0.025,
+      "source": "literal:0.024632",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
+      "value": 0.835,
+      "source": "literal:0.835",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
+      "value": 0.797,
+      "source": "literal:0.797167",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
+      "value": 0.633,
+      "source": "literal:0.633333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
+      "value": 0.775,
+      "source": "literal:0.775",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "pilot rerun in 1,311 seconds",
+      "value": 1311,
+      "source": "literal:1311",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "its own 12,000 nodes",
+      "value": 12000,
+      "source": "literal:12000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the replay searches at 3,000 nodes",
+      "value": 3000,
+      "source": "literal:3000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(63 rows, not 69)",
+      "value": 63,
+      "source": "literal:63",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(63 rows, not 69)",
+      "value": 69,
+      "source": "literal:69",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`hangingPiece` (precision 0.572)",
+      "value": 0.572,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`pin` (0.402)",
+      "value": 0.402,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`skewer` (0.810, interval",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "interval [0.778, 0.838]",
+      "value": 0.778,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "interval [0.778, 0.838]",
+      "value": 0.838,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`deflection` (0.562)",
+      "value": 0.562,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`sacrifice` (0.528)",
+      "value": 0.528,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`backRankMate` (0.606)",
+      "value": 0.606,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "right at least 80% of the time",
+      "value": 80,
+      "source": "expr:100 * {json:lab/experiments/EXP-0007/results.json#/floors/precision}",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
+      "value": 0.633,
+      "source": "literal:0.633333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
+      "value": 0.775,
+      "source": "literal:0.775",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "pilot rerun in 1,438 seconds",
+      "value": 1438,
+      "source": "literal:1438",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
+      "value": 0.835,
+      "source": "literal:0.835",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
+      "value": 0.797,
+      "source": "literal:0.797167",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "112 of 435 `weakness_series_point` rows",
+      "value": 112,
+      "source": "literal:112",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "112 of 435 `weakness_series_point` rows",
+      "value": 435,
+      "source": "literal:435",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "234 of 2,964 `kpi_snapshot` rows",
+      "value": 234,
+      "source": "literal:234",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "234 of 2,964 `kpi_snapshot` rows",
+      "value": 2964,
+      "source": "literal:2964",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "45 of 195 `weakness_state_history` rows",
+      "value": 45,
+      "source": "literal:45",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "45 of 195 `weakness_state_history` rows",
+      "value": 195,
+      "source": "literal:195",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the hidden counts of 3 `game_metrics` rows",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the 80% ranges hold the true rate",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the true rate 78% to 83% of the time",
+      "value": 78,
+      "source": "expr:100 * min(min(min(min(min(min(min(min(min(min(min(min(min(min(min(min(min(min(min(min(1, {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/0/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/1/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/2/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/3/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/4/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/5/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/6/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/7/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/8/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/9/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/10/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/11/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/12/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/13/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/14/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/15/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/16/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/17/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/18/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/19/coverage})",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the true rate 78% to 83% of the time",
+      "value": 83,
+      "source": "expr:100 * max(max(max(max(max(max(max(max(max(max(max(max(max(max(max(max(max(max(max(max(0, {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/0/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/1/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/2/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/3/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/4/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/5/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/6/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/7/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/8/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/9/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/10/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/11/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/12/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/13/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/14/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/15/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/16/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/17/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/18/coverage}), {json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/cells/19/coverage})",
+      "rounding": "0dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(clamped to [1, 10])",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(clamped to [1, 10])",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`min(n0[key], 2 × n / games_in_window)`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(`ALGO_VARIANT=algo-1`)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "measured 12 of 20 key",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/outside",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "measured 12 of 20 key",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "outside [0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "outside [0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "down to 0.10 for W4.missed at 30 games",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "down to 0.10 for W4.missed at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the challenger's 20 coverages",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/within",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(the worst 0.828, W5 at 30 games;",
+      "value": 0.828,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(the worst 0.828, W5 at 30 games;",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "D 0.028 [0.022, 0.043], 97.5%",
+      "value": 0.028,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/D",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "D 0.028 [0.022, 0.043], 97.5%",
+      "value": 0.022,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/D_ci97_5/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "D 0.028 [0.022, 0.043], 97.5%",
+      "value": 0.043,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/D_ci97_5/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "D 0.028 [0.022, 0.043], 97.5%",
+      "value": 97.5,
+      "source": "literal:97.5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the champion's 0.103 (D 0.697)",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the champion's 0.103 (D 0.697)",
+      "value": 0.697,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/D",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "moves from 0.874 to 0.804",
+      "value": 0.874,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/rho1_deviation/champion",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "moves from 0.874 to 0.804",
+      "value": 0.804,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/rho1_deviation/challenger",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "rise by 0.0089 [0.0086, 0.0093] (80%)",
+      "value": 0.0089,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/worse_by",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "rise by 0.0089 [0.0086, 0.0093] (80%)",
+      "value": 0.0086,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "rise by 0.0089 [0.0086, 0.0093] (80%)",
+      "value": 0.0093,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "rise by 0.0089 [0.0086, 0.0093] (80%)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the registered margin of 0.01",
+      "value": 0.01,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/margin",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "with 0.0007 to spare",
+      "value": 0.0007,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/false_credible/margin} - {json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/1}",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "W4.missed (0.006 to 0.029)",
+      "value": 0.006,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W4.missed/champion",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "W4.missed (0.006 to 0.029)",
+      "value": 0.029,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W4.missed/challenger",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "W7.traps (0.001 to 0.017)",
+      "value": 0.001,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W7.traps/champion",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "W7.traps (0.001 to 0.017)",
+      "value": 0.017,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W7.traps/challenger",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "Tier 1 recall at 2 is unchanged (28 of 45 on both sides)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "Tier 1 recall at 2 is unchanged (28 of 45 on both sides)",
+      "value": 28,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/table/n11} + {json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/table/n10}",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "Tier 1 recall at 2 is unchanged (28 of 45 on both sides)",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(W1 against peers at 0.0008)",
+      "value": 0.0008,
+      "source": "literal:0.0008",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is covered 0.766 [0.738, 0.791] at 30 games",
+      "value": 0.766,
+      "source": "literal:0.766",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is covered 0.766 [0.738, 0.791] at 30 games",
+      "value": 0.738,
+      "source": "literal:0.738",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is covered 0.766 [0.738, 0.791] at 30 games",
+      "value": 0.791,
+      "source": "literal:0.791",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is covered 0.766 [0.738, 0.791] at 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "below 0.80 and not shown",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "coverage of the 80% intervals 0.65 to 0.80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "coverage of the 80% intervals 0.65 to 0.80",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/scorecard/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "coverage of the 80% intervals 0.65 to 0.80",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(60 intervals)",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/coverage_samples",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "recall at 2 0.6, top-1",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "recall at 2 0.6, top-1",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/recall_at_2",
+      "rounding": "1dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-1 precision 0.643",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-1 precision 0.643",
+      "value": 0.643,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/top1_precision",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "plan hits 0.6, top-2",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/plan_hit_rate",
+      "rounding": "1dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-2 agreement 0.927",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-2 agreement 0.927",
+      "value": 0.927,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/top2_agreement",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "clean false alarms 0 of 1",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/clean_top1_false_alarms",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "clean false alarms 0 of 1",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/clean_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "mean games to a detection 42",
+      "value": 42,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/mean_games_to_detection",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(521 seconds, 8 engines)",
+      "value": 521,
+      "source": "literal:521",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(521 seconds, 8 engines)",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "**Stockfish 19** (`sf_19`",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`stockfish-linux-x86-64-universal`",
+      "value": 64,
+      "source": "literal:64",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at 300,000 nodes per position, protocol",
+      "value": 300000,
+      "source": "literal:300000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "one thread and 16 MB of hash, `ucinewgame`",
+      "value": 16,
+      "source": "json:algorithm/manifest.json#/components/facts/engine_options/hash_mb",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(MultiPV 3 at 300,000 nodes",
+      "value": 3,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/multipv",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "(MultiPV 3 at 300,000 nodes",
+      "value": 300000,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/multipv_nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at most 30 critical plies",
+      "value": 30,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/max_critical_plies",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "threats at 50,000 nodes",
+      "value": 50000,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/threat_nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the **Syzygy** 3-4-5 set",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the **Syzygy** 3-4-5 set",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the **Syzygy** 3-4-5 set",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "**Maia 2** (`maia2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "an 80% range above the benchmark",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at least 0.02 points a game, 30 games",
+      "value": 0.02,
+      "source": "json:algorithm/manifest.json#/components/recommendation/rank_min_excess_per_game",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "at least 0.02 points a game, 30 games",
+      "value": 30,
+      "source": "json:algorithm/manifest.json#/components/recommendation/min_games",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`claude-sonnet-5-5`",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "sonnet-5-5`",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`claude-haiku-5-5`",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "haiku-5-5`",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`Threads 1` and `Hash 16`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "`Threads 1` and `Hash 16`",
+      "value": 16,
+      "source": "literal:16",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "smoke suite at 12,000 nodes per search",
+      "value": 12000,
+      "source": "literal:12000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "recall at 2 60%,",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "recall at 2 60%,",
+      "value": 60,
+      "source": "expr:100 * 0.6",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-1 precision 60%",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-1 precision 60%",
+      "value": 60,
+      "source": "expr:100 * 0.6",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "clean controls with a rank-1 weakness 0 of 1",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "clean controls with a rank-1 weakness 0 of 1",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "weakness 0 of 1, 80%",
+      "value": 1,
+      "source": "json:bench/baseline.json#/metrics/clean_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "80% intervals holding the true rate",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the true rate 60% (20 intervals)",
+      "value": 60,
+      "source": "expr:100 * 0.6",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the true rate 60% (20 intervals)",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "drills that train the flaw 60%",
+      "value": 60,
+      "source": "expr:100 * 0.6",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "mean games to a top-2 detection 45",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "mean games to a top-2 detection 45",
+      "value": 45,
+      "source": "literal:45",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-2 overlap without 10% of the games 100%",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-2 overlap without 10% of the games 100%",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "top-2 overlap without 10% of the games 100%",
+      "value": 100,
+      "source": "expr:100 * 1.0",
+      "rounding": "exact"
+    }
+  ],
+  "files": []
+}
