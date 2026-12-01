@@ -55,9 +55,7 @@
       "why": "The numbers check reads k* at a 50% rate instead of the registered 20%, so its k* and rate no longer match results.json.",
       "find": "kstar = next(k for k, w in enumerate(reg) if w <= Fraction(1, 5))",
       "replace": "kstar = next(k for k, w in enumerate(reg) if w <= Fraction(1, 2))",
-      "must_fail": [
-        "N decision: k*, tolerance, false-alarm rate, outcome"
-      ]
+      "must_fail": ["N decision: k*, tolerance, false-alarm rate, outcome"]
     }
   ]
 }
