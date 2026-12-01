@@ -1,0 +1,3797 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Stockfish 19 checks every move",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "with Stockfish 19 under a fixed protocol",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "Maia-2's estimate",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-13-maia-licence-and-difficulty.md:8 (the estimator is Maia-2)"
+    },
+    {
+      "quote": "gives every rate an 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (a Beta posterior with its 80% equal-tailed interval)"
+    },
+    {
+      "quote": "White's 28. Nd2??",
+      "value": 28,
+      "source": "expr:({json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/ply} + 1) / 2",
+      "rounding": "exact",
+      "note": "packages/ui/src/fixtures/games/middlegame-blunder.json: plies[54] is ply 55, White's Nd2, the 28th move"
+    },
+    {
+      "quote": "gives White +271 centipawns",
+      "value": 271,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/cpWhite",
+      "rounding": "exact"
+    },
+    {
+      "quote": "$W(271) = 73.06$",
+      "value": 271,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/cpWhite",
+      "rounding": "exact"
+    },
+    {
+      "quote": "$W(271) = 73.06$",
+      "value": 73.06,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite",
+      "rounding": "2dp",
+      "note": "algorithm/math_check.py:820 recomputes it"
+    },
+    {
+      "quote": "After Nd2 it is −111",
+      "value": -111,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/cpWhite",
+      "rounding": "exact"
+    },
+    {
+      "quote": "$W(-111) = 39.92$",
+      "value": -111,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/cpWhite",
+      "rounding": "exact"
+    },
+    {
+      "quote": "$W(-111) = 39.92$",
+      "value": 39.92,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite",
+      "rounding": "2dp",
+      "note": "algorithm/math_check.py:820 recomputes it"
+    },
+    {
+      "quote": "$\\Delta W = 73.06 - 39.92 = 33.14$",
+      "value": 73.06,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "$\\Delta W = 73.06 - 39.92 = 33.14$",
+      "value": 39.92,
+      "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "$\\Delta W = 73.06 - 39.92 = 33.14$",
+      "value": 33.14,
+      "source": "expr:{json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite} - {json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite}",
+      "rounding": "2dp",
+      "note": "algorithm/math_check.py:821 recomputes it"
+    },
+    {
+      "quote": "Anything from 15 up is a blunder",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:64 (Result A2: the blunder threshold is exactly ΔW ≥ 15)"
+    },
+    {
+      "quote": "$103.17 e^{",
+      "value": 103.17,
+      "source": "literal:103.1668100711649",
+      "rounding": "2dp",
+      "note": "backend/crates/chess-core/src/score.rs:44 (A = 103.1668100711649)"
+    },
+    {
+      "quote": "e^{-0.0435 \\cdot",
+      "value": -0.0435,
+      "source": "literal:-0.04354415386753951",
+      "rounding": "4dp",
+      "note": "backend/crates/chess-core/src/score.rs:44 (kappa = 0.04354415386753951, in the exponent with a minus)"
+    },
+    {
+      "quote": "\\cdot 33.14} - 2.17",
+      "value": 33.14,
+      "source": "expr:{json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite} - {json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite}",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\\cdot 33.14} - 2.17",
+      "value": 2.17,
+      "source": "expr:3.166924740191411 - 1",
+      "rounding": "2dp",
+      "note": "backend/crates/chess-core/src/score.rs:45 (B = 3.166924740191411) and :46 (+ 1): B - 1"
+    },
+    {
+      "quote": "- 2.17 = 22.2$",
+      "value": 22.2,
+      "source": "literal:22.2",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:821 (the README's accuracy 22.2, recomputed)"
+    },
+    {
+      "quote": "on the 0 to 100 scale, and it pulls",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:47 (the accuracy is clamped to [0, 100])"
+    },
+    {
+      "quote": "on the 0 to 100 scale, and it pulls",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:47 (the accuracy is clamped to [0, 100])"
+    },
+    {
+      "quote": "$\\Delta W \\ge 15$ makes it",
+      "value": 15,
+      "source": "json:algorithm/manifest.json#/components/profile/decisive_dw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "within 40 points of 50, so it was",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:35 (ELIGIBLE_RADIUS = 40)"
+    },
+    {
+      "quote": "within 40 points of 50, so it was",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:203 (eligible: |win_before - 50| < ELIGIBLE_RADIUS)"
+    },
+    {
+      "quote": "in the 20% held back",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:394 (HOLDOUT_PERCENT = 20)"
+    },
+    {
+      "quote": "in 14 results (A1 to A14)",
+      "value": 14,
+      "source": "literal:14",
+      "rounding": "exact",
+      "note": "lab/findings.md:11 (14 results; algorithm/MATH.md has 14 '## A<n>.' headings, the last A14 at :319)"
+    },
+    {
+      "quote": "in Lean 4 with mathlib",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/lean/README.md:3 (a proof in Lean 4 with mathlib)"
+    },
+    {
+      "quote": "within 4 standard errors",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:17 (simulation: within 4 standard errors)"
+    },
+    {
+      "quote": "from the formulas to $10^{-9}$",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (A5-A7 build recomputes the golden estimates to 10^-9)"
+    },
+    {
+      "quote": "from the formulas to $10^{-9}$",
+      "value": -9,
+      "source": "literal:-9",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (A5-A7 build recomputes the golden estimates to 10^-9)"
+    },
+    {
+      "quote": "runs 113 checks",
+      "value": 113,
+      "source": "literal:113",
+      "rounding": "exact",
+      "note": "README.md:125; unverified: counted, 113 lines starting `ok   ` from algorithm/math_check.py in the lab image on 2026-12-01 (\"113 passed, 0 failed\"); the README said 94, and MATH.md:538 records 112 at algo-6.0.0"
+    },
+    {
+      "quote": "every 30 minutes",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/analysis/src/jobs/sync.rs:30 (SYNC_INTERVAL = 30 * 60 s)"
+    },
+    {
+      "quote": "$\\text{base} + 40 \\times",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/time_control.rs:5 (base + 40 * increment)"
+    },
+    {
+      "quote": "under 180 s is bullet",
+      "value": 180,
+      "source": "literal:180",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/time_control.rs:6"
+    },
+    {
+      "quote": "under 480 s blitz",
+      "value": 480,
+      "source": "literal:480",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/time_control.rs:8"
+    },
+    {
+      "quote": "under 1500 s rapid",
+      "value": 1500,
+      "source": "literal:1500",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/time_control.rs:10"
+    },
+    {
+      "quote": "A 429 waits 60 s",
+      "value": 429,
+      "source": "literal:429",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/client.rs:97 (HTTP 429 is retried)"
+    },
+    {
+      "quote": "A 429 waits 60 s",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/client.rs:34 (retry_after = 60 s)"
+    },
+    {
+      "quote": "retries up to 3 times",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/client.rs:35 (max_retries = 3)"
+    },
+    {
+      "quote": "opens after 5 consecutive outages",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/breaker.rs:67 (failure_threshold = 5)"
+    },
+    {
+      "quote": "never a 404 or a 429) for 60 s",
+      "value": 404,
+      "source": "literal:404",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/breaker.rs:34 (a 404 is not an outage)"
+    },
+    {
+      "quote": "never a 404 or a 429) for 60 s",
+      "value": 429,
+      "source": "literal:429",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/breaker.rs:35 (a 429 is not an outage)"
+    },
+    {
+      "quote": "never a 404 or a 429) for 60 s",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "backend/crates/platforms/src/breaker.rs:68 (cooldown = 60 s)"
+    },
+    {
+      "quote": "runs every 5 minutes",
+      "value": 5,
+      "source": "expr:30 / 6",
+      "rounding": "exact",
+      "note": "backend/crates/analysis/src/jobs/sync.rs:30 (SYNC_INTERVAL 30 minutes) and :32 (SYNC_SLICES = 6; the job ticks every interval / 6, :47)"
+    },
+    {
+      "quote": "a sixth of the 30-minute interval",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/analysis/src/jobs/sync.rs:30 (SYNC_INTERVAL = 30 * 60 s)"
+    },
+    {
+      "quote": "Engine analysis: Stockfish 19, win chance",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "Stockfish 19 searches every position",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "at a fixed 1 million nodes",
+      "value": 1,
+      "source": "expr:{json:algorithm/manifest.json#/components/facts/engine_nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a drop of 15 win-chance points",
+      "value": 15,
+      "source": "json:algorithm/manifest.json#/components/profile/decisive_dw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The engine is **Stockfish 19**",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "`stockfish-linux-x86-64-universal` build",
+      "value": 64,
+      "source": "literal:64",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:12 (STOCKFISH_ASSET=stockfish-linux-x86-64-universal.tar.gz)"
+    },
+    {
+      "quote": "anything that isn't Stockfish 19",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "$\\min(\\text{cores} - 2, 8)$",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/worker/src/start.rs:252 (cores.saturating_sub(2))"
+    },
+    {
+      "quote": "$\\min(\\text{cores} - 2, 8)$",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "backend/crates/worker/src/start.rs:247 (MAX_DEFAULT_POOL_SIZE = 8)"
+    },
+    {
+      "quote": "(at least 1; `WORKER_POOL_SIZE`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/worker/src/start.rs:252 (.clamp(1, MAX_DEFAULT_POOL_SIZE))"
+    },
+    {
+      "quote": "`sf19-n1m-v1`: 1 million nodes",
+      "value": 1,
+      "source": "expr:{json:algorithm/manifest.json#/components/facts/engine_nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "MultiPV 1, `Threads",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/analysis/src/evaluate.rs:324 (the main search's multipv: 1)"
+    },
+    {
+      "quote": "`Threads 1`",
+      "value": 1,
+      "source": "json:algorithm/manifest.json#/components/facts/engine_options/threads",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`Hash 16`",
+      "value": 16,
+      "source": "json:algorithm/manifest.json#/components/facts/engine_options/hash_mb",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(Stockfish 19's defaults",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "backend/Dockerfile:10 (Stockfish 19, the pinned sf_19 build)"
+    },
+    {
+      "quote": "a 30 s timeout",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/engine/src/types.rs:23 (DEFAULT_ANALYSIS_TIMEOUT = 30 s)"
+    },
+    {
+      "quote": "searched 160 rated rapid",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/results.json#/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 50,000 to 1 million nodes",
+      "value": 50000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n50k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 50,000 to 1 million nodes",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a 30-million-node reference",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "reference: 1 million disagrees",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "on 2.5 moves in 100 fewer",
+      "value": 2.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "on 2.5 moves in 100 fewer",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/summary.md:14 (the estimate stated per 100 moves: 2.5 moves in 100)"
+    },
+    {
+      "quote": "fewer than 300,000 did",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(95% [2.0, 3.0])",
+      "value": 95,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(95% [2.0, 3.0])",
+      "value": 2,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/0}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "(95% [2.0, 3.0])",
+      "value": 3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/1}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the tolerance of 1 in 100",
+      "value": 1,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/delta}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the tolerance of 1 in 100",
+      "value": 100,
+      "source": "expr:1 / {json:lab/experiments/EXP-0008/results.json#/delta}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "so it replaced 300,000",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/production_nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 39 CPU-seconds",
+      "value": 39,
+      "source": "literal:39.1",
+      "rounding": "0dp",
+      "note": "docs/decisions/0113-analyse-at-1-million-nodes.md:7 (39.1 CPU-seconds a game at 1 million nodes, EXP-0008)"
+    },
+    {
+      "quote": "a game instead of 12",
+      "value": 12,
+      "source": "literal:11.8",
+      "rounding": "0dp",
+      "note": "docs/decisions/0113-analyse-at-1-million-nodes.md:7 (11.8 CPU-seconds a game at 300,000 nodes, EXP-0008)"
+    },
+    {
+      "quote": "keep their 300,000-node labels",
+      "value": 300000,
+      "source": "literal:300000",
+      "rounding": "exact",
+      "note": "docs/decisions/0113-analyse-at-1-million-nodes.md:15 (a game analysed at 300,000 nodes keeps its labels)"
+    },
+    {
+      "quote": "the first 12 hex characters",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "scripts/algorithm/check.mjs:38 (the id's hash is the first 12 hex of the manifest's sha256)"
+    },
+    {
+      "quote": "clamped to $[-1000, 1000]$",
+      "value": -1000,
+      "source": "literal:-1000",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:8 (centipawns clamped to +-1000)"
+    },
+    {
+      "quote": "clamped to $[-1000, 1000]$",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:6 (CP_LIMIT = 1000)"
+    },
+    {
+      "quote": "any mate counts as $\\pm 1000$",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:6 (CP_LIMIT = 1000; a mate maps to +-CP_LIMIT, :11-16)"
+    },
+    {
+      "quote": "run from −1 to 1",
+      "value": -1,
+      "source": "literal:-1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:29 (winning chances in [-1, 1])"
+    },
+    {
+      "quote": "run from −1 to 1",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:29 (winning chances in [-1, 1])"
+    },
+    {
+      "quote": "win chance from 0 to 100",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:34 (win percentage in [0, 100])"
+    },
+    {
+      "quote": "win chance from 0 to 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:34 (win percentage in [0, 100])"
+    },
+    {
+      "quote": "So +100 is about 59%",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:822 (W(100) = 59.10)"
+    },
+    {
+      "quote": "So +100 is about 59%",
+      "value": 59,
+      "source": "literal:59.10",
+      "rounding": "0dp",
+      "note": "algorithm/math_check.py:822 (W(100) = 59.10)"
+    },
+    {
+      "quote": "and +300 about 75%",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:822 (W(300) = 75.11)"
+    },
+    {
+      "quote": "and +300 about 75%",
+      "value": 75,
+      "source": "literal:75.11",
+      "rounding": "0dp",
+      "note": "algorithm/math_check.py:822 (W(300) = 75.11)"
+    },
+    {
+      "quote": "$c = (1 - u)/(1 + u) =",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:56 (A1's proof: 2/(1 + u) - 1 = (1 - u)/(1 + u))"
+    },
+    {
+      "quote": "/(1 + u) = \\tanh(kx/2)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:56 (A1 proof: 2/(1 + u) - 1 = (1 - u)/(1 + u))"
+    },
+    {
+      "quote": "$W = 100/(1 + u)$",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:56 (A1's proof: 50 + 50(1 - u)/(1 + u) = 100/(1 + u))"
+    },
+    {
+      "quote": "$W = 100/(1 + u)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:56 (A1's proof: 50 + 50(1 - u)/(1 + u) = 100/(1 + u))"
+    },
+    {
+      "quote": "$W(-x) = 100 - W(x)$",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:51 (Result A1: W(-x) = 100 - W(x))"
+    },
+    {
+      "quote": "always add to 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:54 (the two sides' win chances always add to 100)"
+    },
+    {
+      "quote": "$W'(0) = 25k = 0.092$",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:51 (Result A1: W'(0) = 25 k_W)"
+    },
+    {
+      "quote": "$W'(0) = 25k = 0.092$",
+      "value": 0.092,
+      "source": "literal:0.0921",
+      "rounding": "3dp",
+      "note": "algorithm/MATH.md:54 (25 k_W = 0.0921 points a centipawn)"
+    },
+    {
+      "quote": "between 2.46 and 97.54",
+      "value": 2.46,
+      "source": "literal:2.46",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:54 (W lies in [2.46, 97.54])"
+    },
+    {
+      "quote": "between 2.46 and 97.54",
+      "value": 97.54,
+      "source": "literal:97.54",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:54 (W lies in [2.46, 97.54])"
+    },
+    {
+      "quote": "at least 0.3 is a blunder",
+      "value": 0.3,
+      "source": "literal:0.3",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:34 (drop >= 0.3: blunder)"
+    },
+    {
+      "quote": "0.2 a mistake",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:36 (drop >= 0.2: mistake)"
+    },
+    {
+      "quote": "0.1 an inaccuracy",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:38 (drop >= 0.1: inaccuracy)"
+    },
+    {
+      "quote": "On the 0 to 100 scale that is",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:64 (Result A2: on the 0 to 100 scale)"
+    },
+    {
+      "quote": "On the 0 to 100 scale that is",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:64 (Result A2: on the 0 to 100 scale)"
+    },
+    {
+      "quote": "$\\Delta W \\ge 15$, 10 and 5, exactly",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:64 (Result A2: ΔW ≥ 15, 10 and 5)"
+    },
+    {
+      "quote": "$\\Delta W \\ge 15$, 10 and 5, exactly",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:64 (Result A2: ΔW ≥ 15, 10 and 5)"
+    },
+    {
+      "quote": "$\\Delta W \\ge 15$, 10 and 5, exactly",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:64 (Result A2: ΔW ≥ 15, 10 and 5)"
+    },
+    {
+      "quote": "= 50(c_{\\text{before}}",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:66 (A2's proof: W_before - W_after = 50 (c_before - c_after))"
+    },
+    {
+      "quote": "so a drop of 0.3 in $c$ is a drop of 15 in $W$",
+      "value": 0.3,
+      "source": "literal:0.3",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:66 (a drop of c by 0.3 is a drop of W by 15)"
+    },
+    {
+      "quote": "so a drop of 0.3 in $c$ is a drop of 15 in $W$",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:66 (a drop of c by 0.3 is a drop of W by 15)"
+    },
+    {
+      "quote": "more than 700 cp (mistake)",
+      "value": 700,
+      "source": "literal:700",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:27 (cp > 700: mistake)"
+    },
+    {
+      "quote": "or 999 cp (inaccuracy)",
+      "value": 999,
+      "source": "literal:999",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:25 (cp > 999: inaccuracy)"
+    },
+    {
+      "quote": "the same 700 and 999 cut-offs",
+      "value": 700,
+      "source": "literal:700",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:27 (cp > 700: mistake)"
+    },
+    {
+      "quote": "the same 700 and 999 cut-offs",
+      "value": 999,
+      "source": "literal:999",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/judgement.rs:25 (cp > 999: inaccuracy)"
+    },
+    {
+      "quote": "A move that lost nothing scores 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:42 (return 100.0 when the move lost nothing)"
+    },
+    {
+      "quote": "e^{-\\kappa d} < 0$, so more loss",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:80 (A3's proof: derivative -A kappa e^{-kappa d} < 0)"
+    },
+    {
+      "quote": "- B + 1 = 100$ and $= 0$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:80 (A3's proof: setting A e^{-kappa d} - B + 1 = 100, and to 0)"
+    },
+    {
+      "quote": "- B + 1 = 100$ and $= 0$",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:80 (A3's proof: setting A e^{-kappa d} - B + 1 = 100, and to 0)"
+    },
+    {
+      "quote": "- B + 1 = 100$ and $= 0$",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:80 (A3's proof: setting A e^{-kappa d} - B + 1 = 100, and to 0)"
+    },
+    {
+      "quote": "loses up to 0.2237 points",
+      "value": 0.2237,
+      "source": "literal:0.2237",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:852 (A3's breakpoint d_100, checked to 4dp)"
+    },
+    {
+      "quote": "still scores 100 (that",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:47 (move accuracy clamped to [0, 100])"
+    },
+    {
+      "quote": "(that is the \"+1\")",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:46 (the curve's + 1.0)"
+    },
+    {
+      "quote": "loses 88.72 points or more",
+      "value": 88.72,
+      "source": "literal:88.72",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:852 (A3's breakpoint d_0, checked to 2dp)"
+    },
+    {
+      "quote": "or more scores 0",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:47 (move accuracy clamped to [0, 100])"
+    },
+    {
+      "quote": "\\rfloor, 2, 8)$ positions",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:48 (window = (moves / 10).clamp(2, 8))"
+    },
+    {
+      "quote": "\\rfloor, 2, 8)$ positions",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:48 (window = (moves / 10).clamp(2, 8))"
+    },
+    {
+      "quote": "clamped to $[0.5, 12]$",
+      "value": 0.5,
+      "source": "literal:0.5",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:72 (weights clamped to [0.5, 12])"
+    },
+    {
+      "quote": "clamped to $[0.5, 12]$",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:72 (weights clamped to [0.5, 12])"
+    },
+    {
+      "quote": "floored at 1, so a single 0",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:86 (each accuracy floored by a.max(1.0) in the harmonic mean)"
+    },
+    {
+      "quote": "floored at 1, so a single 0",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:47 (the lowest move accuracy is 0)"
+    },
+    {
+      "quote": "every $a_i \\le 100$",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/score.rs:47 (move accuracy clamped to [0, 100])"
+    },
+    {
+      "quote": "one move at 1 or less",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:86 (a.max(1.0): a move at 1 or less counts as 1)"
+    },
+    {
+      "quote": "makes $\\sum_i 1/\\max",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:86 (the harmonic mean sums 1.0 / a.max(1.0))"
+    },
+    {
+      "quote": "1/\\max(1, a_i) \\ge",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:86 (the floor a.max(1.0))"
+    },
+    {
+      "quote": "\\ge 1 + (m",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:92 (A4(c): the sum is at least 1 + (m - 1)/100)"
+    },
+    {
+      "quote": "(m - 1)/100$, and",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:92 (A4(c): the sum is at least 1 + (m - 1)/100)"
+    },
+    {
+      "quote": "(m - 1)/100$, and",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:92 (A4(c): the sum is at least 1 + (m - 1)/100)"
+    },
+    {
+      "quote": "(m + 99)$: 28.8",
+      "value": 99,
+      "source": "literal:99",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:92 (A4(c): H <= 100m/(m + 99))"
+    },
+    {
+      "quote": "(m + 99)$: 28.8",
+      "value": 28.8,
+      "source": "literal:28.8",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:853 (100 * 40 / 139 = 28.8)"
+    },
+    {
+      "quote": "28.8 in a game of 40 moves",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:853 (the cap at m = 40 moves)"
+    },
+    {
+      "quote": "best (floored at 1)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/game_accuracy.rs:86 (the floor a.max(1.0))"
+    },
+    {
+      "quote": "at least 20 and at most 30 plies",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/phase.rs:6 (OPENING_MIN_PLY)"
+    },
+    {
+      "quote": "at least 20 and at most 30 plies",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/chess-core/src/phase.rs:8 (OPENING_MAX_PLY)"
+    },
+    {
+      "quote": "previews of the first 20 games",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/scheduler/src/select.rs:22 (PREVIEW_GAMES)"
+    },
+    {
+      "quote": "run at priority 0, ahead",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/queue/src/kinds.rs:55 (PREVIEW_PRIORITY)"
+    },
+    {
+      "quote": "Up to 30 critical moves a game",
+      "value": 30,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/max_critical_plies",
+      "rounding": "exact"
+    },
+    {
+      "quote": "lost ΔW ≥ 5, or",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/critical.rs:6 (CRITICAL_DELTA_W)"
+    },
+    {
+      "quote": "previous move lost ΔW ≥ 10",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/critical.rs:8 (AFTER_SWING_DELTA_W)"
+    },
+    {
+      "quote": "At most 30 per game",
+      "value": 30,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/max_critical_plies",
+      "rounding": "exact"
+    },
+    {
+      "quote": "MultiPV 3 at 300k nodes",
+      "value": 3,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/multipv",
+      "rounding": "exact"
+    },
+    {
+      "quote": "replaces the MultiPV-1 eval",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/analysis/src/evaluate.rs:324 (the main search's multipv: 1)"
+    },
+    {
+      "quote": "Threat probe: 50,000 nodes",
+      "value": 50000,
+      "source": "json:algorithm/manifest.json#/components/facts/enrichment/threat_nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+, mating net",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:349 (the mate-length tags)"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+, mating net",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:350 (the mate-length tags)"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+, mating net",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:351 (the mate-length tags)"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+, mating net",
+      "value": 4,
+      "source": "expr:3 + 1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:352 (the `_` arm after mate in 3: mate in 4 or more)"
+    },
+    {
+      "quote": "wins at least 2 pawns of material",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:37 (TACTIC_MIN_GAIN)"
+    },
+    {
+      "quote": "at least 4 times in 5",
+      "value": 4,
+      "source": "expr:5 * {json:lab/experiments/EXP-0007/results.json#/floors/precision}",
+      "rounding": "exact",
+      "note": "EXP-0007's precision floor of 0.8, as 4 in 5"
+    },
+    {
+      "quote": "at least 4 times in 5",
+      "value": 5,
+      "source": "expr:4 / {json:lab/experiments/EXP-0007/results.json#/floors/precision}",
+      "rounding": "exact",
+      "note": "EXP-0007's precision floor of 0.8, as 4 in 5"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+. Mating",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:349 (the mate-length tags EXP-0007 trusted)"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+. Mating",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:350 (the mate-length tags EXP-0007 trusted)"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+. Mating",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:351 (the mate-length tags EXP-0007 trusted)"
+    },
+    {
+      "quote": "mate in 1, 2, 3 or 4+. Mating",
+      "value": 4,
+      "source": "expr:3 + 1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/motifs/rules.rs:352 (the `_` arm after mate in 3: mate in 4 or more)"
+    },
+    {
+      "quote": "At 300,000 nodes for the main analysis",
+      "value": 300000,
+      "source": "literal:300000",
+      "rounding": "exact",
+      "note": "docs/decisions/0113-analyse-at-1-million-nodes.md:7 (the main analysis before algo-4.0.0)"
+    },
+    {
+      "quote": "about 25–40% more CPU",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-14-enrichment-protocol.md:49 (about +25–40% CPU over the main analysis)"
+    },
+    {
+      "quote": "about 25–40% more CPU",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-14-enrichment-protocol.md:49 (about +25–40% CPU over the main analysis)"
+    },
+    {
+      "quote": "main search at 1 million and the probes",
+      "value": 1,
+      "source": "expr:{json:algorithm/manifest.json#/components/facts/engine_nodes} / 1000000",
+      "rounding": "exact",
+      "note": "algorithm/manifest.json engine_nodes, in millions"
+    },
+    {
+      "quote": "roughly 7.5–12% of it",
+      "value": 7.5,
+      "source": "expr:25 * {json:algorithm/manifest.json#/components/facts/enrichment/multipv_nodes} / {json:algorithm/manifest.json#/components/facts/engine_nodes}",
+      "rounding": "1dp",
+      "note": "docs/decisions/ADR-R2-14-enrichment-protocol.md:49 (25% at a 300,000-node main search) scaled by 300,000 / 1,000,000"
+    },
+    {
+      "quote": "roughly 7.5–12% of it",
+      "value": 12,
+      "source": "expr:40 * {json:algorithm/manifest.json#/components/facts/enrichment/multipv_nodes} / {json:algorithm/manifest.json#/components/facts/engine_nodes}",
+      "rounding": "0dp",
+      "note": "docs/decisions/ADR-R2-14-enrichment-protocol.md:49 (40% at a 300,000-node main search) scaled by 300,000 / 1,000,000"
+    },
+    {
+      "quote": "The 3-4-5 piece WDL",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-22-syzygy-345-fetch.md:8 (the 3-4-5 piece Syzygy tables, 290 files)"
+    },
+    {
+      "quote": "The 3-4-5 piece WDL",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-22-syzygy-345-fetch.md:8 (the 3-4-5 piece Syzygy tables, 290 files)"
+    },
+    {
+      "quote": "The 3-4-5 piece WDL",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-22-syzygy-345-fetch.md:8 (the 3-4-5 piece Syzygy tables, 290 files)"
+    },
+    {
+      "quote": "`tablebase.lichess.ovh`, 290 files",
+      "value": 290,
+      "source": "literal:290",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-22-syzygy-345-fetch.md:13 (290 lines pinned in syzygy-345.sha256, which has 290 lines)"
+    },
+    {
+      "quote": "searching 1,000 nodes",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "backend/crates/worker/src/start.rs:472 (TABLEBASE_NODES)"
+    },
+    {
+      "quote": "`cp 20000 − plies`",
+      "value": 20000,
+      "source": "literal:20000",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/tablebase/wdl.rs:4 (Stockfish reports a tablebase win as cp 20000 - plies)"
+    },
+    {
+      "quote": "`cp ≥ 19000`",
+      "value": 19000,
+      "source": "literal:19000",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/tablebase/wdl.rs:14 (cp >= 19000 is a win; TB_CP_THRESHOLD)"
+    },
+    {
+      "quote": "`cp ≤ −19000`",
+      "value": -19000,
+      "source": "literal:-19000",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/tablebase/wdl.rs:15 (cp <= -19000 is a loss)"
+    },
+    {
+      "quote": "has at most 5 pieces",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/tablebase/mod.rs:12 (MAX_PIECES)"
+    },
+    {
+      "quote": "more than 100 plies",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/tablebase/pool.rs:178 (a win holds only while |dtz| + h <= 100)"
+    },
+    {
+      "quote": "the 50-move rule",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/tablebase/pool.rs:165 (clocks reset, the 50-move rule counted from the position)"
+    },
+    {
+      "quote": "<summary>Maia-2: would",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-13-maia-licence-and-difficulty.md:8 (the model is named Maia-2)"
+    },
+    {
+      "quote": "If you run it, Maia-2 estimates",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-13-maia-licence-and-difficulty.md:8 (the model is named Maia-2)"
+    },
+    {
+      "quote": "whether a 1200 would",
+      "value": 1200,
+      "source": "literal:1200",
+      "rounding": "exact",
+      "note": "README.md:246 (unverified: no committed source; an illustrative rating)"
+    },
+    {
+      "quote": "[Maia-2]",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-13-maia-licence-and-difficulty.md:8 (the model is named Maia-2)"
+    },
+    {
+      "quote": "batches of at most 32",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/difficulty/maia.rs:33 (DEFAULT_BATCH_SIZE)"
+    },
+    {
+      "quote": "ratings to [1000, 2100]",
+      "value": 1000,
+      "source": "json:algorithm/manifest.json#/components/facts/maia/elo_min",
+      "rounding": "exact"
+    },
+    {
+      "quote": "ratings to [1000, 2100]",
+      "value": 2100,
+      "source": "json:algorithm/manifest.json#/components/facts/maia/elo_max",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Maia-2's buckets",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-13-maia-licence-and-difficulty.md:8 (the model is named Maia-2)"
+    },
+    {
+      "quote": "within 5 win-chance points of the best line",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/difficulty/mod.rs:28 (OK_WINDOW)"
+    },
+    {
+      "quote": "`p_ok ≥ 0.8` (most",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:59 (EASY_MIN_P_OK)"
+    },
+    {
+      "quote": "`p_best ≤ 0.3`, the hardest",
+      "value": 0.3,
+      "source": "literal:0.3",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:57 (HARD_P_BEST)"
+    },
+    {
+      "quote": "Not before ply 10: Maia-2",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/difficulty/mod.rs:32 (MAIA_FIRST_PLY)"
+    },
+    {
+      "quote": "Not before ply 10: Maia-2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-R2-13-maia-licence-and-difficulty.md:8 (the model is named Maia-2)"
+    },
+    {
+      "quote": "at least 15 points ahead",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:59 (CRITICAL_GAP)"
+    },
+    {
+      "quote": "win chance 25–75%",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:64 (BALANCED_MIN)"
+    },
+    {
+      "quote": "win chance 25–75%",
+      "value": 75,
+      "source": "literal:75",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:65 (BALANCED_MAX)"
+    },
+    {
+      "quote": "retried at most 3 times",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/enrich/src/reenrich.rs:41 (MAX_DIFFICULTY_ATTEMPTS)"
+    },
+    {
+      "quote": "within 40 points of 50, so the game",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:35 (ELIGIBLE_RADIUS)"
+    },
+    {
+      "quote": "within 40 points of 50, so the game",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:34 (eligible: |W_before - 50| < 40)"
+    },
+    {
+      "quote": "decisive: the move lost ΔW ≥ 15",
+      "value": 15,
+      "source": "json:algorithm/manifest.json#/components/profile/decisive_dw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "wins at least 2 pawns or mates",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:37 (TACTIC_MIN_GAIN)"
+    },
+    {
+      "quote": "wins ≥ 2 pawns within 3 plies",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:37 (TACTIC_MIN_GAIN)"
+    },
+    {
+      "quote": "wins ≥ 2 pawns within 3 plies",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:39 (W1_MAX_DEPTH)"
+    },
+    {
+      "quote": "within 3 plies / at 4 or more",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:41 (W3_SHALLOW_MAX_DEPTH)"
+    },
+    {
+      "quote": "within 3 plies / at 4 or more",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:40 (W3: depth <= 3 is shallow, >= 4 deep)"
+    },
+    {
+      "quote": "| ΔW ≥ 15 and the move played",
+      "value": 15,
+      "source": "json:algorithm/manifest.json#/components/profile/decisive_dw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "mate in 1 to 4 on the board",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:368 (W4.missed: a mate in 1..=W4_MAX_MATE)"
+    },
+    {
+      "quote": "mate in 1 to 4 on the board",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:43 (W4_MAX_MATE)"
+    },
+    {
+      "quote": "a winning episode: 3 own moves",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/episodes.rs:69 (min_moves)"
+    },
+    {
+      "quote": "W ≥ 85, from ply 21",
+      "value": 85,
+      "source": "json:algorithm/manifest.json#/components/profile/t_win",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W ≥ 85, from ply 21",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/episodes.rs:70 (min_ply)"
+    },
+    {
+      "quote": "a losing episode: 3 own moves",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/episodes.rs:69 (min_moves)"
+    },
+    {
+      "quote": "at W ≤ 15 | the game was lost",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/episodes.rs:68 (t_lose)"
+    },
+    {
+      "quote": "an own move by ply 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:47 (TRAP_MAX_PLY)"
+    },
+    {
+      "quote": "a decisive move by ply 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:47 (TRAP_MAX_PLY)"
+    },
+    {
+      "quote": "W ≤ 40 there",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:49 (PREP_MAX_WIN)"
+    },
+    {
+      "quote": "a ≤ 5-piece position",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/endgame.rs:15 (TB_MAX_PIECES)"
+    },
+    {
+      "quote": "under 10% of the base",
+      "value": 10,
+      "source": "expr:100 * 0.1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/time_trouble.rs:15 (TROUBLE_FRACTION = 0.1, in percent)"
+    },
+    {
+      "quote": "before move 40, or",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/time_trouble.rs:17 (TROUBLE_MOVE_LIMIT)"
+    },
+    {
+      "quote": "with 10+ own moves left",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/time_trouble.rs:19 (TROUBLE_MIN_REMAINING)"
+    },
+    {
+      "quote": "with under 30 s, in bullet",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:51 (LOW_CLOCK_SECONDS)"
+    },
+    {
+      "quote": "over ≥ 10 moves",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:55 (W9D_MIN_MOVES)"
+    },
+    {
+      "quote": "\\|cp\\| ≤ 150",
+      "value": 150,
+      "source": "literal:150",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:57 (QUIET_MAX_CP)"
+    },
+    {
+      "quote": "≤ 150 | ΔW ≥ 5 |",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:33 (INACCURACY_DW)"
+    },
+    {
+      "quote": "Maia `p_ok ≥ 0.8` | decisive",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:59 (EASY_MIN_P_OK)"
+    },
+    {
+      "quote": "games 4+ in a session",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/tilt.rs:10 (TILT_MIN_INDEX)"
+    },
+    {
+      "quote": "under 15 minutes apart",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/sessions.rs:16 (SESSION_GAP_MINUTES)"
+    },
+    {
+      "quote": "a hung piece under 30 s",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/detectors.rs:51 (LOW_CLOCK_SECONDS)"
+    },
+    {
+      "quote": "at W ≥ 70 is a conversion",
+      "value": 70,
+      "source": "literal:70",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/game_metrics.rs:101 (ENDGAME_CONVERT_MIN_ENTRY)"
+    },
+    {
+      "quote": "at W ≤ 30 a hold chance",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/game_metrics.rs:103 (ENDGAME_HOLD_MAX_ENTRY)"
+    },
+    {
+      "quote": "blunder that lost ΔW ≥ 10",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/game_metrics.rs:93 (MISSED_PUNISH_DW)"
+    },
+    {
+      "quote": "the prior, the 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (the 80% equal-tailed interval)"
+    },
+    {
+      "quote": "Beta posterior with an 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (the 80% equal-tailed interval)"
+    },
+    {
+      "quote": "last 183 days",
+      "value": 183,
+      "source": "literal:183",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:39 (WINDOW_DAYS)"
+    },
+    {
+      "quote": "between 1 and 10",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:260 (phi clamped to [1, MAX_DISPERSION])"
+    },
+    {
+      "quote": "between 1 and 10",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/variant.rs:27 (MAX_DISPERSION)"
+    },
+    {
+      "quote": "flat $\\operatorname{Beta}(1, 1)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:180 (no benchmark: Beta(1, 1))"
+    },
+    {
+      "quote": "flat $\\operatorname{Beta}(1, 1)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (W5 keeps the flat Beta(1, 1))"
+    },
+    {
+      "quote": "W1 300, W2",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:16 (n0)"
+    },
+    {
+      "quote": "W2 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:17 (n0)"
+    },
+    {
+      "quote": "W3 60",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:18 (n0)"
+    },
+    {
+      "quote": "W4 40, W5",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:19 (n0)"
+    },
+    {
+      "quote": "W5 and W6 30",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:20 (n0)"
+    },
+    {
+      "quote": "W7 40, W8",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:21 (n0)"
+    },
+    {
+      "quote": "W8 80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:22 (n0)"
+    },
+    {
+      "quote": "W9a 30",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:23 (n0)"
+    },
+    {
+      "quote": "W9b 40, W9c",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:24 (n0)"
+    },
+    {
+      "quote": "W9c 60, W10",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:25 (n0)"
+    },
+    {
+      "quote": "W10 600",
+      "value": 600,
+      "source": "literal:600",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:27 (n0)"
+    },
+    {
+      "quote": "W11 300.",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:28 (n0)"
+    },
+    {
+      "quote": "posterior's 10% and",
+      "value": 10,
+      "source": "expr:100 * 0.1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:102 (low quantile 0.1)"
+    },
+    {
+      "quote": "10% and 90% quantiles",
+      "value": 90,
+      "source": "expr:100 * 0.9",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:103 (high quantile 0.9)"
+    },
+    {
+      "quote": "an equal-tailed 80% interval",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (80% equal-tailed interval)"
+    },
+    {
+      "quote": "$\\lambda\\mu + (1 - \\lambda)\\hat p$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:118 (A5(b) posterior mean)"
+    },
+    {
+      "quote": "at most 6.25%",
+      "value": 6.25,
+      "source": "expr:100 * 2 / (30 + 2)",
+      "rounding": "2dp",
+      "note": "algorithm/MATH.md:120 (lambda <= 2/(g + 2) = 0.0625 at 30 games)"
+    },
+    {
+      "quote": "say at 30 games, 3.2%",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:120 (at 30, 60, 120 and 250 games)"
+    },
+    {
+      "quote": "3.2% at 60",
+      "value": 3.2,
+      "source": "expr:100 * 2 / (60 + 2)",
+      "rounding": "1dp",
+      "note": "algorithm/MATH.md:120 (0.0323 at 60 games)"
+    },
+    {
+      "quote": "at 60, 1.6%",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:120 (at 30, 60, 120 and 250 games)"
+    },
+    {
+      "quote": "1.6% at 120",
+      "value": 1.6,
+      "source": "expr:100 * 2 / (120 + 2)",
+      "rounding": "1dp",
+      "note": "algorithm/MATH.md:120 (0.0164 at 120 games)"
+    },
+    {
+      "quote": "at 120 and 0.8%",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:120 (at 30, 60, 120 and 250 games)"
+    },
+    {
+      "quote": "0.8% at 250",
+      "value": 0.8,
+      "source": "expr:100 * 2 / (250 + 2)",
+      "rounding": "1dp",
+      "note": "algorithm/MATH.md:120 (0.0079 at 250 games)"
+    },
+    {
+      "quote": "at 250, however",
+      "value": 250,
+      "source": "literal:250",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:120 (at 30, 60, 120 and 250 games)"
+    },
+    {
+      "quote": "W1 over 60 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:528 (lab-hangs' W1, 60 games)"
+    },
+    {
+      "quote": "$\\tilde n = 2885.42$, so",
+      "value": 2885.42,
+      "source": "literal:2885.42",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (lab-hangs W1 n~)"
+    },
+    {
+      "quote": "$s_0 = 2 \\cdot",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/variant.rs:56 (prior_games: Some(2.0))"
+    },
+    {
+      "quote": "\\cdot 2885.42/60 =",
+      "value": 2885.42,
+      "source": "literal:2885.42",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (lab-hangs W1 n~)"
+    },
+    {
+      "quote": "\\cdot 2885.42/60 =",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:528 (lab-hangs' W1, 60 games)"
+    },
+    {
+      "quote": "= 96.18$, not",
+      "value": 96.18,
+      "source": "literal:96.18",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (s_0 = 96.18)"
+    },
+    {
+      "quote": "not 300, and",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (n_0 = 300)"
+    },
+    {
+      "quote": "$\\lambda = 2/62$",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (lambda = 2/62)"
+    },
+    {
+      "quote": "$\\lambda = 2/62$",
+      "value": 62,
+      "source": "literal:62",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:138 (lambda = 2/62)"
+    },
+    {
+      "quote": "$\\varphi = 1$ this is",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:116 (unit weights and phi = 1: conjugacy)"
+    },
+    {
+      "quote": "peers 59% of the say",
+      "value": 59,
+      "source": "expr:100 * 0.592",
+      "rounding": "0dp",
+      "note": "lab/experiments/EXP-0002/math.md:88 (W4.missed lambda 0.592 at 30 games)"
+    },
+    {
+      "quote": "say at 30 games and ranges",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:85 (lambda at 30 games column)"
+    },
+    {
+      "quote": "capped rule's 80% ranges",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (80% equal-tailed interval)"
+    },
+    {
+      "quote": "truth 75% to 85%",
+      "value": 75,
+      "source": "expr:100 * 0.75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/decision.md:23 (every interval inside [0.75, 0.85])"
+    },
+    {
+      "quote": "truth 75% to 85%",
+      "value": 85,
+      "source": "expr:100 * 0.85",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/decision.md:23 (every interval inside [0.75, 0.85])"
+    },
+    {
+      "quote": "all 20 key × size cells",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/within",
+      "rounding": "exact"
+    },
+    {
+      "quote": "n_0(1 - \\mu) + n - k)$, on",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:213 (the timeline's Beta(n_0 mu + k, n_0(1 - mu) + n - k))"
+    },
+    {
+      "quote": "in the product is 80%",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (80% equal-tailed interval)"
+    },
+    {
+      "quote": "because 95% ranges",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "README.md:329 (unverified: no committed source)"
+    },
+    {
+      "quote": "ranges on 30 games are so wide",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "README.md:329 (unverified: no committed source)"
+    },
+    {
+      "quote": "= 1 - F(\\nu)$, the",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:144 (confidence 1 - F(nu))"
+    },
+    {
+      "quote": "at least 0.7 and it is ranked",
+      "value": 0.7,
+      "source": "literal:0.7",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/states.rs:26 (ACTIVE_CONFIDENCE)"
+    },
+    {
+      "quote": "(priority above 0)",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:364 (priority 0.0 unless credible)"
+    },
+    {
+      "quote": "confidence is 0: we",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:144 (confidence set to 0 when the window has no event)"
+    },
+    {
+      "quote": "Fewer than 30 games",
+      "value": 30,
+      "source": "json:algorithm/manifest.json#/components/recommendation/min_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "means priority 0, so",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:364 (priority 0.0 unless credible)"
+    },
+    {
+      "quote": "only when its 80% range lies",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (80% equal-tailed interval)"
+    },
+    {
+      "quote": "at least 0.02 points per game, one",
+      "value": 0.02,
+      "source": "json:algorithm/manifest.json#/components/recommendation/rank_min_excess_per_game",
+      "rounding": "exact"
+    },
+    {
+      "quote": "one game's result in 50",
+      "value": 50,
+      "source": "expr:1 / {json:algorithm/manifest.json#/components/recommendation/rank_min_excess_per_game}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "its priority is 0: not",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:364 (priority 0.0 unless credible)"
+    },
+    {
+      "quote": "(11 in 846",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact",
+      "note": "docs/decisions/0101-weakness-ranking-floor-and-baselines.md:10 (clean control W9b, 11 of 846)"
+    },
+    {
+      "quote": "(11 in 846",
+      "value": 846,
+      "source": "literal:846",
+      "rounding": "exact",
+      "note": "docs/decisions/0101-weakness-ranking-floor-and-baselines.md:10 (clean control W9b, 11 of 846)"
+    },
+    {
+      "quote": "peer rate of 0.008,",
+      "value": 0.008,
+      "source": "literal:0.008",
+      "rounding": "exact",
+      "note": "docs/decisions/0101-weakness-ranking-floor-and-baselines.md:10 (peer median 0.008)"
+    },
+    {
+      "quote": "range 0.0075 to 0.018)",
+      "value": 0.0075,
+      "source": "literal:0.0075",
+      "rounding": "exact",
+      "note": "docs/decisions/0101-weakness-ranking-floor-and-baselines.md:10 (range 0.0075 to 0.018)"
+    },
+    {
+      "quote": "range 0.0075 to 0.018)",
+      "value": 0.018,
+      "source": "literal:0.018",
+      "rounding": "exact",
+      "note": "docs/decisions/0101-weakness-ranking-floor-and-baselines.md:10 (range 0.0075 to 0.018)"
+    },
+    {
+      "quote": "the 10% quantile",
+      "value": 10,
+      "source": "expr:100 * 0.1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:164 (L <= q_{0.1})"
+    },
+    {
+      "quote": "quantile $q_{0.1}$, so",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:164 (L <= q_{0.1})"
+    },
+    {
+      "quote": "$F(\\nu) < F(q_{0.1}) = 0.1$",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:164 (F(nu) < F(q_{0.1}) = 0.1)"
+    },
+    {
+      "quote": "$F(\\nu) < F(q_{0.1}) = 0.1$",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:164 (F(nu) < F(q_{0.1}) = 0.1)"
+    },
+    {
+      "quote": "confidence above 0.9",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:164 (confidence > 0.9 >= 0.7)"
+    },
+    {
+      "quote": "past the 0.7 gate",
+      "value": 0.7,
+      "source": "literal:0.7",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/states.rs:26 (ACTIVE_CONFIDENCE)"
+    },
+    {
+      "quote": "rate by 0.0089 over",
+      "value": 0.0089,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/worse_by",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "registered margin of 0.01",
+      "value": 0.01,
+      "source": "json:lab/experiments/EXP-0006/results.json#/design/margins/false_credible",
+      "rounding": "exact"
+    },
+    {
+      "quote": "$W \\ge 85$, and the win",
+      "value": 85,
+      "source": "json:algorithm/manifest.json#/components/profile/t_win",
+      "rounding": "exact"
+    },
+    {
+      "quote": "lose at most 0.15 of a point",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "quote": "\\min(0.15/e,\\ 1)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:116 ((MODEL_LOSS / e).min(1.0))"
+    },
+    {
+      "quote": "$e\\theta - 0.15$",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Because 0.15 is",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "quote": "flat Beta(1, 1) (",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (W5 keeps the flat Beta(1, 1))"
+    },
+    {
+      "quote": "flat Beta(1, 1) (",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (W5 keeps the flat Beta(1, 1))"
+    },
+    {
+      "quote": "$H = 1/200$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/bocpd.rs:34 (DEFAULT_HAZARD 1.0 / 200.0)"
+    },
+    {
+      "quote": "$H = 1/200$",
+      "value": 200,
+      "source": "literal:200",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/bocpd.rs:34 (DEFAULT_HAZARD 1.0 / 200.0)"
+    },
+    {
+      "quote": "at least 0.8 of the mass",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/series.rs:63 (CONFIRM_P_CHANGE)"
+    },
+    {
+      "quote": "shorter than 50 games",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/series.rs:57 (SERIES_WINDOW_GAMES)"
+    },
+    {
+      "quote": "by at least 15% and",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:213 (rates differ by at least 15%; CONFIRM_REL_CHANGE 0.15)"
+    },
+    {
+      "quote": "$1 - (1 - H)^{50}",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:221 (mass 1 - (1 - H)^L)"
+    },
+    {
+      "quote": "$1 - (1 - H)^{50}",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:221 (mass 1 - (1 - H)^L)"
+    },
+    {
+      "quote": "H)^{50} = 0.2217",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:221 (0.2217 at L = 50)"
+    },
+    {
+      "quote": "= 0.2217$, so",
+      "value": 0.2217,
+      "source": "literal:0.2217",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:221 (0.2217 at L = 50)"
+    },
+    {
+      "quote": "a rate 1.5 times",
+      "value": 1.5,
+      "source": "literal:1.5",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/series.rs:67 (CUSUM_FACTOR)"
+    },
+    {
+      "quote": "alarms at 4.",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/timeline/cusum.rs:14 (CUSUM_DEFAULT_H)"
+    },
+    {
+      "quote": "$e^4 \\approx",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:241 (e^h, 54.6 at h = 4)"
+    },
+    {
+      "quote": "\\approx 55$ games",
+      "value": 55,
+      "source": "literal:54.6",
+      "rounding": "0dp",
+      "note": "algorithm/MATH.md:241 (e^4 = 54.6)"
+    },
+    {
+      "quote": "1,000 resamples",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/intervals.rs:14 (BOOTSTRAP_RESAMPLES)"
+    },
+    {
+      "quote": "with seed 1 in",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/intervals.rs:16 (BOOTSTRAP_SEED)"
+    },
+    {
+      "quote": "2,000 in the web's",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:7 (BOOTSTRAP_RESAMPLES)"
+    },
+    {
+      "quote": "10 games: `KPI_MIN_GAMES`",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:2 (KPI_MIN_GAMES)"
+    },
+    {
+      "quote": "10 games with that colour",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/coaching-input/src/limits.rs:14 (MIN_COLOR_GAMES)"
+    },
+    {
+      "quote": "30 games in the 6-month",
+      "value": 30,
+      "source": "json:algorithm/manifest.json#/components/recommendation/min_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "in the 6-month window",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:38 (the 6-month window, WINDOW_DAYS)"
+    },
+    {
+      "quote": "allowance of 0.15)",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "quote": "its 80% range entirely",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/posterior.rs:32 (80% equal-tailed interval)"
+    },
+    {
+      "quote": "at least 0.02 points per game above it",
+      "value": 0.02,
+      "source": "json:algorithm/manifest.json#/components/recommendation/rank_min_excess_per_game",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W5 and W6 15",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:38 (min_evidence)"
+    },
+    {
+      "quote": "W9a 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:40 (min_evidence)"
+    },
+    {
+      "quote": "W7 and W9b 40",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:37 (min_evidence W3 40; W4, W7, W9b fall back to n0 = 40 at lines 19, 21, 24)"
+    },
+    {
+      "quote": "W8 50",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:39 (min_evidence)"
+    },
+    {
+      "quote": "W9c 60, W1,",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:25 (n0 W9c 60, which min_evidence falls back to)"
+    },
+    {
+      "quote": "W11 1,000",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:36 (min_evidence)"
+    },
+    {
+      "quote": "W10 1,500",
+      "value": 1500,
+      "source": "literal:1500",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:41 (min_evidence)"
+    },
+    {
+      "quote": "10 distinct opponents",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/reference_aggregate.rs:44 (LOW_SAMPLE_PLAYERS)"
+    },
+    {
+      "quote": "10 games on each side",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:2 (KPI_MIN_GAMES, used by compare.ts:151)"
+    },
+    {
+      "quote": "20 rated games (two",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "docs/decisions/0089-rating-trajectory-and-then-vs-now.md:34 (below 20 rated games no trajectory)"
+    },
+    {
+      "quote": "two windows of 10)",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:2 (KPI_MIN_GAMES; ADR 0089: two windows of KPI_MIN_GAMES)"
+    },
+    {
+      "quote": "10 chances in the focus games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:25 (MIN_VERDICT_CHANCES)"
+    },
+    {
+      "quote": "30 chances before",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:403 (MIN_CHANCES)"
+    },
+    {
+      "quote": "and 30 after",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:403 (MIN_CHANCES)"
+    },
+    {
+      "quote": "within 150 points of your rating",
+      "value": 150,
+      "source": "json:algorithm/manifest.json#/components/profile/peer_rating_window",
+      "rounding": "exact"
+    },
+    {
+      "quote": "4% hanging pieces",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "README.md:372 (unverified: no committed source; an illustrative example)"
+    },
+    {
+      "quote": "good at 800",
+      "value": 800,
+      "source": "literal:800",
+      "rounding": "exact",
+      "note": "README.md:372 (unverified: no committed source; an illustrative example)"
+    },
+    {
+      "quote": "poor at 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "README.md:372 (unverified: no committed source; an illustrative example)"
+    },
+    {
+      "quote": "within ±150 of your latest",
+      "value": 150,
+      "source": "json:algorithm/manifest.json#/components/profile/peer_rating_window",
+      "rounding": "exact"
+    },
+    {
+      "quote": "in the last 183 days",
+      "value": 183,
+      "source": "literal:183",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs:39 (WINDOW_DAYS = 183.0)"
+    },
+    {
+      "quote": "rated about 667–967",
+      "value": 667,
+      "source": "literal:667",
+      "rounding": "exact",
+      "note": "docs/decisions/0081-peer-benchmark-pooled-rate.md:50 (the ADR's worked example of the peer band label)"
+    },
+    {
+      "quote": "rated about 667–967",
+      "value": 967,
+      "source": "literal:967",
+      "rounding": "exact",
+      "note": "docs/decisions/0081-peer-benchmark-pooled-rate.md:50 (the ADR's worked example of the peer band label)"
+    },
+    {
+      "quote": "the same 60-day half-life",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/weights.rs:4 (HALF_LIFE_DAYS = 60.0)"
+    },
+    {
+      "quote": "played 40 times",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "README.md:379 (unverified: no committed source; an illustrative example)"
+    },
+    {
+      "quote": "over opponents, 2,000 resamples",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/reference_aggregate.rs:125 (PEER_BOOTSTRAP_DRAWS = 2000)"
+    },
+    {
+      "quote": "about 30 GB of zstd",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/src/config.rs:27 (a month is ~30 GB)"
+    },
+    {
+      "quote": "in under 48 MiB of memory",
+      "value": 48,
+      "source": "literal:48",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/tests/stream.rs:483 (PEAK_RSS_BOUND_MIB = 48, the bounded-memory test)"
+    },
+    {
+      "quote": "about 2 million games",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/src/main.rs:233 (max_games default, ADR 0035: 2 000 000)"
+    },
+    {
+      "quote": "the first 30 plies of each",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/src/explorer_build.rs:292 (max_ply: SANs replayed per game (30))"
+    },
+    {
+      "quote": "at least 50 explorer games",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/openings/repertoire.rs:21 (THEORY_MIN_TOTAL = 50)"
+    },
+    {
+      "quote": "at least 5% of them",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/openings/repertoire.rs:23 (THEORY_MIN_SHARE_PCT = 5)"
+    },
+    {
+      "quote": "20 players × 10 games",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/src/reference_select.rs:93 (players_per_cell: 20)"
+    },
+    {
+      "quote": "20 players × 10 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/src/reference_select.rs:94 (games_per_player: 10)"
+    },
+    {
+      "quote": "at least 20 games in that time class",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "backend/crates/lichess-db/src/reference_select.rs:97 (min_games_in_time_class: 20)"
+    },
+    {
+      "quote": "B0 < 900",
+      "value": 900,
+      "source": "literal:900",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B1 900–1299",
+      "value": 900,
+      "source": "literal:900",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B1 900–1299",
+      "value": 1299,
+      "source": "literal:1299",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B2 1300–1699",
+      "value": 1300,
+      "source": "literal:1300",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B2 1300–1699",
+      "value": 1699,
+      "source": "literal:1699",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B3 1700–1999",
+      "value": 1700,
+      "source": "literal:1700",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B3 1700–1999",
+      "value": 1999,
+      "source": "literal:1999",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B4 2000–2299",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B4 2000–2299",
+      "value": 2299,
+      "source": "literal:2299",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "B5 ≥ 2300",
+      "value": 2300,
+      "source": "literal:2300",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/bands.rs:3 (the band table; band_of at :11-25)"
+    },
+    {
+      "quote": "+250 bullet and blitz",
+      "value": 250,
+      "source": "literal:250",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:132 (CHESSCOM_TO_LICHESS_OFFSET bullet 250; blitz 250 at :133)"
+    },
+    {
+      "quote": "+350 rapid",
+      "value": 350,
+      "source": "literal:350",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:134 (CHESSCOM_TO_LICHESS_OFFSET rapid 350)"
+    },
+    {
+      "quote": "+300 classical and daily",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs:135 (CHESSCOM_TO_LICHESS_OFFSET classical 300; daily 300 at :136)"
+    },
+    {
+      "quote": "only when both have 10 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:2 (KPI_MIN_GAMES = 10)"
+    },
+    {
+      "quote": "format such as `10+0`",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "docs/decisions/0083-filters-and-period-comparison.md:16 (formats shown as \"10+0\")"
+    },
+    {
+      "quote": "format such as `10+0`",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "docs/decisions/0083-filters-and-period-comparison.md:16 (formats shown as \"10+0\")"
+    },
+    {
+      "quote": "the last 30 days against the 30 before",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/filters/presets.ts:22 (COMPARE_DAYS = 30)"
+    },
+    {
+      "quote": "the last 30 days against the 30 before",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/filters/presets.ts:22 (COMPARE_DAYS = 30; the second window)"
+    },
+    {
+      "quote": "your newest 50 games against the 50 before",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "apps/web/src/server/filters/presets.ts:20 (COMPARE_GAMES = 50)"
+    },
+    {
+      "quote": "your newest 50 games against the 50 before",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "apps/web/src/server/filters/presets.ts:20 (COMPARE_GAMES = 50; the second window)"
+    },
+    {
+      "quote": "Both sides need 10 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:2 (KPI_MIN_GAMES = 10, compareRates' minGames default)"
+    },
+    {
+      "quote": "is at least 0.8 under the two Beta posteriors",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/compare.ts:21 (CONFIRM_P_CHANGE = 0.8)"
+    },
+    {
+      "quote": "differ by at least 15% relative",
+      "value": 15,
+      "source": "expr:100 * 0.15",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/compare.ts:23 (CONFIRM_REL_CHANGE = 0.15, in percent)"
+    },
+    {
+      "quote": "share of 10,000 seeded Monte Carlo draws",
+      "value": 10000,
+      "source": "literal:10000",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:199 (A8: the mean of 10,000 indicators; P_IMP_DRAWS)"
+    },
+    {
+      "quote": "an average of 10,000 coin flips",
+      "value": 10000,
+      "source": "literal:10000",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:199 (A8: the mean of 10,000 indicators; P_IMP_DRAWS)"
+    },
+    {
+      "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:199 (A8's standard error formula)"
+    },
+    {
+      "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:199 (A8's standard error formula)"
+    },
+    {
+      "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:199 (A8's standard error formula)"
+    },
+    {
+      "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
+      "value": 0.005,
+      "source": "literal:0.005",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:199 (A8's standard error bound)"
+    },
+    {
+      "quote": "the bootstrap 80% interval of the difference",
+      "value": 80,
+      "source": "expr:100 * 0.8",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:6 (CONFIDENCE = 0.8, in percent)"
+    },
+    {
+      "quote": "of the difference excludes 0",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/compare.ts:157 (up = interval.low > 0; down = high < 0 at :158)"
+    },
+    {
+      "quote": "a Rust-written fixture to 1e-9",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/posterior.ts:7 (the port matches the Rust-written posterior_cases.json to 1e-9)"
+    },
+    {
+      "quote": "a count, an 80% range and a comparison",
+      "value": 80,
+      "source": "expr:100 * 0.8",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:6 (CONFIDENCE = 0.8, in percent)"
+    },
+    {
+      "quote": "(your last 50 against the rest)",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:47 (RECENT_GAMES = 50)"
+    },
+    {
+      "quote": "you played MultiPV line 1)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/strengths.rs:6 (only_move_found: the played move is MultiPV line 1)"
+    },
+    {
+      "quote": "At most 3 per kind per game",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/weakness/strengths.rs:21 (MAX_PER_KIND = 3)"
+    },
+    {
+      "quote": "a line needs 10 games with an expected score",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:55 (MIN_OPENING_GAMES = 10)"
+    },
+    {
+      "quote": "at least 80% likely to score",
+      "value": 80,
+      "source": "expr:100 * 0.8",
+      "rounding": "exact",
+      "note": "apps/web/src/server/profile/strengths.ts:67 (PROMISING_P = 0.8, in percent)"
+    },
+    {
+      "quote": "$W = \\min(30, \\lfloor n/2 \\rfloor)$",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/coaching/trajectory.rs:38 (TRAJECTORY_WINDOW = 30)"
+    },
+    {
+      "quote": "so 30 ratings in a row",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/coaching/trajectory.rs:38 (TRAJECTORY_WINDOW = 30)"
+    },
+    {
+      "quote": "are not 30 separate results",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/coaching/trajectory.rs:38 (TRAJECTORY_WINDOW = 30)"
+    },
+    {
+      "quote": "The 80% range of the difference",
+      "value": 80,
+      "source": "expr:100 * 0.8",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/coaching/trajectory.rs:47 (CONFIDENCE = 0.8, in percent; the verdict uses Z80)"
+    },
+    {
+      "quote": "On 2,000 simulated players whose strength never changed",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "said \"falling\" to 44% to 78%",
+      "value": 44,
+      "source": "literal:44",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:377 (EXP-0015: the trajectory told 44%, 62% and 78% that they were falling)"
+    },
+    {
+      "quote": "said \"falling\" to 44% to 78%",
+      "value": 78,
+      "source": "literal:78",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:377 (EXP-0015: the trajectory told 44%, 62% and 78% that they were falling)"
+    },
+    {
+      "quote": "two 30-game averages",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/coaching/trajectory.rs:38 (TRAJECTORY_WINDOW = 30)"
+    },
+    {
+      "quote": "$e_{t+1} = \\varphi e_t + \\varepsilon_t$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:276 (A12's AR(1) model)"
+    },
+    {
+      "quote": "covariance $\\sigma^2\\varphi^{h}$",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:278 (A12(a): Cov = sigma^2 phi^|s-t|)"
+    },
+    {
+      "quote": "$q = \\ln 10/400$",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:40 (q = ln 10 / 400, trajectory::RATING_SCALE)"
+    },
+    {
+      "quote": "$q = \\ln 10/400$",
+      "value": 400,
+      "source": "literal:400",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:40 (q = ln 10 / 400, trajectory::RATING_SCALE)"
+    },
+    {
+      "quote": "$C = \\varphi^{\\ell}(1 - \\varphi^{m_A})",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+    },
+    {
+      "quote": "(1 - \\varphi^{m_B})/(1 - \\varphi)^2$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+    },
+    {
+      "quote": "/(1 - \\varphi)^2$ is the cross-window term",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+    },
+    {
+      "quote": "/(1 - \\varphi)^2$ is the cross-window term",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+    },
+    {
+      "quote": "$\\ell = n - 2W + 1$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:267 (the lag b_0 - a_1 + 1 with a_1 = W, b_0 = n - W; A12's windows at :261)"
+    },
+    {
+      "quote": "The weights on $D$ sum to 0",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:288 (A12(c) proof: the weights sum to 0)"
+    },
+    {
+      "quote": "$D + 1.2816\\sqrt{V} < 0$",
+      "value": 1.2816,
+      "source": "literal:1.2815515655446004",
+      "rounding": "4dp",
+      "note": "backend/crates/profile-core/src/stats/intervals.rs:10 (Z80 = 1.2815515655446004)"
+    },
+    {
+      "quote": "$D + 1.2816\\sqrt{V} < 0$",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:274 (falling when D + z sqrt(V) < 0)"
+    },
+    {
+      "quote": "$D - 1.2816\\sqrt{V} > 0$",
+      "value": 1.2816,
+      "source": "literal:1.2815515655446004",
+      "rounding": "4dp",
+      "note": "backend/crates/profile-core/src/stats/intervals.rs:10 (Z80 = 1.2815515655446004)"
+    },
+    {
+      "quote": "$D - 1.2816\\sqrt{V} > 0$",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:274 (rising when D - z sqrt(V) > 0)"
+    },
+    {
+      "quote": "$\\Phi(-1.2816) = 0.10$",
+      "value": -1.2816,
+      "source": "literal:-1.2815515655446004",
+      "rounding": "4dp",
+      "note": "backend/crates/profile-core/src/stats/intervals.rs:10 (Z80 = 1.2815515655446004)"
+    },
+    {
+      "quote": "$\\Phi(-1.2816) = 0.10$",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:284 (A12(d): probability exactly Phi(-z) = 0.10)"
+    },
+    {
+      "quote": "In 20,000 simulated players at 120 games",
+      "value": 20000,
+      "source": "literal:20000",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+    },
+    {
+      "quote": "In 20,000 simulated players at 120 games",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+    },
+    {
+      "quote": "came out at 0.986 of $V$",
+      "value": 0.986,
+      "source": "literal:0.986",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+    },
+    {
+      "quote": "\"falling\" came out at 0.105",
+      "value": 0.105,
+      "source": "literal:0.105",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+    },
+    {
+      "quote": "averaged 1,492 over your last 30 games",
+      "value": 1492,
+      "source": "literal:1492",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "averaged 1,492 over your last 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "down from 1,560 over your first 30",
+      "value": 1560,
+      "source": "literal:1560",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "over your first 30 (−68)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "over your first 30 (−68)",
+      "value": -68,
+      "source": "literal:-68",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "It is 1,488 now",
+      "value": 1488,
+      "source": "literal:1488",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "Your highest was 1,610",
+      "value": 1610,
+      "source": "literal:1610",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:30 (the ADR's example web headline)"
+    },
+    {
+      "quote": "checks every window and number to 1e-9",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact",
+      "note": "backend/crates/profile/tests/trajectory.rs:99 (the shared fixture's numbers within 1e-9)"
+    },
+    {
+      "quote": "keeping the newest 5 per account",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/profile/src/coaching/snapshot.rs:15 (SNAPSHOTS_KEPT = 5)"
+    },
+    {
+      "quote": "Reports use `claude-sonnet-5",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/client/model.rs:10 (the report model id claude-sonnet-5-5)"
+    },
+    {
+      "quote": "sonnet-5-5`, chat too",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/client/model.rs:10 (the report model id claude-sonnet-5-5)"
+    },
+    {
+      "quote": "weekly review `claude-haiku-5",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/client/model.rs:12 (the change-note and weekly-review model id claude-haiku-5-5)"
+    },
+    {
+      "quote": "haiku-5-5` ([ADR 0061]",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/client/model.rs:12 (the change-note and weekly-review model id claude-haiku-5-5)"
+    },
+    {
+      "quote": "after up to 4 moves",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/chat/tools.rs:15 (MAX_MOVES)"
+    },
+    {
+      "quote": "only on a rate in [0, 1]",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/validator/evidence.rs:718 (a rate path holds a number in 0.0..=1.0)"
+    },
+    {
+      "quote": "on a rate in [0, 1]",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/validator/evidence.rs:718 (a rate path holds a number in 0.0..=1.0)"
+    },
+    {
+      "quote": "\"likely\" only from 0.85",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact",
+      "note": "backend/crates/ai/src/validator/language.rs:32 (likelihood_phrase: likely from p >= 0.85)"
+    },
+    {
+      "quote": "drills after 1, 3",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "after 1, 3, 7, 21 and",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "3, 7, 21 and 60 days, and",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "7, 21 and 60 days, and one",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "21 and 60 days, and one in five",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "(W ≥ 97 before",
+      "value": 97,
+      "source": "literal:97",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:363 (DECIDED_BEFORE)"
+    },
+    {
+      "quote": "and ≥ 90 after)",
+      "value": 90,
+      "source": "literal:90",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:365 (DECIDED_AFTER)"
+    },
+    {
+      "quote": "each MultiPV line within 5 win-chance points",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:41 (WIN_BAND)"
+    },
+    {
+      "quote": "any mate in n + 1 or less",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:65 (an accepted mate is within mating + 1)"
+    },
+    {
+      "quote": "due again after 1, 3",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "after 1, 3, 7, 21, then",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "3, 7, 21, then 60",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "7, 21, then 60 days;",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "then 60 days; a miss",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "at least 7 days after the previous attempt",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:179 (CLEAN_GAP_DAYS)"
+    },
+    {
+      "quote": "on day $1 + 3",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+    },
+    {
+      "quote": "$1 + 3 + 7",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+    },
+    {
+      "quote": "3 + 7 + 21",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+    },
+    {
+      "quote": "7 + 21 + 60",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+    },
+    {
+      "quote": "21 + 60 = 92",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+    },
+    {
+      "quote": "60 = 92$",
+      "value": 92,
+      "source": "literal:92",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:334 (A14(c): the item retires on day 92, the sum of the intervals in apps/web/src/server/train/model.ts:176)"
+    },
+    {
+      "quote": "only the gaps of 7, 21",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:336 (only the gaps of 7, 21 and 60 days are at least 7)"
+    },
+    {
+      "quote": "gaps of 7, 21 and 60",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:336 (only the gaps of 7, 21 and 60 days are at least 7)"
+    },
+    {
+      "quote": "21 and 60 days are long enough",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:336 (only the gaps of 7, 21 and 60 days are at least 7)"
+    },
+    {
+      "quote": "Up to 12 items",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:231 (SESSION_SIZE)"
+    },
+    {
+      "quote": "fewer than 10 were introduced today",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:235 (NEW_PER_DAY)"
+    },
+    {
+      "quote": "never past 24 attempts a day",
+      "value": 24,
+      "source": "literal:24",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:233 (DAILY_CAP)"
+    },
+    {
+      "quote": "\\bmod 100 < 20",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:398 (fnv1a(holdout:game:ply) % 100 < HOLDOUT_PERCENT)"
+    },
+    {
+      "quote": "100 < 20$ puts",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:394 (HOLDOUT_PERCENT)"
+    },
+    {
+      "quote": "puts about 20% of positions aside",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:394 (HOLDOUT_PERCENT)"
+    },
+    {
+      "quote": "would be $20\\lceil",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+    },
+    {
+      "quote": "\\lceil 2^{32}",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+    },
+    {
+      "quote": "\\lceil 2^{32}/100",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+    },
+    {
+      "quote": "2^{32}/100\\rceil",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+    },
+    {
+      "quote": "\\rceil/2^{32} =",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+    },
+    {
+      "quote": "= 0.200000000186$",
+      "value": 0.200000000186,
+      "source": "literal:0.200000000186",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): the held-out share if the hash were uniform)"
+    },
+    {
+      "quote": "because $2^{32}",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
+    },
+    {
+      "quote": "because $2^{32}$ leaves",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
+    },
+    {
+      "quote": "leaves 96 spare values",
+      "value": 96,
+      "source": "literal:96",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
+    },
+    {
+      "quote": "on residues 0 to",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): residues 0 to 95 get one extra value)"
+    },
+    {
+      "quote": "residues 0 to 95",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:330 (A14(a): residues 0 to 95 get one extra value)"
+    },
+    {
+      "quote": "Below 30 chances on a side",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:403 (MIN_CHANCES)"
+    },
+    {
+      "quote": "the two 80% Wilson ranges",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:426 (the 80% intervals separate)"
+    },
+    {
+      "quote": "half-width $z\\sqrt{p(1-p)/n}$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:336 (A14(b)'s proof: the Wilson half-width z*sqrt(p(1-p)/n))"
+    },
+    {
+      "quote": "more than $2z\\sqrt{p(1-p)/n}$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:336 (A14(b)'s proof: the ranges miss when the gap exceeds 2z*sqrt(p(1-p)/n))"
+    },
+    {
+      "quote": "deviation $\\sqrt2\\sqrt{p(1-p)/n}$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:336 (A14(b)'s proof: the difference has sd sqrt2*sqrt(p(1-p)/n))"
+    },
+    {
+      "quote": "about $2(1 - \\Phi",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:332 (A14(b): 2(1 - Phi(sqrt2 z)) = 0.070)"
+    },
+    {
+      "quote": "$2(1 - \\Phi",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:332 (A14(b): 2(1 - Phi(sqrt2 z)) = 0.070)"
+    },
+    {
+      "quote": "\\cdot 1.2816))",
+      "value": 1.2816,
+      "source": "literal:1.2815515655446004",
+      "rounding": "4dp",
+      "note": "apps/web/src/server/stats/constants.ts:12 (Z for 0.8)"
+    },
+    {
+      "quote": "1.2816)) = 0.070$",
+      "value": 0.07,
+      "source": "literal:0.07",
+      "rounding": "3dp",
+      "note": "algorithm/MATH.md:332 (A14(b): the large-sample non-overlap rate 0.070)"
+    },
+    {
+      "quote": "a test at 7%",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:338 (a non-overlap claim is a test at about 7%)"
+    },
+    {
+      "quote": "and 0.070 by exact enumeration",
+      "value": 0.07,
+      "source": "literal:0.07",
+      "rounding": "3dp",
+      "note": "algorithm/MATH.md:332 (A14(b): the exact rate at 30 against 30 at 0.2 is 0.070)"
+    },
+    {
+      "quote": "enumeration at 30 against",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:332 (A14(b): 30 against 30 chances)"
+    },
+    {
+      "quote": "against 30 chances and a rate",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:332 (A14(b): 30 against 30 chances)"
+    },
+    {
+      "quote": "a rate of 0.2 ([A14]",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:332 (A14(b): a true rate of 0.2)"
+    },
+    {
+      "quote": "over your next 10 to 40 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "next 10 to 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "once there are 10 chances",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:25 (MIN_VERDICT_CHANCES)"
+    },
+    {
+      "quote": "at least 10% below your rate",
+      "value": 10,
+      "source": "expr:100 * 0.1",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:22 (MIN_PEER_STEP = 0.1, in percent)"
+    },
+    {
+      "quote": "by at most 0.0005",
+      "value": 0.0005,
+      "source": "literal:0.0005",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:315 (A13(b)'s proof: tenth moves a value up by at most 0.0005 + 10^-12)"
+    },
+    {
+      "quote": "whenever $b > 0.005$",
+      "value": 0.005,
+      "source": "literal:0.005",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:309 (A13(b): strictly below b for every b > 0.005)"
+    },
+    {
+      "quote": "if it is above 0 and",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:49 (step: rate > 0)"
+    },
+    {
+      "quote": "rates under 0.35%",
+      "value": 0.35,
+      "source": "expr:100 * 0.0035",
+      "rounding": "2dp",
+      "note": "algorithm/MATH.md:346 (a target is dropped only for b < 0.0035, in percent)"
+    },
+    {
+      "quote": "N games: 20 by default",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:14 (DEFAULT_GAMES_N)"
+    },
+    {
+      "quote": "pick 10, 20",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "10, 20, 30 or 40",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "20, 30 or 40",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "30 or 40. Progress",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "the rate with its 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:75 (its 80% Wilson interval)"
+    },
+    {
+      "quote": "Under 10 chances: \"Too early",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:25 (MIN_VERDICT_CHANCES)"
+    },
+    {
+      "quote": "From 10: \"On track\"",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:25 (MIN_VERDICT_CHANCES)"
+    },
+    {
+      "quote": "true rate stays at 20%",
+      "value": 20,
+      "source": "expr:100 * 0.2",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:311 (A13(c): b = 0.2, in percent)"
+    },
+    {
+      "quote": "(target 15%)",
+      "value": 15,
+      "source": "expr:100 * 0.15",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:311 (A13(c): tau = 0.15, in percent)"
+    },
+    {
+      "quote": "\\operatorname{Bin}(10, 0.2) \\le 1",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:871 (binom.cdf(1, 10, 0.2))"
+    },
+    {
+      "quote": "(10, 0.2) \\le 1",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:871 (binom.cdf(1, 10, 0.2))"
+    },
+    {
+      "quote": "0.2) \\le 1) = 0.376",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:871 (binom.cdf(1, 10, 0.2))"
+    },
+    {
+      "quote": "= 0.376$ after 10",
+      "value": 0.376,
+      "source": "literal:0.376",
+      "rounding": "3dp",
+      "note": "algorithm/MATH.md:311 (A13(c): 0.376 after 10 chances)"
+    },
+    {
+      "quote": "0.376$ after 10 chances",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:311 (A13(c): 0.376 after 10 chances)"
+    },
+    {
+      "quote": "\\operatorname{Bin}(20, 0.2) \\le 3",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:872 (binom.cdf(3, 20, 0.2))"
+    },
+    {
+      "quote": "(20, 0.2) \\le 3",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:872 (binom.cdf(3, 20, 0.2))"
+    },
+    {
+      "quote": "0.2) \\le 3) = 0.411",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "algorithm/math_check.py:872 (binom.cdf(3, 20, 0.2))"
+    },
+    {
+      "quote": "= 0.411$ after 20",
+      "value": 0.411,
+      "source": "literal:0.411",
+      "rounding": "3dp",
+      "note": "algorithm/MATH.md:311 (A13(c): 0.411 after 20)"
+    },
+    {
+      "quote": "0.411$ after 20. When",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md:311 (A13(c): 0.411 after 20)"
+    },
+    {
+      "quote": "with priority above 0",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/index.ts:115 (the suggestion needs w.priority > 0)"
+    },
+    {
+      "quote": "retried after $5 \\cdot",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "backend/crates/queue/src/queue.rs:79 (Backoff base: 5 s)"
+    },
+    {
+      "quote": "$5 \\cdot 2^{a - 1}$",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "backend/crates/queue/src/queue.rs:69 (delay = base * 2^(attempts - 1))"
+    },
+    {
+      "quote": "2^{a - 1}$ seconds",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/queue/src/queue.rs:69 (delay = base * 2^(attempts - 1))"
+    },
+    {
+      "quote": "dead after 3 attempts",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "backend/crates/queue/src/types.rs:126 (default max_attempts)"
+    },
+    {
+      "quote": "heartbeat every 10 s",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "backend/crates/analysis/src/jobs/analyse.rs:49 (DEFAULT_HEARTBEAT_EVERY)"
+    },
+    {
+      "quote": "a reconciler every 300 s",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "backend/crates/queue/src/kinds.rs:45 (RECONCILE_EVERY)"
+    },
+    {
+      "quote": "Next.js 16 (App Router)",
+      "value": 16,
+      "source": "literal:16",
+      "rounding": "exact",
+      "note": "docs/decisions/0002-nextjs-web-app.md:12 (Next.js 16; apps/web/package.json pins next 16.4.6)"
+    },
+    {
+      "quote": "and React 19, Better Auth",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "docs/decisions/0002-nextjs-web-app.md:12 (React 19; apps/web/package.json pins react 19.3.1)"
+    },
+    {
+      "quote": "for players 13 and over",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact",
+      "note": "apps/web/src/server/age.ts:74 (age < 13 is under13)"
+    },
+    {
+      "quote": "wants a 16 GB machine",
+      "value": 16,
+      "source": "literal:16",
+      "rounding": "exact",
+      "note": "README.md:563 (unverified: no committed source; scripts/setup.sh checks only Docker memory)"
+    },
+    {
+      "quote": "about 12 GB assigned to Docker",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "scripts/setup.sh:28 (MIN_MEMORY_GIB)"
+    }
+  ]
+}
