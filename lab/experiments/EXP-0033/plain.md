@@ -1,6 +1,6 @@
 # EXP-0033 in plain words
 
-**Bottom line:** the benchmark no longer blocks a change for moving its coverage number. We found no way to keep that check honest with the small test suite it runs on, so it is gone, and for now nothing in our automatic checks watches coverage.
+**Bottom line:** the benchmark no longer blocks a change for moving its coverage number. We found no way to keep that check honest with the small test suite it runs on, so it is gone, and for now no automatic check blocks a change on coverage; the scorecard still reports it.
 
 ## What we asked
 
