@@ -1,0 +1,27 @@
+PASS  R1 the rule and the metrics are the bench crate's (results.rs)
+PASS  R0 the suite is 5 flaws of 3 players and one clean control (suite.rs)
+PASS  R0 the registered states and tolerances are bench/baseline.json's: precision True, plan True, agreement [(14, 1, 1, 0)], tolerances True
+PASS  R1 the float rule at each threshold's tolerance fails exactly the falls at or above it: 0 differ; smallest gap between thresholds 0.0048
+PASS  R1 analysis.py's thresholds and tolerances are this file's
+PASS  R7 the installed tolerance fails exactly the falls above it
+PASS  R2 the redraw keeps every state's expected count
+PASS  R2 a unit in the best state leaves it with probability b
+PASS  R3 at the player unit the binary redraw is EXP-0001's (M5)
+PASS  R3 the common redraw's second moment exceeds EXP-0033's flaw flips by 2bg h(S - h)
+PASS  R4 the convolution is the generating function's expansion (plan, a flaw split)
+PASS  R5 analysis.splits lists every split once, every part, both units: splits over both units: plan 7, precision 12, agreement 5
+PASS  R5 the compute budget is one law per split, part and feasible churn: 72 laws
+PASS  R4 the exact law matches a seeded simulation of the model, every part, both units: largest gap 3.34 SE
+PASS  R8 analysis.py's rates and laws equal this file's, fraction for fraction
+PASS  R2 churn 0.20 is infeasible for top2_agreement (rho > 1)
+PASS  R9 the overlap-0 variant keeps the expected mean, and its law is this file's
+PASS  N decision: t*, tolerance, false-alarm rate and outcome, every part: plan_hit_rate t* 4/15, tolerance 0.233, rate 0.043998, ship; top1_precision t* 1/7, tolerance 0.126, rate 0.19835, ship; top2_agreement t* 1/16, tolerance 0.057, rate 0.193544, ship
+PASS  N installed rates and the step below t*: installed: plan_hit_rate 0.043998, top1_precision 0.165786, top2_agreement 0.005759; below t*: plan_hit_rate 0.20296, top1_precision 0.230613, top2_agreement 0.315105; installed thresholds: plan_hit_rate 4/15, top1_precision 3/14, top2_agreement 25/96; the player unit at t*: plan_hit_rate 0.003509, top1_precision 0.077994, top2_agreement 0.120649
+PASS  R6 every worst rate falls with the fall, and the registered worst bounds both units
+PASS  N the union bound at the installed and the decided tolerances: 0.215543 to 0.435892
+PASS  N sensitivity to the churn: plan_hit_rate at 0.05: t* 2/15, ship; plan_hit_rate at 0.2: t* 4/15, ship; top1_precision at 0.05: t* 11/126, ship; top1_precision at 0.2: t* 19/84, drop; top2_agreement at 0.05: t* 1/16, ship; top2_agreement at 0.2: no null
+PASS  N the zero-overlap variant: t* 1/8, tolerance 0.12, rate 0.112229; at 1/16 flaw 0.247702, player 0.147738; installed 0.025435
+PASS  N the lowest value each written tolerance passes: plan 6 of 15, precision 8/15 (0.5333), agreement 84/96 (0.8750); so they fail plan 5 of 15 or fewer, precision 1/2 or lower, agreement 83/96 (0.865) or lower; before, precision 3/7 or lower and agreement 64/96 (0.667) or lower
+PASS  N the compute spent: 72 laws of 72
+
+all passed

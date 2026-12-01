@@ -305,6 +305,48 @@ test("G6: an unproven gate without a waiver fails, and an expired waiver fails",
   );
 });
 
+test("G6: a blocking, unproven part names the experiment that will measure it, and warns", () => {
+  const blocking = (sub) => gates({ lab: { kind: "parts", parts: { arena: sub } } });
+  const ok = gatesProblems({
+    required: ["lab"],
+    gates: blocking({
+      kind: "blocking",
+      measured_by: "EXP-0037",
+      why: "the owner keeps it blocking",
+    }),
+    ...gctx,
+  });
+  assert.deepEqual(ok.problems, []);
+  assert.match(
+    ok.warnings.join(),
+    /lab.arena blocks with an unproven false-alarm rate until EXP-0037 measures it/,
+  );
+  // It is not a waiver: a gate that reads the live waivers still fails on it.
+  assert.deepEqual(
+    liveWaivers({
+      gates: blocking({ kind: "blocking", measured_by: "EXP-0037", why: "x" }),
+      check: "lab",
+      ...gctx,
+    }),
+    [],
+  );
+  const unnamed = blocking({ kind: "blocking", why: "x" });
+  assert.match(
+    gatesProblems({ required: ["lab"], gates: unnamed, ...gctx }).problems.join(),
+    /lab.arena blocks unproven but names no experiment that will measure it/,
+  );
+  const silent = blocking({ kind: "blocking", measured_by: "EXP-0037" });
+  assert.match(
+    gatesProblems({ required: ["lab"], gates: silent, ...gctx }).problems.join(),
+    /lab.arena blocks unproven but says not why/,
+  );
+  const done = blocking({ kind: "blocking", measured_by: "EXP-0001", why: "x" });
+  assert.match(
+    gatesProblems({ required: ["lab"], gates: done, ...gctx }).problems.join(),
+    /EXP-0001 is decided: prove the gate, waive it or drop it/,
+  );
+});
+
 const flaky = {
   schema: "flaky-v1",
   tests: [

@@ -216,7 +216,7 @@
       "value": 20,
       "source": "literal:20",
       "rounding": "exact",
-      "note": "lab/findings.md:9 (the record itself; unverified: no committed source shows the figure as a number; docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md line 7 says about twenty wrong, overstated or mis-attributed statements)"
+      "note": "lab/findings.md:10 (the record itself; unverified: no committed source shows the figure as a number; docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md line 7 says about twenty wrong, overstated or mis-attributed statements)"
     },
     {
       "quote": "the 200-point guard passed easily",
@@ -680,14 +680,14 @@
       "value": 14,
       "source": "literal:14",
       "rounding": "exact",
-      "note": "lab/findings.md:12 (the record itself; counted: algorithm/MATH.md:324 is the last of the algorithm's results A1 to A14, K1 to K5 are the KPIs'; no line states the count as a number)"
+      "note": "lab/findings.md:13 (the record itself; counted: algorithm/MATH.md:324 is the last of the algorithm's results A1 to A14, K1 to K5 are the KPIs'; no line states the count as a number)"
     },
     {
       "quote": "94 checks against the committed manifest",
       "value": 94,
       "source": "literal:94",
       "rounding": "exact",
-      "note": "lab/findings.md:12 (the record itself; computed: algorithm/MATH.md:528 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
+      "note": "lab/findings.md:13 (the record itself; computed: algorithm/MATH.md:528 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
     },
     {
       "quote": "W1 is 96.2, not 300",
@@ -750,7 +750,7 @@
       "value": 44,
       "source": "literal:44",
       "rounding": "exact",
-      "note": "lab/findings.md:13 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0009, run in the rematch-lab:main image on 2026-12-01, prints 44 PASS lines and no FAIL ; no line of math.md states the count)"
+      "note": "lab/findings.md:14 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0009, run in the rematch-lab:main image on 2026-12-01, prints 44 PASS lines and no FAIL ; no line of math.md states the count)"
     },
     {
       "quote": "the adjusted +3.0 can itself be biased",
@@ -784,7 +784,7 @@
       "value": 43,
       "source": "literal:43",
       "rounding": "exact",
-      "note": "lab/findings.md:14 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0005, run in the rematch-lab:main image on 2026-12-01, prints 43 PASS lines and no FAIL ; no line of math.md states the count)"
+      "note": "lab/findings.md:15 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0005, run in the rematch-lab:main image on 2026-12-01, prints 43 PASS lines and no FAIL ; no line of math.md states the count)"
     },
     {
       "quote": "upper end of about 0.022, about 112 hits",
@@ -840,7 +840,7 @@
       "value": 130,
       "source": "literal:130",
       "rounding": "exact",
-      "note": "lab/findings.md:15 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0006, run in the rematch-lab:main image on 2026-12-01, prints 130 PASS lines and no FAIL ; no line of math.md states the count)"
+      "note": "lab/findings.md:16 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0006, run in the rematch-lab:main image on 2026-12-01, prints 130 PASS lines and no FAIL ; no line of math.md states the count)"
     },
     {
       "quote": "replayed to 1e-6",
@@ -993,7 +993,7 @@
       "value": 19,
       "source": "literal:19",
       "rounding": "exact",
-      "note": "lab/findings.md:18 (the record itself; counted: math.md has 19 numbered results, 1 to 18 (lab/experiments/EXP-0030/math.md:227) and 16b (lab/experiments/EXP-0030/math.md:219); no line states the count as a number)"
+      "note": "lab/findings.md:19 (the record itself; counted: math.md has 19 numbered results, 1 to 18 (lab/experiments/EXP-0030/math.md:227) and 16b (lab/experiments/EXP-0030/math.md:219); no line states the count as a number)"
     },
     {
       "quote": "(`math.md`, 19 results, 95 checks)",
@@ -1649,14 +1649,14 @@
       "value": 4,
       "source": "literal:4",
       "rounding": "exact",
-      "note": "lab/findings.md:22 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
+      "note": "lab/findings.md:23 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
     },
     {
       "quote": "4 of 8 keys below the minimum",
       "value": 8,
       "source": "literal:8",
       "rounding": "exact",
-      "note": "lab/findings.md:22 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
+      "note": "lab/findings.md:23 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
     },
     {
       "quote": "accuracy, −0.12 [−1.09, 0.84] (+3.0",
@@ -2597,7 +2597,7 @@
       "value": 130,
       "source": "literal:130",
       "rounding": "exact",
-      "note": "lab/findings.md:19 (the record itself; counted: 130 lines starting `PASS  ` (math_check.py:48's format) from lab/experiments/EXP-0001/math_check.py in the lab image on 2026-12-01; the summary line `PASS: 0 failed` is not a check)"
+      "note": "lab/findings.md:20 (the record itself; counted: 130 lines starting `PASS  ` (math_check.py:48's format) from lab/experiments/EXP-0001/math_check.py in the lab image on 2026-12-01; the summary line `PASS: 0 failed` is not a check)"
     },
     {
       "quote": "null law under EXP-0001's churn of 0.10",
@@ -2721,6 +2721,118 @@
       "quote": "one by one it would have shipped 0.142",
       "value": 0.142,
       "source": "json:lab/experiments/EXP-0033/results.json#/primary/models/player/rows/8/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0.10,",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"CHURN = Fraction(1, 10)\" (EXP-0001's churn, registered)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a 20%",
+      "value": 20,
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`top1_precision` 0.126 (rate",
+      "value": 0.126,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(rate 0.198),",
+      "value": 0.198,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "`plan_hit_rate` 0.233 (rate",
+      "value": 0.233,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Plan's 0.233 has",
+      "value": 0.233,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(rate 0.044),",
+      "value": 0.044,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "`top2_agreement` 0.057 (rate",
+      "value": 0.057,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(rate 0.194).",
+      "value": 0.194,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "from 0.216 to",
+      "value": 0.216,
+      "source": "json:lab/experiments/EXP-0034/results.json#/union_bound/at_installed",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "to 0.436.",
+      "value": 0.436,
+      "source": "json:lab/experiments/EXP-0034/results.json#/union_bound/at_decided",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "churn 0.20 precision",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0 allowed,",
+      "value": 0,
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\", \\\"0\\\")\" (the overlap of 0)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(from 0.2 and",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "trips 0.248.",
+      "value": 0.248,
+      "source": "math_check:EXP-0034:N the zero-overlap variant",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.25),",
+      "value": 0.25,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(from 0.2 and",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "as 0.2.",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/installed/tolerance",
       "rounding": "exact"
     }
   ]

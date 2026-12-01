@@ -1,6 +1,6 @@
 {
   "schema": "gates-v1",
-  "note": "The error rate of every required check (ADR 0121, gate G6): exact (a deterministic pass/fail), proven (a math.md result proving its false-alarm rate) or waived until an experiment decides. scripts/ci/gate-liveness.mjs enforces it. required_since, when present, is when the ruleset began requiring the check; the online liveness check holds only pull requests merged after it.",
+  "note": "The error rate of every required check (ADR 0121, gate G6): exact (a deterministic pass/fail), proven (a math.md result proving its false-alarm rate), waived until an experiment decides, or blocking: unproven but kept blocking by the maintainer's choice, naming the experiment that will measure it. scripts/ci/gate-liveness.mjs enforces it. required_since, when present, is when the ruleset began requiring the check; the online liveness check holds only pull requests merged after it.",
   "checks": {
     "ts": {
       "kind": "exact",
@@ -43,9 +43,9 @@
           "why": "Registration order, frozen sections, input hashes and byte-identical reruns of results.json."
         },
         "arena": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Each experiment's comparison rule has an error rate under its own registration, but no math.md proves the false-alarm rate of the arena's verdicts as a CI gate."
+          "kind": "blocking",
+          "measured_by": "EXP-0037",
+          "why": "It blocks: a worse verdict on a primary or guarded metric fails lab (lab.yml, rematch_lab.arena exit 1). Its false-alarm rate as a CI gate is not proven: each experiment's comparison rule has an error rate under its own registration, but no math.md proves the rate of the arena's verdicts together. EXP-0037 will measure it. Kept blocking by the owner's choice (ADR 0121, G6, 2026-12-01)."
         }
       }
     },
@@ -59,19 +59,22 @@
           "false_alarm_rate": 0.116
         },
         "top1_precision": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0034/math.md#Result 6",
+          "false_alarm_rate": 0.198,
+          "why": "Proven under EXP-0034's registered null only: a redraw at churn 0.10, which no experiment has measured, with the player or the flaw as the unit, at the worst split of the baseline's states; a dependence between flaws is outside it. At churn 0.20 this part would not hold the rate."
         },
         "plan_hit_rate": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0034/math.md#Result 6",
+          "false_alarm_rate": 0.044,
+          "why": "Proven under EXP-0034's registered null only: a redraw at churn 0.10, which no experiment has measured, with the player or the flaw as the unit, at the worst split of the baseline's states; a dependence between flaws is outside it. Its tolerance 0.233 has the same pass set as the 0.2 it replaced."
         },
         "top2_agreement": {
-          "kind": "waived",
-          "until": "EXP-0034",
-          "why": "Its tolerance is not derived (bench/baseline.json, tolerance_source)."
+          "kind": "proven",
+          "proof": "lab/experiments/EXP-0034/math.md#Result 6",
+          "false_alarm_rate": 0.194,
+          "why": "Proven under EXP-0034's registered null only: a redraw at churn 0.10, which no experiment has measured, with the player or the flaw as the unit, at the worst split of the baseline's states; a dependence between flaws is outside it. The model draws only the baseline's overlaps; with an overlap of 0 allowed, the same tolerance trips 0.248 at the worst split (EXP-0034 decision.md)."
         },
         "clean_false_alarms": {
           "kind": "exact",

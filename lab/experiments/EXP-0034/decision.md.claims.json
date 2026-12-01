@@ -1,0 +1,430 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "most 0.20 under",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`top1_precision` 0.126,",
+      "value": 0.126,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`plan_hit_rate` 0.233 and",
+      "value": 0.233,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`top2_agreement` 0.057.",
+      "value": 0.057,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`math.md#Result 6`",
+      "value": 6,
+      "source": "literal:6",
+      "note": "lab/experiments/EXP-0034/math.md@\"**Result 6\" (math.md, Result 6)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "from 0.2 to",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "to 0.126:",
+      "value": 0.126,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "3/7",
+      "value": 7,
+      "source": "math_check:EXP-0034:N the lowest value each written tolerance passes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1/2 or lower",
+      "value": 2,
+      "source": "math_check:EXP-0034:N the lowest value each written tolerance passes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "from 0.25 to",
+      "value": 0.25,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "to 0.057:",
+      "value": 0.057,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 0.667 or",
+      "value": 0.667,
+      "source": "math_check:EXP-0034:N the lowest value each written tolerance passes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 0.865 or",
+      "value": 0.865,
+      "source": "math_check:EXP-0034:N the lowest value each written tolerance passes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "on 0.006 of",
+      "value": 0.006,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/installed/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "to 0.194.",
+      "value": 0.194,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "from 0.216 to",
+      "value": 0.216,
+      "source": "json:lab/experiments/EXP-0034/results.json#/union_bound/at_installed",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "to 0.436,",
+      "value": 0.436,
+      "source": "json:lab/experiments/EXP-0034/results.json#/union_bound/at_decided",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "`recall_at_2`'s 0.116 is",
+      "value": 0.116,
+      "source": "json:docs/ci/gates.json#/checks/bench/parts/recall_at_2/false_alarm_rate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "is 0.198,",
+      "value": 0.198,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "against 0.20.",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "churn 0.20 it",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0.10 and",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"CHURN = Fraction(1, 10)\" (EXP-0001's churn, registered)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "19/84",
+      "value": 19,
+      "source": "math_check:EXP-0034:N sensitivity to the churn",
+      "rounding": "exact"
+    },
+    {
+      "quote": "18/84",
+      "value": 18,
+      "source": "literal:18",
+      "note": "lab/experiments/EXP-0034/math.md@\"3/14 = 18/84\" (math.md, section 5)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1/16",
+      "value": 16,
+      "source": "math_check:EXP-0034:N decision: t*, tolerance, false-alarm rate and outcome, every part",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0,",
+      "value": 0,
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\", \\\"0\\\")\" (the overlap of 0)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "trips 0.248 of",
+      "value": 0.248,
+      "source": "math_check:EXP-0034:N the zero-overlap variant",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(0.148 under",
+      "value": 0.148,
+      "source": "math_check:EXP-0034:N the zero-overlap variant",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "proven 0.194 holds",
+      "value": 0.194,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "churn 0.10,",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"CHURN = Fraction(1, 10)\" (EXP-0001's churn, registered)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0 are",
+      "value": 0,
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\", \\\"0\\\")\" (the overlap of 0)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "**Plan's 0.233 is",
+      "value": 0.233,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the 0.2 it",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "5 hits of 15",
+      "value": 5,
+      "source": "math_check:EXP-0034:N the lowest value each written tolerance passes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "rate, 0.044,",
+      "value": 0.044,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "Compute: 72 `laws`",
+      "value": 72,
+      "source": "math_check:EXP-0034:N the compute spent",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 72 (cap",
+      "value": 72,
+      "source": "math_check:EXP-0034:N the compute spent",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(cap 150%).",
+      "value": 150,
+      "source": "literal:150",
+      "note": "lab/experiments/README.md@\"(150% unless section 0 registers more)\" (the default cap)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.2 (4/15)",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "4/15",
+      "value": 4,
+      "source": "math_check:EXP-0034:N decision: t*, tolerance, false-alarm rate and outcome, every part",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.044 |",
+      "value": 0.044,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 0.233 |",
+      "value": 0.233,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.203 |",
+      "value": 0.203,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 0.2 (3/14)",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "3/14",
+      "value": 14,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.166 |",
+      "value": 0.166,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/installed/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "1/7",
+      "value": 7,
+      "source": "math_check:EXP-0034:N decision: t*, tolerance, false-alarm rate and outcome, every part",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.126 |",
+      "value": 0.126,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.198 |",
+      "value": 0.198,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top1_precision/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 0.231 |",
+      "value": 0.231,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 0.25 (25/96)",
+      "value": 0.25,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/installed/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "25/96",
+      "value": 96,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.006 |",
+      "value": 0.006,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/installed/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 0.057 |",
+      "value": 0.057,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.194 |",
+      "value": 0.194,
+      "source": "json:lab/experiments/EXP-0034/results.json#/parts/top2_agreement/decision/false_alarm_rate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 0.315 |",
+      "value": 0.315,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "gives 0.004,",
+      "value": 0.004,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.004, 0.078 and",
+      "value": 0.078,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.121 there.",
+      "value": 0.121,
+      "source": "math_check:EXP-0034:N installed rates and the step below t*",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "of 0\":",
+      "value": 0,
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\", \\\"0\\\")\" (the overlap of 0)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1/16",
+      "value": 16,
+      "source": "math_check:EXP-0034:N decision: t*, tolerance, false-alarm rate and outcome, every part",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(about 0.064).",
+      "value": 0.064,
+      "source": "literal:0.064",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"about 0.064, not 0.10\" (the zero-overlap variant's churn)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "above 0.20.",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"ALPHA = Fraction(1, 5)\" (the registered rate)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0,",
+      "value": 0,
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\", \\\"0\\\")\" (the overlap of 0)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "overlap 0.",
+      "value": 0,
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\", \\\"0\\\")\" (the overlap of 0)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 0.10.",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"CHURN = Fraction(1, 10)\" (EXP-0001's churn, registered)",
+      "rounding": "exact"
+    },
+    {
+      "quote": "trips 0.248,",
+      "value": 0.248,
+      "source": "math_check:EXP-0034:N the zero-overlap variant",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the baseline has: 1, a half",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0034/analysis.py@\"\\\"states\\\": (\\\"1\\\", \\\"1/2\\\", \\\"1/3\\\")\" (the full overlap, 1)"
+    }
+  ]
+}
