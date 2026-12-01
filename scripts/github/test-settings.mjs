@@ -956,10 +956,12 @@ check("keepTicks: only boxes with the same text stay ticked", () => {
 // ---- 6. the Actions settings (ADR 0108) ----
 
 check("repo.json actions: every outside contributor is approved first, a read-only token", () => {
+  // Actions may open pull requests (release-please's release PR, ADR 0108 Amendment 1); the
+  // default token stays read-only and the ruleset ignores approvals.
   assert.deepEqual(settings.repo.actions, {
     fork_pr_contributor_approval: "all_external_contributors",
     default_workflow_permissions: "read",
-    can_approve_pull_request_reviews: false,
+    can_approve_pull_request_reviews: true,
   });
 });
 
@@ -986,7 +988,7 @@ check("planChanges: the Actions settings are written only where the live repo di
   live.forkApproval = { approval_policy: "first_time_contributors" };
   live.actionsWorkflow = {
     default_workflow_permissions: "write",
-    can_approve_pull_request_reviews: true,
+    can_approve_pull_request_reviews: false,
   };
   const plan = planChanges(settings, live, "o/r");
   assert.deepEqual(
@@ -999,7 +1001,7 @@ check("planChanges: the Actions settings are written only where the live repo di
   assert.deepEqual(plan.calls[0].body, { approval_policy: "all_external_contributors" });
   assert.deepEqual(plan.calls[1].body, {
     default_workflow_permissions: "read",
-    can_approve_pull_request_reviews: false,
+    can_approve_pull_request_reviews: true,
   });
   assert.ok(
     plan.lines.some((l) => l.includes('"first_time_contributors" -> "all_external_contributors"')),
