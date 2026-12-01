@@ -1,0 +1,222 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "On 2,000 fresh simulated players",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "it told 10.3%",
+      "value": 10.3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "10.3%, 11.7%",
+      "value": 11.7,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "11.7% and 10.5%",
+      "value": 10.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "falling at 60, 120",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "falling at 60, 120 and",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "120 and 250 rated games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "and 8.9%, 8.4%",
+      "value": 8.9,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "8.9%, 8.4% and",
+      "value": 8.4,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "8.4% and 9.5% that",
+      "value": 9.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "within the bound of 15%",
+      "value": 15,
+      "source": "expr:100 * 0.15",
+      "rounding": "exact",
+      "note": "the registered bound, lab/experiments/EXP-0030/analysis.py:80 (BOUND = 0.15) and lab/experiments/EXP-0030/preregistration.md:14 (within 0.15), written as a percentage"
+    },
+    {
+      "quote": "told 46% to",
+      "value": 46,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/champion/falling/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "to 79% \"falling\"",
+      "value": 79,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "your first 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:140 (\"your first 30 games against your last 30\")"
+    },
+    {
+      "quote": "your last 30, and",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:140 (\"your first 30 games against your last 30\")"
+    },
+    {
+      "quote": "its 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:29 (the nominal rate of an 80% two-sided interval) and lab/experiments/EXP-0030/preregistration.md:95"
+    },
+    {
+      "quote": "catches a 200-point fall",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "fall 72%,",
+      "value": 72,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "72%, 84%",
+      "value": 84,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "84% and 99% of",
+      "value": 99,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "the time at 60,",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the time at 60, 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "120 and 250 games, and a",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a 100-point fall",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "fall 36% to",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "36% to 72%.",
+      "value": 72,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/4/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "runs at 13% to",
+      "value": 13,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "13% to 14%",
+      "value": 14,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "rating at 9% to",
+      "value": 9,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "9% to 11%",
+      "value": 11,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "over a month, 36% were",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "the model's 20%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "docs/decisions/0117-a-trajectory-verdict-that-counts-the-ratings-memory.md:12 (the model's nominal 20%); lab/experiments/EXP-0030/analysis.py:89 and lab/experiments/EXP-0030/preregistration.md:121 register the nominal two-sided 0.20"
+    },
+    {
+      "quote": "% at 250 games from a new account",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "product's 30-game windows",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:140 (the 30-game windows) and .github/settings/roadmap-issues.json:2556 (EXP-0032 at the product's 30-against-30 windows)"
+    },
+    {
+      "quote": "(18% at 250 games from a new account)",
+      "value": 18,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "0dp",
+      "note": "corrected 2026-12-01 from 17%, the rising cell (math.md Finding 4c)"
+    }
+  ]
+}

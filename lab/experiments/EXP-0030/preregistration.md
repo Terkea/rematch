@@ -165,3 +165,7 @@ None during the run. From the maths audit (2026-11-28, ADR 0118), recorded after
 3. The family-wise level is about 0.024, not the stated 5%: reading a two-sided interval's upper end spends half of α, so the rule is conservative.
 4. Rounding and wording: the detection upper end at 250 games is 0.9951 (quoted 0.99); `run_minutes: 15` is 14.3; "17%" is 17.7%; "74 games apart" is the month's game count, and the windows start about 69 games apart.
 5. `decision.md`'s "between its nominal rate and about twice it" is not a proven bound. It holds only if the model's variance is too small by the cohort's mean z² of 2.37 at every window, which gives 0.20 a side. Without that assumption the real-player rate is unknown, which is EXP-0032's question.
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; the decision stands:
+
+- The prose now carries `math.md`'s Finding 4: `decision.md` gives the 250-game detection as 0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3.

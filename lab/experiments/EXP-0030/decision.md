@@ -29,7 +29,7 @@ At 120 games `memory-halves` says "falling" more often than "rising" (234 agains
 |---|---|---|---|---|
 | 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |
 | 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |
-| 250 | 0.105 | 0.99 [0.98, 0.99] | 0.72 | 0.94 |
+| 250 | 0.105 | 0.99 [0.98, 1.00] | 0.72 | 0.94 |
 
   A 100-point fall is caught one time in three at 60 games. If a fifth of players were falling 200 points, about 37% of "falling" headlines at 60 games would still be false (0.08 false against 0.14 true); for 100-point falls about 53%. That is the price of any verdict this early, and the copy says what the verdict means: the rating moved by more than its own wander, not that the player's chess got worse.
 - Rough world (sessions, breaks, a slow form, a day's form and tilt; 1,000 players): `memory-halves` 0.125, 0.131 and 0.131 falling and 0.137, 0.141 and 0.144 rising, the largest upper end of an 80% interval 0.159, under 0.20: it passes. The development run failed this guard in one cell (0.166, falling at 120 games); on the confirmatory seeds every cell is at most 0.144. Under streaks and form the rule runs at about 1.3 to 1.4 times its nominal rate, and with the slow form at SD 0 or 20 at 0.09 to 0.12. This is a pass by the registered rule, not a claim that the rule is unaffected by streaks.
@@ -37,7 +37,7 @@ At 120 games `memory-halves` says "falling" more often than "rising" (234 agains
 - Transfer (the anonymised Lichess cohort, the `8` slice, one month per player, 16,445 settled series):
   - 36% of real settled players were flagged two-sided, 0.356 [0.349, 0.363] (95%), against the model's nominal 20%. 11% were falling (0.113) and 24% rising (0.243). The mean z² is 2.37, and 3.10 with one pooled RMS step, so the noise of a ten-step estimate does not explain it.
   - It passes the registered gross-failure line of 0.40. But real ratings wander, or really change, more than the model allows: within a month a real rating moves about one and a half times as far as the model expects.
-  - This check cannot tell the two apart. It uses five-game windows a median of 74 games apart, not the product's 30 against 30. So the rule's false-alarm rate on real players is not known: somewhere between its nominal rate and about twice it. A pass shows only that the model is not grossly wrong.
+  - This check cannot tell the two apart. It uses five-game windows about 69 games apart (the month's median of 74 games, less five), not the product's 30 against 30. So the rule's false-alarm rate on real players is not known: somewhere between its nominal rate and about twice it. A pass shows only that the model is not grossly wrong.
   - Real steps are a little streaky: the lag-1 correlation of consecutive steps is 0.036 (0.029 for their signs), against −0.008 in the plain world, 0.020 in the rough world and −0.026 in the chess.com-like one. The rough world is milder than real series.
 
 ## Exploratory
