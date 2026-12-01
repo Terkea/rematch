@@ -148,8 +148,9 @@ const GATING_WORKFLOWS = [
   "sensitive-paths.yml",
   "claims.yml",
 ];
-// ci.yml's post-merge audit (ADR 0121, G3) runs on pushes to main only, so it cannot be required.
-const PUSH_ONLY_JOBS = ["merge-audit"];
+// ci.yml's post-merge audit (ADR 0121, G3) runs on pushes to main only, and bench.yml's
+// `history` job (#58) only on the weekly run and a release, so neither can be required.
+const PUSH_ONLY_JOBS = ["merge-audit", "history"];
 // A Windows checkout may have CRLF line ends; the checks read LF.
 const workflow = (name) =>
   readFileSync(join(root, ".github", "workflows", name), "utf8").replaceAll("\r\n", "\n");

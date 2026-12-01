@@ -580,6 +580,97 @@ test("bench's parts in docs/ci/gates.json are the metrics the bench gates", () =
   assert.match(wf, /--waive "\$WAIVE"/);
 });
 
+// ---- the bench-history branch (#58, ADR 0119 Amendment 2) ------------------------------------
+
+/** A workflow's top-level `key:` block and each job's block, as text. */
+function blocks(yaml) {
+  const lines = yaml.replaceAll("\r\n", "\n").split("\n");
+  const top = (key) => {
+    const at = lines.findIndex((l) => l.startsWith(`${key}:`));
+    if (at < 0) return "";
+    const end = lines.findIndex((l, i) => i > at && /^\S/.test(l) && !l.startsWith("#"));
+    return lines.slice(at, end < 0 ? lines.length : end).join("\n");
+  };
+  const jobs = {};
+  const start = lines.findIndex((l) => /^jobs:\s*$/.test(l));
+  let id = null;
+  for (const l of lines.slice(start + 1)) {
+    const m = /^ {2}([A-Za-z0-9_-]+):\s*$/.exec(l);
+    if (m) {
+      id = m[1];
+      jobs[id] = [];
+    } else if (id) jobs[id].push(l);
+  }
+  for (const k of Object.keys(jobs)) jobs[k] = jobs[k].join("\n");
+  return { permissions: top("permissions"), jobs };
+}
+
+/** What would let a pull request push, or another job write, in bench.yml and release.yml. */
+function benchHistoryProblems({ bench, release, ruleset }) {
+  const out = [];
+  const b = blocks(bench);
+  if (/write/.test(b.permissions)) out.push("bench.yml: a top-level write permission");
+  for (const [id, body] of Object.entries(b.jobs)) {
+    if (id !== "history" && /:\s*write/.test(body)) out.push(`bench.yml:${id} may write`);
+  }
+  const h = b.jobs.history ?? "";
+  if (!/permissions:\n\s+contents: write\s*\n\s+steps:/.test(h))
+    out.push("bench.yml:history: its permissions must be contents: write only");
+  const cond = /\n {4}if: (.*)/.exec(h)?.[1] ?? "";
+  if (!cond.includes("github.ref == 'refs/heads/main'"))
+    out.push("bench.yml:history: not limited to main");
+  if (!cond.includes("(github.event_name == 'schedule' || inputs.history == true)"))
+    out.push("bench.yml:history: not limited to the weekly run and the release call");
+  if (/pull_request/.test(cond)) out.push("bench.yml:history: runs on a pull request");
+  if (!/git push origin HEAD:refs\/heads\/bench-history/.test(h))
+    out.push("bench.yml:history: pushes somewhere other than bench-history");
+  for (const m of bench.matchAll(/uses:\s*(\S+)/g)) {
+    if (!m[1].startsWith("./") && !/@[0-9a-f]{40}$/.test(m[1]))
+      out.push(`bench.yml: ${m[1]} is not pinned by sha`);
+  }
+  const r = blocks(release).jobs.bench ?? "";
+  if (!/uses: \.\/\.github\/workflows\/bench\.yml/.test(r) || !/history: true/.test(r))
+    out.push("release.yml: no bench job recording the release");
+  const include = ruleset.conditions?.ref_name?.include ?? [];
+  if (include.length !== 1 || include[0] !== "~DEFAULT_BRANCH")
+    out.push(
+      "the main ruleset must target the default branch only, so bench-history is outside it",
+    );
+  return out;
+}
+
+test("only bench.yml's history job writes, on main, weekly or on a release (#58)", () => {
+  const read = (f) => readFileSync(join(root, f), "utf8").replaceAll("\r\n", "\n");
+  const files = {
+    bench: read(".github/workflows/bench.yml"),
+    release: read(".github/workflows/release.yml"),
+    ruleset: JSON.parse(read(".github/settings/rulesets/main.json")),
+  };
+  assert.deepEqual(benchHistoryProblems(files), []);
+  // Fixtures that must fail.
+  const pr = files.bench.replaceAll(
+    "(github.event_name == 'schedule' || inputs.history == true)",
+    "(github.event_name == 'pull_request')",
+  );
+  assert.match(benchHistoryProblems({ ...files, bench: pr }).join(), /weekly run/);
+  const anyRef = files.bench.replaceAll("github.ref == 'refs/heads/main' && (", "(");
+  assert.match(benchHistoryProblems({ ...files, bench: anyRef }).join(), /not limited to main/);
+  const wide = files.bench.replace(
+    "permissions:\n  contents: read",
+    "permissions:\n  contents: write",
+  );
+  assert.match(benchHistoryProblems({ ...files, bench: wide }).join(), /top-level write/);
+  const tag = files.bench.replace(
+    /actions\/download-artifact@[0-9a-f]{40}/,
+    "actions/download-artifact@v8",
+  );
+  assert.match(benchHistoryProblems({ ...files, bench: tag }).join(), /not pinned/);
+  const all = { ...files.ruleset, conditions: { ref_name: { include: ["~ALL"], exclude: [] } } };
+  assert.match(benchHistoryProblems({ ...files, ruleset: all }).join(), /default branch only/);
+  const noRelease = files.release.replace("history: true", "history: false");
+  assert.match(benchHistoryProblems({ ...files, release: noRelease }).join(), /release\.yml/);
+});
+
 /** Every `curl` download in a Dockerfile, as [file, line] without --retry-all-errors. */
 function curlWithoutRetry(files) {
   const out = [];
