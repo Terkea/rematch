@@ -14,9 +14,13 @@ import {
   idOf,
   MANIFEST,
   MATH,
+  manifestFields,
   mathVersions,
   missingMath,
+  proseProblems,
+  readmeSection,
   requiredBump,
+  TOUCH_MAP,
 } from "./check.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -212,6 +216,124 @@ test("the committed MATH.md has a section for every changelog version", () => {
   const math = readFileSync(join(root, MATH), "utf8");
   assert.ok(changelogVersions(changelog).length >= 10);
   assert.deepEqual(missingMath(changelog, math), []);
+});
+
+// ---- G12: the prose moves with the algorithm ------------------------------------------------
+
+const README_BASE = [
+  "# Rematch",
+  "<details>",
+  "<summary>Engine analysis: the engine</summary>",
+  "",
+  "#### The protocol",
+  "",
+  "300,000 nodes a position.",
+  "</details>",
+  "",
+  "### When Rematch stays quiet",
+  "",
+  "A floor of 0.02.",
+  "",
+  "### Next",
+].join("\n");
+const MAP = {
+  fields: {
+    "facts.engine_protocol": ["Engine analysis: the engine"],
+    "facts.engine_nodes": ["Engine analysis: the engine"],
+    "facts.source_digest": [],
+    "profile.detector_version": ["When Rematch stays quiet"],
+    "profile.source_digest": [],
+    "recommendation.ranking_version": ["When Rematch stays quiet"],
+    "recommendation.rank_min_excess_per_game": ["When Rematch stays quiet"],
+    "language.prompt_sets": [],
+    "language.models": [],
+  },
+};
+
+test("G12: readmeSection takes a <summary> to its </details>, a heading to the next of its level", () => {
+  assert.match(readmeSection(README_BASE, "Engine analysis: the engine"), /300,000 nodes/);
+  const quiet = readmeSection(README_BASE, "When Rematch stays quiet");
+  assert.match(quiet, /0\.02/);
+  assert.doesNotMatch(quiet, /Next/);
+  assert.equal(readmeSection(README_BASE, "Absent"), null);
+});
+
+test("G12: a changed field whose section did not move fails, unless the entry says why", () => {
+  const base = manifest("1.0.0");
+  const head = manifest("2.0.0", { "facts.engine_nodes": 1000000 });
+  const run = (readmeHead, changelog) =>
+    proseProblems({ base, head, touchMap: MAP, readmeBase: README_BASE, readmeHead, changelog });
+  assert.match(
+    run(README_BASE, entry(head)).join(),
+    /changed facts\.engine_nodes, but README\.md's "Engine analysis: the engine" did not/,
+  );
+  assert.deepEqual(run(README_BASE.replace("300,000", "1 million"), entry(head)), []);
+  const why = `# Changelog\n\n## ${head.id}\n\n- Prose: unchanged, because the README states no node count.\n`;
+  assert.deepEqual(run(README_BASE, why), []);
+});
+
+test("G12: a source digest alone needs no prose; an unmapped field and a missing section fail", () => {
+  const base = manifest("1.0.0");
+  const digest = manifest("1.0.1", { "facts.source_digest": { a: "9" } });
+  assert.deepEqual(
+    proseProblems({
+      base,
+      head: digest,
+      touchMap: MAP,
+      readmeBase: README_BASE,
+      readmeHead: README_BASE,
+      changelog: entry(digest),
+    }),
+    [],
+  );
+  const partial = { fields: { ...MAP.fields } };
+  delete partial.fields["language.models"];
+  assert.match(
+    proseProblems({
+      base: null,
+      head: base,
+      touchMap: partial,
+      readmeBase: null,
+      readmeHead: README_BASE,
+      changelog: "",
+    }).join(),
+    /touch-map\.json has no entry for the manifest field language\.models/,
+  );
+  const head = manifest("2.0.0", { "recommendation.ranking_version": "rank-v2" });
+  assert.match(
+    proseProblems({
+      base,
+      head,
+      touchMap: MAP,
+      readmeBase: README_BASE,
+      readmeHead: "# Rematch",
+      changelog: entry(head),
+    }).join(),
+    /README\.md has no section "When Rematch stays quiet"/,
+  );
+});
+
+test("G12: the committed touch map covers every manifest field and every section exists", () => {
+  const head = JSON.parse(readFileSync(join(root, MANIFEST), "utf8"));
+  const map = JSON.parse(readFileSync(join(root, TOUCH_MAP), "utf8"));
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  assert.deepEqual(
+    proseProblems({
+      base: null,
+      head,
+      touchMap: map,
+      readmeBase: null,
+      readmeHead: readme,
+      changelog: "",
+    }),
+    [],
+  );
+  for (const title of new Set(Object.values(map.fields).flat())) {
+    assert.notEqual(readmeSection(readme, title), null, title);
+  }
+  for (const f of Object.keys(map.fields)) {
+    assert.ok(manifestFields(head).includes(f), `${f} is not a manifest field`);
+  }
 });
 
 console.log(`${passed} passed`);

@@ -123,6 +123,14 @@ The arena caps the CPU-hours one run may plan (`MAX_CPU_HOURS` in `lab/rematch_l
 - **The rule** (`arena.budget_problems`, run by `experiments check` with no ids). For each scope it sums `run_cpu_hours` of the decided `live: true` summaries that the scope re-runs (its own and every cheaper scope's). A total over the cap is a `[budget]` problem naming the scope, the total and each experiment's share. The summary that goes live fails, not the next arena run.
 - **Today.** The live experiments re-run 0.47 CPU-hours a pull request (EXP-0002 and EXP-0015), the same 0.47 a week (no live experiment is weekly), and 5.02 a release, all inside their budgets. The release scope has 2.98 CPU-hours of room.
 
+## G12, the README moves with the algorithm (2026-12-01, lane `g12`)
+
+`scripts/algorithm/check.mjs` held a version bump to its manifest, CHANGELOG and MATH.md, but not to the README's "How it works", which is also the site's page (`site/scripts/sync-content.mjs`). A changed constant could leave the README describing the old rule.
+
+- **The map** (`algorithm/touch-map.json`, schema `touch-map-v1`). Each manifest field (`<layer>.<field>`) names the README sections that describe it, by their heading or `<summary>` text. A `source_digest` maps to nothing, since it moves only with a patch, which changes no output.
+- **The rule.** When a pull request changes a mapped field, one of its sections must change too. Otherwise the version's CHANGELOG entry needs a line `- Prose: unchanged, because <reason>`. A manifest field missing from the map fails, and so does a section the README no longer has.
+- **Where it runs.** `check.mjs` on every pull request (`ci.yml`), and its tests in `scripts/algorithm/test-check.mjs`.
+
 ## What G9 to G11 cost
 
 On the maintainer's machine, G9 and G11 over all ten experiments take 2.7 s in the lab image, 2.3 s of which is EXP-0019's equivalence check. G10 takes about 1 s for the two tags. Next to the maths rule's minutes, that is noise.
