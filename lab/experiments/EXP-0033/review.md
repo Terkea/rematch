@@ -101,3 +101,9 @@ The same critic read the commit that answers part one: `preregistration.md`, `an
 - The disclosure: done, apart from the tripwire episode above.
 
 **Verdict: accept with changes**: the two-way rule restored, the intermediate-model sentence, the issue filed, and the disclosure completed, in their own commit before the run. Under the registered model the expected outcome is then drop.
+
+### Edits made in answer to the second round, before any run
+
+1. The two-way rule is restored in `decide` and section 9: ship at $k^\* < 9$, drop at $k^\* \ge 9$. The drop text keeps the correction of round one: the smoke coverage is then ungated in CI. The tripwire branch and `REACH` are removed.
+2. The worse-of-both model stays. Section 7 adds that it is not proven to bound a model in between.
+3. Section 6's disclosure now records the tripwire episode: the branch was added after the answer was known, and this round rejected it. Under the registered model the expected outcome is drop.

@@ -60,7 +60,6 @@ UPTO = 12  # the k rows reported
 # ---- the decision (section 9) ------------------------------------------------------------------
 ALPHA = Fraction(1, 5)  # 0.20: EXP-0001 section 8, churn alone exceeds it 20% of the time
 BAND_K = 9  # at 48 of 60 the absolute band [0.65, 0.95] passes exactly |i' - 48| <= 9
-REACH = 48  # at 48 of 60 no run is more than 48 intervals further from 0.8 than the baseline
 
 # Counted units (section 0): one exact law is one convolution over a split's units.
 BUDGET = {"laws": 2782}
@@ -187,11 +186,10 @@ def smallest_k(worst: list[Fraction]) -> int:
 
 def decide(worst: list[Fraction]) -> dict[str, Any]:
     """Section 9: k* is the smallest k whose worst null trip rate (over the registered models and
-    every split) is at most ALPHA. Ship its tolerance as a gate when it is tighter than the band
-    (k* < BAND_K); ship it as a tripwire, looser than the band, when BAND_K <= k* < REACH; drop
-    the paired comparison when no slack the rule can reach holds the rate."""
+    every split) is at most ALPHA. Ship its tolerance when it is tighter than the absolute band
+    (k* < BAND_K); otherwise drop the paired coverage comparison from the gate."""
     k = smallest_k(worst)
-    outcome = "ship" if k < BAND_K else "tripwire" if k < REACH else "drop"
+    outcome = "ship" if k < BAND_K else "drop"
     return {"k": k, "tolerance": tolerance(k), "false_alarm_rate": _r(worst[k]), "outcome": outcome}
 
 
@@ -345,7 +343,6 @@ def main() -> int:
                 "registered_models": list(REGISTERED),
                 "alpha": _f(ALPHA),
                 "band_k": BAND_K,
-                "reach": REACH,
             },
             **body,
             "compute": budget.record(),

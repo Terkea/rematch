@@ -21,6 +21,6 @@ PASS  R6 analysis.mixes lists every split once: the Gaussian binomial count, eve
 PASS  R3 the exact trip rates match draws of the model, three flip models, k = 0 to 12: largest gap 2.46 SE
 PASS  R9 analysis.py's rates, law and rule equal this file's, fraction for fraction
 PASS  R7 the worst trip rate over splits and both models falls with k to 0; analysis finds it
-PASS  R9 decide takes the smallest k at or under 0.20: a gate below 9, a tripwire below 48
+PASS  R9 decide takes the smallest k at or under 0.20 and ships only below the band's 9
 PASS  R9 two runs give the same fractions
 PASS: 0 failed

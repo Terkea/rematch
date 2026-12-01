@@ -28,13 +28,13 @@
       "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
     },
     {
-      "quote": "tolerance both registered models give, 0.036",
+      "quote": "need, which the rule does not install, 0.036",
       "value": 0.036,
       "rounding": "exact",
       "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
     },
     {
-      "quote": "both registered models give, 0.036 to 0.148",
+      "quote": "the rule does not install, 0.036 to 0.148",
       "value": 0.148,
       "rounding": "exact",
       "source": "math_check:EXP-0033:D2 a fall of 0.05 caught"
@@ -106,7 +106,7 @@
       "value": 2782,
       "rounding": "exact",
       "source": "literal:2782",
-      "note": "lab/experiments/EXP-0033/analysis.py:66 (the registered budget in laws)"
+      "note": "lab/experiments/EXP-0033/analysis.py:65 (the registered budget in laws)"
     },
     {
       "quote": "over a split's units); cap 150",
@@ -315,7 +315,7 @@
       "value": 3,
       "rounding": "exact",
       "source": "literal:3",
-      "note": "lab/experiments/EXP-0033/analysis.py:150 (the tolerance is rounded to three decimals)"
+      "note": "lab/experiments/EXP-0033/analysis.py:149 (the tolerance is rounded to three decimals)"
     },
     {
       "quote": "computed exactly (`math.md`, Results 3",
@@ -458,6 +458,27 @@
       "value": 0.0626,
       "rounding": "exact",
       "source": "math_check:EXP-0033:D1 the scratch run"
+    },
+    {
+      "quote": "a tolerance looser than the band for $9",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
+    },
+    {
+      "quote": "looser than the band for $9 \\le k^\\* < 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
+    },
+    {
+      "quote": "< 48$, with drop only at $k^\\* \\ge 48",
+      "value": 48,
+      "rounding": "exact",
+      "source": "literal:48",
+      "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
     },
     {
       "quote": "after either computation: churn 0.10",
@@ -741,7 +762,7 @@
       "value": 3,
       "rounding": "exact",
       "source": "literal:3",
-      "note": "lab/experiments/EXP-0033/analysis.py:150 (the tolerance is rounded to three decimals)"
+      "note": "lab/experiments/EXP-0033/analysis.py:149 (the tolerance is rounded to three decimals)"
     },
     {
       "quote": "/EXP-0033/math.md#Result 7",
@@ -758,57 +779,11 @@
       "note": "lab/experiments/EXP-0033/analysis.py:46 (the registered churn, EXP-0001's PRIMARY_CHURN)"
     },
     {
-      "quote": "- Tripwire: $9",
+      "quote": "- Drop: $k^\\* \\ge 9",
       "value": 9,
       "rounding": "exact",
       "source": "literal:9",
       "note": "lab/experiments/EXP-0033/analysis.py:62 (the band's k at 48 of 60 (math.md Result 8))"
-    },
-    {
-      "quote": "- Tripwire: $9 \\le k^\\* < 48",
-      "value": 48,
-      "rounding": "exact",
-      "source": "literal:48",
-      "note": "lab/experiments/EXP-0033/analysis.py:63 (the rule's reach at 48 of 60)"
-    },
-    {
-      "quote": "a run, though only one further from 0.8",
-      "value": 0.8,
-      "rounding": "exact",
-      "source": "json:bench/baseline.json#/metrics/coverage"
-    },
-    {
-      "quote": "- Drop: $k^\\* \\ge 48",
-      "value": 48,
-      "rounding": "exact",
-      "source": "literal:48",
-      "note": "lab/experiments/EXP-0033/analysis.py:63 (the rule's reach at 48 of 60)"
-    },
-    {
-      "quote": "- Drop: $k^\\* \\ge 48$. At 48",
-      "value": 48,
-      "rounding": "exact",
-      "source": "literal:48",
-      "note": "lab/experiments/EXP-0033/analysis.py:63 (the rule's reach at 48 of 60)"
-    },
-    {
-      "quote": "- Drop: $k^\\* \\ge 48$. At 48 of 60",
-      "value": 60,
-      "rounding": "exact",
-      "source": "json:bench/baseline.json#/metrics/coverage_samples"
-    },
-    {
-      "quote": "48$. At 48 of 60 no run is more than 48",
-      "value": 48,
-      "rounding": "exact",
-      "source": "literal:48",
-      "note": "lab/experiments/EXP-0033/analysis.py:63 (the rule's reach at 48 of 60)"
-    },
-    {
-      "quote": "is more than 48 intervals further from 0.8",
-      "value": 0.8,
-      "rounding": "exact",
-      "source": "json:bench/baseline.json#/metrics/coverage"
     },
     {
       "quote": "gate in CI. The scorecard's band [0.65",
@@ -825,14 +800,14 @@
       "note": "backend/crates/bench/src/results.rs:219 (the scorecard's band, coverage_max)"
     },
     {
-      "quote": "in place of a loose tolerance: at 48",
+      "quote": "not make the band blocking instead: at 48",
       "value": 48,
       "rounding": "exact",
       "source": "literal:48",
       "note": "lab/experiments/EXP-0033/analysis.py:45 (the baseline's covered intervals)"
     },
     {
-      "quote": "place of a loose tolerance: at 48 of 60",
+      "quote": "the band blocking instead: at 48 of 60",
       "value": 60,
       "rounding": "exact",
       "source": "json:bench/baseline.json#/metrics/coverage_samples"
