@@ -145,3 +145,9 @@ From the maths audit (2026-11-28, ADR 0118), recorded after the decision; sectio
 1. The luck bias's sign is proved (Result 11, given that lucky games also show better rates), but the primary-minus-adjusted shift the decision offers as its evidence measures γ(a + b), not the bias λb: catch-up plus luck in September's change can move it with no shared luck. The adjusted "+3.0" is itself biased, and the shift does not size the bias. EXP-0029 records the consequence as its deviation 2.
 2. The share φ^g − 1 is exact only for luck from before P2's last five games; averaged over the month the memory ratio EXP-0029 registered is low by a factor of 1.05 to 1.15.
 3. The reliability's standard error is about 0.015, not "near 0.008" (that is the split-half correlation's). The quoted ranges are right; W4.allowed's and W6's "below" reads sit about one SE above where they would flip.
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; outcome 3 stands:
+
+4. `decision.md` now gives the reliability's standard error as about 0.015 (item 3).
+5. `decision.md` said W7.prep missed its "below the minimum effect" read by 0.02 Elo, the gap of the rounded ends. The gap is 0.027 (upper end 1.974 against 1.946); it now says 0.03.
+6. `decision.md` gave the dumps as about 118 GB, the registration's estimate. Their compressed sizes add to 119.4 GB; it now says about 119 GB.

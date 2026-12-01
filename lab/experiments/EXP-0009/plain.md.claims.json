@@ -1,0 +1,38 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "We followed 16,204 anonymised Lichess rapid players below 2000",
+      "value": 16204,
+      "source": "json:lab/experiments/EXP-0009/results.json#/flow/with_outcome",
+      "rounding": "exact"
+    },
+    {
+      "quote": "We followed 16,204 anonymised Lichess rapid players below 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/analysis.py:64 (MAX_RATING = 2000, the audience: R_end(P1) below it)"
+    },
+    {
+      "quote": "A month of 10 to 40 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/analysis.py:60 (MIN_EVAL_GAMES = 10 observed games a feature month)"
+    },
+    {
+      "quote": "A month of 10 to 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/analysis.py:61 (MAX_EVAL_GAMES = 40 a feature month)"
+    },
+    {
+      "quote": "would have cost about 4,560 CPU-hours",
+      "value": 4560,
+      "source": "json:lab/experiments/EXP-0009/power.json#/stage2/cpu_hours",
+      "rounding": "3sf"
+    }
+  ]
+}

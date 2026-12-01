@@ -1,0 +1,130 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "(about 4,560 CPU-hours)",
+      "value": 4560,
+      "source": "json:lab/experiments/EXP-0009/power.json#/stage2/cpu_hours",
+      "rounding": "3sf"
+    },
+    {
+      "quote": "whose standard error is near 0.008",
+      "value": 0.008,
+      "source": "literal:0.008",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/math.md:92 (Finding 3: 0.008 is the standard error of the split-half correlation at about 16,000 players; the reliability's is about 0.015, as item 3 of this section records)"
+    },
+    {
+      "quote": "(Result 11, given",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/math.md:182 (Result 11, a label in the maths audit)"
+    },
+    {
+      "quote": "The adjusted \"+3.0\" is itself biased",
+      "value": 3.0,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/accuracy/estimate",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "The share φ^g − 1 is exact",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/math.md:90 (the share φ^g − 1, a constant of the formula)"
+    },
+    {
+      "quote": "low by a factor of 1.05 to 1.15",
+      "value": 1.05,
+      "source": "literal:1.046",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0009/math.md:90 (Finding 2: 1.066 and 1.046 at 121 games, 1.15 and 1.14 at 20; the low end 1.046 rounds to 1.05)"
+    },
+    {
+      "quote": "low by a factor of 1.05 to 1.15",
+      "value": 1.15,
+      "source": "literal:1.15",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0009/math.md:90 (Finding 2: 1.15 at φ = 0.97 for g = 20)"
+    },
+    {
+      "quote": "is about 0.015, not \"near 0.008\"",
+      "value": 0.015,
+      "source": "literal:0.015",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/math.md:92 (Finding 3: the Spearman-Brown reliability's standard error, 0.0137 to 0.0196 for the eight models with 9,653 or more players) and math.md:229 (W7.traps, 0.0150)"
+    },
+    {
+      "quote": "is about 0.015, not \"near 0.008\"",
+      "value": 0.008,
+      "source": "literal:0.008",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/math.md:92 (Finding 3: 0.008 is the split-half correlation's standard error)"
+    },
+    {
+      "quote": "about 0.015 (item 3)",
+      "value": 0.015,
+      "source": "literal:0.015",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/math.md:92 (Finding 3)"
+    },
+    {
+      "quote": "(item 3)",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/preregistration.md:147 (item 3 of section 11)"
+    },
+    {
+      "quote": "read by 0.02 Elo, the gap",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact",
+      "note": "the old wording, the gap of the rounded ends 1.97 and 1.95 (lab/experiments/EXP-0009/math.md:228)"
+    },
+    {
+      "quote": "The gap is 0.027 (upper end 1.974 against 1.946); it now says 0.03.",
+      "value": 0.027,
+      "source": "expr:{json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/ci99.4444/1} - {json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/delta_observed}",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The gap is 0.027 (upper end 1.974 against 1.946); it now says 0.03.",
+      "value": 1.974,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/ci99.4444/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The gap is 0.027 (upper end 1.974 against 1.946); it now says 0.03.",
+      "value": 1.946,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/delta_observed",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The gap is 0.027 (upper end 1.974 against 1.946); it now says 0.03.",
+      "value": 0.03,
+      "source": "expr:{json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/ci99.4444/1} - {json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/delta_observed}",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the dumps as about 118 GB",
+      "value": 118,
+      "source": "literal:118",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0009/preregistration.md:15 (the registration's estimate)"
+    },
+    {
+      "quote": "add to 119.4 GB; it now says about 119 GB",
+      "value": 119.4,
+      "source": "expr:({json:lab/experiments/EXP-0009/results.json#/months/P0/compressed_bytes} + {json:lab/experiments/EXP-0009/results.json#/months/P1/compressed_bytes} + {json:lab/experiments/EXP-0009/results.json#/months/P2/compressed_bytes} + {json:lab/experiments/EXP-0009/results.json#/months/P3/compressed_bytes}) / 1e9",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "add to 119.4 GB; it now says about 119 GB",
+      "value": 119,
+      "source": "expr:({json:lab/experiments/EXP-0009/results.json#/months/P0/compressed_bytes} + {json:lab/experiments/EXP-0009/results.json#/months/P1/compressed_bytes} + {json:lab/experiments/EXP-0009/results.json#/months/P2/compressed_bytes} + {json:lab/experiments/EXP-0009/results.json#/months/P3/compressed_bytes}) / 1e9",
+      "rounding": "0dp"
+    }
+  ]
+}
