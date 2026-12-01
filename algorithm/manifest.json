@@ -56,7 +56,7 @@
         "report": "69e7a8619e121430cebe76105c48ec69cad77d9a9798c7781978e63ca4c93c85",
         "weekly": "82758a37e89b26b90f52f2eb7f3f33b3e05ab389bdf149a5a2be1a14e03c9236"
       },
-      "validator_digest": "9f093937f6d743210e7386bab4c6ad8c6afc45cab815a9538f408c98bbe3a9b3"
+      "validator_digest": "5693eae40fc2ede7d4de05ba0c402bd58b6657585df15e1d5bb53a8b07e509b0"
     },
     "profile": {
       "decisive_dw": 15,
@@ -106,6 +106,6 @@
       "weekly_input_version": "weekly-input-v1"
     }
   },
-  "id": "algo-7.1.0+0d29215ca93d",
+  "id": "algo-7.1.0+655b988093e6",
   "version": "7.1.0"
 }

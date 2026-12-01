@@ -365,20 +365,55 @@ fn a_chat_suggestion_that_names_another_weakness_mismatches() {
         ),
         [M]
     );
-    // A trainer source the plan lists but does not suggest is no recommendation of it.
-    assert_eq!(
-        chat_codes(
-            "Practise the {{num:plan.training.lastWeek.bySource.blunder.attempts|int}} blunder \
-             positions again."
-        ),
-        [M]
-    );
+    // A source the plan does not suggest, named by its verdict row, is a mismatch.
+    let mut ev = build_evidence(&input("b2-rapid"));
+    add_plan_evidence(&mut ev, &plan_fixture());
+    let rules = TextRules {
+        implicit_citations: true,
+        extra: vec![names_plan_recommendation(vec!["W3".to_owned()], None)],
+        ..TextRules::default()
+    };
+    let e = validate_text(
+        "Practise mates: {{num:plan.isItWorking.W4_missed.before.chances|int}} chances.",
+        &[],
+        &ev,
+        &rules,
+        "chat.0",
+    )
+    .unwrap_err();
+    assert_eq!(e[0].code, M);
 }
 
 #[test]
 fn a_chat_paragraph_that_names_nothing_or_suggests_nothing_passes() {
     // A suggestion with no weakness token names nothing a token could check.
     assert_eq!(chat_codes("Practise in the trainer every day."), []);
+    // Practice the plan counts is acknowledged, never suggested: `plan.training.*` names no
+    // subject, even a source the plan does not suggest.
+    assert_eq!(
+        chat_codes(
+            "Keep practising: {{num:plan.training.lastWeek.bySource.blunder.attempts|int}} \
+             blunder positions so far."
+        ),
+        []
+    );
+    // "Don't forget to", "make sure to" and "remember to" are instructions, not negations.
+    assert_eq!(
+        chat_codes(
+            "Don't forget to practise loose pieces: {{num:weaknesses.W1.posteriorRate|pct0}}."
+        ),
+        [M]
+    );
+    assert_eq!(
+        chat_codes(
+            "Never forget to work on loose pieces: {{num:weaknesses.W1.posteriorRate|pct0}}."
+        ),
+        [M]
+    );
+    assert_eq!(
+        chat_codes("Make sure to practise loose pieces: {{num:weaknesses.W1.posteriorRate|pct0}}."),
+        [M]
+    );
     // A noun, a negation or "drill down" is no suggestion.
     assert_eq!(
         chat_codes("Your work on loose pieces shows: {{num:weaknesses.W1.posteriorRate|pct0}}."),

@@ -235,7 +235,8 @@ const DETERMINERS: [&str; 13] = [
     "your", "my", "our", "their", "his", "her", "its", "the", "a", "an", "this", "that", "these",
 ];
 /// A word earlier in the clause that negates a cue ("don't", "never"); "do not" and "not yet"
-/// are the two-word negations.
+/// are the two-word negations. A negation right before "forget" ("don't forget to") does not
+/// negate; "make sure to" and "remember to" hold no negation.
 const NEGATIONS: [&str; 3] = ["don't", "dont", "never"];
 
 fn word(p: Option<&Piece>) -> Option<&str> {
@@ -281,10 +282,17 @@ fn cue_ends(ps: &[Piece]) -> Vec<usize> {
             .iter()
             .filter_map(|p| word(Some(p)))
             .collect();
-        let negated = before.iter().any(|w| NEGATIONS.contains(w))
+        // "Don't forget to", "do not forget to" and "never forget to" are instructions: a
+        // negation right before "forget" does not negate.
+        let forgets = |k: usize| before.get(k + 1) == Some(&"forget");
+        let negated = before
+            .iter()
+            .enumerate()
+            .any(|(k, w)| NEGATIONS.contains(w) && !forgets(k))
             || before
                 .windows(2)
-                .any(|b| b == ["do", "not"] || b == ["not", "yet"]);
+                .enumerate()
+                .any(|(k, b)| (b == ["do", "not"] && !forgets(k + 1)) || b == ["not", "yet"]);
         if !negated {
             out.push(end);
         }
@@ -310,8 +318,16 @@ pub fn suggestion_cues(text: &str) -> Vec<String> {
         .collect()
 }
 
+/// A token of the plan's practice counts (`plan.training.…`): it acknowledges practice done
+/// and names no subject for a chat suggestion.
+fn is_practice_count(t: &Token) -> bool {
+    matches!(&t.body, TokenBody::Num { path, .. } | TokenBody::Date { path }
+        if path.starts_with("plan.training."))
+}
+
 /// Chat (ADR 0123): after each suggestion cue, the first subject a token names before the
-/// sentence ends is one of `allowed` ([`plan_recommendations`]) (`recommendation_mismatch`).
+/// sentence ends, skipping the plan's practice counts ([`is_practice_count`]), is one of
+/// `allowed` ([`plan_recommendations`]) (`recommendation_mismatch`).
 /// A cue followed by no subject in its sentence names nothing and passes.
 pub fn names_plan_recommendation(allowed: Vec<String>, focus: Option<String>) -> TextRule {
     Box::new(move |_: &str, ctx: &TextCtx| {
@@ -325,7 +341,8 @@ pub fn names_plan_recommendation(allowed: Vec<String>, focus: Option<String>) ->
                 .iter()
                 .take_while(|p| **p != Piece::Sentence)
                 .find_map(|p| match p {
-                    Piece::Tok(k) => {
+                    // The plan's practice counts say what was done, not what to do next.
+                    Piece::Tok(k) if !is_practice_count(&ctx.tokens[*k]) => {
                         subject_of_token(&ctx.tokens[*k], ctx.evidence, focus.as_deref())
                     }
                     _ => None,
@@ -433,5 +450,12 @@ mod tests {
         // A negation ends with its clause.
         assert_eq!(cues("Don't rush, practise the positions."), ["practise"]);
         assert!(cues("A drilling rig.").is_empty());
+        // Instructions, not negations.
+        assert_eq!(cues("Don't forget to practise them."), ["practise"]);
+        assert_eq!(cues("Do not forget to work on it."), ["work on"]);
+        assert_eq!(
+            cues("Make sure to drill it, and remember to practise."),
+            ["drill", "practise"]
+        );
     }
 }
