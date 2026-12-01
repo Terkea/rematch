@@ -151,3 +151,28 @@ The same critic read the commit that answers part one: `preregistration.md`, `an
 ### Third round: `d6e175b9`
 
 Accepted for freeze: the tie branch is gone and `decide` writes $\tau(t^\*)$ as registered, section 6 records the episode, the zero-overlap wording is corrected, section 10's hash (`33f543c4…de16a2`) matches, and `math_check.py` passes, identical to `math_check.out`, with 7 mutants and 0 problems.
+
+## Part two: the result
+
+The same critic read `results.json` and `figures/` as committed in `2931257d`, against the registration frozen at `exp-0034-freeze` (`478a5a8d`).
+
+What it checked and found right:
+
+- **The frozen code.** Between the tag and the results commit, only `results.json` and `figures/null-trip-rate.png` change. `analysis.py`'s sha256 is still `33f543c4…de16a2`, the hash in section 10.
+- **Reproduction.** `python analysis.py --out` in `rematch-lab:main` exits 0, and its `results.json` is byte-identical to the committed one. `math_check.py` still passes. The compute is 72 laws of a 72 budget.
+- **An independent recomputation.** Part one's code shares nothing with `analysis.py`. It gives the same $t^\*$ for every part, the same worst rates at $t^\*$ (0.0440, 0.1984, 0.1935) and at the installed tolerances (0.0440, 0.1658, 0.0058), the same tolerances (0.233, 0.126, 0.057) and the same union bounds (0.2155 and 0.4359). The churn sensitivities match too: at 0.20, precision's $t^\*$ is $19/84$, above $t^\text{inst} = 18/84$; at 0.05, all three would ship; agreement has no null at 0.20.
+- **The outcomes follow from `decide`.** $t^\* \le t^\text{inst}$ for all three parts ($4/15 = 4/15$, $1/7 < 3/14$, $1/16 < 25/96$), so all three ship and write $\tau(t^\*)$.
+- **Deviations.** None. The run is the registered one, nothing was stopped or rerun for a different answer, and `algorithm_id` is recorded only, as section 3 says.
+
+### Overclaiming risks, and what the decision record must say
+
+1. **Shipping is not free.** Two gates tighten sharply: `top1_precision` from 0.2 to 0.126, and `top2_agreement` from 0.25 to 0.057. Today agreement's gate almost never fires on a null change (0.006). It will fire on up to about one in five. The union bound over the three parts goes from 0.216 to 0.436, before `recall_at_2` (0.116) is added. `bench` will therefore fail more neutral pipeline changes than it does today, and each failure costs a re-baseline. *The decision must give these figures* and say that this is the cost of the registered rule (EXP-0001's practice of installing the calibrated tolerance), not a free gain. Prove-and-keep would have shipped the same parts with looser gates.
+2. **Precision ships at the line.** Its rate at $t^\*$ is 0.198 against 0.20. Its installed rate is 0.166, and at churn 0.20 it would drop ($t^\*$ would be $19/84$, above $18/84$). *The decision must say* that precision's ship rests on the unmeasured churn of 0.10 and on no dependence between flaws, and that it is the part most likely to fail neutral changes.
+3. **Agreement's rate is understated, and the exploratory variant shows by how much in direction.** With overlap 0 allowed, the variant's churn is lower (about 0.064), yet the shipped threshold $1/16$ trips 0.248 of null changes at the worst split under the flaw unit (0.148 under the player unit). That is above 0.20. The variant's own $t^\*$ is $1/8$ (tolerance 0.12). The variant decides nothing, as registered, and the ship stands. *The decision must not quote 0.194 as agreement's false-alarm rate without saying* that a model that admits overlap 0, even at lower churn, puts the shipped gate above the registered rate. It should name widening agreement's model as a follow-up.
+4. **`proven` is conditional.** Each rate is proven under the redraw model at churn 0.10, with the player or the flaw as the unit, at the worst split. No experiment has measured the churn. Dependence between flaws, a model between the two units, and (for agreement) overlap 0 are outside it. *The `docs/ci/gates.json` entries and the decision must say this*, as section 9 registered. They must not say "the false-alarm rate is 0.198" without its model.
+5. **Plan's figure.** 0.233 reads looser than 0.2 but has the same pass set. Plan's rate (0.044) is unchanged by shipping. *The decision should say so*, so no one reads it as a loosened gate.
+6. **What is not measured.** Detection: what each tightened gate catches is unknown (section 4). A re-baseline needs its own computation. The arena's waiver moves to EXP-0037 before `decision.md`, or `gate-liveness` fails.
+
+### Verdict, part two
+
+**The result stands as computed: ship for all three parts**, reproduced byte for byte and recomputed independently, with no deviation. The decision record (`decision.md`, `plain.md`, the findings line and the `gates.json` text) must state points 1 to 6 plainly, in particular the doubled union bound, precision at the line and its churn flip, and agreement's 0.248 under overlap 0.
