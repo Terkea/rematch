@@ -1,0 +1,44 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "tolerance-half-step-down",
+      "why": "The tolerance is set at (k - 1/2)/n instead of (k + 1/2)/n, so the float rule trips one interval earlier than the integer rule says.",
+      "find": "    tol = round((k + 0.5) / N, 3)",
+      "replace": "    tol = round((k - 0.5) / N, 3)",
+      "must_fail": [
+        "R1 the float rule at round((k + 1/2)/n, 3) is the integer rule, every (I, i0, k)"
+      ]
+    },
+    {
+      "id": "gain-divides-by-coverage",
+      "why": "The null's gain rate divides by c0 instead of 1 - c0, so churn no longer keeps the expected coverage where it was.",
+      "find": "        return b, (delta + b * c0) / (1 - c0)",
+      "replace": "        return b, (delta + b * c0) / c0",
+      "must_fail": [
+        "R2 the null rates keep E[I] = i0",
+        "R9 analysis.py's rates, law and rule equal this file's, fraction for fraction"
+      ]
+    },
+    {
+      "id": "player-gains-one-short",
+      "why": "A player whose misses flip gains one interval fewer than it missed, so the law is not the generating function's.",
+      "find": "                n = (0 if lost else h) + ((R - h) if gained else 0)",
+      "replace": "                n = (0 if lost else h) + ((R - h - 1) if gained and h < R else 0)",
+      "must_fail": [
+        "R3 the convolution is the generating function's expansion (player, 12x4+3x0)",
+        "R9 analysis.py's rates, law and rule equal this file's, fraction for fraction"
+      ]
+    },
+    {
+      "id": "band-lower-edge-moved",
+      "why": "The band's lower edge read as 0.66, so it no longer matches the bench crate or the rule at k = 9.",
+      "find": "BAND = (0.65, 0.95)",
+      "replace": "BAND = (0.66, 0.95)",
+      "must_fail": [
+        "R1 the rule and the band are the bench crate's (results.rs)",
+        "R8 at 48 of 60 the band [0.65, 0.95] passes exactly the runs the rule passes at k = 9"
+      ]
+    }
+  ]
+}
