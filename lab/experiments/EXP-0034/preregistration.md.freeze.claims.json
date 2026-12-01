@@ -645,13 +645,6 @@
       "note": "lab/experiments/EXP-0034/review.md:30 (the critic's tolerance for plan_hit_rate)"
     },
     {
-      "quote": "0.233 against 0.2)",
-      "value": 0.2,
-      "rounding": "exact",
-      "source": "literal:0.2",
-      "note": "bench/baseline.json:19 (the installed tolerance)"
-    },
-    {
       "quote": "about 0.166 against",
       "value": 0.166,
       "rounding": "exact",
@@ -671,6 +664,62 @@
       "rounding": "exact",
       "source": "literal:0.2",
       "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
+    },
+    {
+      "quote": "it adds overlap 0, and",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py:86 (the overlap-0 state)"
+    },
+    {
+      "quote": "about 0.064, not 0.10 (",
+      "value": 0.064,
+      "rounding": "exact",
+      "source": "literal:0.064",
+      "note": "lab/experiments/EXP-0034/analysis.py:84 (the variant's churn)"
+    },
+    {
+      "quote": "0.064, not 0.10 (keeping",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "(keeping 0.10 would",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "effect of overlap 0 under",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/analysis.py:86 (the overlap-0 state)"
+    },
+    {
+      "quote": "is 0.233, so the branch",
+      "value": 0.233,
+      "rounding": "exact",
+      "source": "literal:0.233",
+      "note": "lab/experiments/EXP-0034/review.md:30 (the critic's tolerance for plan_hit_rate)"
+    },
+    {
+      "quote": "computed about 0.233 against 0.2.",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "bench/baseline.json:19 (the installed tolerance)"
+    },
+    {
+      "quote": "churn, to about 0.064, so",
+      "value": 0.064,
+      "rounding": "exact",
+      "source": "literal:0.064",
+      "note": "lab/experiments/EXP-0034/analysis.py:84 (the variant's churn)"
     }
   ]
 }

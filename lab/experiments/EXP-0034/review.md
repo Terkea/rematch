@@ -141,3 +141,9 @@ The same critic read the commit that answers part one: `preregistration.md`, `an
 `math_check.py`: exit 0, with output identical to the committed `math_check.out` (R9 included). Mutants: 7, 0 problems.
 
 **Accept with changes:** remove the plan tie branch, so ship writes $\tau(t^\*)$ as registered, and record the episode in section 6. Correct the zero-overlap variant's wording. File the issue. All of this goes in its own commit before the run, with section 10's hash recomputed.
+
+### Edits made in answer to the second round, before any run
+
+1. The tie branch is removed: `decide` writes $\tau(t^\*)$ whenever it ships, as first registered, and (E6), section 9 and its trade-offs follow (plan's written figure, about 0.233, reads looser than 0.2 with the same pass set). Section 10's hash is recomputed.
+2. Section 6 records the episode: the tie branch was added after part one had computed plan's 0.233, and this round rejected it.
+3. The zero-overlap variant's wording (section 4, section 9's trade-offs, Result 9) now says it also lowers the churn, to about 0.064, so it checks the direction of the effect, not the size of the understatement.

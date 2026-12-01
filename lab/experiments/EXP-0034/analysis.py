@@ -287,22 +287,15 @@ def decide(part: str, worst: dict[Fraction, Fraction], installed: Fraction) -> d
     """Section 9, for one part: t* is the smallest fall whose worst null trip rate (over both
     registered models and every split) is at most ALPHA. Since that rate is non-increasing in
     the fall (math.md, Result 6), t* <= the installed threshold exactly when the installed
-    tolerance's worst rate is at most ALPHA. Then ship: write the tolerance for t*, or keep the
-    installed tolerance unchanged when t* is the installed threshold (the same pass set).
-    Otherwise drop the part from the gate."""
+    tolerance's worst rate is at most ALPHA. Then ship and write the tolerance for t*;
+    otherwise drop the part from the gate."""
     t = smallest_threshold(worst)
     ship = t is not None and t <= installed
-    if not ship:
-        tolerance = None
-    elif t == installed:
-        tolerance = float(PARTS[part]["installed"])
-    else:
-        tolerance = tolerance_at(part, t)
     return {
         "threshold": None if t is None else _f(t),
         "false_alarm_rate": None if t is None else _r(worst[t]),
         "outcome": "ship" if ship else "drop",
-        "tolerance": tolerance,
+        "tolerance": tolerance_at(part, t) if ship else None,
     }
 
 
