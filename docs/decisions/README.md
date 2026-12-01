@@ -123,6 +123,7 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 - [0119. What success means for the engine](0119-what-success-means-for-the-engine.md) (Amendment 1: the run record says what ran, where and on what; Amendment 2: the bench-history branch and `cli bench compare` on records)
 - [0121. Claims are checked and changes reach main through gates](0121-claims-are-checked-and-changes-reach-main-through-gates.md)
 - [0122. The dev-server e2e compiles its routes before the specs, and keeps them](0122-e2e-compiles-its-routes-before-the-specs.md)
+- [0123. The coach leads with the computed recommendation](0123-the-coach-leads-with-the-computed-recommendation.md)
 
 ## Records with placeholder numbers
 
