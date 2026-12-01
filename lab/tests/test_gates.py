@@ -353,3 +353,46 @@ def test_the_sizing_rule_is_not_a_copy_of_the_decision_rule() -> None:
     assert gates.RULE_NAME.match("decide_tag")
     assert not gates.RULE_NAME.match("decide_size")
     assert not gates.RULE_NAME.match("decide_sizing")
+
+
+# ---- G16: the live experiments fit the arena's budgets ----------------------------------------
+
+
+def _live(tmp_path: Path, id_: str, rerun: str, cpu: float):
+    from rematch_lab.arena import Live
+
+    exp = tmp_path / id_
+    exp.mkdir(exist_ok=True)
+    return Live(exp=exp, id=id_, rerun=rerun, cpu_hours=cpu, minutes=60 * cpu)
+
+
+def test_a_live_experiment_past_a_scopes_budget_fails(tmp_path: Path) -> None:
+    from rematch_lab.arena import budget_problems
+
+    # EXP-0029's case: 5.02 CPU-hours already live in release scope, plus a 3.45 re-run.
+    lives = [
+        _live(tmp_path, "EXP-9001", "release", 5.02),
+        _live(tmp_path, "EXP-9002", "release", 3.45),
+    ]
+    problems = budget_problems(lives)
+    assert len(problems) == 1
+    assert "[budget] the release arena re-runs 8.47 CPU-hours" in problems[0]
+    assert "past its budget of 8" in problems[0]
+    assert budget_problems(lives[:1]) == []
+
+
+def test_a_scope_counts_every_cheaper_scope(tmp_path: Path) -> None:
+    from rematch_lab.arena import budget_problems
+
+    # 0.6 per-pr + 0.6 per-pr is past per-pr's 1.0; weekly and release re-run them too, under 4 and 8.
+    lives = [_live(tmp_path, f"EXP-90{i}", "per-pr", 0.6) for i in (11, 12)]
+    assert [p.split(" arena")[0] for p in budget_problems(lives)] == ["[budget] the per-pr"]
+    # A weekly experiment of 3.5 fits weekly alone (4.0), but not with 1.0 of per-pr ones.
+    lives = [_live(tmp_path, "EXP-9021", "weekly", 3.5), _live(tmp_path, "EXP-9022", "per-pr", 1.0)]
+    assert [p.split(" arena")[0] for p in budget_problems(lives)] == ["[budget] the weekly"]
+
+
+def test_the_committed_live_experiments_fit_their_budgets() -> None:
+    from rematch_lab.arena import budget_problems
+
+    assert budget_problems() == []

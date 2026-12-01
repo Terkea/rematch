@@ -766,6 +766,10 @@ def main(argv: list[str] | None = None) -> int:
         due = mutants_due(ALGORITHM, changed)
         problems += apply_math_rule(algorithm_math_problems(mutants=due))
     problems += freeze_problems(args.ids or None)
+    if not args.ids:
+        from .arena import budget_problems  # arena imports this module
+
+        problems += budget_problems()
     for p in problems:
         print(p, file=sys.stderr)
     print(f"checked {len(found)} experiment(s), {len(problems)} problem(s)")

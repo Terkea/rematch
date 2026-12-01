@@ -130,6 +130,31 @@ def live_experiments(scope: str, only: list[str] | None = None) -> list[Live]:
     return out
 
 
+def budget_problems(
+    lives: list[Live] | None = None, caps: dict[str, float] | None = None
+) -> list[str]:
+    """G16 (ADR 0121): the live experiments' `run_cpu_hours` must fit each scope's budget.
+
+    The arena refuses a plan past its budget only when it runs, so an experiment that goes live
+    and takes a scope past its cap would stop every run of that scope. `experiments check`
+    calls this, so the summary that goes live fails instead. A scope re-runs its own
+    experiments and every cheaper one (SCOPES)."""
+    lives = live_experiments("release") if lives is None else lives
+    caps = MAX_CPU_HOURS if caps is None else caps
+    out = []
+    for scope, reruns in SCOPES.items():
+        sel = [live for live in lives if live.rerun in reruns]
+        total = round(sum(live.cpu_hours for live in sel), 6)
+        if total > caps[scope]:
+            parts = ", ".join(f"{live.id} {live.cpu_hours:g}" for live in sel)
+            out.append(
+                f"[budget] the {scope} arena re-runs {total:g} CPU-hours of live experiments, "
+                f"past its budget of {caps[scope]:g}, so every {scope} run would be refused "
+                f"({parts}); retire one (live: false) or make it cheaper"
+            )
+    return out
+
+
 def load_rule(exp: Path) -> ModuleType:
     """The experiment's comparison rule, `exp/arena.py`."""
     path = exp / "arena.py"
