@@ -316,6 +316,19 @@ describe("the scorecard from the real leaderboard", () => {
   });
 });
 
+describe("the trajectory sentence names the version that made the change", () => {
+  it("credits the first version with the new rate, not the newest one", () => {
+    const page = unmark(
+      scorecardPage(
+        buildScorecard(board, null, { champion: "algo-7.0.0+0339e880f3bd", changelog, baseline }),
+      ),
+    );
+    // 6.0.0 cut the false alarms (EXP-0030); 7.0.0 only changed the weekly focus.
+    expect(page).toMatch(/The rule that shipped in 6\.0\.0, decided by .*EXP-0030/);
+    expect(page).not.toContain("The rule that shipped in 7.0.0");
+  });
+});
+
 describe("the scorecard from the bench fixture", () => {
   const m = withFixture();
   const page = unmark(scorecardPage(m));

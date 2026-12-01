@@ -1474,10 +1474,12 @@ function trajectoryNarrative(model, t) {
   const now = t.at(-1);
   const before = [...t].reverse().find((d) => d.trajectory.fa.value !== now.trajectory.fa.value);
   if (!before) return "";
-  const r = recordOf(model.board, "EXP-0015", now.version);
+  // The version that made the change is the first one after `before`, not the newest.
+  const changed = t[t.indexOf(before) + 1];
+  const r = recordOf(model.board, "EXP-0015", changed.version);
   const det = r?.comparison?.detection_100;
   const fa = r?.comparison?.false_alarm_120;
-  const exp = model.decisions[now.short];
+  const exp = model.decisions[changed.short];
   const reading = changeReading(det);
   const lost =
     reading === "lower"
@@ -1485,7 +1487,7 @@ function trajectoryNarrative(model, t) {
       : reading
         ? ` The paired change, ${gen(`${fmt(det.effect)} with ${levelText(det.level)} interval ${fmtInterval(det.interval)}`)}, ${reading === "higher" ? "excludes 0, upwards" : "holds 0: no clear difference"}.`
         : "";
-  return `The rule that shipped in ${gen(esc(now.short))}${exp ? `, decided by ${expLink(exp)},` : ""} cut the share of constant-strength players told "falling" at 120 games from ${gen(`${fmt(before.trajectory.fa.value)} to ${fmt(now.trajectory.fa.value)}`)}${fa ? ` (paired change ${gen(`${fmt(fa.effect)}, ${levelText(fa.level)} interval ${fmtInterval(fa.interval)}`)})` : ""}. It also catches a 100-point fall ${gen(fmt(now.trajectory.d100.value))} of the time, down from ${gen(fmt(before.trajectory.d100.value))}.${lost} Both halves belong in any report of this change.`;
+  return `The rule that shipped in ${gen(esc(changed.short))}${exp ? `, decided by ${expLink(exp)},` : ""} cut the share of constant-strength players told "falling" at 120 games from ${gen(`${fmt(before.trajectory.fa.value)} to ${fmt(now.trajectory.fa.value)}`)}${fa ? ` (paired change ${gen(`${fmt(fa.effect)}, ${levelText(fa.level)} interval ${fmtInterval(fa.interval)}`)})` : ""}. It also catches a 100-point fall ${gen(fmt(now.trajectory.d100.value))} of the time, down from ${gen(fmt(before.trajectory.d100.value))}.${lost} Both halves belong in any report of this change.`;
 }
 
 /** The scorecard page's body (markdown with HTML blocks; no blank line inside a block). */

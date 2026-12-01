@@ -476,11 +476,11 @@
       "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 100-point fall)"
     },
     {
-      "quote": "holds 0: no clear difference",
+      "quote": "excludes 0: this is a real loss of detection",
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "site/scripts/kpi-charts.mjs:1413 (an interval above 0 reads higher; one holding 0, no clear difference)"
+      "note": "site/scripts/kpi-charts.mjs:1414 (an interval wholly below 0 reads lower: a real loss)"
     },
     {
       "quote": "How many of the 15 motif tags",
