@@ -1,0 +1,160 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "we fixed the 80% ranges",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/preregistration.md:1 (the registered 80% ranges)"
+    },
+    {
+      "quote": "holding the truth 75% to 85% of the time",
+      "value": 75,
+      "source": "expr:100 * 0.75",
+      "rounding": "exact",
+      "note": "the registered band's lower end as a percentage, BAND = (0.75, 0.85) at lab/experiments/EXP-0006/analysis.py:50"
+    },
+    {
+      "quote": "holding the truth 75% to 85% of the time",
+      "value": 85,
+      "source": "expr:100 * 0.85",
+      "rounding": "exact",
+      "note": "the registered band's upper end as a percentage, BAND = (0.75, 0.85) at lab/experiments/EXP-0006/analysis.py:50"
+    },
+    {
+      "quote": "all 20 cells landed inside 75% to 85%",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/within",
+      "rounding": "exact"
+    },
+    {
+      "quote": "all 20 cells landed inside 75% to 85%",
+      "value": 75,
+      "source": "expr:100 * 0.75",
+      "rounding": "exact",
+      "note": "the registered band's lower end as a percentage, BAND = (0.75, 0.85) at lab/experiments/EXP-0006/analysis.py:50"
+    },
+    {
+      "quote": "all 20 cells landed inside 75% to 85%",
+      "value": 85,
+      "source": "expr:100 * 0.85",
+      "rounding": "exact",
+      "note": "the registered band's upper end as a percentage, BAND = (0.75, 0.85) at lab/experiments/EXP-0006/analysis.py:50"
+    },
+    {
+      "quote": "the worst was 0.828",
+      "value": 0.828,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The old rule's worst was 0.103",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "about one more in 110",
+      "value": 110,
+      "source": "expr:1 / {json:lab/experiments/EXP-0006/results.json#/guards/false_credible/worse_by}",
+      "rounding": "2sf",
+      "note": "1 / 0.008911 = 112"
+    },
+    {
+      "quote": "with 0.0007 to spare",
+      "value": 0.0007,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/false_credible/margin} - {json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/1}",
+      "rounding": "4dp",
+      "note": "the margin less the 80% upper end, 0.01 - 0.009287"
+    },
+    {
+      "quote": "about 1 in 740 such players",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W7.traps/champion} * 740",
+      "rounding": "1sf",
+      "note": "the one of 'one in 740': 0.001354 × 740 ≈ 1"
+    },
+    {
+      "quote": "about 1 in 740 such players",
+      "value": 740,
+      "source": "expr:1 / {json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W7.traps/champion}",
+      "rounding": "2sf",
+      "note": "W7.traps, players at or below the peers' rate: 1 / 0.001354 = 739"
+    },
+    {
+      "quote": "to 1 in 59",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W7.traps/challenger} * 59",
+      "rounding": "1sf",
+      "note": "the one of 'one in 59': 0.016979 × 59 ≈ 1"
+    },
+    {
+      "quote": "to 1 in 59",
+      "value": 59,
+      "source": "expr:1 / {json:lab/experiments/EXP-0006/results.json#/guards/false_credible/per_key/W7.traps/challenger}",
+      "rounding": "2sf",
+      "note": "W7.traps, players at or below the peers' rate: 1 / 0.016979 = 58.9"
+    },
+    {
+      "quote": "the same 28 of 45 planted flaws",
+      "value": 28,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/table/n11} + {json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/table/n10}",
+      "rounding": "exact",
+      "note": "hits at 2 at 80 games, both rules (n01 = n10 = 0)"
+    },
+    {
+      "quote": "the same 28 of 45 planted flaws",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "held the truth 0.766 of the time at 30 games, short of 0.80",
+      "value": 0.766,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "held the truth 0.766 of the time at 30 games, short of 0.80",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "held the truth 0.766 of the time at 30 games, short of 0.80",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0006/analysis.py:49 (NOMINAL = 0.80)"
+    },
+    {
+      "quote": "the recall guard's level is 0.149",
+      "value": 0.149,
+      "source": "literal:0.149",
+      "rounding": "3dp",
+      "note": "lab/experiments/EXP-0006/math.md:241 (Finding 4: exact level 0.149 under the flip model; no math_check.out is committed)"
+    },
+    {
+      "quote": "not a test at 0.10) and",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0006/preregistration.md:64 (registered as a tripwire, not a test at 0.10)"
+    },
+    {
+      "quote": "section 6's 50 players a cell",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/preregistration.md:73 (section 6: about 50 players a cell)"
+    },
+    {
+      "quote": "had power 0.16",
+      "value": 0.16,
+      "source": "literal:0.16",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0006/math.md:237 (Finding 1: 0.16 at 50 a cell; no math_check.out is committed)"
+    }
+  ]
+}

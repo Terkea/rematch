@@ -124,3 +124,9 @@ From the maths audit (2026-11-28, ADR 0118), recorded after the decision; sectio
 2. Section 2's "widens most for keys with one chance a game" is wrong: W7.traps widens least and W9b most.
 3. Section 5's "holds with up to 2 net losses" holds only without gains: 4 lost and 2 gained fails.
 4. Recall's Tier 1 guard has an exact level of 0.149 at its margin under section 6's flip model. Section 5 registered it as a tripwire for gross losses, not a test at 0.10. (corrected 2026-11-28 after an independent recheck)
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; the decision stands:
+
+- The false-credible share pools the cells at and below the peers' rate (analysis.py, `false_credible`), so `decision.md` and `summary.md` now say "at or below their peers' rate" where they said "at their peers' rate" of it.
+- `decision.md` called the guard's difference "the same" as the development seeds' and the power pilot's; it matches the first and is close to the second, and now says so.
+- `plain.md` called section 6's sensitivity case of 50 players a cell "planned"; the plan ran 200 a cell.
