@@ -22,7 +22,7 @@ nothing else. `check` enforces what CI needs:
    re-runs it on its schedule against the champion, so this check does not rerun it twice more;
    its rules 1 to 3 and 5 are still checked here.
 6. Live or retired (ADR 0109): a decided experiment's `summary.md` says `live: true` with a
-   `rerun` of per-pr, weekly or release, its measured `run_cpu_hours` and `run_minutes`, and an
+   `rerun` of per-pr, weekly or release, its measured `run_cpu_hours`, `run_minutes` and `run_peak_mem_mb` (G17), and an
    `arena.py` with its comparison rule; or `live: false` with the reason in `retired`.
 5. Worth running (ADR 0107): section 0 of the pre-registration is a value case with every field
    of the template, and once results exist, `results.json` records its compute budget against
@@ -308,20 +308,58 @@ def current_algorithm_id() -> str:
     return json.loads(out)["algorithm_id"]
 
 
+# The peak memory a run may use above what its summary declares (ADR 0121, G17).
+PEAK_SLACK = 1.10
+
+
 def run_once(exp: Path, out: Path) -> bytes:
-    env = {
-        **os.environ,
-        "PYTHONPATH": str(LAB_ROOT),
-        "PYTHONHASHSEED": "0",
-        "MPLBACKEND": "Agg",
-    }
-    subprocess.run(
-        [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out)],
-        cwd=exp,
-        check=True,
-        env=env,
-    )
-    return (out / "results.json").read_bytes()
+    return run_measured(exp, out)[0]
+
+
+def run_measured(exp: Path, out: Path) -> tuple[bytes, float | None]:
+    """One run of analysis.py: its results.json and the run's peak resident memory in MB, or None
+    when it was not recorded. The analysis's own process writes its VmHWM at exit (the lab's
+    `sitecustomize.py`); a child's `ru_maxrss` would carry this process's high-water mark."""
+    with tempfile.TemporaryDirectory() as tmp:
+        peak_file = Path(tmp) / "peak_kib"
+        env = {
+            **os.environ,
+            "PYTHONPATH": str(LAB_ROOT),
+            "PYTHONHASHSEED": "0",
+            "MPLBACKEND": "Agg",
+            "REMATCH_PEAK_FILE": str(peak_file),
+        }
+        subprocess.run(
+            [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out)],
+            cwd=exp,
+            check=True,
+            env=env,
+        )
+        peak = int(peak_file.read_text(encoding="ascii")) / 1024 if peak_file.is_file() else None
+    return (out / "results.json").read_bytes(), peak
+
+
+def peak_memory_problems(exp: Path, measured_mb: float | None = None) -> list[str]:
+    """G17 (ADR 0121): a live experiment declares its peak memory (`run_peak_mem_mb`), and a
+    rerun that measures more than PEAK_SLACK times it fails. Baselined experiments warn."""
+    meta = summary_meta(exp)
+    if meta.get("status") != "decided" or meta.get("live") != "true":
+        return []
+    declared = meta.get("run_peak_mem_mb")
+    if not _positive(declared):
+        entry = gates.baselined(gates.load_baseline().get("peak_memory", []), experiment=exp.name)
+        msg = f"{exp.name}: `run_peak_mem_mb` is the measured peak memory of one run, above 0"
+        if entry:
+            warn([f"{msg} (baselined: {entry['reason']})"])
+            return []
+        return [msg]
+    if measured_mb is not None and measured_mb > float(declared) * PEAK_SLACK:
+        return [
+            f"{exp.name}: a run peaked at {measured_mb:.0f} MB, past the {float(declared):g} MB "
+            f"its summary declares (more than {PEAK_SLACK:g} times); measure it and update "
+            "run_peak_mem_mb"
+        ]
+    return []
 
 
 def git(exp: Path, *args: str) -> str:
@@ -641,6 +679,7 @@ def check(
     text = (exp / "preregistration.md").read_text(encoding="utf-8")
     problems += value_case_problems(exp, text)
     problems += metadata_problems(exp)
+    problems += peak_memory_problems(exp)
     problems += apply_math_rule(math_problems(exp, mutants=mutants))
     problems += gate_problems(exp)
     problems += input_problems(exp)
@@ -687,8 +726,16 @@ def check(
         print(f"{exp.name}: not rerun, its external input is not here ({', '.join(absent)})")
         return problems
     with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
-        first = run_once(exp, Path(a))
-        second = run_once(exp, Path(b))
+        first, peak_a = run_measured(exp, Path(a))
+        second, peak_b = run_measured(exp, Path(b))
+    peaks = [p for p in (peak_a, peak_b) if p is not None]
+    if peaks:
+        peak = max(peaks)
+        print(f"{exp.name}: peak memory {peak:.0f} MB")
+        if _positive(summary_meta(exp).get("run_peak_mem_mb")):
+            problems += peak_memory_problems(exp, peak)
+    else:
+        print(f"{exp.name}: peak memory not recorded (the run exited without its atexit hook)")
     if first != second:
         problems.append(f"{exp.name}: two runs gave different results.json")
     if committed.read_bytes() != first:

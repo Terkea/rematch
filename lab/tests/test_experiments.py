@@ -154,6 +154,7 @@ live: true
 rerun: weekly
 run_cpu_hours: 0.1
 run_minutes: 1
+run_peak_mem_mb: 500
 ---
 
 - b
@@ -565,3 +566,60 @@ def test_the_math_rule_fails_by_default_and_warns_only_when_asked(
     monkeypatch.setenv("REMATCH_MATH_RULE", "maybe")
     with pytest.raises(SystemExit):
         experiments.check(exp)
+
+
+# ---- G17: peak memory ---------------------------------------------------------------------------
+
+NO_PEAK = LIVE.replace("run_peak_mem_mb: 500\n", "")
+
+
+def test_a_live_experiment_declares_its_peak_memory(tmp_path: Path) -> None:
+    exp = make(tmp_path)
+    (exp / "summary.md").write_text(NO_PEAK, encoding="utf-8")
+    assert experiments.peak_memory_problems(exp) == [
+        "EXP-9999: `run_peak_mem_mb` is the measured peak memory of one run, above 0"
+    ]
+    (exp / "summary.md").write_text(LIVE, encoding="utf-8")
+    assert experiments.peak_memory_problems(exp) == []
+
+
+def test_a_rerun_past_the_declared_peak_fails(tmp_path: Path) -> None:
+    exp = make(tmp_path)
+    (exp / "summary.md").write_text(LIVE, encoding="utf-8")
+    assert experiments.peak_memory_problems(exp, 549.0) == []
+    (problem,) = experiments.peak_memory_problems(exp, 551.0)
+    assert "a run peaked at 551 MB, past the 500 MB its summary declares" in problem
+
+
+def test_a_baselined_experiment_without_a_peak_warns(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    exp = make(tmp_path)
+    (exp / "summary.md").write_text(NO_PEAK, encoding="utf-8")
+    base = {"peak_memory": [{"experiment": "EXP-9999", "reason": "before G17"}]}
+    monkeypatch.setattr(experiments.gates, "load_baseline", lambda path=None: base)
+    assert experiments.peak_memory_problems(exp) == []
+    assert "baselined: before G17" in capsys.readouterr().out
+
+
+ALLOCATES_64_MB = """import argparse, json, pathlib
+p = argparse.ArgumentParser()
+p.add_argument("--out")
+a = p.parse_args()
+block = bytearray(64 * 1024 * 1024)
+out = pathlib.Path(a.out)
+out.mkdir(parents=True, exist_ok=True)
+(out / "results.json").write_text(json.dumps({"n": len(block)}))
+"""
+
+
+def test_run_measured_reports_the_childs_peak(tmp_path: Path) -> None:
+    exp = make(tmp_path)
+    (exp / "analysis.py").write_text(ALLOCATES_64_MB, encoding="utf-8")
+    # Grow this process first: a child's ru_maxrss would inherit it, VmHWM does not (#177).
+    ballast = bytearray(512 * 1024 * 1024)
+    raw, peak = experiments.run_measured(exp, tmp_path / "out")
+    del ballast
+    assert json.loads(raw) == {"n": 64 * 1024 * 1024}
+    assert peak is not None and 64 <= peak < 400
+
