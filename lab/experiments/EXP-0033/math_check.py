@@ -350,8 +350,7 @@ def agreement() -> None:
     a = Fraction(1, 5)
     cases = [
         ([Fraction(1, 2), Fraction(3, 10), a, Fraction(0)], 2, "ship"),
-        ([Fraction(1, 2)] * 9 + [Fraction(1, 10), Fraction(0)], 9, "tripwire"),
-        ([Fraction(1, 2)] * 48 + [Fraction(0)] * 13, 48, "drop"),
+        ([Fraction(1, 2)] * 9 + [Fraction(1, 10), Fraction(0)], 9, "drop"),
         ([Fraction(1, 2)] * 8 + [a, Fraction(0)], 8, "ship"),
     ]
     ok = all(
@@ -360,9 +359,9 @@ def agreement() -> None:
     kstar = next(k for k, w in enumerate(worst) if w <= a)
     d = analysis.decide(worst)
     ok &= d["k"] == kstar and d["tolerance"] == round((kstar + 0.5) / N, 3)
-    ok &= d["outcome"] == ("ship" if kstar < 9 else "tripwire" if kstar < 48 else "drop")
+    ok &= d["outcome"] == ("ship" if kstar < 9 else "drop")
     check(
-        "R9 decide takes the smallest k at or under 0.20: a gate below 9, a tripwire below 48",
+        "R9 decide takes the smallest k at or under 0.20 and ships only below the band's 9",
         bool(ok),
     )
     again = analysis.over_mixes(I0, B, zero, "flaw", budget)
