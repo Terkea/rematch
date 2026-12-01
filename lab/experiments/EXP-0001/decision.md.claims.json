@@ -1395,7 +1395,7 @@
       "value": 300,
       "source": "literal:300",
       "rounding": "exact",
-      "note": ".github/workflows/bench.yml:46 (timeout-minutes)"
+      "note": ".github/workflows/bench.yml:59 (timeout-minutes)"
     },
     {
       "quote": "`lab.yml`'s from 90 to 300",
@@ -1455,7 +1455,7 @@
       "value": 300,
       "source": "literal:300",
       "rounding": "exact",
-      "note": ".github/workflows/bench.yml:46 (timeout-minutes)"
+      "note": ".github/workflows/bench.yml:59 (timeout-minutes)"
     },
     {
       "quote": "one clean control at 80 games (1,280 games;",

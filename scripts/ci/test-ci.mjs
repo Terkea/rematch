@@ -18,7 +18,7 @@ import {
   structureProblems,
 } from "./gate-liveness.mjs";
 import { loadWorkflows, parseWorkflow, requiredChecks } from "./lib.mjs";
-import { mainRedAction } from "./main-red.mjs";
+import { mainRedAction, WATCHED } from "./main-red.mjs";
 import { auditProblems } from "./merge-audit.mjs";
 import { check as checkMetrics, metricsProblems } from "./metrics.mjs";
 import { decide, globToRegExp } from "./paths-changed.mjs";
@@ -580,6 +580,17 @@ test("bench's parts in docs/ci/gates.json are the metrics the bench gates", () =
   assert.match(wf, /--waive "\$WAIVE"/);
 });
 
+test("main-red.yml watches the workflows main-red.mjs lists, the release among them (#58)", () => {
+  const y = readFileSync(join(root, ".github/workflows/main-red.yml"), "utf8");
+  const listed = /workflows: \[([^\]]*)\]/
+    .exec(y)?.[1]
+    .split(",")
+    .map((w) => w.trim());
+  assert.deepEqual(listed, WATCHED);
+  // A failed push of a release's bench record (or any release job) turns main red.
+  assert.ok(WATCHED.includes("Release"));
+});
+
 // ---- the bench-history branch (#58, ADR 0119 Amendment 2) ------------------------------------
 
 /** A workflow's top-level `key:` block and each job's block, as text. */
@@ -624,6 +635,22 @@ function benchHistoryProblems({ bench, release, ruleset }) {
   if (/pull_request/.test(cond)) out.push("bench.yml:history: runs on a pull request");
   if (!/git push origin HEAD:refs\/heads\/bench-history/.test(h))
     out.push("bench.yml:history: pushes somewhere other than bench-history");
+  // A function called in an `if` runs with `set -e` off, even inside a subshell that sets it again,
+  // so a failed copy or checkout would return 0 and leave the job green: every command of
+  // publish() checks its own status.
+  const body = /publish\(\) \{\n([\s\S]*?)\n {10}\}/.exec(h)?.[1];
+  if (!body) out.push("bench.yml:history: no publish() function");
+  const unchecked = (body ?? "")
+    .split("\n")
+    .filter((l) => /^\s*(git|cp|mkdir)\b/.test(l) && !/\|\| return 1$/.test(l));
+  if (unchecked.length)
+    out.push(
+      `bench.yml:history: publish() ignores a failure of: ${unchecked.map((l) => l.trim()).join("; ")}`,
+    );
+  if (!/--history-kind "\$HISTORY_KIND"/.test(bench))
+    out.push(
+      "bench.yml: the record's name does not say whether a weekly run or a release wrote it",
+    );
   for (const m of bench.matchAll(/uses:\s*(\S+)/g)) {
     if (!m[1].startsWith("./") && !/@[0-9a-f]{40}$/.test(m[1]))
       out.push(`bench.yml: ${m[1]} is not pinned by sha`);
@@ -667,6 +694,11 @@ test("only bench.yml's history job writes, on main, weekly or on a release (#58)
   assert.match(benchHistoryProblems({ ...files, bench: tag }).join(), /not pinned/);
   const all = { ...files.ruleset, conditions: { ref_name: { include: ["~ALL"], exclude: [] } } };
   assert.match(benchHistoryProblems({ ...files, ruleset: all }).join(), /default branch only/);
+  const unchecked = files.bench.replace("runs/ || return 1", "runs/");
+  assert.match(
+    benchHistoryProblems({ ...files, bench: unchecked }).join(),
+    /ignores a failure of: cp/,
+  );
   const noRelease = files.release.replace("history: true", "history: false");
   assert.match(benchHistoryProblems({ ...files, release: noRelease }).join(), /release\.yml/);
 });

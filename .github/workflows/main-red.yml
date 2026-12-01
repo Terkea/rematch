@@ -9,7 +9,7 @@ name: Main red
 # token can write issues and nothing else.
 on:
   workflow_run:
-    workflows: [CI, Claims, Lab, Benchmark, Lean, Gate liveness, Settings drift]
+    workflows: [CI, Claims, Lab, Benchmark, Lean, Gate liveness, Settings drift, Release]
     types: [completed]
     branches: [main]
 

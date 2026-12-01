@@ -22,18 +22,31 @@ on:
     - cron: "17 3 * * 1"
   workflow_dispatch:
     inputs:
-      suite: { description: smoke or full, default: full }
+      suite:
+        description: smoke or full
+        default: full
+  # release.yml calls it with the full suite and history: true (#58).
   workflow_call:
     inputs:
-      suite: { description: smoke or full, required: true, type: string }
-      history: { description: Commit the run record to bench-history, default: false, type: boolean }
+      suite:
+        description: smoke or full
+        required: true
+        type: string
+      history:
+        description: Commit the run record to the bench-history branch
+        required: false
+        default: false
+        type: boolean
 env:
   COMPOSE_FILE: docker-compose.yml
-# Read-only, like CI. upload-artifact uses the runner's own token.
+
+# Read-only, like CI. upload-artifact uses the runner's own token. Only the `history` job below
+# may write.
 permissions:
   contents: read
   # The re-run guard (ADR 0121, G7) reads the pull request's live labels and body.
   pull-requests: read
+
 concurrency:
   group: bench-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
@@ -50,6 +63,8 @@ jobs:
       SUITE: ${{ inputs.suite || ((github.event_name == 'pull_request' || github.event_name == 'push') && 'smoke' || 'full') }}
       # The record goes to the bench-history branch (the `history` job's condition, repeated).
       HISTORY: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.history == true) }}
+      # Part of the record's name, so a release and the weekly run on one day keep a record each.
+      HISTORY_KIND: ${{ github.event_name == 'schedule' && 'weekly' || 'release' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
@@ -100,9 +115,9 @@ jobs:
           # With HISTORY the record is also written at its bench-history path under bench-out/history.
           # shellcheck disable=SC2016
           # The smoke suite gates against the baseline; a regression of a waived metric only warns.
-          $COMPOSE run --rm -e BENCH_SUITE="$SUITE" -e GITHUB_SHA -e WAIVE -e HISTORY rust-dev sh -c \
+          $COMPOSE run --rm -e BENCH_SUITE="$SUITE" -e GITHUB_SHA -e WAIVE -e HISTORY -e HISTORY_KIND rust-dev sh -c \
             'if [ "$BENCH_SUITE" = smoke ]; then set -- --baseline /work/bench/baseline.json --waive "$WAIVE"; else set -- --record /work/bench-out/bench-history.json; fi;
-            if [ "$HISTORY" = true ]; then set -- "$@" --history /work/bench-out/history; fi;
+            if [ "$HISTORY" = true ]; then set -- "$@" --history /work/bench-out/history --history-kind "$HISTORY_KIND"; fi;
             cargo run --locked -p cli -- bench run --suite "$BENCH_SUITE" --out /work/bench-out "$@"'
       - name: Scorecard in the job summary
         if: always() && steps.scope.outputs.run == 'true'
@@ -125,8 +140,8 @@ jobs:
         run: $COMPOSE down -v
 
   # The weekly run and the release (release.yml calls this workflow with history: true) commit
-  # their run record to the `bench-history` branch as runs/<date>-<suite>-<algorithm_id>.json
-  # (#58, ADR 0119 Amendment 2). This is the only job here with a write permission, and only on
+  # their run record to the `bench-history` branch as
+  # runs/<date>-<suite>-<algorithm_id>-<weekly|release>.json (#58, ADR 0119 Amendment 2). This is the only job here with a write permission, and only on
   # main: a pull request's run never pushes. It runs no repository code, only git on the
   # downloaded record. The branch is outside the main ruleset, which targets the default branch.
   history:
@@ -149,22 +164,24 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          # publish runs inside `if`, where `set -e` is off (a subshell that sets it again does not
+          # help), so every command checks its own status: a failed copy must fail the job.
           publish() {
             if git fetch --no-tags origin bench-history; then
-              git checkout -q -B bench-history FETCH_HEAD
+              git checkout -q -B bench-history FETCH_HEAD || return 1
             else
-              git checkout -q --orphan bench-history
-              git rm -rqf --ignore-unmatch .
+              git checkout -q --orphan bench-history || return 1
+              git rm -rqf --ignore-unmatch . || return 1
             fi
-            mkdir -p runs
-            cp "$RECORD"/runs/*.json runs/
-            git add runs
+            mkdir -p runs || return 1
+            cp "$RECORD"/runs/*.json runs/ || return 1
+            git add runs || return 1
             if git diff --cached --quiet; then
               echo "The record is already on bench-history."
               return 0
             fi
-            git commit -q -m "bench: $(cd "$RECORD/runs" && ls -- *.json) from $GITHUB_SHA"
-            git push origin HEAD:refs/heads/bench-history
+            git commit -q -m "bench: $(cd "$RECORD/runs" && ls -- *.json) from $GITHUB_SHA" || return 1
+            git push origin HEAD:refs/heads/bench-history || return 1
           }
           # Another run may push between the fetch and the push: fetch again and retry.
           for attempt in 1 2 3; do
