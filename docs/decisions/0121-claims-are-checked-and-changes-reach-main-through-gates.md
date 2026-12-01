@@ -129,7 +129,7 @@ The metrics a gate, the arena or the scorecard reads were defined in four places
 - **G15, the registry** (`docs/ci/metrics.json`, schema `metrics-v1`). One entry per metric: its `definition` as `<file>#<text in it>`, its `direction`, its `sources` (`bench:<name>`, `leaderboard:EXP-NNNN:<name>`, a `*` suffix for a family), and optionally a `pair` and a `user_facing_target`. `scripts/ci/metrics.mjs` fails when a name in `GATED` has no `bench:` source, when a definition's text is not in its file, or when a pair does not name its partner back.
 - **G13, a pair is reported together.** For a pair with leaderboard sources, an experiment whose specs name one half must name the other, and so must each of its records. Today the pair is D4: EXP-0015 and EXP-0030 report both halves.
 - **G14, a target shown to players has a property test.** A `user_facing_target` names a seeded `*.property.test.ts` that must exist. Today that is the focus target (`apps/web/test/focus/target.property.test.ts`, `algo-7.0.0`).
-- **Where it runs.** `scripts/ci/test-ci.mjs`, in the `ts` job, runs the checker on fixtures and on the repository.
+- **Where it runs.** `scripts/ci/test-ci.mjs` runs the checker on fixtures and on the repository, in the `gate-liveness` job.
 
 ## G12, the README moves with the algorithm (2026-12-01, lane `g12`)
 
