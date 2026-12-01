@@ -65,7 +65,7 @@ The owner asked for gates so this cannot happen again, kept GitHub's hosted runn
    - `bench`'s recall at 2 is proven by EXP-0001 `math.md` Result 12;
    - its coverage is waived until EXP-0033 decides;
    - `top1_precision`, `plan_hit_rate` and `top2_agreement`, which `bench/baseline.json` itself calls "not derived", and the arena's verdicts in `lab`, are waived until EXP-0034 decides;
-     - 2026-12-01: EXP-0034 decided ship for the three bench parts, which are now `proven` (see "Three bench parts are proven" below). The arena's waiver moved to EXP-0037;
+     - 2026-12-01: EXP-0034 decided ship for the three bench parts, which are now `proven` (see "Three bench parts are proven" below). The arena is no longer listed as waived: it is `blocking` until EXP-0037 measures it (see "An unproven gate may block" below);
    - everything else is exact.
 7. **G7, no re-run until green.** `docs/ci/flaky.json` (`flaky-v1`) lists each known flaky test with its job, the issue tracking its fix and an expiry. Every required job but `pr-title` and `sensitive-paths` starts with the re-run guard (`scripts/ci/flaky.mjs --rerun-guard`). A second attempt fails unless the pull request has the label `flake-rerun` and a body line `flake-rerun: <id>` naming a quarantined test of that job. A re-run of a push or a schedule always fails: push a fix instead. `pr-title` reads only the event, and `sensitive-paths`' designed re-run is a new `labeled` run.
 8. **How changes reach main.** I push a branch, open a pull request and enable auto-merge (squash). It merges when every required check is green. No direct pushes, no `--admin`. One record PR at a time.
@@ -180,6 +180,14 @@ G6 waived `bench`'s `top1_precision`, `plan_hit_rate` and `top2_agreement` until
 
 - `bench/baseline.json` holds `top1_precision` 0.126, `plan_hit_rate` 0.233 and `top2_agreement` 0.057, with a test that each fails exactly the falls the decision proved;
 - each part is `proven` in `docs/ci/gates.json` with `lab/experiments/EXP-0034/math.md#Result 6` and its rate (0.198, 0.044 and 0.194), and its text says the rate holds under the registered churn model only;
-- the arena's waiver in `lab` moves from EXP-0034 to EXP-0037, with its reason unchanged. `gate-liveness` checks a waiver's `until` for its form and for a `decision.md`, not for a folder, so it accepts a number that is not registered yet.
+- the arena part of `lab` is no longer listed as waived (below).
 
 Consequence: `bench` fails more neutral pipeline changes than before. The bound on these three parts tripping goes from 0.216 to 0.436, and with `recall_at_2`'s 0.116 the bound on `bench` is above one half. Each such failure costs a re-baseline.
+
+## An unproven gate may block (2026-12-01, the owner's choice)
+
+G6 listed the arena's verdicts in `lab` as waived until EXP-0034, then EXP-0037. A waiver means a gate only warns, as `bench.yml` does with `--waive`. But `lab.yml` never applied the arena's waiver: `rematch_lab.arena` exits 1 on a worse verdict, and the job fails. So the record said "warns" while the gate blocked. The owner chose to keep the arena blocking and to make the record say so, not to loosen the gate.
+
+- G6 gains a fourth kind, `blocking`: an unproven gate the maintainer keeps blocking on purpose. Its entry says why and names, in `measured_by`, the experiment that will measure its false-alarm rate. `gate-liveness` fails a `blocking` entry with no experiment or no reason, and fails it once that experiment has a `decision.md`, so it must then be proven, waived or dropped. While the experiment is open, it warns, so it is not forgotten. `--waived` never lists it.
+- The arena part of `lab` is `blocking`, measured by EXP-0037. Nothing in CI changes: a worse verdict fails `lab` as before.
+- The rule stands that an `unproven` entry fails. An unproven gate may block only when the maintainer says so, and the record must say that it blocks.

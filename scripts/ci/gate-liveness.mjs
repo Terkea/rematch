@@ -10,8 +10,10 @@
 //   2. no workflow runs only on pull requests unless each of its checks is required;
 //   3. docs/ci/gates.json gives every required check (or each of its parts) an error rate:
 //      `exact` (a deterministic pass/fail), `proven` (a math.md result proving its false-alarm
-//      rate) or `waived` until an experiment decides (or a date). An unproven part, a missing
-//      entry, a missing proof or an expired waiver fails; a live waiver warns;
+//      rate), `waived` until an experiment decides (or a date), or `blocking`: unproven but
+//      kept blocking by the maintainer's choice, with the experiment that will measure it
+//      (`measured_by`). An unproven part, a missing entry, a missing proof, an expired waiver or
+//      a blocking part whose experiment is decided fails; a live waiver or blocking part warns;
 //   4. docs/ci/flaky.json is valid (scripts/ci/flaky.mjs).
 // --main-red (pull requests): while an issue labelled main-red is open, every pull request fails
 // unless it is labelled fix-main (PR_LABELS, comma-separated).
@@ -88,7 +90,7 @@ export function structureProblems({ required, workflows }) {
   return out;
 }
 
-const KINDS = ["exact", "proven", "waived", "unproven", "parts"];
+const KINDS = ["exact", "proven", "waived", "blocking", "unproven", "parts"];
 
 /** A waiver that has not expired: its experiment has no decision and its date (if any) is ahead. */
 export function waiverIsLive(g, { exists, today }) {
@@ -147,6 +149,25 @@ export function gatesProblems({ required, gates, exists, read, today }) {
       } else {
         warnings.push(
           `${name} is waived until ${g.until} decides${g.expires ? ` (at the latest ${g.expires})` : ""}: ${g.why}`,
+        );
+      }
+    } else if (g.kind === "blocking") {
+      // Blocking by the maintainer's choice, its false-alarm rate not yet proven (ADR 0121, G6,
+      // 2026-12-01): it fails pull requests like any gate, and names the experiment that will
+      // measure it, so it cannot be forgotten. It is not a waiver: --waived never lists it.
+      if (!/^EXP-\d{4}$/.test(g.measured_by ?? "")) {
+        return problems.push(
+          `${GATES}: ${name} blocks unproven but names no experiment that will measure it (measured_by: EXP-NNNN)`,
+        );
+      }
+      if (!g.why) problems.push(`${GATES}: ${name} blocks unproven but says not why`);
+      if (exists(`lab/experiments/${g.measured_by}/decision.md`)) {
+        problems.push(
+          `${GATES}: ${name}: ${g.measured_by} is decided: prove the gate, waive it or drop it`,
+        );
+      } else {
+        warnings.push(
+          `${name} blocks with an unproven false-alarm rate until ${g.measured_by} measures it: ${g.why}`,
         );
       }
     } else if (g.kind === "unproven") {
