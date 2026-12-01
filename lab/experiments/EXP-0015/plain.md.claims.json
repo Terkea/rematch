@@ -118,9 +118,9 @@
     {
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
       "value": 0.094,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_60/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value",
       "rounding": "3dp",
-      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a)"
     },
     {
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
@@ -131,9 +131,9 @@
     {
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
       "value": 0.11,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_120/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value",
       "rounding": "3dp",
-      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a)"
     },
     {
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
@@ -144,9 +144,9 @@
     {
       "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
       "value": 0.081,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_250/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value",
       "rounding": "3dp",
-      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a)"
     },
     {
       "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
@@ -157,9 +157,9 @@
     {
       "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
       "value": 0.523,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/detection_100/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value",
       "rounding": "3dp",
-      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a); pooled over 60, 120 and 250 games, as the arena pools detection"
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a); pooled over 60, 120 and 250 games, as the arena pools detection"
     },
     {
       "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
@@ -177,9 +177,9 @@
     {
       "quote": "a 200-point fall 0.848 instead of 0.978",
       "value": 0.848,
-      "source": "json:lab/leaderboard.json#/records/32/metrics/detection_200/value",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_200/value",
       "rounding": "3dp",
-      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a); pooled over 60, 120 and 250 games, as the arena pools detection"
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a); pooled over 60, 120 and 250 games, as the arena pools detection"
     },
     {
       "quote": "a 200-point fall 0.848 instead of 0.978",
@@ -198,9 +198,9 @@
     {
       "quote": "it is about 0.27 before and 0.43 after",
       "value": 0.43,
-      "source": "expr:{json:lab/leaderboard.json#/records/32/metrics/detection_100/value} - ({json:lab/leaderboard.json#/records/32/metrics/false_alarm_60/value} + {json:lab/leaderboard.json#/records/32/metrics/false_alarm_120/value} + {json:lab/leaderboard.json#/records/32/metrics/false_alarm_250/value}) / 3",
+      "source": "expr:{json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value} - ({json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value} + {json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value} + {json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value}) / 3",
       "rounding": "2dp",
-      "note": "algo-6.0.0's pooled 100-point detection minus its mean false-alarm rate, as lab/findings.md:10 describes it; EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+      "note": "algo-6.0.0's pooled 100-point detection minus its mean false-alarm rate, as lab/findings.md:10 describes it; EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a)"
     }
   ]
 }
