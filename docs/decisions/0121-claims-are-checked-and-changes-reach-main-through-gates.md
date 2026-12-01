@@ -157,7 +157,7 @@ The lab's pytest took 5 minutes 7 seconds of an 18-minute lab job (run 463348653
 
 ## G1 on the built pages: generated numbers are checked at their source (2026-12-01, lane `sitegen`)
 
-The site check reads only a page's `<main>`, so the docs sidebar and the footer are left out, and a page without one fails. An element marked `data-claims="generated:<source>"` is dropped with everything inside it: its numbers come from committed data (`lab/leaderboard.json`, `docs/progress.md`, the roadmap seed, the README), which is checked where it lives, and the generator's own tests pin the rendering to it, so a hand-written sidecar there would break on every arena run. The source must name a file in the repository or the check fails, so a marker can't be a free pass. Only what a generator renders from data is marked; hand-written copy keeps its sidecar in `site/claims/`.
+The site check reads only a page's one `<main>`, so the docs sidebar and the footer are left out, and a page with no `<main>`, or more than one, fails. An element marked `data-claims="generated:<source>"` is dropped with everything inside it: its numbers are rendered from checked data (`lab/leaderboard.json`, `docs/progress.md`, the README) or are counts the generator computes, and the generator's own tests pin the rendering, so a hand-written sidecar there would break on every arena run. Every marker, nested ones too, must be closed and name a file in the repository by a plain path, or the check fails, so a marker can't be a free pass. Hand-written copy is never marked, including the roadmap's milestone and epic text from `.github/settings`, which is not a covered file: its numbers, like every other written number, are claimed in `site/claims/`.
 
 ## What G9 to G11 cost
 

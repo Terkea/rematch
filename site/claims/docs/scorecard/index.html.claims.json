@@ -362,7 +362,7 @@
       "value": 0.78,
       "source": "literal:0.78",
       "rounding": "exact",
-      "note": "site/test/kpi-charts.test.ts:72 (Wilson's 80% interval of 6 of 6)"
+      "note": "site/test/kpi-charts.test.ts:81 (Wilson's 80% interval of 6 of 6)"
     },
     {
       "quote": "How often the 80% range holds the true rate",
@@ -480,7 +480,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "site/scripts/kpi-charts.mjs:1414 (an interval wholly below 0 reads lower: a real loss)"
+      "note": "site/scripts/kpi-charts.mjs:1418 (an interval wholly below 0 reads lower: a real loss)"
     },
     {
       "quote": "How many of the 15 motif tags",
@@ -544,6 +544,20 @@
       "source": "literal:1",
       "rounding": "exact",
       "note": "lab/experiments/EXP-0008/preregistration.md:15 (1 million nodes)"
+    },
+    {
+      "quote": "no clear difference from 0.80,",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/bench/src/kpi.rs:30 (RECALL_TARGET, D1a's threshold)"
+    },
+    {
+      "quote": "at or above 0.80 by point estimate alone",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/bench/src/kpi.rs:30 (RECALL_TARGET, D1a's threshold)"
     }
   ]
 }

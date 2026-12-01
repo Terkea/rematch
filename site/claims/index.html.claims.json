@@ -224,6 +224,27 @@
       "source": "literal:12",
       "rounding": "exact",
       "note": "CLAUDE.md:8 (pnpm 12; packageManager pnpm@12.21.0 in package.json)"
+    },
+    {
+      "quote": "Quality, cost and latency KPIs with 80% intervals",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": ".github/settings/milestones.json:14 (milestones[1].description, v0.3)"
+    },
+    {
+      "quote": "the rating-band assumptions checked with players above 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": ".github/settings/milestones.json:40 (milestones[5].description, v0.7)"
+    },
+    {
+      "quote": "What 1.0 means",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": ".github/settings/roadmap-issues.json:4914 (the epic's title, \"Epic: what 1.0 means\")"
     }
   ]
 }

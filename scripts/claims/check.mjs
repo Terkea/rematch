@@ -966,7 +966,7 @@ function markerProblem(value, ctx) {
   const source = gen[1];
   if (!PLAIN_PATH.test(source) || source.includes("..") || source.split("/").includes("."))
     return `data-claims="generated:${source}" is not a plain repository path`;
-  if (!(ctx.isFile ?? ctx.exists)(source))
+  if (!ctx.isFile(source))
     return `data-claims="generated:${source}" names no file in the repository`;
   return null;
 }
