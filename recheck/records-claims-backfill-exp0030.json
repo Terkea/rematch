@@ -1,0 +1,2520 @@
+{
+  "schema": "recheck-v1",
+  "hash": "778a2c599faa7e2955c069b4902b05bc73b1c7ee041ccd362808e8d49873fc2b",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "worst upper end at 1 − 0.025/2 is 0.136",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "worst upper end at 1 − 0.025/2 is 0.136",
+      "value": 0.025,
+      "source": "expr:2 * (1 - {json:lab/experiments/EXP-0030/results.json#/design/decision_level})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "worst upper end at 1 − 0.025/2 is 0.136",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "worst upper end at 1 − 0.025/2 is 0.136",
+      "value": 0.136,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.136 (falling at 120 games)",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "games) against 0.15.",
+      "value": 0.15,
+      "source": "literal:0.15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the champion by 0.35",
+      "value": 0.35,
+      "source": "expr:-{json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/60/effect}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.35 to 0.69 at each length",
+      "value": 0.69,
+      "source": "expr:-{json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/250/effect}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "catches a 200-point fall at every length",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(tag `exp-0030-freeze`)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "4,079,000 simulated games",
+      "value": 4079000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/compute/actual/simulated_games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "65,400 trajectories",
+      "value": 65400,
+      "source": "json:lab/experiments/EXP-0030/results.json#/compute/actual/trajectory_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "3,955,242 cohort lines",
+      "value": 3955242,
+      "source": "json:lab/experiments/EXP-0030/results.json#/compute/actual/cohort_lines",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "858 seconds a run",
+      "value": 858,
+      "source": "literal:858",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "capped at 3 GB",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(about 0.24 CPU-hours)",
+      "value": 0.24,
+      "source": "expr:858 / 3600",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "The share of 2,000 settled",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(Glicko-2 as on Lichess)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the Wilson interval at 1 − 0.025/2:",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the Wilson interval at 1 − 0.025/2:",
+      "value": 0.025,
+      "source": "expr:2 * (1 - {json:lab/experiments/EXP-0030/results.json#/design/decision_level})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the Wilson interval at 1 − 0.025/2:",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 [0.087",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.103 [0.087, 0.121]",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.103 [0.087, 0.121]",
+      "value": 0.087,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.103 [0.087, 0.121]",
+      "value": 0.121,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.089 [0.074, 0.106]",
+      "value": 0.089,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.089 [0.074, 0.106]",
+      "value": 0.074,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.089 [0.074, 0.106]",
+      "value": 0.106,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.103 (the same windows)",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(the same windows) | 0.089 |",
+      "value": 0.089,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.458 | 0.411 |",
+      "value": 0.458,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.458 | 0.411 |",
+      "value": 0.411,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/rising/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 [0.100",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.117 [0.100, 0.136]",
+      "value": 0.117,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.117 [0.100, 0.136]",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.117 [0.100, 0.136]",
+      "value": 0.136,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.084 [0.070, 0.101]",
+      "value": 0.084,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.084 [0.070, 0.101]",
+      "value": 0.07,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.084 [0.070, 0.101]",
+      "value": 0.101,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.109 [0.092, 0.127]",
+      "value": 0.109,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.109 [0.092, 0.127]",
+      "value": 0.092,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/2/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.109 [0.092, 0.127]",
+      "value": 0.127,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/2/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.088 [0.073, 0.105]",
+      "value": 0.088,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.088 [0.073, 0.105]",
+      "value": 0.073,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/3/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.088 [0.073, 0.105]",
+      "value": 0.105,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/3/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.640 | 0.294 |",
+      "value": 0.64,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.640 | 0.294 |",
+      "value": 0.294,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/rising/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 250 | 0.105 [0.089",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.105 [0.089, 0.123]",
+      "value": 0.105,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.105 [0.089, 0.123]",
+      "value": 0.089,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.105 [0.089, 0.123]",
+      "value": 0.123,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.095 [0.079, 0.112]",
+      "value": 0.095,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.095 [0.079, 0.112]",
+      "value": 0.079,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.095 [0.079, 0.112]",
+      "value": 0.112,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.101 [0.085, 0.119] | 0.101",
+      "value": 0.101,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.101 [0.085, 0.119] | 0.101",
+      "value": 0.085,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/4/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.101 [0.085, 0.119] | 0.101",
+      "value": 0.119,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/4/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.101 [0.085, 0.119] | 0.795",
+      "value": 0.101,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.101 [0.085, 0.119] | 0.795",
+      "value": 0.085,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/5/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.101 [0.085, 0.119] | 0.795",
+      "value": 0.119,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/5/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.795 | 0.164 |",
+      "value": 0.795,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 0.795 | 0.164 |",
+      "value": 0.164,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/rising/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.44, 0.62 and 0.78 there)",
+      "value": 0.44,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.44, 0.62 and 0.78 there)",
+      "value": 0.62,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.44, 0.62 and 0.78 there)",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the 80% interval of the difference",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "half-width of 26.5, 43.8 and 50.9 points",
+      "value": 26.5,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/60/half_width_mean",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "half-width of 26.5, 43.8 and 50.9 points",
+      "value": 43.8,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/120/half_width_mean",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "half-width of 26.5, 43.8 and 50.9 points",
+      "value": 50.9,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/250/half_width_mean",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "against 1.28 SD of the difference",
+      "value": 1.28,
+      "source": "literal:1.2816",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(26.3, 44.6 and 50.9)",
+      "value": 26.3,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/60/honest_half_width",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(26.3, 44.6 and 50.9)",
+      "value": 44.6,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/120/honest_half_width",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(26.3, 44.6 and 50.9)",
+      "value": 50.9,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/250/honest_half_width",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "where the champion's is 3.7",
+      "value": 3.7,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/peak-bootstrap/120/half_width_mean",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "At 120 games `memory-halves` says",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(234 against 168 players)",
+      "value": 234,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(234 against 168 players)",
+      "value": 168,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/k",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the mean difference is −2.3 points",
+      "value": -2.3,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/interval/memory-halves/120/diff_mean",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Newcombe at 1 − 0.05/3",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Newcombe at 1 − 0.05/3",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Newcombe at 1 − 0.05/3",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.35 [−0.38, −0.33]",
+      "value": -0.35,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/60/effect",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.35 [−0.38, −0.33]",
+      "value": -0.38,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/60/interval/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.35 [−0.38, −0.33]",
+      "value": -0.33,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/60/interval/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.52 [−0.55, −0.50]",
+      "value": -0.52,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/120/effect",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.52 [−0.55, −0.50]",
+      "value": -0.55,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/120/interval/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.52 [−0.55, −0.50]",
+      "value": -0.5,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/120/interval/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.69 [−0.71, −0.66] at 60, 120 and 250 games",
+      "value": -0.69,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/250/effect",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.69 [−0.71, −0.66] at 60, 120 and 250 games",
+      "value": -0.71,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/250/interval/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.69 [−0.71, −0.66] at 60, 120 and 250 games",
+      "value": -0.66,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/arena/250/interval/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.69 [−0.71, −0.66] at 60, 120 and 250 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.69 [−0.71, −0.66] at 60, 120 and 250 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−0.69 [−0.71, −0.66] at 60, 120 and 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "With the champion at 0.46 to 0.79",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "With the champion at 0.46 to 0.79",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Detection of a 200-point fall (300 players a length",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Detection of a 200-point fall (300 players a length",
+      "value": 300,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/decline_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the lower end of the 80% Wilson interval at least 0.50",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the lower end of the 80% Wilson interval at least 0.50",
+      "value": 0.5,
+      "source": "literal:0.5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves`, 200-point fall |",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 100-point fall |",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-before`, 200-point fall |",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/false_alarm_same_length",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 0.68,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/ci80/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 0.75,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/ci80/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 0.36,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 60 | 0.103 | 0.72 [0.68, 0.75] | 0.36 | 0.72 |",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/detection/1/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 0.117,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/false_alarm_same_length",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/ci80/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 0.87,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/ci80/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 0.5,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 120 | 0.117 | 0.84 [0.81, 0.87] | 0.50 | 0.88 |",
+      "value": 0.88,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/detection/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 250 | 0.105 | 0.99 [0.98,",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 250 | 0.105 | 0.99 [0.98,",
+      "value": 0.105,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/false_alarm_same_length",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 250 | 0.105 | 0.99 [0.98,",
+      "value": 0.99,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 250 | 0.105 | 0.99 [0.98,",
+      "value": 0.98,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "] | 0.72 | 0.94 |",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/4/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "] | 0.72 | 0.94 |",
+      "value": 0.94,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/detection/5/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "A 100-point fall is caught one time in three at 60 games",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/decline",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "A 100-point fall is caught one time in three at 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "falling 200 points, about 37% of \"falling\" headlines at 60 games",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "falling 200 points, about 37% of \"falling\" headlines at 60 games",
+      "value": 37,
+      "source": "expr:100 * 0.8 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/false_alarm_same_length} / (0.8 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/false_alarm_same_length} + 0.2 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share})",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "falling 200 points, about 37% of \"falling\" headlines at 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.08 false against 0.14 true)",
+      "value": 0.08,
+      "source": "expr:0.8 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/false_alarm_same_length}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.08 false against 0.14 true)",
+      "value": 0.14,
+      "source": "expr:0.2 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "for 100-point falls about 53%",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "for 100-point falls about 53%",
+      "value": 53,
+      "source": "expr:100 * 0.8 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/false_alarm_same_length} / (0.8 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/false_alarm_same_length} + 0.2 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share})",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "tilt; 1,000 players): `memory-halves` 0.125, 0.131 and 0.131",
+      "value": 1000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/rough_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "tilt; 1,000 players): `memory-halves` 0.125, 0.131 and 0.131",
+      "value": 0.125,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "tilt; 1,000 players): `memory-halves` 0.125, 0.131 and 0.131",
+      "value": 0.131,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "tilt; 1,000 players): `memory-halves` 0.125, 0.131 and 0.131",
+      "value": 0.131,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "falling and 0.137, 0.141 and 0.144 rising",
+      "value": 0.137,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "falling and 0.137, 0.141 and 0.144 rising",
+      "value": 0.141,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "falling and 0.137, 0.141 and 0.144 rising",
+      "value": 0.144,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the largest upper end of an 80% interval 0.159, under 0.20",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the largest upper end of an 80% interval 0.159, under 0.20",
+      "value": 0.159,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/ci80/1}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/ci80/1}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/ci80/1}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/ci80/1}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/ci80/1}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/ci80/1})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the largest upper end of an 80% interval 0.159, under 0.20",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "in one cell (0.166, falling at 120 games)",
+      "value": 0.166,
+      "source": "literal:0.166",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "in one cell (0.166, falling at 120 games)",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "every cell is at most 0.144",
+      "value": 0.144,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "about 1.3 to 1.4 times its nominal rate",
+      "value": 1.3,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share} / 0.1",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "about 1.3 to 1.4 times its nominal rate",
+      "value": 1.4,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share} / 0.1",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "slow form at SD 0 or 20 at 0.09 to 0.12",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/form_sensitivity/0/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "slow form at SD 0 or 20 at 0.09 to 0.12",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/form_sensitivity/0/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "slow form at SD 0 or 20 at 0.09 to 0.12",
+      "value": 0.09,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/2/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/2/memory-halves/rising/share})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "slow form at SD 0 or 20 at 0.09 to 0.12",
+      "value": 0.12,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/0/cells/2/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/rough_form/1/cells/2/memory-halves/rising/share})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "chess.com-like world (Glicko-1 with",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the stored rating after the game; 1,000 players): 0.086 to 0.107 per cell",
+      "value": 1000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/glicko1_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the stored rating after the game; 1,000 players): 0.086 to 0.107 per cell",
+      "value": 0.086,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the stored rating after the game; 1,000 players): 0.086 to 0.107 per cell",
+      "value": 0.107,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the `8` slice",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "16,445 settled series",
+      "value": 16445,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "36% of real settled players",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.356 [0.349, 0.363] (95%)",
+      "value": 0.356,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.356 [0.349, 0.363] (95%)",
+      "value": 0.349,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.356 [0.349, 0.363] (95%)",
+      "value": 0.363,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "0.356 [0.349, 0.363] (95%)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "against the model's nominal 20%. 11%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "against the model's nominal 20%. 11%",
+      "value": 11,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/falling/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "were falling (0.113) and 24% rising (0.243)",
+      "value": 0.113,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "were falling (0.113) and 24% rising (0.243)",
+      "value": 24,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/rising/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "were falling (0.113) and 24% rising (0.243)",
+      "value": 0.243,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "The mean z² is 2.37, and 3.10 with one pooled RMS step",
+      "value": 2.37,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/mean_z2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "The mean z² is 2.37, and 3.10 with one pooled RMS step",
+      "value": 3.1,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled_pooled_rms/mean_z2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "gross-failure line of 0.40",
+      "value": 0.4,
+      "source": "literal:0.4",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "not the product's 30 against 30",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "not the product's 30 against 30",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the lag-1 correlation of consecutive steps is 0.036 (0.029 for their signs)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the lag-1 correlation of consecutive steps is 0.036 (0.029 for their signs)",
+      "value": 0.036,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/step_lag1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the lag-1 correlation of consecutive steps is 0.036 (0.029 for their signs)",
+      "value": 0.029,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/sign_lag1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "against −0.008 in the plain world, 0.020 in the rough world and −0.026",
+      "value": -0.008,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/steps/settled/step_lag1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "against −0.008 in the plain world, 0.020 in the rough world and −0.026",
+      "value": 0.02,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/steps/rough/step_lag1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "against −0.008 in the plain world, 0.020 in the rough world and −0.026",
+      "value": -0.026,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/steps/glicko1/step_lag1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "At 30 games (W = 15)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "At 30 games (W = 15)",
+      "value": 15,
+      "source": "expr:30 / 2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the candidates say 0.094 falling and 0.090 rising; the champion 0.41 each way",
+      "value": 0.094,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/games_30/memory-halves/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the candidates say 0.094 falling and 0.090 rising; the champion 0.41 each way",
+      "value": 0.09,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/games_30/memory-halves/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the candidates say 0.094 falling and 0.090 rising; the champion 0.41 each way",
+      "value": 0.41,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/games_30/peak-bootstrap/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "\"worse\" under `memory-halves` 0.087 to 0.107",
+      "value": 0.087,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/0/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/1/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/2/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/3/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/4/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "\"worse\" under `memory-halves` 0.087 to 0.107",
+      "value": 0.107,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/0/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/1/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/2/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/3/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/4/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/then_now_rows/memory-halves/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "a 200-point fall over 120 games is caught 0.81",
+      "value": 200,
+      "source": "literal:200",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "a 200-point fall over 120 games is caught 0.81",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "a 200-point fall over 120 games is caught 0.81",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/rough_decline/memory-halves/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is −37, −62 and −70 points at 60, 120 and 250 games",
+      "value": -37,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/mean_change/memory-halves/0/when_falling",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is −37, −62 and −70 points at 60, 120 and 250 games",
+      "value": -62,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/mean_change/memory-halves/1/when_falling",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is −37, −62 and −70 points at 60, 120 and 250 games",
+      "value": -70,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/mean_change/memory-halves/2/when_falling",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is −37, −62 and −70 points at 60, 120 and 250 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/mean_change/memory-halves/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is −37, −62 and −70 points at 60, 120 and 250 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/mean_change/memory-halves/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is −37, −62 and −70 points at 60, 120 and 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/mean_change/memory-halves/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Elo K = 10 and K = 32 (300 players a cell, 95% intervals about ±0.04)",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Elo K = 10 and K = 32 (300 players a cell, 95% intervals about ±0.04)",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Elo K = 10 and K = 32 (300 players a cell, 95% intervals about ±0.04)",
+      "value": 300,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/arm_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Elo K = 10 and K = 32 (300 players a cell, 95% intervals about ±0.04)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "Elo K = 10 and K = 32 (300 players a cell, 95% intervals about ±0.04)",
+      "value": 0.04,
+      "source": "expr:max(({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/falling/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/falling/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/rising/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/rising/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/falling/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/falling/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/rising/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/rising/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/falling/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/falling/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/rising/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/rising/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/falling/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/falling/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/rising/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/rising/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/falling/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/falling/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/rising/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/rising/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/falling/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/falling/ci95/0}) / 2, ({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/rising/ci95/1} - {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/rising/ci95/0}) / 2)",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.07 to 0.14 per cell",
+      "value": 0.07,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/rising/share})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.07 to 0.14 per cell",
+      "value": 0.14,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/2/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/rising/share})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "with 0.14 at K = 10 rising at 120 games",
+      "value": 0.14,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/memory-halves/rising/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "with 0.14 at K = 10 rising at 120 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "with 0.14 at K = 10 rising at 120 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/0/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "and K = 32 falling at 250 games",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "and K = 32 falling at 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.09 to 0.18 per cell, 0.177 falling and 0.167 rising at 250 games",
+      "value": 0.09,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.09 to 0.18 per cell, 0.177 falling and 0.167 rising at 250 games",
+      "value": 0.18,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/0/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/0/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/1/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/1/memory-halves/rising/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}, {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.09 to 0.18 per cell, 0.177 falling and 0.167 rising at 250 games",
+      "value": 0.177,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.09 to 0.18 per cell, 0.177 falling and 0.167 rising at 250 games",
+      "value": 0.167,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`memory-halves` 0.09 to 0.18 per cell, 0.177 falling and 0.167 rising at 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the account's first 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the rough world's worst cell 0.141 against 0.144",
+      "value": 0.141,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/rough/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/rough/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/rough/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/rough/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/rough/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the rough world's worst cell 0.141 against 0.144",
+      "value": 0.144,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "detection at 120 games 0.88 against 0.84",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/detection/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "detection at 120 games 0.88 against 0.84",
+      "value": 0.88,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/detection/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "detection at 120 games 0.88 against 0.84",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "new accounts about 0.03 against 0.17 at 250 games",
+      "value": 0.03,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-before/rising/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "new accounts about 0.03 against 0.17 at 250 games",
+      "value": 0.17,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "new accounts about 0.03 against 0.17 at 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "K = 32 at 250 games 0.11 against 0.14",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "K = 32 at 250 games 0.11 against 0.14",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "K = 32 at 250 games 0.11 against 0.14",
+      "value": 0.11,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-before/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "K = 32 at 250 games 0.11 against 0.14",
+      "value": 0.14,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/other_ratings/1/cells/2/memory-halves/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "is +1.0 point for the settled players",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/settled/mean_error_at_start",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−3.3 to +4.3 for the declines",
+      "value": -3.3,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/100~160/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/100~1120/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/100~1250/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/200~160/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/200~1120/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/200~1250/mean_error_at_start})",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−3.3 to +4.3 for the declines",
+      "value": 4.3,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/100~160/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/100~1120/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/100~1250/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/200~160/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/200~1120/mean_error_at_start}, {json:lab/experiments/EXP-0030/results.json#/diagnostics/decline/200~1250/mean_error_at_start})",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "+2.0 for the chess.com-like world",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/glicko1/mean_error_at_start",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "−13.7 for the rough world",
+      "value": -13.7,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/rough/mean_error_at_start",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the line was 25",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "at lila's floor of 45",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/settled_rd_mean",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "averages 49.8 over a median of 218 days",
+      "value": 49.8,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/rough_rd_mean",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "averages 49.8 over a median of 218 days",
+      "value": 218,
+      "source": "json:lab/experiments/EXP-0030/results.json#/diagnostics/rough_days_median",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`σ² = s_rms² / (a (2 − a))`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`a = min(q s_rms / 2, 1)`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`a = min(q s_rms / 2, 1)`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`s_rms / (q (1 − a / 2))`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "`s_rms / (q (1 − a / 2))`",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "for any step below 347 points",
+      "value": 347,
+      "source": "expr:2 / (2.302585092994046 / 400)",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "at most 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.17 to 0.18 at 250 games)",
+      "value": 0.17,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.17 to 0.18 at 250 games)",
+      "value": 0.18,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "(0.17 to 0.18 at 250 games)",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "histories of 500, 1,000 and 2,000 games",
+      "value": 500,
+      "source": "literal:500",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "histories of 500, 1,000 and 2,000 games",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "histories of 500, 1,000 and 2,000 games",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "on Glicko-2 and the chess.com-like Glicko-1",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "on Glicko-2 and the chess.com-like Glicko-1",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "including the 120-game asymmetry",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "at the product's 30-against-30 windows",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "at the product's 30-against-30 windows",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the cohort's 36% two-sided against the nominal 20%",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the cohort's 36% two-sided against the nominal 20%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the real streakiness (lag-1 0.036)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "the real streakiness (lag-1 0.036)",
+      "value": 0.036,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/step_lag1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "| 250 | 0.105 | 0.99 [0.98, 1.00] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "five-game windows about 69 games apart (the month's median of 74 games, less five)",
+      "value": 69,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/cohort/games_median} - 5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/decision.md",
+      "quote": "five-game windows about 69 games apart (the month's median of 74 games, less five)",
+      "value": 74,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/games_median",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "about 1 in",
+      "value": 1,
+      "source": "expr:10 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "1 in 10 steady",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "up to 8 in",
+      "value": 8,
+      "source": "expr:10 * {json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "8 in 10 before",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "your first 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "your last 30, and",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "On 2,000 fresh made-up players",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "to 10.3%",
+      "value": 10.3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "10.3%, 11.7%",
+      "value": 11.7,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "11.7% and 10.5%",
+      "value": 10.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "10.5% at 60,",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "10.5% at 60, 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "120 and 250 games, and \"rising\"",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "to 8.4% to",
+      "value": 8.4,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "8.4% to 9.5%",
+      "value": 9.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "our bound of 15%",
+      "value": 15,
+      "source": "expr:100 * 0.15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "catches a 200-point fall",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "fall 72%,",
+      "value": 72,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "72%, 84%",
+      "value": 84,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "84% and 99% of",
+      "value": 99,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "the time, a 100-point fall",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "fall 36% to",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "36% to 72%.",
+      "value": 72,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/4/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "runs at 13% to",
+      "value": 13,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "13% to 14%",
+      "value": 14,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "On 16,445 real Lichess players",
+      "value": 16445,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "over a month, 36% were",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "the model's 20%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "a real 100-point fall is now caught",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "caught 0.523 of the time",
+      "value": 0.523,
+      "source": "literal:0.523333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "against 0.887 for the old rule",
+      "value": 0.887,
+      "source": "literal:0.886667",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "up to 78% of steady players",
+      "value": 78,
+      "source": "literal:78",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "A 100-point fall at 60 games",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/decline",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "fall at 60 games is caught",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "worse (17% to",
+      "value": 17,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "17% to 18%",
+      "value": 18,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/plain.md",
+      "quote": "18% at 250 games)",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "Section 2's lag-1 bias is 0.0185",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "Section 2's lag-1 bias is 0.0185",
+      "value": 0.0185,
+      "source": "expr:0.984 - {json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1}",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "not \"about 0.015\"",
+      "value": 0.015,
+      "source": "literal:0.015",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "the model at φ = 0.984 reproduces",
+      "value": 0.984,
+      "source": "literal:0.984",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "EXP-0015's measured 0.9655 exactly",
+      "value": 0.9655,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "\"σ ≈ 31, φ ≈ 0.984 at K ≈ 11.6\"",
+      "value": 31,
+      "source": "literal:31",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "\"σ ≈ 31, φ ≈ 0.984 at K ≈ 11.6\"",
+      "value": 0.984,
+      "source": "literal:0.984",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "\"σ ≈ 31, φ ≈ 0.984 at K ≈ 11.6\"",
+      "value": 11.6,
+      "source": "literal:11.6",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "is 31.9 and 0.983 under its own assumptions",
+      "value": 31.9,
+      "source": "literal:31.9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "is 31.9 and 0.983 under its own assumptions",
+      "value": 0.983,
+      "source": "expr:1 - 2.302585092994046 / 400 * 11.6 * 0.5 / 2",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "level is about 0.024, not the stated 5%",
+      "value": 0.024,
+      "source": "literal:0.024",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "level is about 0.024, not the stated 5%",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "the detection upper end at 250 games is 0.9951",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "the detection upper end at 250 games is 0.9951",
+      "value": 0.9951,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "(quoted 0.99)",
+      "value": 0.99,
+      "source": "literal:0.99",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "`run_minutes: 15`",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "` is 14.3;",
+      "value": 14.3,
+      "source": "expr:858 / 60",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "\"17%\" is 17.7%",
+      "value": 17,
+      "source": "literal:17",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "\"17%\" is 17.7%",
+      "value": 17.7,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "\"74 games apart\" is the month's game count",
+      "value": 74,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/games_median",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "the windows start about 69 games apart",
+      "value": 69,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/cohort/games_median} - 5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "mean z² of 2.37 at every window",
+      "value": 2.37,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/mean_z2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "which gives 0.20 a side",
+      "value": 0.2,
+      "source": "literal:0.203",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 0.99,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 0.98,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 69,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/cohort/games_median} - 5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 18,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 14.3,
+      "source": "expr:858 / 60",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/preregistration.md",
+      "quote": "the 250-game detection",
+      "value": 250,
+      "source": "literal:250",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "On 2,000 fresh simulated players",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "it told 10.3%",
+      "value": 10.3,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "10.3%, 11.7%",
+      "value": 11.7,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "11.7% and 10.5%",
+      "value": 10.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "falling at 60, 120",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "falling at 60, 120 and",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "120 and 250 rated games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "and 8.9%, 8.4%",
+      "value": 8.9,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "8.9%, 8.4% and",
+      "value": 8.4,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "8.4% and 9.5% that",
+      "value": 9.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/share}",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "within the bound of 15%",
+      "value": 15,
+      "source": "expr:100 * 0.15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "told 46% to",
+      "value": 46,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/champion/falling/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "to 79% \"falling\"",
+      "value": 79,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "your first 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "your last 30, and",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "its 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "catches a 200-point fall",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "fall 72%,",
+      "value": 72,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "72%, 84%",
+      "value": 84,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "84% and 99% of",
+      "value": 99,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "the time at 60,",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "the time at 60, 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "120 and 250 games, and a",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "a 100-point fall",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "fall 36% to",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "36% to 72%.",
+      "value": 72,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/4/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "runs at 13% to",
+      "value": 13,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "13% to 14%",
+      "value": 14,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "rating at 9% to",
+      "value": 9,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "9% to 11%",
+      "value": 11,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "over a month, 36% were",
+      "value": 36,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "the model's 20%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "% at 250 games from a new account",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "product's 30-game windows",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0030/summary.md",
+      "quote": "(18% at 250 games from a new account)",
+      "value": 18,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "0dp"
+    }
+  ],
+  "files": []
+}
