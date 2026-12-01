@@ -2593,11 +2593,11 @@
       "note": "lab/experiments/EXP-0001/results.json:423 (decision.coverage_tolerance_smoke = 0.05; the sentence names EXP-0005, so the experiment rule refuses a json source)"
     },
     {
-      "quote": "20 results, 131 checks",
-      "value": 131,
-      "source": "literal:131",
+      "quote": "20 results, 130 checks",
+      "value": 130,
+      "source": "literal:130",
       "rounding": "exact",
-      "note": "lab/findings.md:18; unverified: counted, 131 PASS lines from lab/experiments/EXP-0001/math_check.py run in the lab image on 2026-12-01 (the row said 130)"
+      "note": "lab/findings.md:18 (the record itself; counted: 130 lines starting `PASS  ` (math_check.py:48's format) from lab/experiments/EXP-0001/math_check.py in the lab image on 2026-12-01; the summary line `PASS: 0 failed` is not a check)"
     }
   ]
 }
