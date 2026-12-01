@@ -751,7 +751,14 @@ def numbers() -> None:
     base = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
     check("N bench/baseline.json installs 0.1 (recall) and 0.05 (coverage)", base["tolerance"]["recall_at_2"] == 0.1 and base["tolerance"]["coverage"] == 0.05)
     t = base["tolerance"]
-    check("N untouched tolerances 0.2, 0.2, 0.25 (top1_precision, plan_hit_rate, top2_agreement)", (t["top1_precision"], t["plan_hit_rate"], t["top2_agreement"]) == (0.2, 0.2, 0.25))
+    # EXP-0001 left these three at 0.2, 0.2 and 0.25 (decision.md). EXP-0034 later replaced them:
+    # its results.json records the tolerances it found installed (EXP-0001's) and the ones it
+    # decided, and the live baseline must hold the decided ones.
+    later = json.loads((HERE.parent / "EXP-0034" / "results.json").read_text(encoding="utf-8"))["parts"]
+    keys = ("top1_precision", "plan_hit_rate", "top2_agreement")
+    left = tuple(later[k]["installed"]["tolerance"] for k in keys)
+    now = tuple(later[k]["decision"]["tolerance"] if later[k]["decision"]["outcome"] == "ship" else left[i] for i, k in enumerate(keys))
+    check("N untouched tolerances 0.2, 0.2, 0.25 (top1_precision, plan_hit_rate, top2_agreement)", left == (0.2, 0.2, 0.25) and tuple(t[k] for k in keys) == now)
     suite = R["pilot"]["suite"]
     check("N pilot settings: 12,000 nodes, 16 opponents; algorithm algo-1.1.0+fa5e2186e1dd", suite["nodes"] == 12000 and suite["opponents"] == 16 and R["algorithm_id"] == "algo-1.1.0+fa5e2186e1dd")
     grid = sorted({x["players_per_flaw"] for x in R["coverage_power"]})

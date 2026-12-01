@@ -661,6 +661,12 @@ def main() -> int:
     lattice()
     symbolic()
     enumeration()
+    if any(f.startswith("R5 ") for f in FAILURES):
+        # Every law below is computed over these splits. A wrong enumeration makes them prove
+        # nothing, and a non-canonical one can hold tens of thousands of splits, so stop here.
+        print("\nstopped: the enumeration of splits is wrong (R5), so no law over it is checked")
+        print(f"{len(FAILURES)} failed")
+        return 1
     simulation()
     agreement()
     zero()
