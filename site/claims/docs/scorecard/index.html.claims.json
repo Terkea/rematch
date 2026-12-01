@@ -6,63 +6,63 @@
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (every KPI at 80%)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"vel, n}` at 80%, the leade\" (every KPI at 80%)"
     },
     {
       "quote": "Does the rank-1 weakness hit a player's top two sources of lost points in their next 40 games",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"ayers (ADR 0114), the sha\" (NS-2)"
     },
     {
       "quote": "Does the rank-1 weakness hit a player's top two sources of lost points in their next 40 games",
       "value": 40,
       "source": "literal:40",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"in the next 40 games, agai\" (NS-2)"
     },
     {
       "quote": "Paired 80% interval of the lift clears 0 (about 400 players)",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2's target)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"ed Newcombe 80% interval o\" (NS-2's target)"
     },
     {
       "quote": "Paired 80% interval of the lift clears 0 (about 400 players)",
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2's target)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"layers (ADR 0114), the sh\" (NS-2's target)"
     },
     {
       "quote": "Paired 80% interval of the lift clears 0 (about 400 players)",
       "value": 400,
       "source": "literal:400",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2's target)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"ence, about 400 players (EX\" (NS-2's target)"
     },
     {
       "quote": "reach recall at 2 of 0.8?",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"e recall at 2 has its 80%\" (D1a)"
     },
     {
       "quote": "reach recall at 2 of 0.8?",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"at or above 0.8 (today 3 of\" (D1a)"
     },
     {
       "quote": "types clearly at or above 0.80",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a's threshold)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"at or above 0.8 (today 3 of\" (D1a's threshold)"
     },
     {
       "quote": "80 games each (EXP-0001)",
@@ -76,42 +76,42 @@
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a's target)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"at or above 0.8 (today 3 of\" (D1a's target)"
     },
     {
       "quote": "The 80% intervals of blunders in the opening and misses mates lie wholly below 0.80.",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: the 80% Wilson lower end)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"t 2 has its 80% Wilson low\" (D1a: the 80% Wilson lower end)"
     },
     {
       "quote": "The 80% intervals of blunders in the opening and misses mates lie wholly below 0.80.",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: at or above 0.8)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"at or above 0.8 (today 3 of\" (D1a: at or above 0.8)"
     },
     {
       "quote": "D1b: recall at 2",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (D1b)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"o recall at 2: the mean o\" (D1b)"
     },
     {
       "quote": "At or above 0.80",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (D1b's target, at least 0.8)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"t: at least 0.8.\" (D1b's target, at least 0.8)"
     },
     {
       "quote": "Shown as pooled recall at 2",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (D1b)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"o recall at 2: the mean o\" (D1b)"
     },
     {
       "quote": "Of the 20 weakness × sample-size cells, how close is the worst coverage of the 80% range to 0.80?",
@@ -159,42 +159,42 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (the rank-1 weakness)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"ayers (ADR 0114), the sha\" (the rank-1 weakness)"
     },
     {
       "quote": "At or below 0.05, which needs 32 clean players",
       "value": 0.05,
       "source": "literal:0.05",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"rs: at most 0.05, which need\" (D3)"
     },
     {
       "quote": "At or below 0.05, which needs 32 clean players",
       "value": 32,
       "source": "literal:32",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"which needs 32 clean contr\" (D3)"
     },
     {
       "quote": "counts its two pilot controls flagged at any checkpoint up to 80 games",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:11 (the two clean_false_alarms)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"point up to 80 games: both\" (the two clean_false_alarms)"
     },
     {
       "quote": "neither of which can show the 0.05 target",
       "value": 0.05,
       "source": "literal:0.05",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"rs: at most 0.05, which need\" (D3)"
     },
     {
       "quote": "at 32 clean players.",
       "value": 32,
       "source": "literal:32",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3, EXP-0013)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"which needs 32 clean contr\" (D3, EXP-0013)"
     },
     {
       "quote": "told “falling” at 120 games, and how often is a 100-point fall caught?",
@@ -222,42 +222,42 @@
       "value": 0.1,
       "source": "literal:0.1",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:24 (D4)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"arm at most 0.10 and detect\" (D4)"
     },
     {
       "quote": "At or below 45 games",
       "value": 45,
       "source": "literal:45",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:25 (D5)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"on: at most 45.\" (D5)"
     },
     {
       "quote": "At or above 0.85",
       "value": 0.85,
       "source": "literal:0.85",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:26 (D6)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"d: at least 0.85.\" (D6)"
     },
     {
       "quote": "top-2 agreement",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:26 (top-2)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"bility, top-2 Jaccard: at\" (top-2)"
     },
     {
       "quote": "top-2 Jaccard",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:26 (top-2 Jaccard)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"bility, top-2 Jaccard: at\" (top-2 Jaccard)"
     },
     {
       "quote": "At or below 40 CPU-seconds a game",
       "value": 40,
       "source": "literal:40",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:27 (D7, at most 40)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"me (at most 40) and the 95\" (D7, at most 40)"
     },
     {
       "quote": "EXP-0008 measured 39.1 CPU-seconds a game at 1 million nodes",
@@ -278,14 +278,14 @@
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"vel, n}` at 80%, the leade\" (at 80%)"
     },
     {
       "quote": "Intervals are 80% where the scorecard computes them",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"vel, n}` at 80%, the leade\" (at 80%)"
     },
     {
       "quote": "(95%, or higher when the experiment corrects for several comparisons)",
@@ -299,7 +299,7 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (recall at 2)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"o recall at 2: the mean o\" (recall at 2)"
     },
     {
       "quote": "Pooled recall at 2 at 80 games, from EXP-0001: the share of 30 simulated flawed players",
@@ -327,35 +327,35 @@
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"vel, n}` at 80%, the leade\" (at 80%)"
     },
     {
       "quote": "The dashed line is the target of 0.80.",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (at least 0.8)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"t: at least 0.8.\" (at least 0.8)"
     },
     {
       "quote": "Recall at 2 [80%]",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"vel, n}` at 80%, the leade\" (at 80%)"
     },
     {
       "quote": "A filled dot means the type's 80% interval lies wholly at or above 0.80, a half-filled one no clear difference from 0.80",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: the 80% Wilson lower end)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"t 2 has its 80% Wilson low\" (D1a: the 80% Wilson lower end)"
     },
     {
       "quote": "A filled dot means the type's 80% interval lies wholly at or above 0.80, a half-filled one no clear difference from 0.80",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: at or above 0.8)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"at or above 0.8 (today 3 of\" (D1a: at or above 0.8)"
     },
     {
       "quote": "(its interval starts at 0.78)",
@@ -417,7 +417,7 @@
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"vel, n}` at 80%, the leade\" (at 80%)"
     },
     {
       "quote": "False alarms at 120 games:",
