@@ -1,0 +1,145 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "the 0.8 quantile of churn-only coverage growth is 4/60 (0.067)",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:261 (Finding 1, the population 0.8 quantile)"
+    },
+    {
+      "quote": "the 0.8 quantile of churn-only coverage growth is 4/60 (0.067)",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:261 (Finding 1, 4/60)"
+    },
+    {
+      "quote": "the 0.8 quantile of churn-only coverage growth is 4/60 (0.067)",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:261 (Finding 1, 4/60)"
+    },
+    {
+      "quote": "the 0.8 quantile of churn-only coverage growth is 4/60 (0.067)",
+      "value": 0.067,
+      "source": "literal:0.067",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:261 (Finding 1, 4/60 = 0.067)"
+    },
+    {
+      "quote": "not the committed 0.05",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "A 2,000-suite run returns 0.05 with probability 0.41",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/sims_coverage",
+      "rounding": "exact"
+    },
+    {
+      "quote": "A 2,000-suite run returns 0.05 with probability 0.41",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "A 2,000-suite run returns 0.05 with probability 0.41",
+      "value": 0.41,
+      "source": "literal:0.41",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:261 (Finding 1, P(Bin(2000, 0.7981) >= 1601))"
+    },
+    {
+      "quote": "still holds for 0.05: churn alone exceeds it 0.202 of the time",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "still holds for 0.05: churn alone exceeds it 0.202 of the time",
+      "value": 0.202,
+      "source": "literal:0.2019",
+      "rounding": "3dp",
+      "note": "lab/experiments/EXP-0001/math.md:261 (Finding 1, P(growth > 0.05) = 0.2019)"
+    },
+    {
+      "quote": "calibrated at the pilot's coverage (0.575)",
+      "value": 0.575,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "holds coverage 0.8",
+      "value": 0.8,
+      "source": "json:bench/baseline.json#/metrics/coverage",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`|is − 0.8| > |was − 0.8| + t`",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/bench/src/results.rs:705 (the CI rule's reference 0.8, |is − 0.8|)"
+    },
+    {
+      "quote": "`|is − 0.8| > |was − 0.8| + t`",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/bench/src/results.rs:705 (the CI rule's reference 0.8, |was − 0.8|)"
+    },
+    {
+      "quote": "becomes `|is − 0.8| > 0.05`",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "backend/crates/bench/src/results.rs:705 (the CI rule's reference 0.8)"
+    },
+    {
+      "quote": "becomes `|is − 0.8| > 0.05`",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "fails 0.19 of the time with interval flips",
+      "value": 0.19,
+      "source": "literal:0.189",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0001/math.md:264 (Finding 2, interval flips, 0.189 exactly)"
+    },
+    {
+      "quote": "0.40 to 0.70 with the player flips",
+      "value": 0.4,
+      "source": "literal:0.40",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0001/math.md:265 (Finding 2, player flips)"
+    },
+    {
+      "quote": "0.40 to 0.70 with the player flips",
+      "value": 0.7,
+      "source": "literal:0.70",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0001/math.md:265 (Finding 2, player flips)"
+    },
+    {
+      "quote": "up to 3.5 times the intended 0.20",
+      "value": 3.5,
+      "source": "literal:3.5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:267 (Finding 2, 2 to 3.5 times)"
+    },
+    {
+      "quote": "up to 3.5 times the intended 0.20",
+      "value": 0.2,
+      "source": "literal:0.20",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0001/math.md:267 (Finding 2, the intended 0.20)"
+    }
+  ]
+}
