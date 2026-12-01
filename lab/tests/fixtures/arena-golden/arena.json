@@ -1,0 +1,253 @@
+{
+  "challenger": "algo-2.0.0+222222222222",
+  "champion": "algo-1.1.0+fa5e2186e1dd",
+  "cpu_hours": 0.6,
+  "experiments": [
+    {
+      "challenger_metrics": {
+        "hits": {
+          "interval": [
+            0.4878005164454384,
+            0.8076950191632386
+          ],
+          "level": 0.95,
+          "value": 0.6666666666666666
+        },
+        "misses": {
+          "interval": null,
+          "level": null,
+          "value": 0.33333333333333337
+        }
+      },
+      "champion_metrics": {
+        "hits": {
+          "interval": [
+            0.4878005164454384,
+            0.8076950191632386
+          ],
+          "level": 0.95,
+          "value": 0.6666666666666666
+        },
+        "misses": {
+          "interval": null,
+          "level": null,
+          "value": 0.33333333333333337
+        }
+      },
+      "comparison": {
+        "hits": {
+          "effect": 0.0,
+          "interval": [
+            -0.0478139039211325,
+            0.04781390392113247
+          ],
+          "level": 0.975,
+          "verdict": "no clear difference"
+        },
+        "misses": {
+          "effect": -0.0,
+          "interval": [
+            -0.04781390392113247,
+            0.0478139039211325
+          ],
+          "level": 0.975,
+          "verdict": "no clear difference"
+        }
+      },
+      "experiment": "EXP-9101",
+      "metric_specs": [
+        {
+          "better": "higher",
+          "label": "Hits",
+          "name": "hits",
+          "role": "primary"
+        },
+        {
+          "better": "lower",
+          "label": "Misses",
+          "name": "misses",
+          "role": "guard"
+        }
+      ],
+      "rerun": "per-pr",
+      "verdict": "no clear difference"
+    },
+    {
+      "challenger_metrics": {
+        "hits": {
+          "interval": [
+            0.9123783988027133,
+            0.9999999999999999
+          ],
+          "level": 0.95,
+          "value": 1.0
+        },
+        "misses": {
+          "interval": null,
+          "level": null,
+          "value": 0.0
+        }
+      },
+      "champion_metrics": {
+        "hits": {
+          "interval": [
+            0.14187118639096308,
+            0.4019396142076802
+          ],
+          "level": 0.95,
+          "value": 0.25
+        },
+        "misses": {
+          "interval": null,
+          "level": null,
+          "value": 0.75
+        }
+      },
+      "comparison": {
+        "hits": {
+          "effect": 0.75,
+          "interval": [
+            0.5422805977021267,
+            0.8694132630740108
+          ],
+          "level": 0.975,
+          "verdict": "better"
+        },
+        "misses": {
+          "effect": -0.75,
+          "interval": [
+            -0.8694132630740108,
+            -0.5422805977021267
+          ],
+          "level": 0.975,
+          "verdict": "better"
+        }
+      },
+      "experiment": "EXP-9102",
+      "metric_specs": [
+        {
+          "better": "higher",
+          "label": "Hits",
+          "name": "hits",
+          "role": "primary"
+        },
+        {
+          "better": "lower",
+          "label": "Misses",
+          "name": "misses",
+          "role": "guard"
+        }
+      ],
+      "rerun": "per-pr",
+      "verdict": "better"
+    },
+    {
+      "challenger_metrics": {
+        "hits": {
+          "interval": [
+            0.0,
+            0.11351339317396873
+          ],
+          "level": 0.95,
+          "value": 0.0
+        },
+        "misses": {
+          "interval": null,
+          "level": null,
+          "value": 1.0
+        }
+      },
+      "champion_metrics": {
+        "hits": {
+          "interval": [
+            0.4878005164454384,
+            0.8076950191632386
+          ],
+          "level": 0.95,
+          "value": 0.6666666666666666
+        },
+        "misses": {
+          "interval": null,
+          "level": null,
+          "value": 0.33333333333333337
+        }
+      },
+      "comparison": {
+        "hits": {
+          "effect": -0.6666666666666666,
+          "interval": [
+            -0.8228915505915615,
+            -0.41725265018144575
+          ],
+          "level": 0.975,
+          "verdict": "worse"
+        },
+        "misses": {
+          "effect": 0.6666666666666666,
+          "interval": [
+            0.41725265018144575,
+            0.8228915505915615
+          ],
+          "level": 0.975,
+          "verdict": "worse"
+        }
+      },
+      "experiment": "EXP-9103",
+      "metric_specs": [
+        {
+          "better": "higher",
+          "label": "Hits",
+          "name": "hits",
+          "role": "primary"
+        },
+        {
+          "better": "lower",
+          "label": "Misses",
+          "name": "misses",
+          "role": "guard"
+        }
+      ],
+      "rerun": "per-pr",
+      "verdict": "worse"
+    }
+  ],
+  "max_cpu_hours": 8.0,
+  "needs_champion_cli": true,
+  "not_run": {},
+  "notes": [],
+  "plan": [
+    {
+      "algorithm_id": "algo-1.1.0+fa5e2186e1dd",
+      "cpu_hours": 0.1,
+      "experiment": "EXP-9101"
+    },
+    {
+      "algorithm_id": "algo-2.0.0+222222222222",
+      "cpu_hours": 0.1,
+      "experiment": "EXP-9101"
+    },
+    {
+      "algorithm_id": "algo-1.1.0+fa5e2186e1dd",
+      "cpu_hours": 0.1,
+      "experiment": "EXP-9102"
+    },
+    {
+      "algorithm_id": "algo-2.0.0+222222222222",
+      "cpu_hours": 0.1,
+      "experiment": "EXP-9102"
+    },
+    {
+      "algorithm_id": "algo-1.1.0+fa5e2186e1dd",
+      "cpu_hours": 0.1,
+      "experiment": "EXP-9103"
+    },
+    {
+      "algorithm_id": "algo-2.0.0+222222222222",
+      "cpu_hours": 0.1,
+      "experiment": "EXP-9103"
+    }
+  ],
+  "problems": [],
+  "refused": null,
+  "scope": "release"
+}

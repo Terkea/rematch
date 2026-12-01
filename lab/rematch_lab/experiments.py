@@ -316,24 +316,35 @@ def run_once(exp: Path, out: Path) -> bytes:
     return run_measured(exp, out)[0]
 
 
-def run_measured(exp: Path, out: Path) -> tuple[bytes, float | None]:
-    """One run of analysis.py: its results.json and the run's peak resident memory in MB, or None
-    when it was not recorded. The analysis's own process writes its VmHWM at exit (the lab's
-    `sitecustomize.py`); a child's `ru_maxrss` would carry this process's high-water mark."""
+def run_measured(
+    exp: Path,
+    out: Path,
+    args: list[str] | None = None,
+    env: dict[str, str] | None = None,
+    timeout: float | None = None,
+) -> tuple[bytes, float | None]:
+    """One run of analysis.py in its own process: its results.json and the run's peak resident
+    memory in MB, or None when it was not recorded. The analysis's own process writes its VmHWM
+    at exit (the lab's `sitecustomize.py`); a child's `ru_maxrss` would carry this process's
+    high-water mark. `args` go after `--out` and `env` over the environment. A failed run raises
+    CalledProcessError (a negative returncode is the signal that killed it), and a run past
+    `timeout` seconds TimeoutExpired."""
     with tempfile.TemporaryDirectory() as tmp:
         peak_file = Path(tmp) / "peak_kib"
-        env = {
+        full_env = {
             **os.environ,
+            **(env or {}),
             "PYTHONPATH": str(LAB_ROOT),
             "PYTHONHASHSEED": "0",
             "MPLBACKEND": "Agg",
             "REMATCH_PEAK_FILE": str(peak_file),
         }
         subprocess.run(
-            [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out)],
+            [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out), *(args or [])],
             cwd=exp,
             check=True,
-            env=env,
+            env=full_env,
+            timeout=timeout,
         )
         peak = int(peak_file.read_text(encoding="ascii")) / 1024 if peak_file.is_file() else None
     return (out / "results.json").read_bytes(), peak
