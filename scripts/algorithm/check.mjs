@@ -150,6 +150,92 @@ export function check({ base, head, changelog, goldensChanged, math }) {
   return errors;
 }
 
+// ---- G12: the README's prose moves with the algorithm (ADR 0121) ------------------------------
+
+export const TOUCH_MAP = "algorithm/touch-map.json";
+
+/** The manifest's fields, as `<layer>.<field>`. */
+export function manifestFields(manifest) {
+  return Object.entries(manifest.components ?? {}).flatMap(([layer, v]) =>
+    Object.keys(v ?? {}).map((f) => `${layer}.${f}`),
+  );
+}
+
+/**
+ * The text of a README section: a `<summary>title</summary>` up to its `</details>`, or a
+ * `#…# title` heading up to the next heading of its level or above, a `<summary>` or `</details>`.
+ * Null when the title is not there.
+ */
+export function readmeSection(text, title) {
+  const lines = text.split(/\r?\n/);
+  const i = lines.findIndex(
+    (l) =>
+      l.trim() === `<summary>${title}</summary>` ||
+      new RegExp(`^#{2,6} ${escapeRe(title)}\\s*$`).test(l),
+  );
+  if (i < 0) return null;
+  const level = /^(#+) /.exec(lines[i])?.[1].length ?? 0;
+  let j = i + 1;
+  for (; j < lines.length; j++) {
+    const l = lines[j];
+    if (level === 0 ? l.trim() === "</details>" : /^<\/?(details|summary)/.test(l.trim())) break;
+    const h = /^(#+) /.exec(l);
+    if (level > 0 && h && h[1].length <= level) break;
+  }
+  return lines.slice(i, j).join("\n");
+}
+
+function escapeRe(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** The CHANGELOG entry of an id: from its heading to the next `## `. */
+function entryOf(changelog, id) {
+  const lines = changelog.split(/\r?\n/);
+  const i = lines.indexOf(`## ${id}`);
+  if (i < 0) return "";
+  const j = lines.findIndex((l, k) => k > i && l.startsWith("## "));
+  return lines.slice(i, j < 0 ? lines.length : j).join("\n");
+}
+
+/** G12's problems: a changed field whose prose did not move and whose entry gives no reason. */
+export function proseProblems({ base, head, touchMap, readmeBase, readmeHead, changelog }) {
+  const problems = [];
+  const map = touchMap?.fields ?? {};
+  for (const f of manifestFields(head)) {
+    if (!(f in map)) problems.push(`${TOUCH_MAP} has no entry for the manifest field ${f}`);
+  }
+  if (!base) return problems;
+  const fields = [
+    ...new Set(
+      changedPaths(base.components, head.components).map((p) => p.split(".").slice(0, 2).join(".")),
+    ),
+  ].filter((f) => !f.endsWith(".source_digest") && (map[f]?.length ?? 0) > 0);
+  if (fields.length === 0) return problems;
+  const untouched = [];
+  for (const f of fields) {
+    let moved = false;
+    for (const title of map[f]) {
+      const now = readmeSection(readmeHead, title);
+      if (now === null) {
+        problems.push(`README.md has no section "${title}" (${TOUCH_MAP}, ${f})`);
+        continue;
+      }
+      if (now !== readmeSection(readmeBase ?? "", title)) moved = true;
+    }
+    if (!moved) untouched.push(f);
+  }
+  if (
+    untouched.length > 0 &&
+    !/^- Prose: unchanged, because \S/m.test(entryOf(changelog, head.id))
+  ) {
+    problems.push(
+      `the algorithm changed ${untouched.join(", ")}, but README.md's ${[...new Set(untouched.flatMap((f) => map[f]))].map((t) => `"${t}"`).join(", ")} did not; update the prose, or say why not in the ${head.id} entry with a line "- Prose: unchanged, because <reason>"`,
+    );
+  }
+  return problems;
+}
+
 function git(args, root) {
   return execFileSync("git", args, {
     cwd: root,
@@ -174,6 +260,22 @@ function main() {
     console.log(`algorithm check: no manifest at ${ref}; checking the manifest on its own`);
   }
   const errors = check({ base, head, changelog, goldensChanged, math });
+  let readmeBase = null;
+  try {
+    readmeBase = git(["show", `${ref}:README.md`], root);
+  } catch {
+    // No base README: every mapped section counts as new.
+  }
+  errors.push(
+    ...proseProblems({
+      base,
+      head,
+      touchMap: JSON.parse(readFileSync(join(root, TOUCH_MAP), "utf8")),
+      readmeBase,
+      readmeHead: readFileSync(join(root, "README.md"), "utf8"),
+      changelog,
+    }),
+  );
   if (errors.length > 0) {
     for (const e of errors) console.error(`algorithm check: ${e}`);
     process.exit(1);

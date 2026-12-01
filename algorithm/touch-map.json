@@ -1,0 +1,68 @@
+{
+  "schema": "touch-map-v1",
+  "note": "Which README \"How it works\" sections describe each manifest field (ADR 0121, G12). A field is <layer>.<field>; a section is the text of its heading or <summary>. When a pull request changes a field in a way that needs a minor or major bump, scripts/algorithm/check.mjs wants a change in one of its sections, or a line `Prose: unchanged, because <reason>` in the version's CHANGELOG entry. A source_digest moves only with a patch (no output change), so it maps to nothing.",
+  "fields": {
+    "facts.engine_nodes": ["Engine analysis: Stockfish 19, win chance, accuracy, judgements"],
+    "facts.engine_options": ["Engine analysis: Stockfish 19, win chance, accuracy, judgements"],
+    "facts.engine_protocol": ["Engine analysis: Stockfish 19, win chance, accuracy, judgements"],
+    "facts.stockfish": ["Engine analysis: Stockfish 19, win chance, accuracy, judgements"],
+    "facts.phase_metrics_version": [
+      "Engine analysis: Stockfish 19, win chance, accuracy, judgements"
+    ],
+    "facts.player_game_metrics_version": [
+      "Engine analysis: Stockfish 19, win chance, accuracy, judgements"
+    ],
+    "facts.enrichment": ["Enrichment: the critical moves get a closer look"],
+    "facts.syzygy": ["Syzygy tablebases: perfect verdicts with five pieces or fewer"],
+    "facts.maia": ["Maia-2: would a player at your rating have found it?"],
+    "facts.source_digest": [],
+    "language.anthropic_version": [
+      "The AI coach: Claude writes the words, the validator decides what you see"
+    ],
+    "language.models": [
+      "The AI coach: Claude writes the words, the validator decides what you see"
+    ],
+    "language.prompt_sets": [
+      "The AI coach: Claude writes the words, the validator decides what you see"
+    ],
+    "language.validator_digest": [
+      "The AI coach: Claude writes the words, the validator decides what you see"
+    ],
+    "profile.decisive_dw": ["The weaknesses: W1 to W12, each with a definition of a chance"],
+    "profile.t_win": ["The weaknesses: W1 to W12, each with a definition of a chance"],
+    "profile.player_visible_motifs": [
+      "The weaknesses: W1 to W12, each with a definition of a chance"
+    ],
+    "profile.detector_version": [
+      "Comparisons: White and Black, then and now",
+      "The weaknesses: W1 to W12, each with a definition of a chance"
+    ],
+    "profile.peer_rating_window": ["Peers: players you've faced, and the Lichess reference"],
+    "profile.trajectory_rating_verdict": ["Trajectory: what changed since your first games"],
+    "profile.source_digest": [],
+    "recommendation.coaching_input_version": [
+      "The coaching input: one JSON document of everything the coach may cite"
+    ],
+    "recommendation.weekly_input_version": [
+      "The coaching input: one JSON document of everything the coach may cite"
+    ],
+    "recommendation.focus_version": ["The weekly focus and the overview"],
+    "recommendation.trainer_version": ["The trainer: your missed moments, spaced"],
+    "recommendation.min_games": [
+      "When Rematch stays quiet",
+      "The weaknesses: W1 to W12, each with a definition of a chance"
+    ],
+    "recommendation.rank_min_excess_per_game": [
+      "When Rematch stays quiet",
+      "The weaknesses: W1 to W12, each with a definition of a chance"
+    ],
+    "recommendation.ranking_version": [
+      "When Rematch stays quiet",
+      "The weaknesses: W1 to W12, each with a definition of a chance"
+    ],
+    "recommendation.model_loss_per_winning_episode": [
+      "The weaknesses: W1 to W12, each with a definition of a chance"
+    ],
+    "recommendation.source_digest": []
+  }
+}
