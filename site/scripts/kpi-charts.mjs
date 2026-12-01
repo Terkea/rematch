@@ -330,6 +330,20 @@ export function perVersion(board, versions) {
 
 const expHref = (id) => `${BASE}/docs/experiments/${id.toLowerCase()}/`;
 const issueHref = (n) => `https://github.com/${REPO}/issues/${n}`;
+/**
+ * The committed files the page's numbers are rendered from. The site's claims gate (ADR 0121)
+ * drops every element marked data-claims="generated:<source>": its numbers are checked where the
+ * data lives, and this generator's tests pin the rendering to it. Hand-written copy is never marked.
+ */
+export const SOURCES = {
+  leaderboard: "lab/leaderboard.json",
+  baseline: "bench/baseline.json",
+  history: "bench/history.json",
+  fixture: "site/test/fixtures/bench-history.json",
+};
+const claimsAttr = (src) => ` data-claims="generated:${src}"`;
+/** A number (or a phrase of numbers) rendered from `src`, marked for the claims gate. */
+const gen = (text, src = SOURCES.leaderboard) => `<span${claimsAttr(src)}>${text}</span>`;
 const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
 /** The experiments that have a page; null until the build sets it (then every id links). */
 let experimentPages = null;
@@ -434,8 +448,9 @@ export function buildScorecard(board, history = null, opts = {}) {
       display: `${clear} of ${types.length}`,
       context: "types clearly at or above 0.80",
       interval: null,
-      intervalText: `${unclear} no clear difference from 0.80, ${below.length} wholly below; ${at} of ${types.length} at or above 0.80 by point estimate alone`,
-      basis: `${now.recall.n / types.length} simulated players per type, 80 games each (${expLink("EXP-0001")})`,
+      // The threshold is written here (RECALL_TARGET); only the counts come from the data.
+      intervalHtml: `${gen(unclear)} no clear difference from 0.80, ${gen(below.length)} wholly below; ${gen(`${at} of ${types.length}`)} at or above 0.80 by point estimate alone`,
+      basis: `${gen(now.recall.n / types.length)} simulated players per type, 80 games each (${expLink("EXP-0001")})`,
       target: "Every type at or above 0.80",
       status,
       reason: below.length
@@ -485,7 +500,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       display: fmt(now.recall.value),
       interval: now.recall.interval,
       level: LEVEL,
-      basis: `${now.recall.k} of ${now.recall.n} simulated players, 80 games each (${expLink("EXP-0001")})`,
+      basis: `${gen(`${now.recall.k} of ${now.recall.n}`)} simulated players, 80 games each (${expLink("EXP-0001")})`,
       target: "At or above 0.80",
       status: statusFor(now.recall.interval, { kind: "min", value: 0.8 }),
       trend: data.map((d) => toPoint(d.recall)),
@@ -506,7 +521,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       display: fmt(now.worst.value),
       interval: now.worst.interval,
       level: now.worst.level,
-      basis: `3,600 simulated players per cell, the worst at ${esc(now.worst.at ?? "")} (${expLink("EXP-0002")})`,
+      basis: `3,600 simulated players per cell, the worst at ${gen(esc(now.worst.at ?? ""))} (${expLink("EXP-0002")})`,
       target: "Every cell in [0.75, 0.85]",
       status: statusFor(now.worst.interval, { kind: "band", band: [0.75, 0.85] }),
       trend: data.map((d) => toPoint(d.worst)),
@@ -535,7 +550,7 @@ export function buildScorecard(board, history = null, opts = {}) {
     const e1 = metric(e1rec, "clean_false_alarms");
     const controls = Object.keys(e1rec?.measures?.clean ?? {}).length;
     const smokeClean = finite(smoke?.clean_players)
-      ? ` where the smoke bench reads ${smoke.clean_top1_false_alarms} of ${smoke.clean_players}: two different measures (EXP-0001 counts its two pilot controls flagged at any checkpoint up to 80 games; the smoke bench counts one control at its last checkpoint), neither of which can show the 0.05 target`
+      ? ` where the smoke bench reads ${gen(`${smoke.clean_top1_false_alarms} of ${smoke.clean_players}`, SOURCES.baseline)}: two different measures (EXP-0001 counts its two pilot controls flagged at any checkpoint up to 80 games; the smoke bench counts one control at its last checkpoint), neither of which can show the 0.05 target`
       : "";
     unmeasured({
       id: "d3",
@@ -544,7 +559,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       question: "Of players with no injected flaw, how many are shown a rank-1 weakness?",
       target: "At or below 0.05, which needs 32 clean players",
       older: e1
-        ? `Today ${expLink("EXP-0001")} has ${controls} clean controls and reads ${fmt(e1.value)} ${fmtInterval(e1.interval) ?? ""} (${levelText(e1.level)})${smokeClean}.`
+        ? `Today ${expLink("EXP-0001")} has ${gen(controls)} clean controls and reads ${gen(`${fmt(e1.value)} ${fmtInterval(e1.interval) ?? ""} (${levelText(e1.level)})`)}${smokeClean}.`
         : "",
       links: `${expLink("EXP-0013")} (${issueLink(108)}) at 32 clean players.`,
     });
@@ -570,12 +585,12 @@ export function buildScorecard(board, history = null, opts = {}) {
       interval: t.fa.interval,
       intervalText: `${fmtInterval(t.fa.interval)} and ${fmtInterval(t.d100.interval)}, 80%`,
       level: LEVEL,
-      basis: `${t.fa.n} constant-strength and ${t.d100.n} falling simulated players (${expLink("EXP-0015")})`,
+      basis: `${gen(t.fa.n)} constant-strength and ${gen(t.d100.n)} falling simulated players (${expLink("EXP-0015")})`,
       target: "False alarms at or below 0.10, detection not lower",
       status: lower || fa === "misses" ? "misses" : fa === "meets" ? "meets" : "unclear",
       reason:
         lower && prev
-          ? `Detection of a 100-point fall is lower than on ${esc(prev.short)}: ${fmt(prev.trajectory.d100.value)} to ${fmt(t.d100.value)}, and the paired interval of the change, ${fmtInterval(cmp.interval)}, excludes 0. The false alarms fell from ${fmt(prev.trajectory.fa.value)} to ${fmt(t.fa.value)}.`
+          ? `Detection of a 100-point fall is lower than on ${gen(`${esc(prev.short)}: ${fmt(prev.trajectory.d100.value)} to ${fmt(t.d100.value)}`)}, and the paired interval of the change, ${gen(fmtInterval(cmp.interval))}, excludes 0. The false alarms fell from ${gen(`${fmt(prev.trajectory.fa.value)} to ${fmt(t.fa.value)}`)}.`
           : "",
       trend: data.map((d) => toPoint(d.trajectory?.fa)),
       trendLabel: "false alarms",
@@ -613,7 +628,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       target: "At or below 45 games",
       older: !finite(smoke?.mean_games_to_detection)
         ? ""
-        : `The smoke bench's mean games to a detection is ${smoke.mean_games_to_detection} (${link(`${GITHUB_BLOB}/bench/baseline.json`, "bench/baseline.json")}), with no interval, and a mean leaves out the players never detected.`,
+        : `The smoke bench's mean games to a detection is ${gen(smoke.mean_games_to_detection, SOURCES.baseline)} (${link(`${GITHUB_BLOB}/bench/baseline.json`, "bench/baseline.json")}), with no interval, and a mean leaves out the players never detected.`,
       links: `The bench history, ${issueLink(58)}.`,
     });
   }
@@ -643,6 +658,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       question:
         "Do a player's top two weaknesses stay put when about a tenth of their games is left out?",
       tier: "synthetic",
+      source: SOURCES.baseline,
       value: smoke.top2_agreement,
       display: fmt(smoke.top2_agreement),
       interval: null,
@@ -705,6 +721,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       name: "Determinism",
       question: "Do two runs on the same seeds give byte-identical results?",
       tier: det ? benchTier : "synthetic",
+      source: det ? (fixture ? SOURCES.fixture : SOURCES.history) : SOURCES.baseline,
       value: det ? det.value : Number(smokeDet),
       display: (det ? det.value === 1 : smokeDet) ? "Identical" : "Different",
       interval: null,
@@ -731,9 +748,11 @@ export function buildScorecard(board, history = null, opts = {}) {
           ? "Is every motif tag a player is told about right often enough against Lichess's puzzle themes?"
           : `Is every motif tag a player is told about right at least ${Math.round(floor * 100)}% of the time against Lichess's puzzle themes?`,
       tier: "real",
+      // The question and the target state the spec's floor.
+      generated: floor === null ? [] : ["question", "target"],
       value: w.m.value,
       display: `at least ${fmt(lower, 2)}`,
-      context: `floor ${floor === null ? "not stated" : fmt(floor, 2)}; weakest trusted tag's lower bound ${fmt(lower, 2)} (${esc(w.tag)}, estimate ${fmt(w.m.value)}, of ${now.trusted?.count ?? ""} trusted tags)`,
+      context: `floor ${floor === null ? "not stated" : gen(fmt(floor, 2))}; weakest trusted tag's lower bound ${gen(fmt(lower, 2))} (${esc(w.tag)}, estimate ${gen(fmt(w.m.value))}, of ${gen(now.trusted?.count ?? "")} trusted tags)`,
       floor,
       interval: w.m.interval,
       level: w.m.level,
@@ -793,7 +812,10 @@ function benchRow(
     interval: m.interval,
     level: m.level,
     digits: d === 3 ? 2 : d,
-    basis: finite(m.n) ? `${m.n} ${unit} (the bench history)` : "The bench history",
+    source: tier === "fixture" ? SOURCES.fixture : SOURCES.history,
+    basis: finite(m.n)
+      ? `${gen(m.n, tier === "fixture" ? SOURCES.fixture : SOURCES.history)} ${unit} (the bench history)`
+      : "The bench history",
     target: targetText,
     status: statusFor(m.interval, target),
     trend,
@@ -1359,12 +1381,19 @@ function rowHtml(row) {
       ? `, ${esc(levelText(row.level))}`
       : "";
   const measured = row.tier !== "unmeasured";
+  // A field whose number the data sets (the motif floor) is marked as generated.
+  const mark = (field) =>
+    (row.generated ?? []).includes(field) ? claimsAttr(row.source ?? SOURCES.leaderboard) : "";
+  // The value and its interval come from the data; a row whose interval line mixes in a written
+  // threshold (D1a) marks its own numbers (intervalHtml), and the context marks its own.
+  const src = claimsAttr(row.source ?? SOURCES.leaderboard);
+  const subSrc = !row.intervalHtml && /\d/.test(`${ivText}${lvl}`) ? src : "";
   const value = measured
-    ? `<p class="sc-value"><span class="sc-num">${row.display}</span>${row.context ? ` <span class="sc-context">${row.context}</span>` : ""}<span class="sc-sub">${esc(ivText)}${lvl}</span></p>`
+    ? `<p class="sc-value"><span class="sc-num"${src}>${row.display}</span>${row.context ? ` <span class="sc-context">${row.context}</span>` : ""}<span class="sc-sub"${subSrc}>${row.intervalHtml ?? `${esc(ivText)}${lvl}`}</span></p>`
     : `<p class="sc-value"><span class="sc-dash">—</span><span class="sc-sub">No measurement yet</span></p>`;
   // A trade-off row draws both halves, so the scan never shows the good half alone.
   const spark = (pts, label) =>
-    `<div class="sc-trend">${sparkline(`${row.name} trend${label ? ` (${label})` : ""}`, pts)}<span class="sc-trend-label">Last ${pts.length} versions${label ? `, ${esc(label)}` : ""}</span></div>`;
+    `<div class="sc-trend">${sparkline(`${row.name} trend${label ? ` (${label})` : ""}`, pts)}<span class="sc-trend-label">Last ${gen(pts.length)} versions${label ? `, ${esc(label)}` : ""}</span></div>`;
   const trend =
     measured && (row.trend ?? []).length
       ? `<div class="sc-trends">${spark(row.trend, row.trendLabel)}${row.trend2 ? spark(row.trend2, row.trend2Label) : ""}</div>`
@@ -1375,7 +1404,7 @@ function rowHtml(row) {
     row.links ? `<p class="sc-note">${measured ? "" : "To measure it: "}${row.links}</p>` : "",
     row.chart ? `<p class="sc-note"><a href="#${row.chart}">The chart</a></p>` : "",
   ].join("");
-  return `<li class="sc-row sc-${row.tier}" id="kpi-${row.id}"><div class="sc-head"><h3 class="sc-name">${esc(row.name)}</h3><span class="sc-tier sc-tier-${row.tier}">${TIER_TEXT[row.tier]}</span>${measured ? `<span class="sc-status sc-status-${row.status}">${STATUS_TEXT[row.status]}</span>` : ""}</div><p class="sc-question">${esc(row.question)}</p><div class="sc-measure">${value}${trend}</div><dl class="sc-facts"><div><dt>Based on</dt><dd>${row.basis ?? "—"}</dd></div><div><dt>Target</dt><dd>${esc(row.target)}</dd></div></dl>${notes}</li>`;
+  return `<li class="sc-row sc-${row.tier}" id="kpi-${row.id}"><div class="sc-head"><h3 class="sc-name">${esc(row.name)}</h3><span class="sc-tier sc-tier-${row.tier}">${TIER_TEXT[row.tier]}</span>${measured ? `<span class="sc-status sc-status-${row.status}">${STATUS_TEXT[row.status]}</span>` : ""}</div><p class="sc-question"${mark("question")}>${esc(row.question)}</p><div class="sc-measure">${value}${trend}</div><dl class="sc-facts"><div><dt>Based on</dt><dd>${row.basis ?? "—"}</dd></div><div><dt>Target</dt><dd${mark("target")}>${esc(row.target)}</dd></div></dl>${notes}</li>`;
 }
 
 /**
@@ -1404,24 +1433,24 @@ export function verdictText(model, exp, metricName, label) {
   const reading = changeReading(c);
   if (!reading) {
     // No interval (a rule's verdict, such as a count): name the rule's verdict as the rule's.
-    return `${esc(label)}: ${v} against ${a} has no interval to read; its registered rule finds ${c.verdict === "better" ? "it better" : c.verdict === "worse" ? "it worse" : "no change"}.`;
+    return `${esc(label)}: ${gen(`${v} against ${a} has no interval to read; its registered rule finds ${c.verdict === "better" ? "it better" : c.verdict === "worse" ? "it worse" : "no change"}`)}.`;
   }
   const change = `the paired change ${fmt(c.effect)}, ${levelText(c.level)} interval ${fmtInterval(c.interval)}`;
   if (reading === "no clear difference") {
-    return `${esc(label)}: ${v} is no clear difference from ${a} (${change}, which holds 0).`;
+    return `${esc(label)}: ${gen(`${v} is no clear difference from ${a} (${change}, which holds 0)`)}.`;
   }
-  let text = `${esc(label)}: ${v} is ${reading} than ${a} (${change}, which excludes 0)`;
+  let text = `${v} is ${reading} than ${a} (${change}, which excludes 0)`;
   if (finite(c.floor)) {
     const now = r.metrics?.[metricName]?.value;
     const before = recordOf(model.board, exp, r.against)?.metrics?.[metricName]?.value;
     const moved = finite(now) && finite(before) ? ` (${fmt(before)} to ${fmt(now)})` : "";
     text += `. The arena's guard passed only because it checks a floor of ${fmt(c.floor, 1)}, which ${v} clears${moved}`;
   }
-  return `${text}.`;
+  return `${esc(label)}: ${gen(text)}.`;
 }
 
-function tableHtml(caption, head, rows) {
-  return `<details class="sc-numbers"><summary>${esc(caption)}</summary><div class="lab-table-wrap"><table class="lab-leaderboard"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+function tableHtml(caption, head, rows, src = SOURCES.leaderboard) {
+  return `<details class="sc-numbers"><summary>${esc(caption)}</summary><div class="lab-table-wrap"><table class="lab-leaderboard"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody${claimsAttr(src)}>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div></details>`;
 }
 
 function chartBlock(id, c, caption, verdicts, table) {
@@ -1442,7 +1471,7 @@ function recallNarrative(model) {
   const types = FLAWS.filter(([f]) => now.flaws[f]).map(
     ([f, label]) => `${label.toLowerCase()} ${now.flaws[f].k} of ${now.flaws[f].n}`,
   );
-  return `${same ? `The recall is ${now.k} of ${now.n} on all ${versions.length} versions.` : ""} By type, on ${esc(shortVersion(model.champion))}: ${types.join(", ")}. The pooled number is set by which types the bench injects, so no tuning of the ranking moves it until the missing types are detected. The matrix shows it.`;
+  return `${same ? gen(`The recall is ${now.k} of ${now.n} on all ${versions.length} versions.`) : ""} ${gen(`By type, on ${esc(shortVersion(model.champion))}: ${types.join(", ")}.`)} The pooled number is set by which types the bench injects, so no tuning of the ranking moves it until the missing types are detected. The matrix shows it.`;
 }
 
 /** What the trade-off chart shows: both halves of the change, from the arena's paired comparison. */
@@ -1450,18 +1479,20 @@ function trajectoryNarrative(model, t) {
   const now = t.at(-1);
   const before = [...t].reverse().find((d) => d.trajectory.fa.value !== now.trajectory.fa.value);
   if (!before) return "";
-  const r = recordOf(model.board, "EXP-0015", now.version);
+  // The version that made the change is the first one after `before`, not the newest.
+  const changed = t[t.indexOf(before) + 1];
+  const r = recordOf(model.board, "EXP-0015", changed.version);
   const det = r?.comparison?.detection_100;
   const fa = r?.comparison?.false_alarm_120;
-  const exp = model.decisions[now.short];
+  const exp = model.decisions[changed.short];
   const reading = changeReading(det);
   const lost =
     reading === "lower"
-      ? ` The paired change, ${fmt(det.effect)} with ${levelText(det.level)} interval ${fmtInterval(det.interval)}, excludes 0: this is a real loss of detection, the price of the fewer false alarms.`
+      ? ` The paired change, ${gen(`${fmt(det.effect)} with ${levelText(det.level)} interval ${fmtInterval(det.interval)}`)}, excludes 0: this is a real loss of detection, the price of the fewer false alarms.`
       : reading
-        ? ` The paired change, ${fmt(det.effect)} with ${levelText(det.level)} interval ${fmtInterval(det.interval)}, ${reading === "higher" ? "excludes 0, upwards" : "holds 0: no clear difference"}.`
+        ? ` The paired change, ${gen(`${fmt(det.effect)} with ${levelText(det.level)} interval ${fmtInterval(det.interval)}`)}, ${reading === "higher" ? "excludes 0, upwards" : "holds 0: no clear difference"}.`
         : "";
-  return `The rule that shipped in ${esc(now.short)}${exp ? `, decided by ${expLink(exp)},` : ""} cut the share of constant-strength players told "falling" at 120 games from ${fmt(before.trajectory.fa.value)} to ${fmt(now.trajectory.fa.value)}${fa ? ` (paired change ${fmt(fa.effect)}, ${levelText(fa.level)} interval ${fmtInterval(fa.interval)})` : ""}. It also catches a 100-point fall ${fmt(now.trajectory.d100.value)} of the time, down from ${fmt(before.trajectory.d100.value)}.${lost} Both halves belong in any report of this change.`;
+  return `The rule that shipped in ${gen(esc(changed.short))}${exp ? `, decided by ${expLink(exp)},` : ""} cut the share of constant-strength players told "falling" at 120 games from ${gen(`${fmt(before.trajectory.fa.value)} to ${fmt(now.trajectory.fa.value)}`)}${fa ? ` (paired change ${gen(`${fmt(fa.effect)}, ${levelText(fa.level)} interval ${fmtInterval(fa.interval)}`)})` : ""}. It also catches a 100-point fall ${gen(fmt(now.trajectory.d100.value))} of the time, down from ${gen(fmt(before.trajectory.d100.value))}.${lost} Both halves belong in any report of this change.`;
 }
 
 /** The scorecard page's body (markdown with HTML blocks; no blank line inside a block). */
@@ -1480,9 +1511,9 @@ export function scorecardPage(model) {
   };
   const out = [];
   out.push(
-    `Is Rematch a good engine? This page answers with the numbers it has, and shows the ones it does not have yet. ${counts.measured} measures have a value and ${counts.unmeasured} are unmeasured; the unmeasured ones stay on the page as grey rows, each with the experiment or issue that will measure it. The champion is <code>${esc(model.champion ?? "none")}</code>, the version on main.`,
+    `Is Rematch a good engine? This page answers with the numbers it has, and shows the ones it does not have yet. ${gen(counts.measured)} measures have a value and ${gen(counts.unmeasured)} are unmeasured; the unmeasured ones stay on the page as grey rows, each with the experiment or issue that will measure it. The champion is <code>${esc(model.champion ?? "none")}</code>, the version on main.`,
     "",
-    `Each row says where its number comes from. **Synthetic** means simulated players with flaws we injected, so we know the truth; **real** means real games or puzzles. A synthetic number shows the engine finds what it was built to find; only a real one shows it helps real players. Intervals are 80% unless the row says otherwise, rounded outward. A row meets its target only when its whole interval does, misses it only when its whole interval misses, and otherwise reads "no clear difference from the target". The sparkline runs over the last ${model.versions.length} versions the arena re-ran (${esc(model.versions.map(shortVersion).join(", "))}).`,
+    `Each row says where its number comes from. **Synthetic** means simulated players with flaws we injected, so we know the truth; **real** means real games or puzzles. A synthetic number shows the engine finds what it was built to find; only a real one shows it helps real players. Intervals are 80% unless the row says otherwise, rounded outward. A row meets its target only when its whole interval does, misses it only when its whole interval misses, and otherwise reads "no clear difference from the target". The sparkline runs over the last ${gen(model.versions.length)} versions the arena re-ran (${gen(esc(model.versions.map(shortVersion).join(", ")))}).`,
     "",
   );
   if (model.fixture) {
@@ -1614,7 +1645,7 @@ export function scorecardPage(model) {
     chartBlock(
       "chart-motifs",
       c["chart-motifs"],
-      `How many of the 15 motif tags ${expLink("EXP-0007")}'s registered rule trusts against Lichess's puzzle themes (real data). No interval: the count follows from each tag's own precision interval. ${motifFloor === null ? "A trusted tag must stay above the floor its guard registers" : `A trusted tag must stay at or above ${fmt(motifFloor, 2)} precision`}; the guard row above gives the weakest.`,
+      `How many of the 15 motif tags ${expLink("EXP-0007")}'s registered rule trusts against Lichess's puzzle themes (real data). No interval: the count follows from each tag's own precision interval. ${motifFloor === null ? "A trusted tag must stay above the floor its guard registers" : `A trusted tag must stay at or above ${gen(fmt(motifFloor, 2))} precision`}; the guard row above gives the weakest.`,
       [verdictText(model, "EXP-0007", "trusted_tags", "The arena")],
       tableHtml(
         "The numbers",
@@ -1672,6 +1703,7 @@ export function scorecardPage(model) {
                 : '<span class="lab-missing">Not run</span>',
             ];
           }),
+          model.fixture ? SOURCES.fixture : SOURCES.history,
         ),
       ),
       "",

@@ -89,3 +89,12 @@ describe("the landing page's How it works", () => {
     expect(LANDING).toContain("Every stage in full, with the algorithms");
   });
 });
+
+describe("the landing page's How it works, for the claims gate (ADR 0121)", () => {
+  it("marks the generated overview and stages as README.md's, where their numbers are checked", () => {
+    expect(LANDING).toContain(
+      '<p class="section-intro" data-claims="generated:README.md">{howItWorks.overview}</p>',
+    );
+    expect(LANDING).toContain('<ol class="stages" data-claims="generated:README.md">');
+  });
+});

@@ -194,3 +194,21 @@ describe("labStrip", () => {
     expect(s.milestone).toMatchObject({ title: "A x", first: "one two" });
   });
 });
+
+describe("the lab strip's newest milestone (ADR 0121)", () => {
+  // The claims gate drops the milestone from the landing page's checked text: its numbers are
+  // docs/progress.md's own, checked there, and this pins the strip to them.
+  it("is docs/progress.md's newest entry, every number as written there", () => {
+    const text = readFileSync(join(ROOT, "docs", "progress.md"), "utf8");
+    const newest = parseProgress(text)[0];
+    const s = labStrip([], parseProgress(text));
+    expect(s.milestone?.date).toBe(newest?.date);
+    const numbers = (s.milestone?.first ?? "").match(/\d[\d,.]*\d|\d/g) ?? [];
+    expect(numbers.length).toBeGreaterThan(0);
+    for (const n of numbers) expect(newest?.bullets[0], n).toContain(n);
+  });
+  it("is marked as generated from docs/progress.md on the landing page", () => {
+    const strip = readFileSync(join(ROOT, "site", "src", "components", "LabStrip.astro"), "utf8");
+    expect(strip).toMatch(/<p class="lab-milestone" data-claims="generated:docs\/progress\.md">/);
+  });
+});

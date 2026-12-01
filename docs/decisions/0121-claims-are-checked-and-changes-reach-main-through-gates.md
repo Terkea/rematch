@@ -155,6 +155,10 @@ The lab's pytest took 5 minutes 7 seconds of an 18-minute lab job (run 463348653
 - **The change.** `pytest-xdist==3.8.0` (and `execnet==2.1.2`) is in the lab's dev group, inside the lock's `exclude-newer` cut-off and passing `scripts/check-pypi-age.mjs`. `lab/pyproject.toml`'s `addopts` is `-q -n auto`, one worker a CPU, locally and in CI.
 - **Measured.** On the maintainer's 24-CPU machine the whole suite took 214 s serially and 102 s with `-n auto`, with the same results. Every test already works in its own `tmp_path` and git repository, so none needed to be grouped.
 
+## G1 on the built pages: generated numbers are checked at their source (2026-12-01, lane `sitegen`)
+
+The site check reads only a page's one `<main>`, so the docs sidebar and the footer are left out, and a page with no `<main>`, or more than one, fails. An element marked `data-claims="generated:<source>"` is dropped with everything inside it: its numbers are rendered from checked data (`lab/leaderboard.json`, `docs/progress.md`, the README) or are counts the generator computes, and the generator's own tests pin the rendering, so a hand-written sidecar there would break on every arena run. Every marker, nested ones too, must be closed and name a file in the repository by a plain path, or the check fails, so a marker can't be a free pass. Hand-written copy is never marked, including the roadmap's milestone and epic text from `.github/settings`, which is not a covered file: its numbers, like every other written number, are claimed in `site/claims/`. A branch that adds or edits a claim in `site/claims/` needs a recheck stamp, as a covered file's claims do.
+
 ## What G9 to G11 cost
 
 On the maintainer's machine, G9 and G11 over all ten experiments take 2.7 s in the lab image, 2.3 s of which is EXP-0019's equivalence check. G10 takes about 1 s for the two tags. Next to the maths rule's minutes, that is noise.

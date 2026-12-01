@@ -18,7 +18,7 @@ For anyone who knows how the pieces move, up to about 2000. Above 2000 it hasn't
 
 <a href="https://terkea.github.io/rematch/"><img src="site/public/media/rematch-preview.gif" width="960" alt="Rematch in eight seconds: a red pen ring and a double question mark draw onto 28. Nd2 on the board, then three evaluation graphs each collapse at a blunder." /></a>
 
-[Watch the 60-second video](site/public/media/rematch.mp4) (MP4, 5 MB) · [on the website](https://terkea.github.io/rematch/) · [the docs](https://terkea.github.io/rematch/docs/getting-started/)
+[Watch the 60-second video](site/public/media/rematch.mp4) (MP4, 4 MB) · [on the website](https://terkea.github.io/rematch/) · [the docs](https://terkea.github.io/rematch/docs/getting-started/)
 
 ## Why
 

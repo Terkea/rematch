@@ -19,6 +19,8 @@ import {
   region,
   resolveSource,
   run,
+  siteChangedClaims,
+  siteText,
   stampOf,
   stampProblems,
   withinRounding,
@@ -38,6 +40,7 @@ function ctxOf(files = {}, extra = {}) {
   return {
     read: (p) => (p in files ? files[p] : null),
     exists: (p) => p in files || Object.keys(files).some((f) => f.startsWith(`${p}/`)),
+    isFile: (p) => p in files,
     required: new Set(extra.required ?? []),
     checkNames: new Set(extra.checkNames ?? extra.required ?? []),
     catalogue: new Set(extra.catalogue ?? []),
@@ -441,6 +444,96 @@ test("the built site's visible text: no scripts, styles or charts", () => {
   assert.equal(htmlText(html), "Recall 0.60\n9 of 15 players & more\n| W1 | | 0.8 |");
 });
 
+test("the built site's visible text: a definition's term and its description are apart", () => {
+  assert.equal(
+    htmlText("<dl><div><dt>Based on</dt><dd>3,600 players</dd></div></dl>"),
+    "Based on\n3,600 players",
+  );
+});
+
+test("the built site: only <main> is read", () => {
+  const html =
+    '<html><body><nav><a>0121 Claims</a></nav><main id="main"><h1>Recall 0.60</h1></main><footer>v0.9</footer></body></html>';
+  assert.deepEqual(siteText(html, ctxOf()), { text: "Recall 0.60", problems: [] });
+  const starlight = '<div><main data-pagefind-body class="x"><p>9 of 15</p></main></div>';
+  assert.equal(siteText(starlight, ctxOf()).text, "9 of 15");
+});
+
+test("the built site: a page without <main> fails", () => {
+  const r = siteText("<html><body><p>42 games</p></body></html>", ctxOf());
+  assert.equal(r.text, "");
+  assert.match(r.problems[0], /no <main> element/);
+});
+
+test("the built site: a generated element and its children are dropped", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const html =
+    '<main><p>Stockfish 19</p><div data-claims="generated:lab/leaderboard.json"><div><p>0.83</p></div><span>12 of 30</span></div><p>after 7</p></main>';
+  assert.deepEqual(siteText(html, ctxOf(files)), {
+    text: "Stockfish 19\nafter 7",
+    problems: [],
+  });
+});
+
+test("the built site: a generated marker must name a file in the repository", () => {
+  const html =
+    '<main><p data-claims="generated:lab/nowhere.json">0.83</p><p data-claims="hand">3</p></main>';
+  const r = siteText(html, ctxOf());
+  assert.equal(r.text, "3");
+  assert.match(r.problems[0], /"generated:lab\/nowhere\.json" names no file/);
+  assert.match(r.problems[1], /data-claims="hand" is not generated:<source>/);
+});
+
+test("the built site: a marked element that is never closed fails", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const r = siteText(
+    '<main><div data-claims="generated:lab/leaderboard.json"><p>0.83</p><p>after 7</p></main>',
+    ctxOf(files),
+  );
+  assert.match(
+    r.problems.join("\n"),
+    /<div data-claims="generated:lab\/leaderboard\.json"> is never closed/,
+  );
+});
+
+test("the built site: more than one <main> fails", () => {
+  const r = siteText("<main><p>1</p></main><main><p>2</p></main>", ctxOf());
+  assert.match(r.problems.join("\n"), /2 <main> elements/);
+});
+
+test("the built site: a marker inside a marked element is still checked", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const html =
+    '<main><div data-claims="generated:lab/leaderboard.json"><span data-claims="generated:lab/nowhere.json">3</span></div></main>';
+  const r = siteText(html, ctxOf(files));
+  assert.equal(r.text, "");
+  assert.match(r.problems.join("\n"), /"generated:lab\/nowhere\.json" names no file/);
+});
+
+test("the built site: a marker's source is a file, never a directory", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const r = siteText('<main><p data-claims="generated:lab">3</p></main>', ctxOf(files));
+  assert.match(r.problems.join("\n"), /"generated:lab" names no file/);
+});
+
+test("the built site: a marker's source has no backslash and no .. in any form", () => {
+  const files = { "lab/leaderboard.json": "{}", "x/../lab/leaderboard.json": "{}" };
+  for (const src of [
+    "x/../lab/leaderboard.json",
+    "../lab/leaderboard.json",
+    "lab\\leaderboard.json",
+    "lab/..\\leaderboard.json",
+    "lab/x..json",
+    "lab/%2e%2e/leaderboard.json",
+    "lab/&#46;&#46;/leaderboard.json",
+    "/lab/leaderboard.json",
+    "C:/lab/leaderboard.json",
+  ]) {
+    const r = siteText(`<main><p data-claims="generated:${src}">3</p></main>`, ctxOf(files));
+    assert.match(r.problems.join("\n"), /is not a plain repository path/, src);
+  }
+});
+
 const change = (over = {}) => ({
   path: FINDINGS,
   text,
@@ -449,6 +542,33 @@ const change = (over = {}) => ({
   baseClaims: [],
   backfilled: true,
   ...over,
+});
+
+test("recheck: a site page's new or edited claims need the stamp too", () => {
+  const c = (quote, value) => ({ quote, value, source: `literal:${value}`, rounding: "exact" });
+  const base = { claims: [c("about 2000", 2000), c("Stockfish 19", 19)] };
+  const head = { claims: [c("about 2000", 2000), c("Stockfish 18", 18), c("80% range", 80)] };
+  const got = siteChangedClaims(
+    ["site/claims/index.html.claims.json", "README.md"],
+    (p) => (p === "site/claims/index.html.claims.json" ? JSON.stringify(base) : null),
+    (p) => (p === "site/claims/index.html.claims.json" ? JSON.stringify(head) : null),
+  );
+  assert.deepEqual(
+    got.map((x) => [x.path, x.quote]),
+    [
+      ["site:index.html", "Stockfish 18"],
+      ["site:index.html", "80% range"],
+    ],
+  );
+  // A new sidecar: every claim is new.
+  assert.equal(
+    siteChangedClaims(
+      ["site/claims/index.html.claims.json"],
+      () => null,
+      () => JSON.stringify(head),
+    ).length,
+    3,
+  );
 });
 
 test("recheck: the stamp's path, and what changed", () => {

@@ -23,7 +23,7 @@ import { GOOD_FIRST_ISSUES_URL, href, REPO_URL } from "../data/site";
                 {m.epics.map((e) => (
                   <li>
                     {e.url ? <a href={e.url}>{epicName(e.title)}</a> : epicName(e.title)}
-                    <span class="roadmap-progress">
+                    <span class="roadmap-progress" data-claims="generated:.github/settings/roadmap-issues.json">
                       {progressText(e.done, e.total, "sub-issue")}
                     </span>
                   </li>
