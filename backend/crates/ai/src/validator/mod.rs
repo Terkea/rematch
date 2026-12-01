@@ -9,6 +9,7 @@ pub mod language;
 pub mod leaks;
 pub mod normalize;
 pub mod pv;
+pub mod recommendation;
 pub mod section;
 pub mod segments_render;
 pub mod text;

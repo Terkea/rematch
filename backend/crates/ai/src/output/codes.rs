@@ -56,8 +56,9 @@ impl std::str::FromStr for SectionKey {
     }
 }
 
-/// TS `VALIDATION_CODES` (same order), plus the four R3 codes of ADR-AI-8 and the two of R3
-/// Task 8 fix round 1 (`glued_token`, `unrelated_citation`).
+/// TS `VALIDATION_CODES` (same order), plus the four R3 codes of ADR-AI-8, the two of R3
+/// Task 8 fix round 1 (`glued_token`, `unrelated_citation`) and ADR 0123's
+/// `recommendation_mismatch`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ValidationCode {
@@ -92,11 +93,13 @@ pub enum ValidationCode {
     // R3 Task 8 fix round 1.
     GluedToken,
     UnrelatedCitation,
+    // ADR 0123: the text leads with (or names) another recommendation than the computed one.
+    RecommendationMismatch,
 }
 
 impl ValidationCode {
     /// Every code, in declaration order.
-    pub const ALL: [ValidationCode; 29] = [
+    pub const ALL: [ValidationCode; 30] = [
         ValidationCode::SchemaInvalid,
         ValidationCode::Refusal,
         ValidationCode::Truncated,
@@ -126,6 +129,7 @@ impl ValidationCode {
         ValidationCode::UncitedReference,
         ValidationCode::GluedToken,
         ValidationCode::UnrelatedCitation,
+        ValidationCode::RecommendationMismatch,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -159,6 +163,7 @@ impl ValidationCode {
             ValidationCode::UncitedReference => "uncited_reference",
             ValidationCode::GluedToken => "glued_token",
             ValidationCode::UnrelatedCitation => "unrelated_citation",
+            ValidationCode::RecommendationMismatch => "recommendation_mismatch",
         }
     }
 }
