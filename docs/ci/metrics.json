@@ -1,0 +1,100 @@
+{
+  "schema": "metrics-v1",
+  "note": "Every metric a gate, the arena or the scorecard reads, with where it is defined (ADR 0121, G15). definition is <file>#<text that appears in it>. sources name where the number lives: bench:<GATED name or scorecard KPI key>, leaderboard:<EXP-NNNN>:<metric name, * at the end matches a prefix>. pair names the metric that must be reported with this one (G13). user_facing_target names the seeded property test of a target shown to players (G14). scripts/ci/metrics.mjs checks it.",
+  "metrics": {
+    "recall_at_2": {
+      "kpi": "D1b",
+      "definition": "algorithm/MATH.md#K1. Recall at 2, pooled and per type",
+      "direction": "higher",
+      "sources": ["bench:recall_at_2", "leaderboard:EXP-0001:recall_at_2"]
+    },
+    "recall_at_2_macro": {
+      "kpi": "D1b",
+      "definition": "algorithm/MATH.md#K3. D1b: macro recall at 2",
+      "direction": "higher",
+      "sources": ["bench:recall_at_2_macro"]
+    },
+    "flaw_types_detectable": {
+      "kpi": "D1a",
+      "definition": "algorithm/MATH.md#K2. D1a: flaw types detectable",
+      "direction": "higher",
+      "sources": ["bench:flaw_types_detectable"]
+    },
+    "top1_precision": {
+      "kpi": null,
+      "definition": "docs/benchmark.md#Top-1 precision: of all players with a rank-1 weakness",
+      "direction": "higher",
+      "sources": ["bench:top1_precision"]
+    },
+    "plan_hit_rate": {
+      "kpi": null,
+      "definition": "algorithm/MATH.md#Not a KPI: plan hit rate",
+      "direction": "higher",
+      "sources": ["bench:plan_hit_rate"]
+    },
+    "top2_agreement": {
+      "kpi": "D6",
+      "definition": "docs/decisions/0119-what-success-means-for-the-engine.md#D6 stability, top-2 Jaccard",
+      "direction": "higher",
+      "sources": ["bench:top2_agreement", "bench:top2_jaccard"]
+    },
+    "coverage": {
+      "kpi": "D2",
+      "definition": "docs/decisions/0119-what-success-means-for-the-engine.md#D2 worst-cell calibration",
+      "direction": "closer to 0.8",
+      "sources": [
+        "bench:coverage",
+        "leaderboard:EXP-0001:coverage",
+        "leaderboard:EXP-0002:worst_coverage",
+        "leaderboard:EXP-0002:rho1_coverage"
+      ]
+    },
+    "clean_false_alarms": {
+      "kpi": "D3",
+      "definition": "docs/decisions/0119-what-success-means-for-the-engine.md#D3 false weakness on clean players",
+      "direction": "lower",
+      "sources": [
+        "bench:clean_false_alarms",
+        "bench:clean_false_weakness",
+        "leaderboard:EXP-0001:clean_false_alarms"
+      ]
+    },
+    "km_median_games": {
+      "kpi": "D5",
+      "definition": "algorithm/MATH.md#K4. D5: the Kaplan",
+      "direction": "lower",
+      "sources": ["bench:km_median_games"]
+    },
+    "deterministic": {
+      "kpi": "guard",
+      "definition": "docs/decisions/0119-what-success-means-for-the-engine.md#determinism (exact)",
+      "direction": "exact",
+      "sources": ["bench:deterministic"]
+    },
+    "trajectory_false_alarm": {
+      "kpi": "D4",
+      "definition": "docs/decisions/0119-what-success-means-for-the-engine.md#D4 the trajectory pair",
+      "direction": "lower",
+      "sources": [
+        "leaderboard:EXP-0015:false_alarm_*",
+        "leaderboard:EXP-0030:false_falling_*",
+        "leaderboard:EXP-0030:false_rising_*"
+      ],
+      "pair": "trajectory_detection"
+    },
+    "trajectory_detection": {
+      "kpi": "D4",
+      "definition": "docs/decisions/0119-what-success-means-for-the-engine.md#D4 the trajectory pair",
+      "direction": "higher",
+      "sources": ["leaderboard:EXP-0015:detection_*", "leaderboard:EXP-0030:detection_*"],
+      "pair": "trajectory_false_alarm"
+    },
+    "focus_target": {
+      "kpi": null,
+      "definition": "algorithm/MATH.md#A13. The weekly focus: target and verdict",
+      "direction": "a step down once shown",
+      "sources": [],
+      "user_facing_target": { "test": "apps/web/test/focus/target.property.test.ts" }
+    }
+  }
+}

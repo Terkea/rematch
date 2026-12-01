@@ -20,6 +20,7 @@ import {
 import { loadWorkflows, parseWorkflow, requiredChecks } from "./lib.mjs";
 import { mainRedAction } from "./main-red.mjs";
 import { auditProblems } from "./merge-audit.mjs";
+import { check as checkMetrics, metricsProblems } from "./metrics.mjs";
 import { decide, globToRegExp } from "./paths-changed.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -606,6 +607,92 @@ test("every Dockerfile download retries, so a CDN blip does not turn main red (#
     .map((f) => [f, readFileSync(join(root, f), "utf8")]);
   assert.ok(dockerfiles.length >= 5);
   assert.deepEqual(curlWithoutRetry(dockerfiles), []);
+});
+
+// ---- the metric registry: G13, G14, G15 ---------------------------------------------------------
+
+const metricsFixture = () => ({
+  registry: {
+    schema: "metrics-v1",
+    metrics: {
+      recall_at_2: { definition: "M.md#K1", direction: "higher", sources: ["bench:recall_at_2"] },
+      fa: {
+        definition: "M.md#D4",
+        direction: "lower",
+        sources: ["leaderboard:EXP-0015:false_alarm_*"],
+        pair: "det",
+      },
+      det: {
+        definition: "M.md#D4",
+        direction: "higher",
+        sources: ["leaderboard:EXP-0015:detection_*"],
+        pair: "fa",
+      },
+      target: {
+        definition: "M.md#A13",
+        direction: "a step down once shown",
+        sources: [],
+        user_facing_target: { test: "t/x.property.test.ts" },
+      },
+    },
+  },
+  gated: ["recall_at_2"],
+  read: (p) => (p === "M.md" ? "K1 ... D4 ... A13" : null),
+  exists: (p) => p === "t/x.property.test.ts",
+  leaderboard: {
+    specs: { "EXP-0015": [{ name: "false_alarm_60" }, { name: "detection_200" }] },
+    records: [
+      {
+        experiment: "EXP-0015",
+        algorithm_id: "a",
+        comparison: { false_alarm_60: {}, detection_200: {} },
+      },
+    ],
+  },
+});
+
+test("G15: a registry that covers GATED, with definitions that resolve, passes", () => {
+  assert.deepEqual(metricsProblems(metricsFixture()).problems, []);
+});
+
+test("G15: a gated metric with no registry entry, or a definition that does not resolve, fails", () => {
+  const f = metricsFixture();
+  f.gated.push("coverage");
+  f.registry.metrics.recall_at_2.definition = "M.md#K9";
+  const msgs = metricsProblems(f).problems.join("\n");
+  assert.match(msgs, /bench gates coverage, but no metric/);
+  assert.match(msgs, /recall_at_2's definition: M\.md has no "K9"/);
+});
+
+test("G15: a pair that does not name its partner back fails", () => {
+  const f = metricsFixture();
+  f.registry.metrics.det.pair = "recall_at_2";
+  assert.match(metricsProblems(f).problems.join(), /fa's pair det does not name fa back/);
+});
+
+test("G13: an experiment or record that reports one half of a pair alone fails", () => {
+  const f = metricsFixture();
+  f.leaderboard.records[0].comparison = { false_alarm_60: {} };
+  assert.match(metricsProblems(f).problems.join(), /EXP-0015's record of a has fa without det/);
+  const g = metricsFixture();
+  g.leaderboard.specs["EXP-0015"] = [{ name: "false_alarm_60" }];
+  assert.match(metricsProblems(g).problems.join(), /EXP-0015 reports fa without det/);
+});
+
+test("G14: a user-facing target needs an existing *.property.test.ts", () => {
+  const f = metricsFixture();
+  f.exists = () => false;
+  assert.match(
+    metricsProblems(f).problems.join(),
+    /property test t\/x\.property\.test\.ts does not exist/,
+  );
+  const g = metricsFixture();
+  g.registry.metrics.target.user_facing_target.test = "t/x.test.ts";
+  assert.match(metricsProblems(g).problems.join(), /needs a \*\.property\.test\.ts/);
+});
+
+test("G13, G14, G15: docs/ci/metrics.json passes on this repository", () => {
+  assert.deepEqual(checkMetrics(root).problems, []);
 });
 
 console.log(`${passed} passed`);
