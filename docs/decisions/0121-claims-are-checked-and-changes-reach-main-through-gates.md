@@ -122,6 +122,7 @@ The arena caps the CPU-hours one run may plan (`MAX_CPU_HOURS` in `lab/rematch_l
 
 - **The rule** (`arena.budget_problems`, run by `experiments check` with no ids). For each scope it sums `run_cpu_hours` of the decided `live: true` summaries that the scope re-runs (its own and every cheaper scope's). A total over the cap is a `[budget]` problem naming the scope, the total and each experiment's share. The summary that goes live fails, not the next arena run.
 - **Today.** The live experiments re-run 0.47 CPU-hours a pull request (EXP-0002 and EXP-0015), the same 0.47 a week (no live experiment is weekly), and 5.02 a release, all inside their budgets. The release scope has 2.98 CPU-hours of room.
+
 ## G13 to G15, the metric registry (2026-12-01, lane `g15`)
 
 The metrics a gate, the arena or the scorecard reads were defined in four places (ADR 0119's tree, `algorithm/MATH.md` K1 to K5, `docs/benchmark.md` and the bench's `GATED`), and nothing tied them together. ADR 0119 says the trajectory's false alarm and detection are "always reported" together, but nothing checked it. And a target shown to players had no test of its promise until the focus target broke it (`algorithm/MATH.md`, Findings 2).
