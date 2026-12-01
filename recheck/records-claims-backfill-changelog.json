@@ -1,6 +1,6 @@
 {
   "schema": "recheck-v1",
-  "hash": "9a05661453d2f71253d1d8617d1112f119fe50b9ce38a722d72405cda72e335c",
+  "hash": "98da528a3761e73fb2e67babd0e17dc8e5dd4198b66eec13d4fbd0a02a11b2f2",
   "claims": [
     {
       "path": "algorithm/CHANGELOG.md",
@@ -216,35 +216,35 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/recall_at_2/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
       "value": 0.775,
-      "source": "literal:0.775",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/coverage/value",
       "rounding": "exact"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002's worst coverage 0.835 and coverage at the peers' rate 0.797;",
       "value": 0.835,
-      "source": "literal:0.835",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/worst_coverage/value",
       "rounding": "exact"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002's worst coverage 0.835 and coverage at the peers' rate 0.797;",
       "value": 0.797,
-      "source": "literal:0.797167",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/rho1_coverage/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0007 trusts the same 9 of 15 tags; EXP-0008's",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
@@ -258,14 +258,14 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0009's mean split-half reliability is 0.465;",
       "value": 0.465,
-      "source": "literal:0.465246",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0009,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/level_reliability/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
       "value": 0.11,
-      "source": "literal:0.11",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/false_alarm_120/value",
       "rounding": "3dp"
     },
     {
@@ -279,7 +279,7 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
       "value": 0.117,
-      "source": "literal:0.117",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0030,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/false_falling_120/value",
       "rounding": "exact"
     },
     {
@@ -601,21 +601,21 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 0.094,
-      "source": "literal:0.094286",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 0.11,
-      "source": "literal:0.11",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 0.081,
-      "source": "literal:0.081429",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value",
       "rounding": "3dp"
     },
     {
@@ -643,21 +643,21 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 0.443,
-      "source": "literal:0.442857",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_60/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 0.621,
-      "source": "literal:0.621429",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_120/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 0.784,
-      "source": "literal:0.784286",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_250/value",
       "rounding": "3dp"
     },
     {
@@ -671,14 +671,14 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "A 200-point fall was caught 0.848 of the time, against 0.978",
       "value": 0.848,
-      "source": "literal:0.848333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_200/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "A 200-point fall was caught 0.848 of the time, against 0.978",
       "value": 0.978,
-      "source": "literal:0.978333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/detection_200/value",
       "rounding": "3dp"
     },
     {
@@ -699,21 +699,21 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/recall_at_2/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
       "value": 0.775,
-      "source": "literal:0.775",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/coverage/value",
       "rounding": "exact"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0007 trusts the same 9 of 15 tags. EXP-0009",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
@@ -853,14 +853,14 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/recall_at_2/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
       "value": 0.775,
-      "source": "literal:0.775",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/coverage/value",
       "rounding": "exact"
     },
     {
@@ -874,21 +874,21 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
       "value": 0.835,
-      "source": "literal:0.835",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/worst_coverage/value",
       "rounding": "exact"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
       "value": 0.797,
-      "source": "literal:0.797167",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/rho1_coverage/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
@@ -902,28 +902,28 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "(mean split-half reliability 0.465, no key",
       "value": 0.465,
-      "source": "literal:0.465246",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0009,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/level_reliability/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "(told \"falling\" 0.443, 0.621 and 0.784, unchanged",
       "value": 0.443,
-      "source": "literal:0.442857",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_60/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "(told \"falling\" 0.443, 0.621 and 0.784, unchanged",
       "value": 0.621,
-      "source": "literal:0.621429",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_120/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "(told \"falling\" 0.443, 0.621 and 0.784, unchanged",
       "value": 0.784,
-      "source": "literal:0.784286",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/false_alarm_250/value",
       "rounding": "3dp"
     },
     {
@@ -1147,35 +1147,35 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "both contrasts unchanged at 0.012 and 0.025",
       "value": 0.012,
-      "source": "literal:0.012226",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0008,algorithm_id=algo-4.0.0+51733d23895f]/metrics/step_down/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "both contrasts unchanged at 0.012 and 0.025",
       "value": 0.025,
-      "source": "literal:0.024632",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0008,algorithm_id=algo-4.0.0+51733d23895f]/metrics/step_up/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
       "value": 0.835,
-      "source": "literal:0.835",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-4.0.0+51733d23895f]/metrics/worst_coverage/value",
       "rounding": "exact"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
       "value": 0.797,
-      "source": "literal:0.797167",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-4.0.0+51733d23895f]/metrics/rho1_coverage/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-4.0.0+51733d23895f]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
@@ -1203,14 +1203,14 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-4.0.0+51733d23895f]/metrics/recall_at_2/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
       "value": 0.775,
-      "source": "literal:0.775",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-4.0.0+51733d23895f]/metrics/coverage/value",
       "rounding": "exact"
     },
     {
@@ -1329,14 +1329,14 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
       "value": 0.633,
-      "source": "literal:0.633333",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/recall_at_2/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
       "value": 0.775,
-      "source": "literal:0.775",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0001,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/coverage/value",
       "rounding": "exact"
     },
     {
@@ -1350,21 +1350,21 @@
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
       "value": 0.835,
-      "source": "literal:0.835",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/worst_coverage/value",
       "rounding": "exact"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
       "value": 0.797,
-      "source": "literal:0.797167",
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0002,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/rho1_coverage/value",
       "rounding": "3dp"
     },
     {
       "path": "algorithm/CHANGELOG.md",
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/trusted_tags/value}",
       "rounding": "exact"
     },
     {
