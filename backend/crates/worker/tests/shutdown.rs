@@ -228,6 +228,19 @@ async fn does_not_wait_past_the_grace_for_a_stuck_runner() {
 const LONG: &str = "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 \
     8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 *";
 
+/// `fast_for_tests` with a lease sized against the shutdown like production's: there a 60 s
+/// lease renewed every 20 s has at least 40 s left at the signal, more than the 28 s a shutdown
+/// can take (grace plus hard deadline), so a job never stalls mid-shutdown. The 4 s test lease
+/// is shorter than these tests' 5 s worst case, and on a loaded host a missed renew let it
+/// lapse: the reaper re-queued the job and a second claim bumped `analysis_attempts` (attempt
+/// given back, one stall counted). These tests are about the shutdown, not about stalls.
+fn shutdown_test_runner() -> RunnerConfig {
+    RunnerConfig {
+        lease: Duration::from_secs(30),
+        ..RunnerConfig::fast_for_tests()
+    }
+}
+
 fn pid_alive(pid: u32) -> bool {
     std::path::Path::new(&format!("/proc/{pid}")).exists()
 }
@@ -243,7 +256,7 @@ async fn sigterm_loses_nothing(pool_opts: PgPoolOptions, opts_: PgConnectOptions
         &env,
         StartOptions {
             pool_size: Some(1),
-            runner: Some(RunnerConfig::fast_for_tests()),
+            runner: Some(shutdown_test_runner()),
             with_reconciler: false,
             ..StartOptions::default()
         },
@@ -302,7 +315,7 @@ async fn sigterm_loses_nothing(pool_opts: PgPoolOptions, opts_: PgConnectOptions
     let next = spawn_analyse_runner(
         Queue::new(pool.clone()),
         deps(&pool, Arc::new(FakeAnalyser::new())),
-        &RunnerConfig::fast_for_tests(),
+        &shutdown_test_runner(),
         1,
     );
     wait_until("the next worker to finish the game", Duration::from_secs(20), || {
@@ -381,7 +394,7 @@ async fn sigterm_on_final_attempt_then_fresh_worker_completes(
     let runner = spawn_analyse_runner(
         queue.clone(),
         deps(&pool, slow.clone()),
-        &RunnerConfig::fast_for_tests(),
+        &shutdown_test_runner(),
         1,
     );
     wait_until("analysis to start", Duration::from_secs(20), || {
@@ -414,7 +427,7 @@ async fn sigterm_on_final_attempt_then_fresh_worker_completes(
         &env,
         StartOptions {
             pool_size: Some(1),
-            runner: Some(RunnerConfig::fast_for_tests()),
+            runner: Some(shutdown_test_runner()),
             with_reconciler: false,
             ..StartOptions::default()
         },
