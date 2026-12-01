@@ -122,6 +122,14 @@ The arena caps the CPU-hours one run may plan (`MAX_CPU_HOURS` in `lab/rematch_l
 
 - **The rule** (`arena.budget_problems`, run by `experiments check` with no ids). For each scope it sums `run_cpu_hours` of the decided `live: true` summaries that the scope re-runs (its own and every cheaper scope's). A total over the cap is a `[budget]` problem naming the scope, the total and each experiment's share. The summary that goes live fails, not the next arena run.
 - **Today.** The live experiments re-run 0.47 CPU-hours a pull request (EXP-0002 and EXP-0015), the same 0.47 a week (no live experiment is weekly), and 5.02 a release, all inside their budgets. The release scope has 2.98 CPU-hours of room.
+## G13 to G15, the metric registry (2026-12-01, lane `g15`)
+
+The metrics a gate, the arena or the scorecard reads were defined in four places (ADR 0119's tree, `algorithm/MATH.md` K1 to K5, `docs/benchmark.md` and the bench's `GATED`), and nothing tied them together. ADR 0119 says the trajectory's false alarm and detection are "always reported" together, but nothing checked it. And a target shown to players had no test of its promise until the focus target broke it (`algorithm/MATH.md`, Findings 2).
+
+- **G15, the registry** (`docs/ci/metrics.json`, schema `metrics-v1`). One entry per metric: its `definition` as `<file>#<text in it>`, its `direction`, its `sources` (`bench:<name>`, `leaderboard:EXP-NNNN:<name>`, a `*` suffix for a family), and optionally a `pair` and a `user_facing_target`. `scripts/ci/metrics.mjs` fails when a name in `GATED` has no `bench:` source, when a definition's text is not in its file, or when a pair does not name its partner back.
+- **G13, a pair is reported together.** For a pair with leaderboard sources, an experiment whose specs name one half must name the other, and so must each of its records. Today the pair is D4: EXP-0015 and EXP-0030 report both halves.
+- **G14, a target shown to players has a property test.** A `user_facing_target` names a seeded `*.property.test.ts` that must exist. Today that is the focus target (`apps/web/test/focus/target.property.test.ts`, `algo-7.0.0`).
+- **Where it runs.** `scripts/ci/test-ci.mjs`, in the `ts` job, runs the checker on fixtures and on the repository.
 
 ## G12, the README moves with the algorithm (2026-12-01, lane `g12`)
 
