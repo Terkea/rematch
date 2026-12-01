@@ -1,0 +1,104 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "EXP-0001 guessed it at 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "none of the 28 reference hits lost",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:66 registers the design at n = 28 reference hits (19 pilot, 9 smoke); EXP-0006 found the same 28 (lab/experiments/EXP-0006/results.json, exploratory.churn.by_checkpoint[3])"
+    },
+    {
+      "quote": "leaves the uncertainty reaching 0.085",
+      "value": 0.085,
+      "source": "literal:0.085071",
+      "rounding": "3dp",
+      "note": "lab/experiments/EXP-0005/math.md:101 (Jeffreys upper end of 0 of 28; equals EXP-0006 results.json exploratory.churn.by_checkpoint[3].churn_ci95_jeffreys[1]; math_check.py N2)"
+    },
+    {
+      "quote": "keeps today's 22 players per flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0 of 5,120 games spent",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/math.md:115 (none ran: 0 of 5,120 games, 0 of 172,000 suites)"
+    },
+    {
+      "quote": "0 of 5,120 games spent",
+      "value": 5120,
+      "source": "literal:5120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:18 registers 5,120 games (3,840 pilot, 1,280 smoke)"
+    },
+    {
+      "quote": "at 80 games it lost none of 28 hits",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 80 games it lost none of 28 hits",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/reference_hits",
+      "rounding": "exact"
+    },
+    {
+      "quote": "one hit each at 45 and 60 games",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "one hit each at 45 and 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "an upper end of about 0.022",
+      "value": 0.022,
+      "source": "literal:0.0222",
+      "rounding": "3dp",
+      "note": "lab/experiments/EXP-0005/math.md:106 (the grid threshold 0.0222; math_check.py R6)"
+    },
+    {
+      "quote": "about 112 hits with none lost",
+      "value": 112,
+      "source": "literal:112",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/math.md:106 (112 hits on the grid; math_check.py R6)"
+    },
+    {
+      "quote": "not 0.03 and 83",
+      "value": 0.03,
+      "source": "literal:0.03",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0005/review.md:10 (the review's figure; math.md:106 gives 0.0303 at 22 a flaw)"
+    },
+    {
+      "quote": "not 0.03 and 83",
+      "value": 83,
+      "source": "literal:83",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/review.md:10 (the review's figure; math.md:106 Finding 2 gives 82 at 22 a flaw and 112 on EXP-0001's grid)"
+    },
+    {
+      "quote": "about 79 hits today",
+      "value": 79,
+      "source": "literal:78.7",
+      "rounding": "0dp",
+      "note": "lab/experiments/EXP-0005/math.md:107 (110 x 19/30 + 9 = 78.7 hits; math_check.py R6)"
+    }
+  ]
+}
