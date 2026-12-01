@@ -14,7 +14,7 @@ ARG STOCKFISH_SHA256=9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e0
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl \
  && rm -rf /var/lib/apt/lists/* \
- && curl -fsSL -o /tmp/sf.tar.gz \
+ && curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o /tmp/sf.tar.gz \
       "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/${STOCKFISH_ASSET}" \
  && echo "${STOCKFISH_SHA256}  /tmp/sf.tar.gz" | sha256sum -c - \
  && tar -xzf /tmp/sf.tar.gz -C /tmp \
@@ -39,13 +39,13 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && cd /tmp \
  && sccache="sccache-v${SCCACHE_VERSION}-x86_64-unknown-linux-musl" \
- && curl -fsSL -o sccache.tar.gz \
+ && curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o sccache.tar.gz \
       "https://github.com/mozilla/sccache/releases/download/v${SCCACHE_VERSION}/${sccache}.tar.gz" \
  && echo "${SCCACHE_SHA256}  sccache.tar.gz" | sha256sum -c - \
  && tar -xzf sccache.tar.gz \
  && install -m 0755 "${sccache}/sccache" /usr/local/bin/sccache \
  && nextest="cargo-nextest-${NEXTEST_CRATE#cargo-nextest@}" \
- && curl -fsSL -o nextest.tar.gz \
+ && curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o nextest.tar.gz \
       "https://github.com/nextest-rs/nextest/releases/download/${nextest}/${nextest}-x86_64-unknown-linux-gnu.tar.gz" \
  && echo "${NEXTEST_SHA256}  nextest.tar.gz" | sha256sum -c - \
  && tar -xzf nextest.tar.gz -C /usr/local/bin cargo-nextest \

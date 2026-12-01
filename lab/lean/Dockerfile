@@ -22,7 +22,7 @@ ARG ELAN_SHA256=0c71472fa3ac34871dc1e2539993cca222d7656b42a1469f8f8c97c22f9adab2
 ENV ELAN_HOME=/opt/elan
 ENV PATH=/opt/elan/bin:$PATH
 COPY lean-toolchain /tmp/lean-toolchain
-RUN curl -fsSL -o /tmp/elan.tar.gz \
+RUN curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o /tmp/elan.tar.gz \
       "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz" \
  && echo "${ELAN_SHA256}  /tmp/elan.tar.gz" | sha256sum -c - \
  && tar -xzf /tmp/elan.tar.gz -C /tmp \
