@@ -320,7 +320,10 @@ describe("POST /api/age", () => {
 
   it("returns 400 invalid_birth_month for a bad or missing value", async () => {
     const { cookie } = await createTestSession(db, { birthMonth: null });
-    for (const body of [{ year: 2026, month: 12 }, { year: "1990", month: 1 }, {}, "not json"]) {
+    // The route reads the wall clock, so the future month is next January from today: a fixed
+    // { year: 2026, month: 12 } stopped being in the future on 1 Dec 2026.
+    const future = { year: new Date().getUTCFullYear() + 1, month: 1 };
+    for (const body of [future, { year: "1990", month: 1 }, {}, "not json"]) {
       const res = await postAge(body, { cookie });
       expect(res.status).toBe(400);
       expect(await res.json()).toEqual({ error: "invalid_birth_month" });
