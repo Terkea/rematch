@@ -3,7 +3,7 @@
 //!
 //! A and B are each a file (a `run-record-v1`, such as `run-record.json` or a record of the
 //! `bench-history` branch, or a `bench-results.json`) or the id of a record on the branch
-//! (`2026-12-07-full-algo-7.0.0+0123456789ab`, or its `runs/<id>.json` path), read with
+//! (`2026-12-07-full-algo-7.0.0+0123456789ab-weekly`, or its `runs/<id>.json` path), read with
 //! `git show REF:runs/<id>.json` (default REF `origin/bench-history`).
 //!
 //! The numbers are `bench::kpi::compare`'s: an 80% bootstrap interval of B minus A over the
@@ -31,7 +31,7 @@ use crate::run_record::{RUN_SCHEMA, RunRecord, seeds_digest, suite_checksum};
 pub const COMPARE_SCHEMA: &str = "bench-compare-v2";
 /// Where record ids are read from.
 pub const DEFAULT_HISTORY_REF: &str = "origin/bench-history";
-pub const COMPARE_USAGE: &str = "usage: cli bench compare A B [--json] [--force] [--history-ref REF]\n  A, B: a run-record.json, a bench-results.json, or a bench-history id (runs/<date>-<suite>-<algorithm_id>.json)";
+pub const COMPARE_USAGE: &str = "usage: cli bench compare A B [--json] [--force] [--history-ref REF]\n  A, B: a run-record.json, a bench-results.json, or a bench-history id (runs/<date>-<suite>-<algorithm_id>-<kind>.json)";
 
 /// The KPIs that stand for the bench's gated metrics (`bench::results::GATED`, ADR 0121): KPI
 /// name, gated name. `top1_precision` has no KPI, so the compare does not guard it.
@@ -251,18 +251,50 @@ pub struct GuardedRegression {
     pub message: String,
 }
 
+/// Whether coverage moved further from 0.8 from A to B, read by the bench's own rule
+/// (`bench::results::named_regressions`, |B − 0.8| against |A − 0.8|) with no tolerance: the
+/// interval has already said the move is clear.
+pub fn coverage_further(a: f64, b: f64) -> bool {
+    use bench::results::{Baseline, Metrics, Tolerance, named_regressions};
+    let metrics = |coverage: f64| Metrics {
+        recall_at_2: 0.0,
+        recall_at_1: 0.0,
+        top1_precision: None,
+        clean_top1_false_alarms: 0,
+        clean_players: 0,
+        coverage: Some(coverage),
+        coverage_samples: 0,
+        plan_hit_rate: 0.0,
+        mean_games_to_detection: None,
+        deterministic: true,
+        top2_agreement: None,
+    };
+    let base = Baseline {
+        suite: String::new(),
+        metrics: metrics(a),
+        tolerance: Tolerance {
+            recall_at_2: 0.0,
+            top1_precision: 0.0,
+            plan_hit_rate: 0.0,
+            coverage: 0.0,
+            top2_agreement: 0.0,
+        },
+        known_gaps: Vec::new(),
+    };
+    named_regressions(&base, &metrics(b))
+        .iter()
+        .any(|r| r.metric == "coverage")
+}
+
 /// Whether the difference's interval lies wholly on the worse side, by `kpi::better`. For
-/// coverage (better closer to the 80% level) the worse side is away from 0.8 as seen from A.
+/// coverage (better closer to 0.8) a clear move is worse when B is further from 0.8 than A
+/// ([`coverage_further`]).
 pub fn clearly_worse(d: &Difference) -> bool {
+    let clear = d.verdict == "higher" || d.verdict == "lower";
     match d.better.as_str() {
         "higher" => d.verdict == "lower",
         "lower" => d.verdict == "higher",
-        _ => match d.a {
-            Some(a) if a > kpi::LEVEL => d.verdict == "higher",
-            Some(a) if a < kpi::LEVEL => d.verdict == "lower",
-            Some(_) => d.verdict == "higher" || d.verdict == "lower",
-            None => false,
-        },
+        _ => clear && matches!((d.a, d.b), (Some(a), Some(b)) if coverage_further(a, b)),
     }
 }
 
@@ -791,20 +823,25 @@ mod tests {
 
     #[test]
     fn coverage_is_worse_moving_away_from_the_level() {
-        let d = |a: f64, verdict: &str| Difference {
+        let d = |a: f64, b: f64, verdict: &str| Difference {
             name: "coverage".into(),
             a: Some(a),
-            b: None,
-            difference: None,
+            b: Some(b),
+            difference: Some(b - a),
             interval: None,
             level: 0.8,
             resamples: 0,
             verdict: verdict.into(),
             better: kpi::better("coverage").into(),
         };
-        assert!(clearly_worse(&d(0.7, "lower")));
-        assert!(!clearly_worse(&d(0.7, "higher")));
-        assert!(clearly_worse(&d(0.9, "higher")));
-        assert!(!clearly_worse(&d(0.9, "no clear difference")));
+        assert!(clearly_worse(&d(0.7, 0.6, "lower")));
+        assert!(!clearly_worse(&d(0.7, 0.8, "higher")));
+        assert!(clearly_worse(&d(0.9, 0.95, "higher")));
+        // Overshoot: from 0.05 under the level to 0.15 over it is further from 0.8, as the bench's
+        // `named_regressions` reads coverage.
+        assert!(clearly_worse(&d(0.75, 0.95, "higher")));
+        // Across the level but closer to it: better, not worse.
+        assert!(!clearly_worse(&d(0.65, 0.85, "higher")));
+        assert!(!clearly_worse(&d(0.9, 0.99, "no clear difference")));
     }
 }

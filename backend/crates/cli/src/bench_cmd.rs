@@ -8,7 +8,8 @@
 //! lab's experiments (ADR 0106). `--record FILE` appends the run's KPIs (ADR 0119) as a
 //! `run-record-v1` to the `bench-history-v1` JSON at FILE, creating it when missing. Every run
 //! also writes that record, with its provenance, to `run-record.json` in `--out` (`run_record`).
-//! `--history DIR` also writes it to `DIR/runs/<date>-<suite>-<algorithm_id>.json`, the layout
+//! `--history DIR --history-kind weekly|release` also writes it to
+//! `DIR/runs/<date>-<suite>-<algorithm_id>-<kind>.json`, the layout
 //! of the `bench-history` branch (#58, ADR 0119 Amendment 2).
 //!
 //! `cli bench compare A B [--json] [--force] [--history-ref REF]` differences two runs (records,
@@ -23,7 +24,7 @@ use bench::run::{RunOptions, RunOutput, run};
 use bench::suite::Suite;
 use clap::{Arg, ArgAction, Command};
 
-pub const BENCH_USAGE: &str = "usage: cli bench run [--suite smoke|full | --suite-file FILE] [--json] [--out DIR] [--baseline FILE] [--waive M,M] [--record FILE] [--engines N] [--nodes N] [--keep-db]\n       cli bench compare A.json B.json [--json]";
+pub const BENCH_USAGE: &str = "usage: cli bench run [--suite smoke|full | --suite-file FILE] [--json] [--out DIR] [--baseline FILE] [--waive M,M] [--record FILE] [--history DIR --history-kind weekly|release] [--engines N] [--nodes N] [--keep-db]\n       cli bench compare A B [--json] [--force] [--history-ref REF]";
 
 use crate::run_record::Provenance;
 pub use crate::run_record::{
@@ -106,6 +107,7 @@ fn command() -> Command {
         .arg(Arg::new("waive").long("waive"))
         .arg(Arg::new("record").long("record"))
         .arg(Arg::new("history").long("history"))
+        .arg(Arg::new("history-kind").long("history-kind"))
         .arg(Arg::new("engines").long("engines"))
         .arg(Arg::new("nodes").long("nodes"))
         .arg(
@@ -127,8 +129,9 @@ pub struct BenchArgs {
     pub waive: Vec<String>,
     /// Append the run's KPIs to this bench history (`bench-history-v1`).
     pub record: Option<PathBuf>,
-    /// Write the record under this directory at its `bench-history` path (`runs/<...>.json`).
-    pub history: Option<PathBuf>,
+    /// Write the record under this directory at its `bench-history` path (`runs/<...>.json`),
+    /// named for the kind of run (`--history-kind weekly|release`).
+    pub history: Option<(PathBuf, crate::run_record::RunKind)>,
     pub engines: usize,
     pub nodes: Option<u64>,
     pub keep_db: bool,
@@ -190,6 +193,27 @@ pub fn parse(argv: &[String]) -> Result<BenchArgs, String> {
             GATED.join(", ")
         ));
     }
+    let history = match (
+        m.get_one::<String>("history"),
+        m.get_one::<String>("history-kind"),
+    ) {
+        (None, None) => None,
+        (Some(dir), Some(kind)) => match crate::run_record::RunKind::parse(kind) {
+            Some(k) => Some((PathBuf::from(dir), k)),
+            None => {
+                return Err(format!(
+                    "--history-kind must be weekly or release
+{BENCH_USAGE}"
+                ));
+            }
+        },
+        _ => {
+            return Err(format!(
+                "--history and --history-kind go together
+{BENCH_USAGE}"
+            ));
+        }
+    };
     Ok(BenchArgs {
         suite,
         suite_file,
@@ -198,7 +222,7 @@ pub fn parse(argv: &[String]) -> Result<BenchArgs, String> {
         baseline: m.get_one::<String>("baseline").map(PathBuf::from),
         waive,
         record: m.get_one::<String>("record").map(PathBuf::from),
-        history: m.get_one::<String>("history").map(PathBuf::from),
+        history,
         engines: positive(m.get_one::<String>("engines"), "engines")?.unwrap_or(4),
         nodes: positive(m.get_one::<String>("nodes"), "nodes")?,
         keep_db: m.get_flag("keep-db"),
@@ -323,8 +347,8 @@ pub async fn run_bench(
         }
         eprintln!("bench: recorded the run in {}", path.display());
     }
-    if let Some(dir) = &args.history {
-        match crate::run_record::write_history(dir, &rec) {
+    if let Some((dir, kind)) = &args.history {
+        match crate::run_record::write_history(dir, &rec, *kind) {
             Ok(p) => eprintln!("bench: wrote the history record {}", p.display()),
             Err(e) => {
                 print_error(&format!("bench: writing the history record: {e}"));
@@ -392,8 +416,21 @@ pub(crate) mod tests {
         let r = parse(&argv("bench run --suite full --record /tmp/h.json")).unwrap();
         assert_eq!(r.record, Some(PathBuf::from("/tmp/h.json")));
         assert_eq!(r.history, None);
-        let h = parse(&argv("bench run --suite full --history /tmp/hist")).unwrap();
-        assert_eq!(h.history, Some(PathBuf::from("/tmp/hist")));
+        let h = parse(&argv(
+            "bench run --suite full --history /tmp/hist --history-kind release",
+        ))
+        .unwrap();
+        assert_eq!(
+            h.history,
+            Some((
+                PathBuf::from("/tmp/hist"),
+                crate::run_record::RunKind::Release
+            ))
+        );
+        // The kind is required with --history, and only with it.
+        assert!(parse(&argv("bench run --history /tmp/hist")).is_err());
+        assert!(parse(&argv("bench run --history-kind weekly")).is_err());
+        assert!(parse(&argv("bench run --history /tmp/h --history-kind nightly")).is_err());
     }
 
     #[test]
