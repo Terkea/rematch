@@ -18,6 +18,8 @@ import { BASE, GITHUB_BLOB, REPO } from "./content-lib.mjs";
  *   n?: number, unit?: string }} Metric
  * @typedef {{ schema: "run-record-v1", suite: "smoke" | "full", date: string, algorithm_id: string,
  *   commit?: string, seeds?: string, tier: "synthetic" | "real", metrics: Record<string, Metric> }} RunRecord
+ * A record also carries its provenance (manifest, clean_tree, inputs, machine, stockfish, stages;
+ * ADR 0119 Amendment 1, bench/run-record.schema.json), which the scorecard does not read.
  * @typedef {{ schema: "bench-history-v1", fixture?: boolean, runs: RunRecord[] }} BenchHistory
  */
 export const HISTORY_SCHEMA = "bench-history-v1";

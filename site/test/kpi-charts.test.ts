@@ -117,6 +117,12 @@ describe("versions and decisions", () => {
 });
 
 describe("the bench history", () => {
+  it("reads a record with the run's provenance (bench/run-record.example.json, ADR 0119 Amendment 1)", () => {
+    const record = JSON.parse(read("bench/run-record.example.json"));
+    expect(record.schema).toBe("run-record-v1");
+    expect(validateHistory({ schema: "bench-history-v1", runs: [record] })).toEqual([]);
+  });
+
   it("accepts the committed fixture and rejects a bad record", () => {
     expect(validateHistory(JSON.parse(readFileSync(FIXTURE, "utf8")))).toEqual([]);
     const bad = {

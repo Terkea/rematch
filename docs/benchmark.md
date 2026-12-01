@@ -141,7 +141,7 @@ COMPOSE_FILE=docker-compose.yml docker compose -p ci-bench run --rm -e LANE=benc
 COMPOSE_FILE=docker-compose.yml docker compose -p ci-bench down -v
 ```
 
-Options: `--suite smoke|full`, `--json` (print `bench-results.json` instead of the scorecard), `--out DIR`, `--baseline FILE` (exit 2 on a regression), `--engines N` (parallel Stockfish processes, default 4), `--nodes N`, `--keep-db`, `--record FILE` (append the run's KPIs as a `run-record-v1` to the `bench-history-v1` JSON at FILE, created when missing; the commit comes from `GITHUB_SHA`). The run writes `bench-results.json` (the scorecard, the suite, and every player's games summary, tallies, rankings and estimate rows per checkpoint) and `bench-scorecard.md`.
+Options: `--suite smoke|full`, `--json` (print `bench-results.json` instead of the scorecard), `--out DIR`, `--baseline FILE` (exit 2 on a regression), `--engines N` (parallel Stockfish processes, default 4), `--nodes N`, `--keep-db`, `--record FILE` (append the run's KPIs as a `run-record-v1` to the `bench-history-v1` JSON at FILE, created when missing; the commit comes from `GITHUB_SHA`, else `git rev-parse HEAD`). The run writes `bench-results.json` (the scorecard, the suite, every player's games summary, tallies, rankings and estimate rows per checkpoint, and each stage's seconds), `bench-scorecard.md` and `run-record.json`: the KPIs with the algorithm id and manifest, the commit and whether the tree was clean, the seeds and input checksums, the machine, the Stockfish banner and binary sha256, the engine count and the stage durations (ADR 0119 Amendment 1, schema `bench/run-record.schema.json`).
 
 To compare two runs, metric by metric:
 

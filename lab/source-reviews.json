@@ -96,5 +96,12 @@
     "experiment": "EXP-0001",
     "path": "backend/crates/bench/src/run.rs",
     "reason": "RunOptions::variant and RunOutput::variant, set only with a variant (ADR 0109 Amendment 1)"
+  },
+  {
+    "adr": "docs/decisions/0119-what-success-means-for-the-engine.md",
+    "blob": "f0f42b8a020af76f01da30fe8912ef40f3f5a5c8",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/run.rs",
+    "reason": "RunOutput::stages and a timer around the calls run() already made (ADR 0119 Amendment 1, #57); the suite, the players, the harness and the scoring are untouched, so recall_at_2, coverage and the clean count are unchanged"
   }
 ]
