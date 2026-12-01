@@ -1,0 +1,2842 @@
+{
+  "schema": "recheck-v1",
+  "hash": "2dc6493014634a5b5e100864064d5b340005800c0d25a18cebf40b15d40f9112",
+  "claims": [
+    {
+      "path": "lab/findings.md",
+      "quote": "19,117 anonymised Lichess rapid players",
+      "value": 19117,
+      "source": "literal:19117",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "players below 2000, hash fractions",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "hash fractions [0.3, 0.9)",
+      "value": 0.3,
+      "source": "literal:0.3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "hash fractions [0.3, 0.9)",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2025-09 to 2026-06",
+      "value": 2025,
+      "source": "literal:2025",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2025-09 to 2026-06",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2025-09 to 2026-06",
+      "value": 2026,
+      "source": "literal:2026",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2025-09 to 2026-06",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "for no key above 0 by Holm (smallest Holm p 0.38",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "smallest Holm p 0.38",
+      "value": 0.38,
+      "source": "literal:0.37585",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.24 [−1.19, 0.70], p 0.61",
+      "value": -0.24,
+      "source": "literal:-0.243926",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.24 [−1.19, 0.70], p 0.61",
+      "value": -1.19,
+      "source": "literal:-1.185944",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.24 [−1.19, 0.70], p 0.61",
+      "value": 0.7,
+      "source": "literal:0.698091",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.24 [−1.19, 0.70], p 0.61",
+      "value": 0.61,
+      "source": "literal:0.611794",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "For a lasting link of 5 Elo per true SD",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "would have to be 4.8 to 8 times",
+      "value": 4.8,
+      "source": "expr:(5 * ({json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate} / {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/disattenuated}) - {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/ci95/1}) / abs({json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy})",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "would have to be 4.8 to 8 times",
+      "value": 8,
+      "source": "expr:(5 * ({json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate} / {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/disattenuated}) - {json:lab/experiments/EXP-0029/results.json#/primary/accuracy/estimate}) / abs({json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy})",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "times the registered −0.30",
+      "value": -0.3,
+      "source": "json:lab/experiments/EXP-0029/power.json#/sizing/decision/bias/accuracy",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(cut at 85 and 188)",
+      "value": 85,
+      "source": "json:lab/experiments/EXP-0029/results.json#/by_april_games/cuts/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(cut at 85 and 188)",
+      "value": 188,
+      "source": "json:lab/experiments/EXP-0029/results.json#/by_april_games/cuts/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy −0.46, +0.21 and −0.76",
+      "value": -0.46,
+      "source": "json:lab/experiments/EXP-0029/results.json#/by_april_games/low/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy −0.46, +0.21 and −0.76",
+      "value": 0.21,
+      "source": "json:lab/experiments/EXP-0029/results.json#/by_april_games/mid/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy −0.46, +0.21 and −0.76",
+      "value": -0.76,
+      "source": "json:lab/experiments/EXP-0029/results.json#/by_april_games/high/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "each about ±1.6 to ±1.7",
+      "value": 1.6,
+      "source": "expr:({json:lab/experiments/EXP-0029/results.json#/by_april_games/low/accuracy/ci95/1} - {json:lab/experiments/EXP-0029/results.json#/by_april_games/low/accuracy/ci95/0}) / 2",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "each about ±1.6 to ±1.7",
+      "value": 1.7,
+      "source": "expr:({json:lab/experiments/EXP-0029/results.json#/by_april_games/high/accuracy/ci95/1} - {json:lab/experiments/EXP-0029/results.json#/by_april_games/high/accuracy/ci95/0}) / 2",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "30 or more April games −0.14",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "April games −0.14 [−1.12, 0.85]",
+      "value": -0.14,
+      "source": "json:lab/experiments/EXP-0029/results.json#/april30/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "April games −0.14 [−1.12, 0.85]",
+      "value": -1.12,
+      "source": "json:lab/experiments/EXP-0029/results.json#/april30/accuracy/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "April games −0.14 [−1.12, 0.85]",
+      "value": 0.85,
+      "source": "json:lab/experiments/EXP-0029/results.json#/april30/accuracy/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "three-month change 0.04 to 0.29",
+      "value": 0.04,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/W4.allowed/reliability/point",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "three-month change 0.04 to 0.29",
+      "value": 0.29,
+      "source": "json:lab/experiments/EXP-0029/results.json#/primary/W9a/reliability/point",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Stage 2 (about 13,400 CPU-hours)",
+      "value": 13400,
+      "source": "json:lab/experiments/EXP-0029/results.json#/stage2/cpu_hours",
+      "rounding": "3sf"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 20 statements were wrong",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the 200-point guard passed easily",
+      "value": 200,
+      "source": "literal:200",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Smoke recall at 2 = recall at 1",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall at 1 = drills hit",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "drills hit = 9 of 15 (0.60)",
+      "value": 9,
+      "source": "expr:{json:bench/baseline.json#/metrics/recall_at_2} * 15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "drills hit = 9 of 15 (0.60)",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "drills hit = 9 of 15 (0.60)",
+      "value": 0.6,
+      "source": "json:bench/baseline.json#/metrics/recall_at_2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1, W9b and W5 3 of 3 each",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1, W9b and W5 3 of 3 each",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0 of 3 (no peer row)",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0 of 3 (no peer row)",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 0 of 3 in the top 2",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 0 of 3 in the top 2",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "in the top 2 (one at rank 3)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(one at rank 3)",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The EXP-0001 pilot at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "6.0.0: 19 of 30 (W1",
+      "value": 19,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/hits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "6.0.0: 19 of 30 (W1",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(W1 6/6, W9b",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/hang/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(W1 6/6, W9b",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/hang/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W9b 6/6, W5",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/low_clock_blunder/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W9b 6/6, W5",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/low_clock_blunder/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W5 5/6, W7.traps",
+      "value": 5,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/no_convert/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W5 5/6, W7.traps",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/no_convert/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 2/6, W4.missed",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/opening_blunder/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 2/6, W4.missed",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/opening_blunder/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0/6)",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/miss_mate/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0/6)",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/miss_mate/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`clean_false_alarms` 1.0 [0.55, 1.0]",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`clean_false_alarms` 1.0 [0.55, 1.0]",
+      "value": 0.55,
+      "source": "literal:0.549092",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`clean_false_alarms` 1.0 [0.55, 1.0]",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the baseline's 0 of 1",
+      "value": 0,
+      "source": "json:bench/baseline.json#/metrics/clean_top1_false_alarms",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the baseline's 0 of 1",
+      "value": 1,
+      "source": "json:bench/baseline.json#/metrics/clean_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "any checkpoint up to 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(one at 45 with W9a",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "one at 80 with W5)",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "false `falling` 0.443 → 0.094",
+      "value": 0.443,
+      "source": "literal:0.442857",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "false `falling` 0.443 → 0.094",
+      "value": 0.094,
+      "source": "literal:0.094286",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.621 → 0.110",
+      "value": 0.621,
+      "source": "literal:0.621429",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.621 → 0.110",
+      "value": 0.11,
+      "source": "literal:0.11",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.784 → 0.081",
+      "value": 0.784,
+      "source": "literal:0.784286",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.784 → 0.081",
+      "value": 0.081,
+      "source": "literal:0.081429",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.081 at 60, 120 and 250 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.081 at 60, 120 and 250 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.081 at 60, 120 and 250 games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "detection of a 100-point fall 0.887",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "fall 0.887 [0.869, 0.902] →",
+      "value": 0.887,
+      "source": "literal:0.886667",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "fall 0.887 [0.869, 0.902] →",
+      "value": 0.869,
+      "source": "literal:0.869015",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "fall 0.887 [0.869, 0.902] →",
+      "value": 0.902,
+      "source": "literal:0.902207",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "→ 0.523 [0.497, 0.549]",
+      "value": 0.523,
+      "source": "literal:0.523333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "→ 0.523 [0.497, 0.549]",
+      "value": 0.497,
+      "source": "literal:0.497174",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "→ 0.523 [0.497, 0.549]",
+      "value": 0.549,
+      "source": "literal:0.549365",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(effect −0.36 [−0.39, −0.34], 80%",
+      "value": -0.36,
+      "source": "literal:-0.363333",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(effect −0.36 [−0.39, −0.34], 80%",
+      "value": -0.39,
+      "source": "literal:-0.388258",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(effect −0.36 [−0.39, −0.34], 80%",
+      "value": -0.34,
+      "source": "literal:-0.337937",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(effect −0.36 [−0.39, −0.34], 80%",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "of a 200-point fall 0.978 → 0.848",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "of a 200-point fall 0.978 → 0.848",
+      "value": 0.978,
+      "source": "literal:0.978333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "of a 200-point fall 0.978 → 0.848",
+      "value": 0.848,
+      "source": "literal:0.848333",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "its upper end at 0.866 against the 0.50 floor",
+      "value": 0.866,
+      "source": "literal:0.866148",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "its upper end at 0.866 against the 0.50 floor",
+      "value": 0.5,
+      "source": "literal:0.5",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "paired change of −0.13 [−0.15, −0.11]",
+      "value": -0.13,
+      "source": "literal:-0.13",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "paired change of −0.13 [−0.15, −0.11]",
+      "value": -0.15,
+      "source": "literal:-0.148462",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "paired change of −0.13 [−0.15, −0.11]",
+      "value": -0.11,
+      "source": "literal:-0.1131",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 0.27 before and 0.43 after",
+      "value": 0.27,
+      "source": "literal:0.27",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 0.27 before and 0.43 after",
+      "value": 0.43,
+      "source": "literal:0.43",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "gives the new 100-point detection (0.36 to 0.72)",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "gives the new 100-point detection (0.36 to 0.72)",
+      "value": 0.36,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "gives the new 100-point detection (0.36 to 0.72)",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/4/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "a 100-point fall is told `falling`",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "14 results for the current algorithm",
+      "value": 14,
+      "source": "literal:14",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "94 checks against the committed manifest",
+      "value": 94,
+      "source": "literal:94",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1 is 96.2, not 300",
+      "value": 96.2,
+      "source": "literal:96.2",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1 is 96.2, not 300",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at or below 0.002, or at or below 0.005",
+      "value": 0.002,
+      "source": "literal:0.002",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at or below 0.002, or at or below 0.005",
+      "value": 0.005,
+      "source": "literal:0.005",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and is 0 below 0.000667",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and is 0 below 0.000667",
+      "value": 0.000667,
+      "source": "literal:0.000667",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W5's 0.15 benchmark",
+      "value": 0.15,
+      "source": "literal:0.15",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 12 results, 44 checks). The luck bias",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 12 results, 44 checks). The luck bias",
+      "value": 44,
+      "source": "literal:44",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the adjusted +3.0 can itself be biased",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/accuracy/estimate",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "SE is about 0.015, not 0.008",
+      "value": 0.015,
+      "source": "literal:0.015",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "SE is about 0.015, not 0.008",
+      "value": 0.008,
+      "source": "literal:0.008",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 6 results, 43 checks)",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 6 results, 43 checks)",
+      "value": 43,
+      "source": "literal:43",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "upper end of about 0.022, about 112 hits",
+      "value": 0.022,
+      "source": "literal:0.022",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "upper end of about 0.022, about 112 hits",
+      "value": 112,
+      "source": "literal:112",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "not the 0.03 (review) and 83 (decision)",
+      "value": 0.03,
+      "source": "literal:0.03",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "not the 0.03 (review) and 83 (decision)",
+      "value": 83,
+      "source": "literal:83",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 79 hits (upper end 0.031)",
+      "value": 79,
+      "source": "literal:78.7",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 79 hits (upper end 0.031)",
+      "value": 0.031,
+      "source": "literal:0.0312",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 13 results, 130 checks; every",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 13 results, 130 checks; every",
+      "value": 130,
+      "source": "literal:130",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "replayed to 1e-6",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at its margin is 0.149",
+      "value": 0.149,
+      "source": "literal:0.149",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "not a test at 0.10",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "registered \"about 50 a cell\" has power 0.16",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "registered \"about 50 a cell\" has power 0.16",
+      "value": 0.16,
+      "source": "literal:0.16",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(80% needs 150 to 300)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(80% needs 150 to 300)",
+      "value": 150,
+      "source": "literal:150",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(80% needs 150 to 300)",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 16 results, 69 checks)",
+      "value": 16,
+      "source": "literal:16",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 16 results, 69 checks)",
+      "value": 69,
+      "source": "literal:69",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "up to 2.1 to 2.3 times as large",
+      "value": 2.1,
+      "source": "expr:1 / (1 - {json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/estimate})",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "up to 2.1 to 2.3 times as large",
+      "value": 2.3,
+      "source": "expr:1 / (1 - {json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/estimate})",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 13 results, 57 checks; every",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 13 results, 57 checks; every",
+      "value": 57,
+      "source": "literal:57",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "\"0.86 a player and game\"",
+      "value": 0.86,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate} * 35",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the depth contrast times 35",
+      "value": 35,
+      "source": "literal:35",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "not the 7.45% share",
+      "value": 7.45,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(2.47 a player and game)",
+      "value": 2.47,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate} * {json:lab/experiments/EXP-0008/results.json#/moves} / {json:lab/experiments/EXP-0008/results.json#/games} / 2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "bounded by 0.10 (union bound; at most 0.0975)",
+      "value": 0.1,
+      "source": "expr:2 * (1 - {json:lab/experiments/EXP-0008/results.json#/level})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "bounded by 0.10 (union bound; at most 0.0975)",
+      "value": 0.0975,
+      "source": "expr:(1 - {json:lab/experiments/EXP-0008/results.json#/level}) + (1 - (1 - {json:lab/experiments/EXP-0008/results.json#/level})) * (1 - {json:lab/experiments/EXP-0008/results.json#/level})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "not shown to stay at 0.05",
+      "value": 0.05,
+      "source": "expr:1 - {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The decision (300,000 nodes) stands",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 19 results, 95 checks)",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 19 results, 95 checks)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 0.024, not 5%",
+      "value": 0.024,
+      "source": "literal:0.024",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 0.024, not 5%",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "mean z² of 2.37 at every window",
+      "value": 2.37,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/mean_z2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(`math.md`, 20 results,",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "installed baseline coverage of 0.8",
+      "value": 0.8,
+      "source": "json:bench/baseline.json#/metrics/coverage",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "churn alone trips it 0.19 (interval flips)",
+      "value": 0.19,
+      "source": "literal:0.189",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "to 0.40 to 0.70 (player flips",
+      "value": 0.4,
+      "source": "literal:0.40",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "to 0.40 to 0.70 (player flips",
+      "value": 0.7,
+      "source": "literal:0.70",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "against the intended 0.20",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the committed 0.05 tolerance",
+      "value": 0.05,
+      "source": "json:bench/baseline.json#/tolerance/coverage",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(0.05 or 0.067)",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(0.05 or 0.067)",
+      "value": 0.067,
+      "source": "literal:0.067",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "coverage moves of up to 0.05 still pass",
+      "value": 0.05,
+      "source": "json:bench/baseline.json#/tolerance/coverage",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "| 2,000 fresh constant-strength players",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "players (Glicko-2 with lila's constants, namespace",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "told `falling` 0.103 [0.087, 0.121]",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "told `falling` 0.103 [0.087, 0.121]",
+      "value": 0.087,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "told `falling` 0.103 [0.087, 0.121]",
+      "value": 0.121,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/0/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.117 [0.100, 0.136] and 0.105",
+      "value": 0.117,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.117 [0.100, 0.136] and 0.105",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.117 [0.100, 0.136] and 0.105",
+      "value": 0.136,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/2/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.105 [0.089, 0.123] and `rising`",
+      "value": 0.105,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.105 [0.089, 0.123] and `rising`",
+      "value": 0.089,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.105 [0.089, 0.123] and `rising`",
+      "value": 0.123,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/4/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.089, 0.084 and 0.095",
+      "value": 0.089,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.089, 0.084 and 0.095",
+      "value": 0.084,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.089, 0.084 and 0.095",
+      "value": 0.095,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/primary/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.095 at 60, 120 and 250 games (intervals",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.095 at 60, 120 and 250 games (intervals",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.095 at 60, 120 and 250 games (intervals",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(intervals at 1 − 0.025/2)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(intervals at 1 − 0.025/2)",
+      "value": 0.025,
+      "source": "expr:2 * (1 - {json:lab/experiments/EXP-0030/results.json#/design/decision_level})",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(intervals at 1 − 0.025/2)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the champion's 0.46 to 0.79 `falling`",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the champion's 0.46 to 0.79 `falling`",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0030/results.json#/champion/falling/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`memory-before` 0.088 to 0.109",
+      "value": 0.088,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`memory-before` 0.088 to 0.109",
+      "value": 0.109,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-before/primary/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 200-point fall 0.72, 0.84, 0.99",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 200-point fall 0.72, 0.84, 0.99",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/1/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 200-point fall 0.72, 0.84, 0.99",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 200-point fall 0.72, 0.84, 0.99",
+      "value": 0.99,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(100-point 0.36 to 0.72)",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0030/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(100-point 0.36 to 0.72)",
+      "value": 0.36,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/0/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(100-point 0.36 to 0.72)",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/4/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "tilt) 0.125 to 0.144",
+      "value": 0.125,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "tilt) 0.125 to 0.144",
+      "value": 0.144,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/rough/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "chess.com-like 0.086 to 0.107",
+      "value": 0.086,
+      "source": "expr:min({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "chess.com-like 0.086 to 0.107",
+      "value": 0.107,
+      "source": "expr:max({json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/0/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/1/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/2/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/3/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/4/share}, {json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/chesscom/5/share})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "16,445 settled players over a month",
+      "value": 16445,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.356 [0.349, 0.363] flagged either way",
+      "value": 0.356,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.356 [0.349, 0.363] flagged either way",
+      "value": 0.349,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.356 [0.349, 0.363] flagged either way",
+      "value": 0.363,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/two_sided/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "against a nominal 0.20 (falling",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(falling 0.113, rising 0.243, mean z² 2.37)",
+      "value": 0.113,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(falling 0.113, rising 0.243, mean z² 2.37)",
+      "value": 0.243,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(falling 0.113, rising 0.243, mean z² 2.37)",
+      "value": 2.37,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/mean_z2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "gross-failure line of 0.40",
+      "value": 0.4,
+      "source": "literal:0.4",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "New accounts at 250 games 0.17 to 0.18",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "New accounts at 250 games 0.17 to 0.18",
+      "value": 0.17,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/rising/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "New accounts at 250 games 0.17 to 0.18",
+      "value": 0.18,
+      "source": "json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "| 700 simulated constant-strength players",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "players (Glicko-2 with lila's constants) through",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`falling` 0.443 [0.399, 0.488]",
+      "value": 0.443,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`falling` 0.443 [0.399, 0.488]",
+      "value": 0.399,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`falling` 0.443 [0.399, 0.488]",
+      "value": 0.488,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.621 [0.577, 0.664] and 0.784",
+      "value": 0.621,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.621 [0.577, 0.664] and 0.784",
+      "value": 0.577,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.621 [0.577, 0.664] and 0.784",
+      "value": 0.664,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.784 [0.745, 0.819] at 60",
+      "value": 0.784,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.784 [0.745, 0.819] at 60",
+      "value": 0.745,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.784 [0.745, 0.819] at 60",
+      "value": 0.819,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at 60, 120 and 250 rated games (Bonferroni",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at 60, 120 and 250 rated games (Bonferroni",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at 60, 120 and 250 rated games (Bonferroni",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "against a bound of 0.15",
+      "value": 0.15,
+      "source": "literal:0.15",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.439 and 0.300 at 60 and 120",
+      "value": 0.439,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.439 and 0.300 at 60 and 120",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.439 and 0.300 at 60 and 120",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`rising` 0.439 and 0.300 at 60 and 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The rule's 80% interval of the rating difference is 3.7",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "rating difference is 3.7 points each side",
+      "value": 3.7,
+      "source": "expr:min({json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/half_width_mean}, {json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/120/half_width_mean}, {json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/half_width_mean})",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "an honest 26 to 47",
+      "value": 26,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "an honest 26 to 47",
+      "value": 47,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "game-to-game correlation is 0.97",
+      "value": 0.97,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the first and last 30 games alone give about 0.45",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the first and last 30 games alone give about 0.45",
+      "value": 0.45,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 100-point fall 0.735 to 0.98",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 100-point fall 0.735 to 0.98",
+      "value": 0.735,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detection of a 100-point fall 0.735 to 0.98",
+      "value": 0.98,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "16,204 anonymised Lichess rapid players",
+      "value": 16204,
+      "source": "json:lab/experiments/EXP-0009/results.json#/flow/with_outcome",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "players below 2000, followed over 2026-07",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2026-07 to 2026-10",
+      "value": 2026,
+      "source": "literal:2026",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2026-07 to 2026-10",
+      "value": 2026,
+      "source": "literal:2026",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2026-07 to 2026-10",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "followed over 2026-07 to 2026-10",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "for no key above 0 by Holm; W5",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W5 −2.94 Elo [−4.34, −1.54]",
+      "value": -2.94,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/W5/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W5 −2.94 Elo [−4.34, −1.54]",
+      "value": -4.34,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/W5/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W5 −2.94 Elo [−4.34, −1.54]",
+      "value": -1.54,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/W5/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "mean: −0.45 [−1.83, 0.92] adjusted",
+      "value": -0.45,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/W5/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "mean: −0.45 [−1.83, 0.92] adjusted",
+      "value": -1.83,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/W5/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "mean: −0.45 [−1.83, 0.92] adjusted",
+      "value": 0.92,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/W5/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "4 of 8 keys below the minimum",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "4 of 8 keys below the minimum",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.12 [−1.09, 0.84] (+3.0",
+      "value": -0.12,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/accuracy/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.12 [−1.09, 0.84] (+3.0",
+      "value": -1.09,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/accuracy/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy, −0.12 [−1.09, 0.84] (+3.0",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0009/results.json#/primary/accuracy/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(+3.0 [2.1, 4.0] with September's change",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/accuracy/estimate",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(+3.0 [2.1, 4.0] with September's change",
+      "value": 2.1,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/accuracy/ci95/0",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(+3.0 [2.1, 4.0] with September's change",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0009/results.json#/adjusted/accuracy/ci95/1",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "a month's change 0.02 to 0.13",
+      "value": 0.02,
+      "source": "expr:min({json:lab/experiments/EXP-0009/results.json#/primary/W4.allowed/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W4.missed/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W5/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W6/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W7.traps/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W9a/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W9b/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/accuracy/reliability})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "a month's change 0.02 to 0.13",
+      "value": 0.13,
+      "source": "expr:max({json:lab/experiments/EXP-0009/results.json#/primary/W4.allowed/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W4.missed/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W5/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W6/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W7.prep/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W7.traps/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W9a/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/W9b/reliability}, {json:lab/experiments/EXP-0009/results.json#/primary/accuracy/reliability})",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "stage 2 (about 4,560 CPU-hours)",
+      "value": 4560,
+      "source": "literal:4555.213293",
+      "rounding": "3sf"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "EXP-0008: is 300,000 nodes enough?",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "On 160 Lichess rapid games",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/results.json#/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "**Stockfish 19** at 30 million nodes",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "**Stockfish 19** at 30 million nodes",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(1M) 0.0246 [0.0197, 0.0296] (95%)",
+      "value": 0.0246,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(1M) 0.0246 [0.0197, 0.0296] (95%)",
+      "value": 0.0197,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(1M) 0.0246 [0.0197, 0.0296] (95%)",
+      "value": 0.0296,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/ci95/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(1M) 0.0246 [0.0197, 0.0296] (95%)",
+      "value": 95,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and 0.0221 [0.0115, 0.0327] against 100 million nodes on 40 games",
+      "value": 0.0221,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and 0.0221 [0.0115, 0.0327] against 100 million nodes on 40 games",
+      "value": 0.0115,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and 0.0221 [0.0115, 0.0327] against 100 million nodes on 40 games",
+      "value": 0.0327,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/ci95/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and 0.0221 [0.0115, 0.0327] against 100 million nodes on 40 games",
+      "value": 100,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and 0.0221 [0.0115, 0.0327] against 100 million nodes on 40 games",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "past the tolerance of 0.01",
+      "value": 0.01,
+      "source": "json:lab/experiments/EXP-0008/results.json#/delta",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(300k) 0.0122 [0.0014, 0.0230] on 40 games",
+      "value": 0.0122,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n100k-n300k/estimate",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(300k) 0.0122 [0.0014, 0.0230] on 40 games",
+      "value": 0.0014,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n100k-n300k/ci95/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(300k) 0.0122 [0.0014, 0.0230] on 40 games",
+      "value": 0.023,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n100k-n300k/ci95/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D(300k) 0.0122 [0.0014, 0.0230] on 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "7.45% of labels change [6.75%, 8.14%]",
+      "value": 7.45,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "7.45% of labels change [6.75%, 8.14%]",
+      "value": 6.75,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/ci95/0}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "7.45% of labels change [6.75%, 8.14%]",
+      "value": 8.14,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/ci95/1}",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy −0.42 [−0.62, −0.22]",
+      "value": -0.42,
+      "source": "json:lab/experiments/EXP-0008/results.json#/accuracy/n1m/mean_difference/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy −0.42 [−0.62, −0.22]",
+      "value": -0.62,
+      "source": "json:lab/experiments/EXP-0008/results.json#/accuracy/n1m/mean_difference/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "accuracy −0.42 [−0.62, −0.22]",
+      "value": -0.22,
+      "source": "json:lab/experiments/EXP-0008/results.json#/accuracy/n1m/mean_difference/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "engine 39.1 against 11.8 CPU-seconds",
+      "value": 39.1,
+      "source": "literal:39.1",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "engine 39.1 against 11.8 CPU-seconds",
+      "value": 11.8,
+      "source": "literal:11.8",
+      "rounding": "1dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "12% of checked reference labels",
+      "value": 12,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/reference_label_changed}",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "| 300,000 falls short",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "ship 1 million nodes",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "prior fix the 80% ranges?",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "puts all 20 coverages inside [0.75, 0.85]",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/within",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "puts all 20 coverages inside [0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "puts all 20 coverages inside [0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "worst 0.828 (W5 at 30 games)",
+      "value": 0.828,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "worst 0.828 (W5 at 30 games)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D 0.028 [0.022, 0.043] (97.5%)",
+      "value": 0.028,
+      "source": "json:lab/experiments/EXP-0006/results.json#/primary/D",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D 0.028 [0.022, 0.043] (97.5%)",
+      "value": 0.022,
+      "source": "json:lab/experiments/EXP-0006/results.json#/primary/ci97_5/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D 0.028 [0.022, 0.043] (97.5%)",
+      "value": 0.043,
+      "source": "json:lab/experiments/EXP-0006/results.json#/primary/ci97_5/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D 0.028 [0.022, 0.043] (97.5%)",
+      "value": 97.5,
+      "source": "literal:97.5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the champion's 0.697 (W4.missed at 30 games, 0.103)",
+      "value": 0.697,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/D",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the champion's 0.697 (W4.missed at 30 games, 0.103)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the champion's 0.697 (W4.missed at 30 games, 0.103)",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "peers' rate 0.874 to 0.804",
+      "value": 0.874,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/rho1_deviation/champion",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "peers' rate 0.874 to 0.804",
+      "value": 0.804,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/rho1_deviation/challenger",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share +0.0089 [0.0086, 0.0093] (80%, margin 0.01)",
+      "value": 0.0089,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/worse_by",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share +0.0089 [0.0086, 0.0093] (80%, margin 0.01)",
+      "value": 0.0086,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/0",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share +0.0089 [0.0086, 0.0093] (80%, margin 0.01)",
+      "value": 0.0093,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/1",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share +0.0089 [0.0086, 0.0093] (80%, margin 0.01)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share +0.0089 [0.0086, 0.0093] (80%, margin 0.01)",
+      "value": 0.01,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/margin",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall at 2 28 of 45 on both sides",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall at 2 28 of 45 on both sides",
+      "value": 28,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/table/n11} + {json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/table/n01}",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall at 2 28 of 45 on both sides",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/recall_at_2/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "smoke coverage 0.65 to 0.80",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/scorecard/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "smoke coverage 0.65 to 0.80",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "cell at 30 games 0.766 [0.738, 0.791]",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "cell at 30 games 0.766 [0.738, 0.791]",
+      "value": 0.766,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "cell at 30 games 0.766 [0.738, 0.791]",
+      "value": 0.738,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/ci_bonferroni_wilson/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "cell at 30 games 0.766 [0.738, 0.791]",
+      "value": 0.791,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/ci_bonferroni_wilson/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0 of 28 hits lost at 80 games",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/lost",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0 of 28 hits lost at 80 games",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/reference_hits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0 of 28 hits lost at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "open for its 30-game cell",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "with 28 reference hits, even no hit lost",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "a churn interval up to 0.085",
+      "value": 0.085,
+      "source": "literal:0.085071",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "On 54,987 puzzle solutions",
+      "value": 54987,
+      "source": "json:lab/experiments/EXP-0007/results.json#/sample/puzzles",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(Bonferroni intervals over 30)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "fork precision 0.976 [0.969, 0.982]",
+      "value": 0.976,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "fork precision 0.976 [0.969, 0.982]",
+      "value": 0.969,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "fork precision 0.976 [0.969, 0.982]",
+      "value": 0.982,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall 0.725 [0.709, 0.740]",
+      "value": 0.725,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall 0.725 [0.709, 0.740]",
+      "value": 0.709,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "recall 0.725 [0.709, 0.740]",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "discoveredAttack 0.992, 0.858",
+      "value": 0.992,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "discoveredAttack 0.992, 0.858",
+      "value": 0.858,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "promotion 0.998, 0.816",
+      "value": 0.998,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "promotion 0.998, 0.816",
+      "value": 0.816,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "smotheredMate 1.000, 1.000",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "smotheredMate 1.000, 1.000",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "skewer 0.810 [0.778, 0.838]",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "skewer 0.810 [0.778, 0.838]",
+      "value": 0.778,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "skewer 0.810 [0.778, 0.838]",
+      "value": 0.838,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "backRankMate 0.606",
+      "value": 0.606,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "hangingPiece 0.572",
+      "value": 0.572,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "deflection 0.562 (recall 0.335)",
+      "value": 0.562,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "deflection 0.562 (recall 0.335)",
+      "value": 0.335,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "sacrifice 0.528",
+      "value": 0.528,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "pin 0.402 (recall 0.201)",
+      "value": 0.402,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "pin 0.402 (recall 0.201)",
+      "value": 0.201,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the mate-length tags 0.999 to 1.000",
+      "value": 0.999,
+      "source": "expr:min({json:lab/experiments/EXP-0007/results.json#/tags/mate/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mate/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/recall/estimate})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the mate-length tags 0.999 to 1.000",
+      "value": 1,
+      "source": "expr:max({json:lab/experiments/EXP-0007/results.json#/tags/mate/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mate/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/recall/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/precision/estimate}, {json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/recall/estimate})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "| 4 of 10 motif tags trusted",
+      "value": 4,
+      "source": "expr:10 - {json:lab/experiments/EXP-0007/results.json#/decisions/hidden pending a human audit/length} - {json:lab/experiments/EXP-0007/results.json#/decisions/hidden until fixed/length} - {json:lab/experiments/EXP-0007/results.json#/decisions/needs fixing/length}",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "| 4 of 10 motif tags trusted",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "do the 80% ranges hold the true rate 80% of the time?",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "do the 80% ranges hold the true rate 80% of the time?",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/outside",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "12 of 20 weakness × sample-size coverages lie outside [0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0.10 [0.09, 0.11] at 30 games",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0.10 [0.09, 0.11] at 30 games",
+      "value": 0.09,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0.10 [0.09, 0.11] at 30 games",
+      "value": 0.11,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed 0.10 [0.09, 0.11] at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 0.20 [0.19, 0.22], W1",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 0.20 [0.19, 0.22], W1",
+      "value": 0.19,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W7.traps 0.20 [0.19, 0.22], W1",
+      "value": 0.22,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1 0.64 [0.61, 0.66] (Bonferroni",
+      "value": 0.64,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1 0.64 [0.61, 0.66] (Bonferroni",
+      "value": 0.61,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W1 0.64 [0.61, 0.66] (Bonferroni",
+      "value": 0.66,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/ci_bonferroni/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "case: 0.53 [0.46, 0.60] at 30 games",
+      "value": 0.53,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "case: 0.53 [0.46, 0.60] at 30 games",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "case: 0.53 [0.46, 0.60] at 30 games",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "case: 0.53 [0.46, 0.60] at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/issue13/rows/0/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detecting +0.1 in recall at 2 80%",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detecting +0.1 in recall at 2 80%",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Detecting +0.1 in recall at 2 80%",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "needs 40 players a flaw at 80 games (power",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "needs 40 players a flaw at 80 games (power",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.83 [0.81, 0.84], 95% Monte Carlo)",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.83 [0.81, 0.84], 95% Monte Carlo)",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.83 [0.81, 0.84], 95% Monte Carlo)",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.83 [0.81, 0.84], 95% Monte Carlo)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the assumed churn of 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the 9,000-game weekly budget allows 22",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "the 9,000-game weekly budget allows 22",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.52 [0.51, 0.54], 0.15 detected 80%",
+      "value": 0.52,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_delta_0_1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.52 [0.51, 0.54], 0.15 detected 80%",
+      "value": 0.51,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.52 [0.51, 0.54], 0.15 detected 80%",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.52 [0.51, 0.54], 0.15 detected 80%",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_ship",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(power 0.52 [0.51, 0.54], 0.15 detected 80%",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Pilot recall at 2 at 80 games 0.63 [0.46, 0.78]",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Pilot recall at 2 at 80 games 0.63 [0.46, 0.78]",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Pilot recall at 2 at 80 games 0.63 [0.46, 0.78]",
+      "value": 0.63,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/recall",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Pilot recall at 2 at 80 games 0.63 [0.46, 0.78]",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "Pilot recall at 2 at 80 games 0.63 [0.46, 0.78]",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "coverage 0.575 [0.467, 0.683]",
+      "value": 0.575,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "coverage 0.575 [0.467, 0.683]",
+      "value": 0.467,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/ci95_cluster_bootstrap/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "coverage 0.575 [0.467, 0.683]",
+      "value": 0.683,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/ci95_cluster_bootstrap/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "full suite 22 a flaw, smoke 3 a flaw",
+      "value": 22,
+      "source": "literal:22",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "full suite 22 a flaw, smoke 3 a flaw",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "CI tolerances 0.1 (recall) and 0.05 (coverage)",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "CI tolerances 0.1 (recall) and 0.05 (coverage)",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "20 results, 130 checks",
+      "value": 130,
+      "source": "literal:130",
+      "rounding": "exact"
+    }
+  ],
+  "files": []
+}
