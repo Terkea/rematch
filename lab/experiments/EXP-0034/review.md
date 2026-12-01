@@ -113,3 +113,31 @@ Made in one commit after this review, on the coordinator's instructions.
 5. **The arena's follow-up (concern 5).** Section 0 names EXP-0037 and says the arena waiver's `until` must move from EXP-0034 to EXP-0037, with a line in ADR 0121, before EXP-0034's `decision.md`. The roadmap entry and `docs/ci/gates.json` are the coordinator's.
 6. **The title (concern 6).** It now reads "the false-alarm rate of the three underived bench tolerances". On the coordinator's instruction, the issue line is left as it is; the issue text is updated separately.
 7. **The disclosure.** Section 6 records that this review computed the outcomes at churn 0.10 after registration, so these edits were made with the answer in the record. After them the author reran `math_check.py` and ran `analysis.py` once into a discarded directory, printing only exit 0 and the 72 laws spent.
+
+### Second round: the answer in `c9e3b115`
+
+The same critic read the commit that answers part one: `preregistration.md`, `analysis.py`, `math.md`, `math_check.py`, `math_check.out`, the mutants and the edits listed above. Section 10's hash, `c3e764f0…6eb8e`, matches `analysis.py`. `math_check.py` was rerun in `rematch-lab:main`, along with the mutants (results at the end of this round).
+
+**This review's own text was not changed.** `git diff 2f81e544 c9e3b115 -- review.md` only adds the author's list of edits after the verdict, under its own heading, in the same form as EXP-0033's review. "Retitled" refers to the pre-registration's heading, not this file's. Nothing needs restoring.
+
+**The plan tie rule: not accepted.** `decide` now keeps the installed 0.2 when $t^\* = t^\text{inst}$ ("an equal threshold keeps 0.2").
+- **Nothing registered before part one fixes it.** At `31a3a30a`, section 9 said "The tolerance for $t^\*$ (`math.md`, section 1) goes into `bench/baseline.json`", and (E6) defined that tolerance as $\tau(t^\*)$. For plan that is 0.233. The docstring's "no looser than the installed one" was about the threshold ($t^\* \le t^\text{inst}$), not about the figure written. So the rule that follows mechanically from the registration writes $\tau(t^\*)$.
+- **It was chosen with the answer known.** Part one had already computed that only plan's tie occurs and that it writes 0.233. The tie branch has effect only in that case.
+- **I would not have required it blind.** Without the outcome I would have accepted $\tau(t^\*)$ in every case. "Reads looser" is cosmetic: the pass set is the same at this baseline, and the registration already says a re-baseline needs its own computation, so the "differs after a re-baseline" argument does not apply. My concern 2 invited the branch by calling both readings acceptable once the answer was in the record. That was my mistake, the same one EXP-0033's critic owned for its tripwire example.
+
+*Required:* `decide` writes $\tau(t^\*)$ whenever it ships, and the tie branch goes. (E6), section 9 and the "If ship" text follow. Section 9's trade-offs may note that plan's written figure, 0.233, reads looser than 0.2 with the same pass set. Section 10's hash is recomputed. Section 6's disclosure records that a tie branch keeping 0.2 was added after part one had computed plan's 0.233, and was removed in round two.
+
+**The other changes.**
+- **The ship condition (concern 1): done.** Section 9 and (E6) state $t^\* \le t^\text{inst} \iff W_{t^\text{inst}} \le \alpha$, citing Result 6, and say that no number in the line is free.
+- **The tightening statement (concern 2): done**, apart from the tie branch above. Sections 0 and 9 quote 0.126, 0.057, and a union bound of 0.216 to 0.436. They name the prove-and-keep alternative and why it was not registered.
+- **The churn dependence (concern 3): done.**
+- **The zero-overlap variant (concern 4): done, with one correction.** Result 9 is right: $\tfrac{103}{112} + \tfrac{2}{112} + \tfrac{7}{112} = 1$, and the mean is $623/672 = 89/96$. The seventh mutant (`zero-share-doubled`) mutates `math_check.py`'s own fresh distribution, and R9 compares that with `analysis.py`'s law, so it is a real test. But the variant changes two things at once. It adds overlap 0, and at the registered $\rho = 4/5$ the full overlap is left with probability about 0.064, not the registered 0.10. (Keeping 0.10 would need $\rho > 1$ with this distribution.) So its rate can come out below the registered one, and section 4's "the registered rate understates it by whatever this shows" does not follow. *Required:* section 4 and section 9's trade-offs say the variant also lowers the churn, so it is a check of direction under a different churn, not a measure of the understatement.
+- **EXP-0037 (concern 5): done.** Section 0 names it, says why EXP-0035 and EXP-0036 are taken, and says the waiver's `until` and ADR 0121's line move before `decision.md`. The roadmap entry and `gates.json` remain the coordinator's.
+- **The title (concern 6): done.** The issue line is left for the coordinator. It must still be filed before the run.
+- **The disclosure: done**, apart from the tie-branch episode above. The second scratch run printed only exit 0 and 72 laws. Nothing committed contradicts that.
+
+### Verdict, round two
+
+`math_check.py`: exit 0, with output identical to the committed `math_check.out` (R9 included). Mutants: 7, 0 problems.
+
+**Accept with changes:** remove the plan tie branch, so ship writes $\tau(t^\*)$ as registered, and record the episode in section 6. Correct the zero-overlap variant's wording. File the issue. All of this goes in its own commit before the run, with section 10's hash recomputed.
