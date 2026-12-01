@@ -4,7 +4,8 @@ name: Release
 # entry. Merging that PR tags vX.Y.Z and publishes a GitHub Release, marked prerelease while the
 # version is 0.y.z (beta). 1.0.0 is the MVP: a maintainer decision, never automatic.
 # When a Release is published, the arena job checks every live experiment against the release
-# before it (lab.yml, ADR 0109), then the images job builds, smoke-tests, pushes and signs the
+# before it (lab.yml, ADR 0109), the bench job records the full benchmark suite on the
+# bench-history branch (bench.yml, #58), then the images job builds, smoke-tests, pushes and signs the
 # images and attaches the release assets (release-images.yml, ADR 0098).
 on:
   push:
@@ -49,6 +50,23 @@ jobs:
     uses: ./.github/workflows/lab.yml
     with:
       scope: release
+
+  # The full benchmark suite on the release's commit; its run record goes to the bench-history
+  # branch (#58, ADR 0119 Amendment 2), so every release has a record to compare with. Only the
+  # called workflow's `history` job uses the write permission; its `bench` job reads.
+  bench:
+    # Its own name: `bench` alone is the required check bench.yml reports (ADR 0121).
+    name: bench-release
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: write
+      # bench.yml's re-run guard reads pull requests (ADR 0121); read-only.
+      pull-requests: read
+    uses: ./.github/workflows/bench.yml
+    with:
+      suite: full
+      history: true
 
   # A Release made with GITHUB_TOKEN starts no `release: published` workflow, so the images are
   # built from here. These are the most the called jobs may use; each asks for less.

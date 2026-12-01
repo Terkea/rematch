@@ -8,8 +8,8 @@ name: Benchmark
 # `bench` is a required check (ADR 0121), so it triggers on every pull request and push to main,
 # and its first step (scripts/ci/paths-changed.mjs) decides whether the pipeline changed; when it
 # did not, every later step is skipped and the check passes in seconds. Its error rates are in
-# docs/ci/gates.json: recall is proven (EXP-0001 math.md Result 12); coverage and the three
-# underived tolerances are waived until EXP-0033 and EXP-0034 decide.
+# docs/ci/gates.json: recall is proven (EXP-0001 math.md Result 12); the three underived
+# tolerances are waived until EXP-0034 decides. Coverage is reported, not gated (EXP-0033).
 # A waived metric's regression is a warning, not a failure (`--waive`); once its experiment
 # decides, the waiver lapses and the metric fails the check again.
 on:
@@ -25,17 +25,30 @@ on:
       suite:
         description: smoke or full
         default: full
+  # release.yml calls it with the full suite and history: true (#58).
+  workflow_call:
+    inputs:
+      suite:
+        description: smoke or full
+        required: true
+        type: string
+      history:
+        description: Commit the run record to the bench-history branch
+        required: false
+        default: false
+        type: boolean
 env:
   COMPOSE_FILE: docker-compose.yml
 
-# Read-only, like CI. upload-artifact uses the runner's own token.
+# Read-only, like CI. upload-artifact uses the runner's own token. Only the `history` job below
+# may write.
 permissions:
   contents: read
   # The re-run guard (ADR 0121, G7) reads the pull request's live labels and body.
   pull-requests: read
 
 concurrency:
-  group: bench-${{ github.ref }}-${{ github.event_name }}
+  group: bench-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -47,7 +60,11 @@ jobs:
     env:
       LANE: bench
       COMPOSE: docker compose -p ci-bench
-      SUITE: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && 'smoke' || inputs.suite || 'full' }}
+      SUITE: ${{ inputs.suite || ((github.event_name == 'pull_request' || github.event_name == 'push') && 'smoke' || 'full') }}
+      # The record goes to the bench-history branch (the `history` job's condition, repeated).
+      HISTORY: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.history == true) }}
+      # Part of the record's name, so a release and the weekly run on one day keep a record each.
+      HISTORY_KIND: ${{ github.event_name == 'schedule' && 'weekly' || 'release' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
@@ -62,7 +79,7 @@ jobs:
       - name: Does this change need the bench?
         id: scope
         env:
-          EVENT: ${{ github.event_name }}
+          EVENT: ${{ inputs.history && 'workflow_call' || github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: >-
           node scripts/ci/paths-changed.mjs --event "$EVENT" --base "$BASE" --
@@ -95,10 +112,12 @@ jobs:
           mkdir -p bench-out
           # The single quotes are deliberate: $BENCH_SUITE and $base expand inside the container.
           # The full suite also writes its run record (ADR 0119) into the artifact.
+          # With HISTORY the record is also written at its bench-history path under bench-out/history.
           # shellcheck disable=SC2016
           # The smoke suite gates against the baseline; a regression of a waived metric only warns.
-          $COMPOSE run --rm -e BENCH_SUITE="$SUITE" -e GITHUB_SHA -e WAIVE rust-dev sh -c \
+          $COMPOSE run --rm -e BENCH_SUITE="$SUITE" -e GITHUB_SHA -e WAIVE -e HISTORY -e HISTORY_KIND rust-dev sh -c \
             'if [ "$BENCH_SUITE" = smoke ]; then set -- --baseline /work/bench/baseline.json --waive "$WAIVE"; else set -- --record /work/bench-out/bench-history.json; fi;
+            if [ "$HISTORY" = true ]; then set -- "$@" --history /work/bench-out/history --history-kind "$HISTORY_KIND"; fi;
             cargo run --locked -p cli -- bench run --suite "$BENCH_SUITE" --out /work/bench-out "$@"'
       - name: Scorecard in the job summary
         if: always() && steps.scope.outputs.run == 'true'
@@ -109,6 +128,69 @@ jobs:
           name: bench-${{ env.SUITE }}
           path: bench-out/
           retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.HISTORY == 'true' && steps.scope.outputs.run == 'true'
+        with:
+          name: bench-history-record
+          path: bench-out/history/
+          if-no-files-found: error
+          retention-days: 7
       - name: Stop the stack
         if: always() && steps.scope.outputs.run == 'true'
         run: $COMPOSE down -v
+
+  # The weekly run and the release (release.yml calls this workflow with history: true) commit
+  # their run record to the `bench-history` branch as
+  # runs/<date>-<suite>-<algorithm_id>-<weekly|release>.json (#58, ADR 0119 Amendment 2). This is the only job here with a write permission, and only on
+  # main: a pull request's run never pushes. It runs no repository code, only git on the
+  # downloaded record. The branch is outside the main ruleset, which targets the default branch.
+  history:
+    needs: bench
+    if: needs.bench.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.history == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bench-history-record
+          path: ${{ runner.temp }}/record
+      - name: Commit the record to bench-history
+        env:
+          RECORD: ${{ runner.temp }}/record
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          # The publish script runs in a child shell: `set -e` is off inside an `if`, even in a
+          # function or subshell that sets it again, but `bash -euo pipefail -c` is a new process
+          # where it holds, so any failed command fails the attempt. The script is quoted and reads
+          # RECORD and GITHUB_SHA from the environment; nothing is interpolated into it.
+          PUBLISH=$(cat <<'EOF'
+          if git fetch --no-tags origin bench-history; then
+            git checkout -q -B bench-history FETCH_HEAD
+          else
+            git checkout -q --orphan bench-history
+            git rm -rqf --ignore-unmatch .
+          fi
+          mkdir -p runs
+          cp "$RECORD"/runs/*.json runs/
+          git add runs
+          if git diff --cached --quiet; then
+            echo "The record is already on bench-history."
+            exit 0
+          fi
+          name=$(cd "$RECORD/runs" && ls -- *.json)
+          git commit -q -m "bench: $name from $GITHUB_SHA"
+          git push origin HEAD:refs/heads/bench-history
+          EOF
+          )
+          # Another run may push between the fetch and the push: fetch again and retry.
+          for attempt in 1 2 3; do
+            if bash -euo pipefail -c "$PUBLISH"; then exit 0; fi
+            echo "Push attempt $attempt failed; retrying."
+            sleep 5
+          done
+          exit 1

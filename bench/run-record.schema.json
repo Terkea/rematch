@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Terkea/rematch/bench/run-record.schema.json",
   "title": "Rematch bench run record, run-record-v1",
-  "description": "One `cli bench run` (ADR 0119 and its Amendment 1, #57): written to run-record.json in --out by every run and appended to a bench-history-v1 JSON by --record. The KPIs plus what a fair comparison needs: the algorithm, the commit and tree state, the suite's seeds and input checksums, the machine, the Stockfish build, the engine count and the stage durations. site/scripts/kpi-charts.mjs reads schema, suite, date, algorithm_id, tier and metrics. Keys are written sorted.",
+  "description": "One `cli bench run` (ADR 0119 and its Amendment 1, #57): written to run-record.json in --out by every run and appended to a bench-history-v1 JSON by --record. The KPIs plus what a fair comparison needs: the algorithm, the commit and tree state, the suite's seeds and input checksums, the machine, the Stockfish build, the engine count, the stage durations and one row per player. site/scripts/kpi-charts.mjs reads schema, suite, date, algorithm_id, tier and metrics. Keys are written sorted.",
   "type": "object",
   "required": [
     "schema",
@@ -19,7 +19,8 @@
     "inputs",
     "machine",
     "stockfish",
-    "stages"
+    "stages",
+    "units"
   ],
   "additionalProperties": false,
   "properties": {
@@ -115,6 +116,36 @@
         "properties": {
           "name": { "type": "string", "minLength": 1 },
           "seconds": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "units": {
+      "description": "One row per player, what the KPIs are computed from (bench::kpi::Unit), so cli bench compare can bootstrap two records over their players (ADR 0119 Amendment 2).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "player",
+          "flaw",
+          "hit2",
+          "detected_at",
+          "last_games",
+          "covered",
+          "jaccard",
+          "flagged",
+          "plan_hit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "player": { "type": "string", "minLength": 1 },
+          "flaw": { "type": ["string", "null"] },
+          "hit2": { "type": "boolean" },
+          "detected_at": { "type": ["integer", "null"], "minimum": 1 },
+          "last_games": { "type": "integer", "minimum": 0 },
+          "covered": { "type": "array", "items": { "type": "boolean" } },
+          "jaccard": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "flagged": { "type": "boolean" },
+          "plan_hit": { "type": "boolean" }
         }
       }
     }

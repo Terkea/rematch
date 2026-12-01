@@ -49,5 +49,29 @@
     "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
   },
   "suite": "smoke",
-  "tier": "synthetic"
+  "tier": "synthetic",
+  "units": [
+    {
+      "covered": [],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": null,
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "clean-1"
+    },
+    {
+      "covered": [true, true, false, true],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "hang-1"
+    }
+  ]
 }

@@ -20,6 +20,7 @@ export const WATCHED = [
   "Lean",
   "Gate liveness",
   "Settings drift",
+  "Release",
 ];
 const RED = new Set(["failure", "timed_out", "startup_failure"]);
 
