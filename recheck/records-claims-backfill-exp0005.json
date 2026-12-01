@@ -1,0 +1,364 @@
+{
+  "schema": "recheck-v1",
+  "hash": "200d397e802f24204a9076217bc9034d3583d643eae2efbec56fc15393e9edb9",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "with 28 reference hits",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "a Jeffreys 95% upper end of 0.0851",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "a Jeffreys 95% upper end of 0.0851",
+      "value": 0.0851,
+      "source": "literal:0.085071",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "no suite within 9,000 games",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "0 of 5,120 games",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "0 of 5,120 games",
+      "value": 5120,
+      "source": "literal:5120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "0 of 172,000 simulated suites",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "0 of 172,000 simulated suites",
+      "value": 172000,
+      "source": "literal:172000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "with Jeffreys 95% intervals",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "about 83 reference hits",
+      "value": 83,
+      "source": "literal:83",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "the full suite's 110 flawed players",
+      "value": 110,
+      "source": "literal:110",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "the smoke suite's 15",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/decision.md",
+      "quote": "give about 80 at today's recall",
+      "value": 80,
+      "source": "literal:78.7",
+      "rounding": "1sf"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "EXP-0001 guessed it at 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "none of the 28 reference hits lost",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "leaves the uncertainty reaching 0.085",
+      "value": 0.085,
+      "source": "literal:0.085071",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "keeps today's 22 players per flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "0 of 5,120 games spent",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "0 of 5,120 games spent",
+      "value": 5120,
+      "source": "literal:5120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "at 80 games it lost none of 28 hits",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "at 80 games it lost none of 28 hits",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/3/reference_hits",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "one hit each at 45 and 60 games",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/1/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "one hit each at 45 and 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/churn/by_checkpoint/2/games",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "an upper end of about 0.022",
+      "value": 0.022,
+      "source": "literal:0.0222",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "about 112 hits with none lost",
+      "value": 112,
+      "source": "literal:112",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "not 0.03 and 83",
+      "value": 0.03,
+      "source": "literal:0.03",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "not 0.03 and 83",
+      "value": 83,
+      "source": "literal:83",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/plain.md",
+      "quote": "about 79 hits today",
+      "value": 79,
+      "source": "literal:78.7",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "is a 30% cut (28 against 40)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "is a 30% cut (28 against 40)",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "is a 30% cut (28 against 40)",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "a churn upper end of about 0.022",
+      "value": 0.022,
+      "source": "literal:0.0222",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "about 112 hits with none lost",
+      "value": 112,
+      "source": "literal:112",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "not the 0.03 and 83",
+      "value": 0.03,
+      "source": "literal:0.03",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "not the 0.03 and 83",
+      "value": 83,
+      "source": "literal:83",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "give about 79 hits",
+      "value": 79,
+      "source": "literal:78.7",
+      "rounding": "0dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "an upper end of 0.031",
+      "value": 0.031,
+      "source": "literal:0.0312",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "0.1223, not 0.124",
+      "value": 0.1223,
+      "source": "literal:0.1223",
+      "rounding": "4dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "0.1223, not 0.124",
+      "value": 0.124,
+      "source": "literal:0.124",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "the review's 0.51 and 0.82",
+      "value": 0.51,
+      "source": "literal:0.51",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "the review's 0.51 and 0.82",
+      "value": 0.82,
+      "source": "literal:0.82",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "EXP-0001 published 0.525 and 0.826",
+      "value": 0.525,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_delta_0_1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "EXP-0001 published 0.525 and 0.826",
+      "value": 0.826,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "at x = 7",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "the 0.15/0.20 edge",
+      "value": 0.15,
+      "source": "literal:0.15",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "the 0.15/0.20 edge",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "sum to 212,000 simulated suites",
+      "value": 212000,
+      "source": "expr:2 * 20 * 4000 + 10 * 4000 + 3 * 4000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/preregistration.md",
+      "quote": "not 172,000",
+      "value": 172000,
+      "source": "literal:172000",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/summary.md",
+      "quote": "with 28 reference hits",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/summary.md",
+      "quote": "a churn interval reaching 0.085",
+      "value": 0.085,
+      "source": "literal:0.085071",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0005/summary.md",
+      "quote": "keeps today's 22 players a flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    }
+  ],
+  "files": []
+}

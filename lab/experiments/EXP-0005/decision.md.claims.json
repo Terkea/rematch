@@ -1,0 +1,95 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "with 28 reference hits",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:66 registers the design at n = 28 reference hits (19 pilot, 9 smoke); EXP-0006 found the same 28 (lab/experiments/EXP-0006/results.json, exploratory.churn.by_checkpoint[3])"
+    },
+    {
+      "quote": "a Jeffreys 95% upper end of 0.0851",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:102 registers the Jeffreys 95% interval"
+    },
+    {
+      "quote": "a Jeffreys 95% upper end of 0.0851",
+      "value": 0.0851,
+      "source": "literal:0.085071",
+      "rounding": "4dp",
+      "note": "lab/experiments/EXP-0005/math.md:101 (Jeffreys upper end of 0 of 28; equals EXP-0006 results.json exploratory.churn.by_checkpoint[3].churn_ci95_jeffreys[1]; math_check.py N2)"
+    },
+    {
+      "quote": "no suite within 9,000 games",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0 of 5,120 games",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/math.md:115 (none ran: 0 of 5,120 games, 0 of 172,000 suites)"
+    },
+    {
+      "quote": "0 of 5,120 games",
+      "value": 5120,
+      "source": "literal:5120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:18 registers 5,120 games (3,840 pilot, 1,280 smoke)"
+    },
+    {
+      "quote": "0 of 172,000 simulated suites",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/math.md:115 (none ran: 0 of 5,120 games, 0 of 172,000 suites)"
+    },
+    {
+      "quote": "0 of 172,000 simulated suites",
+      "value": 172000,
+      "source": "literal:172000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:18 registers 172,000 simulated suites"
+    },
+    {
+      "quote": "with Jeffreys 95% intervals",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:102 registers the Jeffreys 95% interval"
+    },
+    {
+      "quote": "about 83 reference hits",
+      "value": 83,
+      "source": "literal:83",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/review.md:10 (the review's figure; math.md:106 Finding 2 gives 82 at 22 a flaw and 112 on EXP-0001's grid)"
+    },
+    {
+      "quote": "the full suite's 110 flawed players",
+      "value": 110,
+      "source": "literal:110",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/math.md:107 (the full suite's 110 flawed players: 5 flaws x suite.rs FULL_PER_FLAW 22)"
+    },
+    {
+      "quote": "the smoke suite's 15",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/math.md:107 (the smoke suite's 15 flawed players: 5 flaws x suite.rs SMOKE_PER_FLAW 3)"
+    },
+    {
+      "quote": "give about 80 at today's recall",
+      "value": 80,
+      "source": "literal:78.7",
+      "rounding": "1sf",
+      "note": "lab/experiments/EXP-0005/math.md:107 (110 x 19/30 + 9 = 78.7 hits; math_check.py R6)"
+    }
+  ]
+}

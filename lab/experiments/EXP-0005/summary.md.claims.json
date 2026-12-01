@@ -1,0 +1,25 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "with 28 reference hits",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0005/preregistration.md:66 registers the design at n = 28 reference hits (19 pilot, 9 smoke); EXP-0006 found the same 28 (lab/experiments/EXP-0006/results.json, exploratory.churn.by_checkpoint[3])"
+    },
+    {
+      "quote": "a churn interval reaching 0.085",
+      "value": 0.085,
+      "source": "literal:0.085071",
+      "rounding": "3dp",
+      "note": "lab/experiments/EXP-0005/math.md:101 (Jeffreys upper end of 0 of 28; equals EXP-0006 results.json exploratory.churn.by_checkpoint[3].churn_ci95_jeffreys[1]; math_check.py N2)"
+    },
+    {
+      "quote": "keeps today's 22 players a flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    }
+  ]
+}
