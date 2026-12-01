@@ -1,0 +1,1361 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "the Bonferroni lower ends are 0.40, 0.58 and 0.74 against 0.20",
+      "value": 0.4,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the Bonferroni lower ends are 0.40, 0.58 and 0.74 against 0.20",
+      "value": 0.58,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the Bonferroni lower ends are 0.40, 0.58 and 0.74 against 0.20",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the Bonferroni lower ends are 0.40, 0.58 and 0.74 against 0.20",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/hide",
+      "rounding": "exact"
+    },
+    {
+      "quote": "falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games",
+      "value": 62,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games",
+      "value": 78,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1,322,000 simulated games and 8,100 trajectories",
+      "value": 1322000,
+      "source": "json:lab/experiments/EXP-0015/results.json#/compute/actual/simulated_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1,322,000 simulated games and 8,100 trajectories",
+      "value": 8100,
+      "source": "json:lab/experiments/EXP-0015/results.json#/compute/actual/trajectory_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "98 seconds a run",
+      "value": 98,
+      "source": "literal:98",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/decision.md:5 (unverified: no committed source; results.json records no run time)"
+    },
+    {
+      "quote": "(about 0.03 CPU-hours)",
+      "value": 0.03,
+      "source": "literal:0.03",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/summary.md:10 (front matter run_cpu_hours; unverified: no committed source beyond the records; 98 s is 0.027 h)"
+    },
+    {
+      "quote": "The share of 700 settled constant-strength players (Glicko-2 as on Lichess)",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The share of 700 settled constant-strength players (Glicko-2 as on Lichess)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:81 (Glicko-2 as Lichess runs it: the rating system's name)"
+    },
+    {
+      "quote": "(Bonferroni: 1 − 0.05/3)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:103 (Wilson intervals at 1 − 0.05/3)"
+    },
+    {
+      "quote": "(Bonferroni: 1 − 0.05/3)",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:103 (Wilson intervals at 1 − 0.05/3)"
+    },
+    {
+      "quote": "(Bonferroni: 1 − 0.05/3)",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:103 (Wilson intervals at 1 − 0.05/3)"
+    },
+    {
+      "quote": "| Falling | 95% | Bonferroni |",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:103 (Wilson intervals at 95%)"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 310,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/k",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 0.443,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 0.406,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 0.48,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 0.399,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 310 of 700, 0.443 | [0.406, 0.480] | [0.399, 0.488] |",
+      "value": 0.488,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 435,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/k",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 0.621,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 0.585,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 0.657,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 0.577,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 435 of 700, 0.621 | [0.585, 0.657] | [0.577, 0.664] |",
+      "value": 0.664,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 549,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/k",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 0.784,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 0.752,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 0.813,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 0.745,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 549 of 700, 0.784 | [0.752, 0.813] | [0.745, 0.819] |",
+      "value": 0.819,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The rule promises at most 10%",
+      "value": 10,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/nominal}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "averages −39, −50 and −59 points",
+      "value": -39,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/mean_change_when_falling/1/change",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "averages −39, −50 and −59 points",
+      "value": -50,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/mean_change_when_falling/2/change",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "averages −39, −50 and −59 points",
+      "value": -59,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/mean_change_when_falling/3/change",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "and 80% of them caught",
+      "value": 80,
+      "source": "expr:100 * 0.8",
+      "rounding": "exact",
+      "note": "the registered d = 0.8 at lab/experiments/EXP-0015/preregistration.md:64 (b = 0.2 and d = 0.8)"
+    },
+    {
+      "quote": "(0.735 to 1.0)",
+      "value": 0.735,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(0.735 to 1.0)",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/4/share",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "the break-even false-alarm rate at that share is 0.18 to 0.25",
+      "value": 0.18,
+      "source": "expr:0.2 * {json:lab/experiments/EXP-0015/results.json#/detection/0/share} / (1 - 0.2)",
+      "rounding": "2dp",
+      "note": "b d / (1 − b) at the assumed b = 0.2 (lab/experiments/EXP-0015/preregistration.md:64), d the lowest measured detection"
+    },
+    {
+      "quote": "the break-even false-alarm rate at that share is 0.18 to 0.25",
+      "value": 0.25,
+      "source": "expr:0.2 * {json:lab/experiments/EXP-0015/results.json#/detection/4/share} / (1 - 0.2)",
+      "rounding": "2dp",
+      "note": "b d / (1 − b) at the assumed b = 0.2 (lab/experiments/EXP-0015/preregistration.md:64), d the highest measured detection"
+    },
+    {
+      "quote": "about 28% of players are declining at 60 games",
+      "value": 28,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0} / ({json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0} + 1)",
+      "rounding": "0dp",
+      "note": "b* = f / (f + d) with f the Bonferroni lower end and d = 1 (math.md Result 11)"
+    },
+    {
+      "quote": "about 28% of players are declining at 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "37% at 120",
+      "value": 37,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/0} / ({json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci_bonferroni/0} + 1)",
+      "rounding": "0dp",
+      "note": "b* = f / (f + d) with f the Bonferroni lower end and d = 1 (math.md Result 11)"
+    },
+    {
+      "quote": "37% at 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "43% at 250",
+      "value": 43,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0} / ({json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0} + 1)",
+      "rounding": "0dp",
+      "note": "b* = f / (f + d) with f the Bonferroni lower end and d = 1 (math.md Result 11)"
+    },
+    {
+      "quote": "43% at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The rule's 80% interval of the rating difference has a mean half-width",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:13 (the 80% interval of the difference)"
+    },
+    {
+      "quote": "a mean half-width of 3.7 points at every length",
+      "value": 3.7,
+      "source": "expr:min({json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/half_width_mean}, {json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/120/half_width_mean}, {json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/half_width_mean})",
+      "rounding": "1dp",
+      "note": "the smallest of the three lengths (3.69); the largest is 3.73, also 3.7"
+    },
+    {
+      "quote": "an SD of 21 points at 60 games, 34 at 120 and 37 at 250",
+      "value": 21,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/diff_sd",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "an SD of 21 points at 60 games, 34 at 120 and 37 at 250",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "an SD of 21 points at 60 games, 34 at 120 and 37 at 250",
+      "value": 34,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/120/diff_sd",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "an SD of 21 points at 60 games, 34 at 120 and 37 at 250",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "an SD of 21 points at 60 games, 34 at 120 and 37 at 250",
+      "value": 37,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/diff_sd",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "an SD of 21 points at 60 games, 34 at 120 and 37 at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "so an interval that held 80% would be",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:13 (the 80% interval of the difference)"
+    },
+    {
+      "quote": "would be 26 to 47 points each side",
+      "value": 26,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "would be 26 to 47 points each side",
+      "value": 47,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "moves about 5 points a game",
+      "value": 5,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_step_mean",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "an SD of 31 points",
+      "value": 31,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_sd",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "a game-to-game correlation of 0.97",
+      "value": 0.97,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the mean error over 30 games still has an SD of 29",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the mean error over 30 games still has an SD of 29",
+      "value": 29,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_window_mean_sd/30",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "a window of 30 ratings",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the bootstrap counts 30.",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 and 250 games the difference is also off-centre (a mean of −9 and −23 points)",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 and 250 games the difference is also off-centre (a mean of −9 and −23 points)",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 and 250 games the difference is also off-centre (a mean of −9 and −23 points)",
+      "value": -9,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/120/diff_mean",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "At 120 and 250 games the difference is also off-centre (a mean of −9 and −23 points)",
+      "value": -23,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/diff_mean",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "gives about 0.45 false \"falling\" at every length",
+      "value": 0.45,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/falling/share",
+      "rounding": "2dp",
+      "note": "the no-peak read (fixed halves) at 120 games; it is 0.449 at 250"
+    },
+    {
+      "quote": "At 60 games the windows are fixed halves and false \"falling\" (0.443) and false \"rising\" (0.439)",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 60 games the windows are fixed halves and false \"falling\" (0.443) and false \"rising\" (0.439)",
+      "value": 0.443,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "At 60 games the windows are fixed halves and false \"falling\" (0.443) and false \"rising\" (0.439)",
+      "value": 0.439,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "on the first and last 30 games of the same series",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "gives 0.446 [0.409, 0.483] falling and 0.450 rising at 120 games",
+      "value": 0.446,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "gives 0.446 [0.409, 0.483] falling and 0.450 rising at 120 games",
+      "value": 0.409,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/falling/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "gives 0.446 [0.409, 0.483] falling and 0.450 rising at 120 games",
+      "value": 0.483,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/falling/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "gives 0.446 [0.409, 0.483] falling and 0.450 rising at 120 games",
+      "value": 0.45,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "gives 0.446 [0.409, 0.483] falling and 0.450 rising at 120 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "and 0.449 [0.412, 0.486] and 0.490 at 250",
+      "value": 0.449,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/1/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.449 [0.412, 0.486] and 0.490 at 250",
+      "value": 0.412,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/1/falling/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.449 [0.412, 0.486] and 0.490 at 250",
+      "value": 0.486,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/1/falling/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.449 [0.412, 0.486] and 0.490 at 250",
+      "value": 0.49,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/1/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.449 [0.412, 0.486] and 0.490 at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 120 and 250 games it adds about 0.2 to 0.3 to \"falling\"",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 120 and 250 games it adds about 0.2 to 0.3 to \"falling\"",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 120 and 250 games it adds about 0.2 to 0.3 to \"falling\"",
+      "value": 0.2,
+      "source": "expr:{json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share} - {json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/0/falling/share}",
+      "rounding": "1dp",
+      "note": "the primary minus the no-peak read at 120 games"
+    },
+    {
+      "quote": "at 120 and 250 games it adds about 0.2 to 0.3 to \"falling\"",
+      "value": 0.3,
+      "source": "expr:{json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share} - {json:lab/experiments/EXP-0015/results.json#/exploratory/first_and_last_30/1/falling/share}",
+      "rounding": "1dp",
+      "note": "the primary minus the no-peak read at 250 games"
+    },
+    {
+      "quote": "(at 60 games the windows are the same either way",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/by_basis/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "False \"rising\" (Bonferroni, 3)",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:103 (Bonferroni at 1 − 0.05/3; false \"rising\" is read like the primary, line 54 and line 108)"
+    },
+    {
+      "quote": "0.439 [0.394, 0.484] at 60 games",
+      "value": 0.439,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.439 [0.394, 0.484] at 60 games",
+      "value": 0.394,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.439 [0.394, 0.484] at 60 games",
+      "value": 0.484,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.439 [0.394, 0.484] at 60 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.300 [0.260, 0.343] at 120",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.300 [0.260, 0.343] at 120",
+      "value": 0.26,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.300 [0.260, 0.343] at 120",
+      "value": 0.343,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.300 [0.260, 0.343] at 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.171 [0.140, 0.208] at 250",
+      "value": 0.171,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.171 [0.140, 0.208] at 250",
+      "value": 0.14,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/2/ci_bonferroni/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.171 [0.140, 0.208] at 250",
+      "value": 0.208,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/2/ci_bonferroni/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.171 [0.140, 0.208] at 250",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "\"worse\" (Bonferroni, 6)",
+      "value": 6,
+      "source": "literal:6",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:109 (Bonferroni at 1 − 0.05/6; the accuracy and blunders shares are Bonferroni across six, line 55 and line 108)"
+    },
+    {
+      "quote": "accuracy 0.113, 0.080 and 0.110, blunders 0.114, 0.087 and 0.086",
+      "value": 0.113,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "accuracy 0.113, 0.080 and 0.110, blunders 0.114, 0.087 and 0.086",
+      "value": 0.08,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "accuracy 0.113, 0.080 and 0.110, blunders 0.114, 0.087 and 0.086",
+      "value": 0.11,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "accuracy 0.113, 0.080 and 0.110, blunders 0.114, 0.087 and 0.086",
+      "value": 0.114,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "accuracy 0.113, 0.080 and 0.110, blunders 0.114, 0.087 and 0.086",
+      "value": 0.087,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "accuracy 0.113, 0.080 and 0.110, blunders 0.114, 0.087 and 0.086",
+      "value": 0.086,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the 60-game blunders cell clears by 0.0001 (upper end 0.14988)",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the 60-game blunders cell clears by 0.0001 (upper end 0.14988)",
+      "value": 0.0001,
+      "source": "expr:{json:lab/experiments/EXP-0015/results.json#/primary/bound} - {json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/3/ci_bonferroni/1}",
+      "rounding": "4dp",
+      "note": "the bound minus the cell's Bonferroni upper end (0.00012)"
+    },
+    {
+      "quote": "the 60-game blunders cell clears by 0.0001 (upper end 0.14988)",
+      "value": 0.14988,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/then_now_rows/3/ci_bonferroni/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "A check of the lag-1 correlation",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:36 (the rating's lag-1 correlation)"
+    },
+    {
+      "quote": "(200 players a cell; Wilson 95%)",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/decline_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(200 players a cell; Wilson 95%)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:109 (detection with Wilson 95% intervals)"
+    },
+    {
+      "quote": "| False alarm | 100-point fall | 200-point fall |",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| False alarm | 100-point fall | 200-point fall |",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.443,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.735,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.67,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/0/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.791,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/0/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.935,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/3/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.892,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/3/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 60 | 0.443 | 0.735 [0.670, 0.791] | 0.935 [0.892, 0.962] |",
+      "value": 0.962,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/3/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 0.621,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 0.945,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 0.904,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/1/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 0.969,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/1/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/4/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 0.981,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/4/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/4/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 0.784,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 0.98,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 0.95,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/2/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 0.992,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/2/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/5/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 0.981,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/5/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0015/results.json#/detection/5/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The likelihood ratios are 1.25 to 2.1",
+      "value": 1.25,
+      "source": "expr:{json:lab/experiments/EXP-0015/results.json#/detection/2/share} / {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}",
+      "rounding": "2dp",
+      "note": "d / f, the smallest of the six (100-point fall at 250 games)"
+    },
+    {
+      "quote": "The likelihood ratios are 1.25 to 2.1",
+      "value": 2.1,
+      "source": "expr:{json:lab/experiments/EXP-0015/results.json#/detection/3/share} / {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share}",
+      "rounding": "1dp",
+      "note": "d / f, the largest of the six (200-point fall at 60 games)"
+    },
+    {
+      "quote": "At 30 games (W = 15): 0.411 falling and 0.417 rising.",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/explore_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 30 games (W = 15): 0.411 falling and 0.417 rising.",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:57 (the primary and false \"rising\" at 30 games (W = 15))"
+    },
+    {
+      "quote": "At 30 games (W = 15): 0.411 falling and 0.417 rising.",
+      "value": 0.411,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/games_30/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "At 30 games (W = 15): 0.411 falling and 0.417 rising.",
+      "value": 0.417,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/rising_30/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The score row's \"worse\" is 0.05 to 0.10 at every length",
+      "value": 0.05,
+      "source": "expr:min({json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/0/share}, {json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/1/share}, {json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/2/share}, {json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/3/share})",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "The score row's \"worse\" is 0.05 to 0.10 at every length",
+      "value": 0.1,
+      "source": "expr:max({json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/0/share}, {json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/1/share}, {json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/2/share}, {json:lab/experiments/EXP-0015/results.json#/exploratory/score_worse/3/share})",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\"worse\": 0.60 at 60 games, 0.69 at 120, 0.83 at 250.",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/any_worse/1/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\"worse\": 0.60 at 60 games, 0.69 at 120, 0.83 at 250.",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/any_worse/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "\"worse\": 0.60 at 60 games, 0.69 at 120, 0.83 at 250.",
+      "value": 0.69,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/any_worse/2/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\"worse\": 0.60 at 60 games, 0.69 at 120, 0.83 at 250.",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/any_worse/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "\"worse\": 0.60 at 60 games, 0.69 at 120, 0.83 at 250.",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/any_worse/3/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\"worse\": 0.60 at 60 games, 0.69 at 120, 0.83 at 250.",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/any_worse/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "New accounts (no burn-in, starting at 1500), 300 players, uncorrected: 0.43, 0.53 and 0.60 falling.",
+      "value": 1500,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/glicko2/start/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "New accounts (no burn-in, starting at 1500), 300 players, uncorrected: 0.43, 0.53 and 0.60 falling.",
+      "value": 300,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/new_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "New accounts (no burn-in, starting at 1500), 300 players, uncorrected: 0.43, 0.53 and 0.60 falling.",
+      "value": 0.43,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/new_account/0/all/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "New accounts (no burn-in, starting at 1500), 300 players, uncorrected: 0.43, 0.53 and 0.60 falling.",
+      "value": 0.53,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/new_account/1/all/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "New accounts (no burn-in, starting at 1500), 300 players, uncorrected: 0.43, 0.53 and 0.60 falling.",
+      "value": 0.6,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/new_account/2/all/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Below a true 1500 the rating really falls while it settles (0.58 falling at 60 games, against 0.26 at or above 1500)",
+      "value": 1500,
+      "source": "literal:1500",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:57 (new accounts by a true strength below or above 1500)"
+    },
+    {
+      "quote": "Below a true 1500 the rating really falls while it settles (0.58 falling at 60 games, against 0.26 at or above 1500)",
+      "value": 0.58,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/new_account/0/below_1500/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Below a true 1500 the rating really falls while it settles (0.58 falling at 60 games, against 0.26 at or above 1500)",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/new_account/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Below a true 1500 the rating really falls while it settles (0.58 falling at 60 games, against 0.26 at or above 1500)",
+      "value": 0.26,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/new_account/0/at_or_above_1500/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Below a true 1500 the rating really falls while it settles (0.58 falling at 60 games, against 0.26 at or above 1500)",
+      "value": 1500,
+      "source": "literal:1500",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:57 (new accounts by a true strength below or above 1500)"
+    },
+    {
+      "quote": "Other ratings in the same simulated world (Wilson 95%)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:110 (exploratory results get Wilson 95% intervals)"
+    },
+    {
+      "quote": "Elo K = 10 0.42, 0.58, 0.77",
+      "value": 10,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/elo/k/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Elo K = 10 0.42, 0.58, 0.77",
+      "value": 0.42,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/0/cells/0/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Elo K = 10 0.42, 0.58, 0.77",
+      "value": 0.58,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/0/cells/1/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Elo K = 10 0.42, 0.58, 0.77",
+      "value": 0.77,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/0/cells/2/falling/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Elo K = 32 0.415, 0.65, 0.785",
+      "value": 32,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/elo/k/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Elo K = 32 0.415, 0.65, 0.785",
+      "value": 0.415,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/1/cells/0/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "Elo K = 32 0.415, 0.65, 0.785",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/1/cells/1/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "Elo K = 32 0.415, 0.65, 0.785",
+      "value": 0.785,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/1/cells/2/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:91 (the chess.com-like Glicko-1 arm: the rating system's name)"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.365,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.301,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/falling/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.434,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/falling/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.625,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/1/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.556,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/1/falling/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.689,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/1/falling/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.815,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/2/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.755,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/2/falling/ci95/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a chess.com-like Glicko-1 with the stored rating after the game 0.365 [0.301, 0.434], 0.625 [0.556, 0.689], 0.815 [0.755, 0.863]",
+      "value": 0.863,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/2/falling/ci95/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "Glicko-1 at 60 games gives more \"rising\" (0.495) than \"falling\" (0.365)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:91 (the chess.com-like Glicko-1 arm: the rating system's name)"
+    },
+    {
+      "quote": "Glicko-1 at 60 games gives more \"rising\" (0.495) than \"falling\" (0.365)",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Glicko-1 at 60 games gives more \"rising\" (0.495) than \"falling\" (0.365)",
+      "value": 0.495,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/rising/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "Glicko-1 at 60 games gives more \"rising\" (0.495) than \"falling\" (0.365)",
+      "value": 0.365,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/falling/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "is −2.5 points for the settled players",
+      "value": -2.5,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled/mean_error_at_start",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "within ±3.1 for the declines",
+      "value": 3.1,
+      "source": "expr:max(abs({json:lab/experiments/EXP-0015/results.json#/diagnostics/decline/100~160/mean_error_at_start}), abs({json:lab/experiments/EXP-0015/results.json#/diagnostics/decline/100~1120/mean_error_at_start}), abs({json:lab/experiments/EXP-0015/results.json#/diagnostics/decline/100~1250/mean_error_at_start}), abs({json:lab/experiments/EXP-0015/results.json#/diagnostics/decline/200~160/mean_error_at_start}), abs({json:lab/experiments/EXP-0015/results.json#/diagnostics/decline/200~1120/mean_error_at_start}), abs({json:lab/experiments/EXP-0015/results.json#/diagnostics/decline/200~1250/mean_error_at_start}))",
+      "rounding": "1dp",
+      "note": "the largest absolute signed mean error of the six decline cells"
+    },
+    {
+      "quote": "−3.9 to +4.5 for the other arms",
+      "value": -3.9,
+      "source": "expr:min({json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/0/settle/mean_error_at_start}, {json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/1/settle/mean_error_at_start}, {json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/settle/mean_error_at_start})",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "−3.9 to +4.5 for the other arms",
+      "value": 4.5,
+      "source": "expr:max({json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/0/settle/mean_error_at_start}, {json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/1/settle/mean_error_at_start}, {json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/settle/mean_error_at_start})",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "(the line was 25)",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:111 (a signed mean error past 25 points)"
+    },
+    {
+      "quote": "lila's floor of 45 throughout",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/glicko2/rd/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Glicko-2 with lila's constants, two games a day",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:81 (Glicko-2 as Lichess runs it: the rating system's name)"
+    },
+    {
+      "quote": "opponents paired at Normal(rating, 75)",
+      "value": 75,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/world/pairing_sd",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the Glicko-1 arm's constants are assumed, and its 60-game asymmetry",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:91 (the chess.com-like Glicko-1 arm: the rating system's name)"
+    },
+    {
+      "quote": "the Glicko-1 arm's constants are assumed, and its 60-game asymmetry",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(assumed 0.2; the decision holds up to about 0.28 at every length)",
+      "value": 0.2,
+      "source": "literal:0.2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:64 (the assumed b = 0.2)"
+    },
+    {
+      "quote": "(assumed 0.2; the decision holds up to about 0.28 at every length)",
+      "value": 0.28,
+      "source": "expr:{json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0} / ({json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci_bonferroni/0} + 1)",
+      "rounding": "2dp",
+      "note": "the smallest b* = f / (f + d) of the three lengths (60 games), f the Bonferroni lower end and d = 1"
+    },
+    {
+      "quote": "the paired Newcombe interval at 1 − 0.05/3 per cell",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:127 (the paired Newcombe interval at 1 − 0.05/3)"
+    },
+    {
+      "quote": "the paired Newcombe interval at 1 − 0.05/3 per cell",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:127 (the paired Newcombe interval at 1 − 0.05/3)"
+    },
+    {
+      "quote": "the paired Newcombe interval at 1 − 0.05/3 per cell",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:127 (the paired Newcombe interval at 1 − 0.05/3)"
+    },
+    {
+      "quote": "the challenger's own pooled 200-point rate",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "whose upper end reaches 0.50",
+      "value": 0.5,
+      "source": "literal:0.5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:128 (the guard's floor of 0.50)"
+    },
+    {
+      "quote": "(21 to 37 points)",
+      "value": 21,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/diff_sd",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(21 to 37 points)",
+      "value": 37,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/diff_sd",
+      "rounding": "0dp"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "The 700-player size holds whatever the correlation (Result 10); keep stays at or above 0.819 under any dependence.",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The 700-player size holds whatever the correlation (Result 10); keep stays at or above 0.819 under any dependence.",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/math.md:236 (Result 10, the label of math.md's power result)"
+    },
+    {
+      "quote": "The 700-player size holds whatever the correlation (Result 10); keep stays at or above 0.819 under any dependence.",
+      "value": 0.819,
+      "source": "literal:0.819",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/math.md:257 (keep at 0.10 lies in [0.819, 0.940] under any dependence; the Fréchet bound needs a cube root of power.json's 0.8298, which the expr grammar lacks)"
+    },
+    {
+      "quote": "0.75 is 0.74",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/math.md:299 (the decision's old \"0.40, 0.58 and 0.75\", corrected 2026-12-01)"
+    },
+    {
+      "quote": "0.75 is 0.74",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "\"three in four\" is 0.65 to 0.76",
+      "value": 0.65,
+      "source": "expr:0.8 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share} / (0.8 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share} + 0.2 * {json:lab/experiments/EXP-0015/results.json#/detection/3/share})",
+      "rounding": "2dp",
+      "note": "the false share of falling headlines at b = 0.2, the smallest of the six detection cells (60 games, 200-point fall)"
+    },
+    {
+      "quote": "\"three in four\" is 0.65 to 0.76",
+      "value": 0.76,
+      "source": "expr:0.8 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share} / (0.8 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share} + 0.2 * {json:lab/experiments/EXP-0015/results.json#/detection/2/share})",
+      "rounding": "2dp",
+      "note": "the false share of falling headlines at b = 0.2, the largest of the six detection cells (250 games, 100-point fall)"
+    },
+    {
+      "quote": "The Glicko-1 asymmetry at 60 games is consistent with chance (p = 0.056)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:91 (the chess.com-like Glicko-1 arm: the rating system's name)"
+    },
+    {
+      "quote": "The Glicko-1 asymmetry at 60 games is consistent with chance (p = 0.056)",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/exploratory/other_ratings/2/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The Glicko-1 asymmetry at 60 games is consistent with chance (p = 0.056)",
+      "value": 0.056,
+      "source": "literal:0.056",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/math.md:304 (73 against 99 has an exact two-sided binomial p of 0.056)"
+    },
+    {
+      "quote": "`decision.md` now says 0.74",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci_bonferroni/0",
+      "rounding": "2dp"
+    }
+  ]
+}

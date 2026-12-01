@@ -146,3 +146,7 @@ From the maths audit (2026-11-28, ADR 0118), recorded after the decision; sectio
 1. The power analysis assumed the cells are positively correlated; the data show they are not. The 700-player size holds whatever the correlation (Result 10); keep stays at or above 0.819 under any dependence. (corrected 2026-11-28 after an independent recheck)
 2. Rounding in `decision.md`: 0.75 is 0.74; "six to thirteen" is seven to thirteen; "three in four" is 0.65 to 0.76.
 3. The Glicko-1 asymmetry at 60 games is consistent with chance (p = 0.056); the loader cannot cause it.
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; the decision stands:
+
+- `decision.md` now says 0.74, "seven to thirteen" and "two in three to three in four", the corrections item 2 records; `summary.md` and `algorithm/CHANGELOG.md` (5.0.0) carry the same two wordings.

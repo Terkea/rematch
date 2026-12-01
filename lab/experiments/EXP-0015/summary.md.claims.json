@@ -1,0 +1,194 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Of 700 simulated players",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "rated by Glicko-2 as on Lichess",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:81 (Glicko-2 as Lichess runs it: the rating system's name)"
+    },
+    {
+      "quote": "told 44%, 62% and 78% that their rating was falling",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "told 44%, 62% and 78% that their rating was falling",
+      "value": 62,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "told 44%, 62% and 78% that their rating was falling",
+      "value": 78,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "at 60, 120 and 250 rated games (95%",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 60, 120 and 250 rated games (95%",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 60, 120 and 250 rated games (95%",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "rated games (95% 41",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:103 (Wilson intervals at 95%)"
+    },
+    {
+      "quote": "(95% 41 to 48, 58 to 66, 75 to 81)",
+      "value": 41,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci95/0}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(95% 41 to 48, 58 to 66, 75 to 81)",
+      "value": 48,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/ci95/1}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(95% 41 to 48, 58 to 66, 75 to 81)",
+      "value": 58,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci95/0}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(95% 41 to 48, 58 to 66, 75 to 81)",
+      "value": 66,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/ci95/1}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(95% 41 to 48, 58 to 66, 75 to 81)",
+      "value": 75,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci95/0}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(95% 41 to 48, 58 to 66, 75 to 81)",
+      "value": 81,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/ci95/1}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "against an acceptable 15%",
+      "value": 15,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/bound}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "it told 44% and 30% that it was rising at 60 and 120 games",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "it told 44% and 30% that it was rising at 60 and 120 games",
+      "value": 30,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "it told 44% and 30% that it was rising at 60 and 120 games",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "it told 44% and 30% that it was rising at 60 and 120 games",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/secondary/rising/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the rule's 80% interval of the rating difference",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:13 (the 80% interval of the difference)"
+    },
+    {
+      "quote": "is about 4 points each side where an honest one would be 26 to 47",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/half_width_mean",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "is about 4 points each side where an honest one would be 26 to 47",
+      "value": 26,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "is about 4 points each side where an honest one would be 26 to 47",
+      "value": 47,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "(game-to-game correlation 0.97)",
+      "value": 0.97,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the bootstrap counts 30 consecutive ratings as 30 independent ones",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the bootstrap counts 30 consecutive ratings as 30 independent ones",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 120 and 250 games the \"then\" window",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 120 and 250 games the \"then\" window",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "told so 74% to 100% of the time",
+      "value": 74,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/detection/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "told so 74% to 100% of the time",
+      "value": 100,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/detection/4/share}",
+      "rounding": "0dp"
+    }
+  ]
+}
