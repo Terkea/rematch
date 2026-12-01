@@ -107,3 +107,30 @@ The same critic read the commit that answers part one: `preregistration.md`, `an
 1. The two-way rule is restored in `decide` and section 9: ship at $k^\* < 9$, drop at $k^\* \ge 9$. The drop text keeps the correction of round one: the smoke coverage is then ungated in CI. The tripwire branch and `REACH` are removed.
 2. The worse-of-both model stays. Section 7 adds that it is not proven to bound a model in between.
 3. Section 6's disclosure now records the tripwire episode: the branch was added after the answer was known, and this round rejected it. Under the registered model the expected outcome is drop.
+
+## Part two: the result, after the run
+
+The same critic, again with no part in the design, read the frozen registration at the tag `exp-0033-freeze` (`838a41ec`), the commits since (`df30afc6`), `results.json`, the figure, `docs/ci/gates.json` and EXP-0002's summary, on 2026-12-01, after the confirmatory run.
+
+**The run.**
+- `git diff exp-0033-freeze..HEAD` touches only `results.json` and `figures/null-trip-rate.png`, and `analysis.py` is byte-for-byte the frozen file. Its sha256, `05669836…2a35`, is the one in section 10.
+- A rerun of the frozen `analysis.py` in the lab image (`rematch-lab:main`) gives a `results.json` identical to the committed one. `algorithm_id` is `algo-6.0.0+f40a2b27677a` in both. `math_check.py` passes at HEAD, so the held-fixed items (the baseline, the suite's shape, the rule and the band in `results.rs`) are unchanged after the rebase.
+- The critic's own computation, again without `analysis.py` (its own enumeration of the 34 player splits and 47 flaw splits, its own unit law, exact fractions), gives the worst of the two models at $k = 0, \dots, 12$ equal to `primary.worst` to six decimals. It also gives $k^\* = 12$, a rate of 0.062602 and a tolerance of 0.208.
+- `decide` follows from the registered rule: $12 \ge 9$, so drop. Each model alone gives player 8, flaw 12 and interval 3, the numbers disclosed in section 6.
+- The budget: 2,782 laws spent, exactly as budgeted, under the 150% cap. Nothing aborted.
+
+**Deviations.** None of substance. The branch was rebased onto a newer `main` after part one and part two of the pre-run review, so the commit hashes cited above (`42d61073`, `9f6fc264`, `14c23b29`, `5e63a7a1`, `e7acafa3`) are now `e323efe8`, `5a2c6fd5`, `42a9565d`, `f3fc1257` and `300600db`. The critic checked that each pair has an identical `lab/experiments/EXP-0033` tree, and section 11's "None" stands. The issue (#204) was filed in the freeze commit, as the second round required. `decision.md` should name the hash mapping in one line, so the review's citations can be followed.
+
+**Diagnostics.**
+- `math_check.py` passes, and its mutants were killed before the freeze.
+- The figure's steps are drawn at half-integers (`where="mid"`), but $k$ is an integer. That is cosmetic, and the frozen code is not changed.
+- The secondaries agree with the registered answer. The drop does not depend on the churn: flaw flips give $k^\* = 12$ at churn 0.05, 0.10 and 0.20. Player flips alone (5, 8, 8) and interval flips (3, 3, 4) would ship. So the drop rests entirely on the unit of dependence, which section 7's evidence leans towards but does not settle. `decision.md` must say that plainly: the drop holds under the conservative model chosen because the evidence could not settle the unit, and under EXP-0001's original player model the result would have been a ship at 0.142.
+
+**Overclaiming: what "drop" must not be read as.**
+1. **Drop is not "coverage is fine".** Nothing here measures the suite's coverage or the algorithm's calibration. The result says only that no paired tolerance tighter than the band holds a 20% false-alarm rate under the conservative model. Coverage stays at 0.8 in the baseline because nothing was changed, not because anything was checked.
+2. **After the drop, nothing in CI blocks a pull request on smoke coverage.** The paired rule leaves `GATED` and `docs/ci/gates.json`, and the scorecard's band [0.65, 0.95] stays report-only. ADR 0119's replacement, "gated by EXP-0002 in the arena", is not a gate today: `docs/ci/gates.json` waives the `lab` check's `arena` part until EXP-0034, because no `math.md` proves the arena's false-alarm rate. So `decision.md`, `summary.md`, `plain.md` and the findings row must say coverage is ungated in CI with no date set, not "gated by EXP-0002". Saying it will be gated "once EXP-0034 proves the arena's rate and EXP-0002's coverage verdict is made blocking" is accurate.
+3. **What is given up.** The rule at $k = 12$ (0.208), which holds the rate under the registered model, would have failed a fall to coverage 0.583 or below. Dropping the rule gives that up. Section 9 names this trade-off and the decision should repeat it. A real fall of 0.05 to 0.15 was mostly passing under any tolerance considered, so the loss is in gross failures only.
+4. **The CI change has to land in one pull request.** By ADR 0121, the `coverage` waiver ends when this experiment's `decision.md` exists. So the same pull request must take `coverage` out of `bench::results::GATED`, `named_regressions` and `docs/ci/gates.json`. Otherwise `gate-liveness` fails on an expired waiver, or the old 0.05 rule, whose false-alarm rate EXP-0001 Finding 2 showed is 0.40 to 0.70, becomes blocking. `bench/baseline.json`'s `tolerance.coverage` and `tolerance_source` should say the rule is retired by EXP-0033, not derived by EXP-0001.
+5. **"Proven" is not to be claimed.** A drop installs no `proven` entry, and no part of the decision should call the coverage of the smoke suite proven or calibrated.
+
+**Verdict: the result stands.** Drop follows from the registered rule, on a run that reproduces byte for byte, from the frozen code, and matches an independent computation. `decision.md` and the records must carry points 1 to 5 above, the dependence caveat under Diagnostics, and the hash mapping under Deviations.
