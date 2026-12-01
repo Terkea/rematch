@@ -34,7 +34,7 @@ None of substance. After part one of the review, the branch was rebased onto a n
 
 ## Next
 
-1. EXP-0024 (#123), the churn between versions on the first detector or ranking candidate: when it runs, have it record which players' coverage flags move together, by flaw. A measured unit of dependence and churn is the one thing that could reopen this calibration; under player flips it would have shipped.
+1. EXP-0024 (#123), the churn between versions on the first detector or ranking candidate: when it runs, have it record which players' coverage flags move together, by flaw. A measured unit of dependence and churn is the one thing that could reopen this calibration: the bound of `math.md#Result 7` holds only under the unit model, and under player flips it would have shipped. EXP-0024 must be re-sized before it is registered, as #123 says.
 2. #205, the false-alarm rate of the waived bench tolerances: the arena's verdicts are waived with it, so until it decides, nothing in CI gates coverage. EXP-0002 (#92), live on each release, keeps measuring calibration in the arena as a report.
 
 A re-baseline of `bench/baseline.json` at another coverage count changes nothing in CI now. The table in `results.json` gives what a re-registration would have to start from: $k^\*$ from 6 to 11 for counts 39 to 54.

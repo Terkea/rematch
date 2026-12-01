@@ -403,6 +403,13 @@
       "source": "literal:-0.15",
       "rounding": "exact",
       "note": "lab/experiments/EXP-0033/analysis.py@\"# The changes in expected coverage\" (a fall of 0.15)"
+    },
+    {
+      "quote": "math.md#Result 7",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0033/math.md@\"**Result 7 (under (M2), the worst split and model bound the gate\" (the bound, conditional on the unit model)"
     }
   ]
 }
