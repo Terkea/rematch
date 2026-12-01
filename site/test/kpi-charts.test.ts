@@ -42,9 +42,14 @@ type Row = {
   interval: [number, number] | null;
   basis?: string;
 };
-const live = () => buildScorecard(board, null, { champion, changelog, baseline });
+// The scorecard's tests describe the board as it stood at algo-6.0.0 (its D4 miss, its 5.0.0 to
+// 6.0.0 sentences, the bench fixture's versions), so they pin that version as the champion: a
+// later version on the board must not rewrite them. The current manifest's champion is held to
+// its own release records by "has the champion on the leaderboard for every live experiment".
+const PINNED = "algo-6.0.0+f40a2b27677a";
+const live = () => buildScorecard(board, null, { champion: PINNED, changelog, baseline });
 const withFixture = () =>
-  buildScorecard(board, loadBenchHistory(FIXTURE), { champion, changelog, baseline });
+  buildScorecard(board, loadBenchHistory(FIXTURE), { champion: PINNED, changelog, baseline });
 const row = (m: { rows: Row[] }, id: string) => m.rows.find((r) => r.id === id) as Row;
 
 // A colour written into the markup instead of a token: a hex colour, rgb() or a fill/stroke value.
@@ -194,7 +199,7 @@ describe("the scorecard from the real leaderboard", () => {
   it("derives every verdict's words from its interval, for every comparison on the board", () => {
     const records = board.records.filter(
       (r: { algorithm_id: string; against: string | null }) =>
-        r.algorithm_id === champion && r.against && r.against !== champion,
+        r.algorithm_id === PINNED && r.against && r.against !== PINNED,
     );
     expect(records.length).toBeGreaterThan(0);
     for (const r of records) {
@@ -275,7 +280,8 @@ describe("the scorecard from the real leaderboard", () => {
         expect(s, id).toContain("<title");
         expect(s, id).not.toMatch(RAW_COLOUR);
       }
-      expect(svg.wide, id).toContain(">6.0.0<");
+      // A version's tick, or its name in a group of versions with the same point ("6.0.0, 7.0.0").
+      expect(svg.wide, id).toMatch(/>(?:[\d.]+, )*6\.0\.0(?:, [\d.]+)*</);
     }
     // The trade-off scatter: an arrow from the old rule to the new one, both intervals as crosses.
     expect(c["chart-trajectory"]?.wide).toContain("marker-end");
@@ -298,7 +304,7 @@ describe("the scorecard from the real leaderboard", () => {
     writeScorecard(dir, m);
     expect(readdirSync(join(dir, "scorecard"))).toContain("chart-trajectory.svg");
     const data = JSON.parse(readFileSync(join(dir, "scorecard.json"), "utf8"));
-    expect(data.champion).toBe(champion);
+    expect(data.champion).toBe(PINNED);
     expect(data.rows.find((r: Row) => r.id === "d2").interval).toHaveLength(2);
     expect(scorecardData(m).fixture).toBe(false);
   });

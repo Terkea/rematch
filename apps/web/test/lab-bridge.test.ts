@@ -40,7 +40,7 @@ describe("the lab bridge's steps", () => {
   it("focus-target is chooseTarget", () => {
     const req = JSON.parse(request("focus-target"));
     const doc = JSON.parse(runLabStep("focus-target", request("focus-target")));
-    expect(doc.focus_version).toBe("focus-v1");
+    expect(doc.focus_version).toBe("focus-v2");
     req.items.forEach((i: { baseline: number; peer: number | null }, n: number) => {
       expect(doc.items[n].target).toEqual(chooseTarget(i));
     });

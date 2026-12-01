@@ -30,6 +30,16 @@
       "id": "already-zero",
       "baseline": 0,
       "peer": 0.01
+    },
+    {
+      "id": "too-low-for-a-step",
+      "baseline": 0.0008,
+      "peer": null
+    },
+    {
+      "id": "peer-reads-as-the-baseline",
+      "baseline": 0.00449,
+      "peer": 0.004041
     }
   ]
 }

@@ -30,7 +30,7 @@ export async function postFocus(target: FocusTarget, gamesN: number): Promise<bo
     }
     toast.error(
       res.status === 422
-        ? "This weakness has no rate to bring down yet, so it can't be a focus."
+        ? "This weakness has no step down to aim for yet, so it can't be a focus."
         : res.status === 404
           ? "This weakness isn't measured in these games any more. Reload the page."
           : res.status === 401

@@ -8,6 +8,16 @@ One entry per algorithm version, newest first. The id is `algo-<version>+<hash>`
 
 Each entry says what changed, why, the ADR, and the benchmark delta (the scorecard before and after; `cli bench compare` once it exists).
 
+## algo-7.0.0+0339e880f3bd
+
+2026-12-01. The weekly focus no longer sets a target that is no step down (algorithm/MATH.md, Findings 2).
+
+- What changed: `chooseTarget` in `apps/web/src/server/focus/goal.ts` counts a candidate, the peer median or a quarter fewer, only if it is still a step once shown: above 0, below the baseline, and lower than the baseline on the card (`pctText`, one decimal of a percentage). It picks the higher of those, the relative one on a tie, as before. With neither, there is no target: the weakness page offers no "Make this my focus" for that weakness, and the weekly suggestion moves to the next one. The rules are `focus-v2`. A target is dropped only below a baseline of 0.35%. Up to 0.95%, a peer target that read the same as the baseline gives way to the quarter-fewer step. Nothing changes above 0.95%.
+- Why: rounding to a tenth of a percentage point let `focus-v1` set a target that was no step on the card. Without a peer, that happened at 2,166 of 10^6 baselines, all under 0.35%: 335 at or above the baseline, 666 at 0 and 1,165 that read the same as it. With the worst peer median, 0.9 of the baseline, it happened at 5,055, up to 0.95%. A player was told to get a 0.08% rate "down to 0.1%", or to reach exactly what they already had. Rates that low happen on the per-move keys (W1, W10, W11). Which rounding the target should use is still EXP-0011's question.
+- ADRs: 0091 (the focus), 0121 (G14, a property test for every user-facing target), 0105 (the version policy), 0109 (the arena).
+- Benchmark: the replay goldens change only in their header: no replay fixture has a focus. The lab's focus golden responses change in `focus_version`, and gain two items for the new branches: `too-low-for-a-step` (0.08%, no target) and `peer-reads-as-the-baseline` (0.449% with a peer of 0.4041%, the relative 0.3%). None of the six earlier items has a positive baseline under 1%, so their targets are unchanged. `apps/web/test/focus/target.property.test.ts` checks 2 x 10^5 seeded baselines, with and without a peer, against the card's own `pctText`. `algorithm/math_check.py` `numbers` finds no bad target on the 10^6 grid, and pins the counts above.
+- Arena (release, against `algo-6.0.0`): no clear difference on any of the seven live experiments. EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775; EXP-0002's worst coverage 0.835 and coverage at the peers' rate 0.797; EXP-0007 trusts the same 9 of 15 tags; EXP-0008's version ships the node count its rule chooses; EXP-0009's mean split-half reliability is 0.465; EXP-0015 tells constant-strength players "falling" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides. None of them measures the focus, which no live experiment does. The five release-scope runs took about 4.6 CPU-hours.
+
 ## algo-6.0.0+f40a2b27677a
 
 2026-11-27. The trajectory's rating verdict comes back, from a rule that counts the rating's memory and compares your first games with your last, as EXP-0030 decided.

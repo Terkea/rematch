@@ -150,6 +150,10 @@ write("focus-target-request.json", {
     { id: "no-peer", baseline: 0.04, peer: null },
     { id: "rounds-to-a-tenth", baseline: 0.1234, peer: null },
     { id: "already-zero", baseline: 0, peer: 0.01 },
+    // focus-v2 (algo-7.0.0): no candidate is a step once shown, so there is no target.
+    { id: "too-low-for-a-step", baseline: 0.0008, peer: null },
+    // focus-v2: the peer reads 0.4% like the baseline, so the relative step (0.3%) is the target.
+    { id: "peer-reads-as-the-baseline", baseline: 0.00449, peer: 0.004041 },
   ],
 });
 

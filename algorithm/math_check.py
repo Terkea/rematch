@@ -26,6 +26,7 @@ Exit status: 0 when every check passes, 1 otherwise (every failure is printed).
 from __future__ import annotations
 
 import itertools
+from decimal import ROUND_HALF_UP, Decimal
 import json
 import math
 import re
@@ -171,7 +172,7 @@ def constants() -> dict:
 
     m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     comp = m["components"]
-    check("constants: manifest version", m["version"] == "6.0.0", m["id"])
+    check("constants: manifest version", m["version"] == "7.0.0", m["id"])
     check(
         "constants: ranking floor (manifest = priority.rs)",
         comp["recommendation"]["rank_min_excess_per_game"] == C["RANK_MIN_EXCESS"] == 0.02
@@ -342,7 +343,8 @@ def tenth(v: float) -> float:
     return js_round(v * 1000 + 1e-9) / 1000
 
 
-def choose_target(baseline: float, peer: float | None) -> dict | None:
+def choose_target_v1(baseline: float, peer: float | None) -> dict | None:
+    """focus-v1 (algo-6.0.0 and before), kept for Findings 2's numbers."""
     if not (0 < baseline <= 1):
         return None
     relative = tenth(baseline * (1 - C["RELATIVE_STEP"]))
@@ -350,6 +352,28 @@ def choose_target(baseline: float, peer: float | None) -> dict | None:
     if p is not None and p > relative:
         return {"rate": p, "basis": "peer"}
     return {"rate": relative, "basis": "relative"}
+
+
+def shown_pct(v: float) -> float:
+    """The card's pctText: JS (v * 100).toFixed(1), which rounds the exact binary value and takes
+    the larger on an exact tie (Python's "%.1f" would take the even one)."""
+    return float(Decimal(v * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def choose_target(baseline: float, peer: float | None) -> dict | None:
+    """focus-v2 (algo-7.0.0): a candidate counts only when it is still a step once shown, above 0
+    and below the baseline as the card shows it; with none, there is no target."""
+    if not (0 < baseline <= 1):
+        return None
+    step = lambda r: 0 < r < baseline and shown_pct(r) < shown_pct(baseline)
+    relative = tenth(baseline * (1 - C["RELATIVE_STEP"]))
+    p = tenth(peer) if peer is not None and 0 <= peer <= baseline * (1 - C["MIN_PEER_STEP"]) else None
+    best = None
+    if p is not None and step(p):
+        best = {"rate": p, "basis": "peer"}
+    if step(relative) and (best is None or relative >= best["rate"]):
+        best = {"rate": relative, "basis": "relative"}
+    return best
 
 
 def wilson(s: float, n: float, z: float) -> tuple[float, float] | None:
@@ -799,9 +823,24 @@ def numbers() -> None:
     # Finding 5: the epsilon matters at 0.5005, which floating point puts below the half.
     check("numbers: Finding 5, tenth(0.5005) = 0.501, 0.500 without the epsilon", tenth(0.5005) == 0.501 and js_round(0.5005 * 1000) / 1000 == 0.5)
     # A13(b) with a peer: the worst peer is 0.9 b (tenth is monotone).
-    peer_bad = [float(b) for b in np.arange(1, 1_000_001) / 1_000_000 if choose_target(float(b), 0.9 * float(b))["rate"] >= b]
+    peer_bad = [float(b) for b in np.arange(1, 1_000_001) / 1_000_000 if choose_target_v1(float(b), 0.9 * float(b))["rate"] >= b]
     check("numbers: A13 with a peer, 1,115 baselines from 0.000556 to 0.005", len(peer_bad) == 1115 and round(min(peer_bad), 6) == 0.000556 and round(max(peer_bad), 6) == 0.005, f"{len(peer_bad)}, {min(peer_bad)} to {max(peer_bad)}")
-    check("numbers: A13 example b 0.0029, peer 0.0026 gives 0.003", choose_target(0.0029, 0.0026)["rate"] == 0.003)
+    check("numbers: A13 example b 0.0029, peer 0.0026 gives 0.003", choose_target_v1(0.0029, 0.0026)["rate"] == 0.003)
+    # focus-v2 (algo-7.0.0): on the same grid, with no peer and the worst peer, every target is a
+    # step once shown, and a target is dropped only where no step fits.
+    # The counts are the CHANGELOG's and MATH.md's (algo-7.0.0, A13 (d), Findings 2).
+    bad, dropped, changed = 0, [], {None: [], "peer": []}
+    for b in (np.arange(1, 1_000_001) / 1_000_000).tolist():
+        for peer in (None, 0.9 * b):
+            t = choose_target(b, peer)
+            if t is None:
+                dropped.append(b)
+            elif not (0 < t["rate"] < b and shown_pct(t["rate"]) < shown_pct(b)):
+                bad += 1
+            if t != choose_target_v1(b, peer):
+                changed[None if peer is None else "peer"].append(b)
+    check("numbers: A13 focus-v2, every target on the 10^6 grid is a step once shown; no target at 4,332 pairs, all below 0.0035", bad == 0 and len(dropped) == 4332 and max(dropped) < 0.0035, f"{bad} bad, no target at {len(dropped)} (baseline, peer) pairs, largest {max(dropped)}")
+    check("numbers: A13 focus-v2 moves 2,166 baselines without a peer and 5,055 with the worst, all at 0.0095 or below", len(changed[None]) == 2166 and len(changed["peer"]) == 5055 and max(changed["peer"]) <= 0.0095 and max(changed[None]) < 0.0035, f"{len(changed[None])} and {len(changed['peer'])}, largest {max(changed['peer'])}")
     # A7: model_baseline's min(0.15/e, 1) and its default e = 1, in the Rust.
     mb = re.search(r"pub fn model_baseline.*?\n\}", src(PRIORITY), re.S).group(0)
     check("constants: A7 model_baseline is min(0.15/e, 1), e defaulting to 1 and capped at 1", ".map_or(1.0, |e| e.min(1.0))" in mb and "(MODEL_LOSS_PER_WINNING_EPISODE / e).min(1.0)" in mb)
@@ -821,13 +860,13 @@ def numbers() -> None:
     check("numbers: A10 e^4 = 54.6, e^10 = 22026", round(math.exp(4), 1) == 54.6 and round(math.exp(10)) == 22026)
     # A12: z_0.8, the factor sqrt(2) z and the lag scale.
     check("numbers: A12 2/q = 347.4 points", round(2 / (math.log(10) / 400), 1) == 347.4)
-    # A13: the targets that are not below their baseline, and the luck rates.
+    # A13: under focus-v1 (algo-6.0.0), the targets that were not below their baseline (Findings 2), and the luck rates.
     grid = np.round(np.arange(1, 1_000_001) / 1_000_000, 6)
-    bad = [float(b) for b in grid if choose_target(float(b), None)["rate"] >= b]
+    bad = [float(b) for b in grid if choose_target_v1(float(b), None)["rate"] >= b]
     check("numbers: A13 targets not below the baseline lie in (0, 0.002]", max(bad) <= 0.002 and min(bad) > 0 and abs(max(bad) - 0.002) < 1e-12, f"{len(bad)} of 10^6 baselines, largest {max(bad)}")
-    above = [b for b in bad if choose_target(b, None)["rate"] > b]
+    above = [b for b in bad if choose_target_v1(b, None)["rate"] > b]
     check("numbers: A13 targets above the baseline lie in [0.000667, 0.001)", min(above) >= 0.000666 and max(above) < 0.001, f"{len(above)}, from {min(above)} to {max(above)}")
-    zero = [float(b) for b in grid[:1000] if choose_target(float(b), None)["rate"] == 0]
+    zero = [float(b) for b in grid[:1000] if choose_target_v1(float(b), None)["rate"] == 0]
     check("numbers: A13 target 0 for baselines below 0.000667", max(zero) < 0.000667, f"largest {max(zero)}")
     on10 = stats.binom.cdf(1, 10, 0.2)
     on20 = stats.binom.cdf(3, 20, 0.2)

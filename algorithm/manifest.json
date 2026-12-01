@@ -90,13 +90,13 @@
     },
     "recommendation": {
       "coaching_input_version": "coaching-input-v3",
-      "focus_version": "focus-v1",
+      "focus_version": "focus-v2",
       "min_games": 30,
       "model_loss_per_winning_episode": 0.15,
       "rank_min_excess_per_game": 0.02,
       "ranking_version": "rank-v1",
       "source_digest": {
-        "apps/web/src/server/focus/goal.ts": "4d4c186f2fa2a83b4ce5785e838a67e5320969cf0103dd9d5a021ae7efaac4b1",
+        "apps/web/src/server/focus/goal.ts": "4815b6cf41a14c2a3335140e44b3856f2e6b930b1e83417519ffa2b26d49e82f",
         "apps/web/src/server/profile/obvious-capture.ts": "54cf1a95d3ac7116732b50ec32c525a495c7a9aa872bee8fe4b7e4bd7aa95393",
         "apps/web/src/server/train/model.ts": "1197d865dc59322a585c87fbaacb1a61c2d9652cea402efec559b4b364dea7cd",
         "backend/crates/ai/src/output/drills.rs": "3875d4337a16de8dd2a3912f2bfc53d97528003ae88e12a17a5a6b8d13c3960c",
@@ -106,6 +106,6 @@
       "weekly_input_version": "weekly-input-v1"
     }
   },
-  "id": "algo-6.0.0+f40a2b27677a",
-  "version": "6.0.0"
+  "id": "algo-7.0.0+0339e880f3bd",
+  "version": "7.0.0"
 }

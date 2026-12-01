@@ -8,7 +8,7 @@ import { type Interval, wilson } from "../stats/wilson";
  * `MIN_VERDICT_CHANCES`). A change to any of them is a new name and a new algorithm version
  * (ADR 0104, `algorithm/CHANGELOG.md`).
  */
-export const FOCUS_VERSION = "focus-v1";
+export const FOCUS_VERSION = "focus-v2";
 
 /** The default length of a focus, in analysed games. */
 export const DEFAULT_GAMES_N = 20;
@@ -35,15 +35,29 @@ const tenth = (v: number) => Math.round(v * 1000 + 1e-9) / 1000;
  * The goal's rate: the current rate less a meaningful step, the peer median or a quarter
  * fewer, whichever is easier (the higher rate). A peer median counts only when it is at least
  * `MIN_PEER_STEP` below the current rate. Null when the rate is unknown or already 0.
+ *
+ * A target is shown to a tenth of a percentage point, so it must still be a step once rounded:
+ * above 0 and below the baseline as shown. Rounding broke that for low rates (MATH.md Findings
+ * 2): a peer that rounds up to the baseline gives way to the relative step, and when neither
+ * survives there is no target (`focus-v2`).
  */
 export function chooseTarget(t: { baseline: number; peer: number | null }): Target | null {
   if (!fin(t.baseline) || t.baseline <= 0 || t.baseline > 1) return null;
+  // As the card shows it: `pctText`'s toFixed(1), which reads 0.15% as 0.1% where tenth()
+  // gives 0.2%. The property test (test/focus/target.property.test.ts) holds the two together.
+  const shown = (v: number) => Number((v * 100).toFixed(1));
+  const step = (rate: number) => rate > 0 && rate < t.baseline && shown(rate) < shown(t.baseline);
   const relative = tenth(t.baseline * (1 - RELATIVE_STEP));
   const peer =
     fin(t.peer) && t.peer >= 0 && t.peer <= t.baseline * (1 - MIN_PEER_STEP) ? tenth(t.peer) : null;
-  return peer !== null && peer > relative
-    ? { rate: peer, basis: "peer" }
-    : { rate: relative, basis: "relative" };
+  const candidates: Target[] = [];
+  if (peer !== null && step(peer)) candidates.push({ rate: peer, basis: "peer" });
+  if (step(relative)) candidates.push({ rate: relative, basis: "relative" });
+  // The easier step (the higher rate); the relative one on a tie, as before.
+  return candidates.reduce<Target | null>(
+    (best, c) => (best === null || c.rate >= best.rate ? c : best),
+    null,
+  );
 }
 
 export type Verdict =
