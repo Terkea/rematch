@@ -4421,7 +4421,7 @@
       "- Expected cost: an exact enumeration where a part's null law is a finite convolution, as in",
       "  EXP-0033 (seconds of CPU); a seeded simulation where it is not, likely the arena's",
       "  per-experiment rules; no AI tokens. The pre-registration states the CPU and maintainer time.",
-      "- Value score: impact 2 × uncertainty 3 ÷ cost 2 = 3",
+      "- Value score: impact 2 × uncertainty 3 ÷ cost 2 = 3 (an estimate; the pre-registration sets it)",
       "- Cheaper alternative? Making the four parts report-only now costs nothing, but it drops",
       "  whatever real regressions they catch without a number for what is lost. A part whose law is",
       "  exact may be cheap enough to run on EXP-0033's code; the value case says which parts earn a",
