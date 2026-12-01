@@ -1,0 +1,176 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "300,000",
+      "value": 300000,
+      "source": "json:lab/experiments/EXP-0008/results.json#/settings/n300k/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "1 million",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/n1m/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "On 160 rated rapid Lichess games",
+      "value": 160,
+      "source": "json:lab/experiments/EXP-0008/results.json#/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Stockfish 19 searching",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:53 (the registered reference, Stockfish 19)"
+    },
+    {
+      "quote": "searching 30 million nodes",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "on 2.5 moves in 100 fewer",
+      "value": 2.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "on 2.5 moves in 100 fewer",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:154 (the summary's figures are per 100 moves, x100 of the fractions)"
+    },
+    {
+      "quote": "our tolerance of 1 in 100",
+      "value": 1,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/delta}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "our tolerance of 1 in 100",
+      "value": 100,
+      "source": "expr:1 / {json:lab/experiments/EXP-0008/results.json#/delta}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "against 100 million nodes on 40 of the games",
+      "value": 100,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "against 100 million nodes on 40 of the games",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "2.2 fewer",
+      "value": 2.2,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/estimate}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "about 7 in 100 of your move labels",
+      "value": 7,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/with_production/n1m/estimate}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "about 7 in 100 of your move labels",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/math.md:154 (the summary's figures are per 100 moves, x100 of the fractions)"
+    },
+    {
+      "quote": "drops 0.4 of a point",
+      "value": 0.4,
+      "source": "expr:abs({json:lab/experiments/EXP-0008/results.json#/accuracy/n1m/mean_difference/estimate})",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "costs 39 CPU-seconds a game instead of 12",
+      "value": 39,
+      "source": "literal:39",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/plain.md:15 (unverified: no committed source: cache timings, decision.md:28 gives 39.1; math.md:143)"
+    },
+    {
+      "quote": "costs 39 CPU-seconds a game instead of 12",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/plain.md:15 (unverified: no committed source: cache timings, decision.md:28 gives 11.8; math.md:143)"
+    },
+    {
+      "quote": "a 300-game import",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (a scenario figure: a 90-day import of 300 rapid games)"
+    },
+    {
+      "quote": "from about 15 to 49 minutes on 4 engines",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (unverified: no committed source: arithmetic on the cache timings, 300 x 11.8 s / 4 engines = 14.8 min; math.md:174)"
+    },
+    {
+      "quote": "from about 15 to 49 minutes on 4 engines",
+      "value": 49,
+      "source": "literal:49",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (unverified: no committed source: arithmetic on the cache timings, 300 x 39.1 s / 4 engines = 48.9 min; math.md:174)"
+    },
+    {
+      "quote": "from about 15 to 49 minutes on 4 engines",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (unverified: no committed source: the engines a worker runs; the worker's default is min(cores - 2, 8), backend/crates/worker/src/config.rs:41)"
+    },
+    {
+      "quote": "12% of its labels changed again",
+      "value": 12,
+      "source": "expr:100 * {json:lab/experiments/EXP-0008/results.json#/primary/n300k-n1m-deep/reference_label_changed}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "between 30 and 100 million nodes",
+      "value": 30,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/ref/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "between 30 and 100 million nodes",
+      "value": 100,
+      "source": "expr:{json:lab/experiments/EXP-0008/results.json#/settings/deep/nodes} / 1000000",
+      "rounding": "exact"
+    },
+    {
+      "quote": "bounded by 0.10 (at most 0.0975)",
+      "value": 0.1,
+      "source": "expr:2 * (1 - {json:lab/experiments/EXP-0008/results.json#/level})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "bounded by 0.10 (at most 0.0975)",
+      "value": 0.0975,
+      "source": "expr:(1 - {json:lab/experiments/EXP-0008/results.json#/level}) + (1 - (1 - {json:lab/experiments/EXP-0008/results.json#/level})) * (1 - {json:lab/experiments/EXP-0008/results.json#/level})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "not shown to stay at 0.05",
+      "value": 0.05,
+      "source": "expr:1 - {json:lab/experiments/EXP-0008/results.json#/level}",
+      "rounding": "exact"
+    }
+  ]
+}

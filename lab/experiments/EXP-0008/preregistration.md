@@ -121,7 +121,7 @@ This departs from ADR 0106's measurement rule (one interval against a band): the
 ## 11. Deviations
 
 - 2026-11-24, after the results, recorded by the lane (Claude) from the critique of the result (`review.md`, part two). None changes the decision.
-  - Compute: about 19.5 CPU-hours against section 0's plan of 11.6 (17.1 with the branch), every node unit under its 150% cap: 300,000 and 1 million disagreed on 7.4% of moves, against 5.3% in the pilot, so the reference searched 1,797 positions (planned about 1,536) and the deep check 336 (planned 258).
+  - Compute: about 19.5 CPU-hours against section 0's plan of 11.6 (17.2 with the branch), every node unit under its 150% cap: 300,000 and 1 million disagreed on 7.4% of moves, against 5.3% in the pilot, so the reference searched 1,797 positions (planned about 1,536) and the deep check 336 (planned 258).
   - Both deciding contrasts fell outside the pilot's intervals (step up 0.0099 in the pilot, 0.0246 here; step down 0.032 and 0.012), on the same engine; section 6's inputs came from 20 skewed games.
   - Section 7 and `analysis.py` call the unreferenced remainder "concordant". It is concordant for 300,000 and 1 million on every game, and for 100,000 only in the 40 step-down games; the exploratory absolute measures of 50,000, 100,000 and Lichess's evaluations, best-move agreement and the win% error rest on its 100 sampled moves.
   - `analysis.py`'s grid includes 180 games, which section 6 does not list; 180 is past the ceiling, so the sample stays 160.
@@ -134,3 +134,8 @@ This departs from ADR 0106's measurement rule (one interval against a band): the
   4. The step-up's boundary error is 0.001 to 0.0205 (0.0035 at 160 games), not 0.002 to 0.004.
   5. The reference budget is 47 billion nodes against the 46.1 billion the plan implies, and the worst case is 17.18, quoted as 17.1.
   6. With the follow-up, the procedure's error is bounded by 0.10 (union bound; at most 0.0975), not shown to stay at 0.05. (corrected 2026-11-28 after an independent recheck)
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; the decision stands:
+
+- The prose now carries the corrections items 1, 2 and 5 record: `decision.md` gives 2.47 changed labels a player and game (not 0.86) and 17.2 CPU-hours with the branch (not 17.1, here too), and `summary.md` gives the deep check's interval as [1.1, 3.3] (not [1.2, 3.3]).
+- `decision.md` said a worker runs 4 engines; the worker's default is min(cores − 2, 8). It now says "on 4 engines", the scenario the timings assume.
