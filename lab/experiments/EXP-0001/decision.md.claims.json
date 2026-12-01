@@ -1,0 +1,1547 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "No full suite within 9,000 games",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a change of +0.1 in recall at 2 80% of the time",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a change of +0.1 in recall at 2 80% of the time",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "a change of +0.1 in recall at 2 80% of the time",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "the registered churn of 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the change it can detect is registered: 0.15",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_ship",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the pilot (30 flawed players and 2 clean controls, 120 games each, 3,840 games)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the pilot (30 flawed players and 2 clean controls, 120 games each, 3,840 games)",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the pilot (30 flawed players and 2 clean controls, 120 games each, 3,840 games)",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/players/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the pilot (30 flawed players and 2 clean controls, 120 games each, 3,840 games)",
+      "value": 3840,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "took 1,489 seconds",
+      "value": 1489,
+      "source": "literal:1489",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:5 (the pilot's wall time, not in results.json; unverified: no committed source)"
+    },
+    {
+      "quote": "with 8 **Stockfish 19** engines at 12,000 nodes",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:67 (the registered 8 engines)"
+    },
+    {
+      "quote": "with 8 **Stockfish 19** engines at 12,000 nodes",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:70 (the registered Stockfish 19)"
+    },
+    {
+      "quote": "with 8 **Stockfish 19** engines at 12,000 nodes",
+      "value": 12000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/nodes",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.39 seconds a game",
+      "value": 0.39,
+      "source": "expr:1489 / {json:lab/experiments/EXP-0001/results.json#/pilot/games_total}",
+      "rounding": "2dp",
+      "note": "1,489 s is the wall time of decision.md:5, unverified: no committed source"
+    },
+    {
+      "quote": "575,567 engine searches",
+      "value": 575567,
+      "source": "literal:575567",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:5 (the pilot's engine log; unverified: no committed source)"
+    },
+    {
+      "quote": "468,209 served from the cache",
+      "value": 468209,
+      "source": "literal:468209",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:5 (the pilot's engine log; unverified: no committed source)"
+    },
+    {
+      "quote": "showed 590% for the lab container",
+      "value": 590,
+      "source": "literal:590",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:5 (docker stats during the pilot; unverified: no committed source)"
+    },
+    {
+      "quote": "players needed for +0.1 in recall at 2",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "players needed for +0.1 in recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "a two-sided 97.5% Newcombe interval",
+      "value": 97.5,
+      "source": "expr:100 * {json:lab/experiments/EXP-0001/results.json#/settings/ship_level}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "wholly above 0) succeeds at least 80% of the time",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (the interval's registered reference 0)"
+    },
+    {
+      "quote": "wholly above 0) succeeds at least 80% of the time",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "| Churn | 30 games | 45 | 60 | 80 | 120 |",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Churn | 30 games | 45 | 60 | 80 | 120 |",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/checkpoints/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Churn | 30 games | 45 | 60 | 80 | 120 |",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/checkpoints/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Churn | 30 games | 45 | 60 | 80 | 120 |",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/checkpoints/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Churn | 30 games | 45 | 60 | 80 | 120 |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/checkpoints/4",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0 | 14 | 14 | 14 | 14 | 16 |",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/churn/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0 | 14 | 14 | 14 | 14 | 16 |",
+      "value": 14,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/30~10.0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0 | 14 | 14 | 14 | 14 | 16 |",
+      "value": 14,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/45~10.0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0 | 14 | 14 | 14 | 14 | 16 |",
+      "value": 14,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/60~10.0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0 | 14 | 14 | 14 | 14 | 16 |",
+      "value": 14,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0 | 14 | 14 | 14 | 14 | 16 |",
+      "value": 16,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/120~10.0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.05 | 24 | 28 | 28 | 28 | 32 |",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/churn/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.05 | 24 | 28 | 28 | 28 | 32 |",
+      "value": 24,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/30~10.05",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.05 | 24 | 28 | 28 | 28 | 32 |",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/45~10.05",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.05 | 24 | 28 | 28 | 28 | 32 |",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/60~10.05",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.05 | 24 | 28 | 28 | 28 | 32 |",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.05",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.05 | 24 | 28 | 28 | 28 | 32 |",
+      "value": 32,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/120~10.05",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.10 (registered) | 28 | 40 | 40 | 40 | 48 |",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.10 (registered) | 28 | 40 | 40 | 40 | 48 |",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/30~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.10 (registered) | 28 | 40 | 40 | 40 | 48 |",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/45~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.10 (registered) | 28 | 40 | 40 | 40 | 48 |",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/60~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.10 (registered) | 28 | 40 | 40 | 40 | 48 |",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| 0.10 (registered) | 28 | 40 | 40 | 40 | 48 |",
+      "value": 48,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/120~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 80 games and churn 0.10, 40 players a flaw",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 80 games and churn 0.10, 40 players a flaw",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/churn",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 80 games and churn 0.10, 40 players a flaw",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(200 flawed players, 16,160 games with two clean controls)",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/flawed_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(200 flawed players, 16,160 games with two clean controls)",
+      "value": 16160,
+      "source": "expr:({json:lab/experiments/EXP-0001/results.json#/power_recall/235/flawed_players} + {json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players}) * {json:lab/experiments/EXP-0001/results.json#/power_recall/235/games}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84] (95% Monte Carlo interval)",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84] (95% Monte Carlo interval)",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84] (95% Monte Carlo interval)",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84] (95% Monte Carlo interval)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:79 (the registered 95% level)"
+    },
+    {
+      "quote": "32 a flaw give 0.71 [0.69, 0.72]",
+      "value": 32,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/234/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "32 a flaw give 0.71 [0.69, 0.72]",
+      "value": 0.71,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/234/ship",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "32 a flaw give 0.71 [0.69, 0.72]",
+      "value": 0.69,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/234/ship_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "32 a flaw give 0.71 [0.69, 0.72]",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/234/ship_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "120 games need more players, not fewer",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/296/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Recall at 2 is higher at 120 games (0.73 against 0.63)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "Recall at 2 is higher at 120 games (0.73 against 0.63)",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Recall at 2 is higher at 120 games (0.73 against 0.63)",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Recall at 2 is higher at 120 games (0.73 against 0.63)",
+      "value": 0.63,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(the same ordering holds at churn 0)",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/churn/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.3% to 0.75% of the 120-game draws",
+      "value": 0.3,
+      "source": "expr:100 * min({json:lab/experiments/EXP-0001/results.json#/power_recall/280/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/281/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/282/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/283/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/284/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/285/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/286/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/287/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/288/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/289/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/290/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/291/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/292/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/293/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/294/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/295/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/296/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/297/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/298/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/299/infeasible})",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "0.3% to 0.75% of the 120-game draws",
+      "value": 0.75,
+      "source": "expr:100 * max({json:lab/experiments/EXP-0001/results.json#/power_recall/280/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/281/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/282/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/283/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/284/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/285/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/286/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/287/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/288/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/289/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/290/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/291/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/292/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/293/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/294/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/295/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/296/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/297/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/298/infeasible}, {json:lab/experiments/EXP-0001/results.json#/power_recall/299/infeasible})",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.3% to 0.75% of the 120-game draws",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/289/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a factor of three between 0 and 0.10",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/churn/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a factor of three between 0 and 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/churn/2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Power for +0.1 [95% MC] |",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| Power for +0.1 [95% MC] |",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:79 (the registered 95% level)"
+    },
+    {
+      "quote": "Smallest change shipped 80% of the time |",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 8960,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 0.52,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_delta_0_1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 0.51,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| full, 80 games | 22 | 80 | 8,960 | 0.52 [0.51, 0.54] | 0.15 |",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_ship",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 14,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 8640,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 0.28,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/ship_power_delta_0_1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 0.27,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/ship_power_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| full, 120 games | 14 | 120 | 8,640 | 0.28 [0.27, 0.30] |",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/ship_power_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| smoke | 3 | 80 | 1,280 | 0.07 [0.06, 0.08] |",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| smoke | 3 | 80 | 1,280 | 0.07 [0.06, 0.08] |",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| smoke | 3 | 80 | 1,280 | 0.07 [0.06, 0.08] |",
+      "value": 1280,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "| smoke | 3 | 80 | 1,280 | 0.07 [0.06, 0.08] |",
+      "value": 0.07,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/ship_power_delta_0_1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| smoke | 3 | 80 | 1,280 | 0.07 [0.06, 0.08] |",
+      "value": 0.06,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/ship_power_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| smoke | 3 | 80 | 1,280 | 0.07 [0.06, 0.08] |",
+      "value": 0.08,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/ship_power_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "picks the full suite at 80 games, 22 players a flaw",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "picks the full suite at 80 games, 22 players a flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(0.96 at +0.2, 0.003 at +0.5 for the full suite)",
+      "value": 0.96,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/curve/3/ship",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(0.96 at +0.2, 0.003 at +0.5 for the full suite)",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/curve/3/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(0.96 at +0.2, 0.003 at +0.5 for the full suite)",
+      "value": 0.003,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/curve/9/ship",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(0.96 at +0.2, 0.003 at +0.5 for the full suite)",
+      "value": 0.5,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/curve/9/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the smallest change shipped 80% of the time lies between 0.10 and 0.15",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "the smallest change shipped 80% of the time lies between 0.10 and 0.15",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/curve/1/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the smallest change shipped 80% of the time lies between 0.10 and 0.15",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/curve/2/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "What the +0.1 means here: at 80 games",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "What the +0.1 means here: at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "are found for 6 of 6 players",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/hang/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "are found for 6 of 6 players",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/low_clock_blunder/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "are found for 6 of 6 players",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/hang/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`no_convert` for 5 of 6",
+      "value": 5,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/no_convert/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`no_convert` for 5 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/no_convert/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "so 10 of the pilot's 11 misses",
+      "value": 10,
+      "source": "expr:({json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/miss_mate/1} - {json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/miss_mate/0}) + ({json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/opening_blunder/1} - {json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/opening_blunder/0})",
+      "rounding": "exact"
+    },
+    {
+      "quote": "so 10 of the pilot's 11 misses",
+      "value": 11,
+      "source": "expr:{json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players} - {json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/hits}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "cannot show up in recall at 2 at this ceiling",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "Recall at 2, smoke suite: the tolerance is (k − 0.5)/n with k = 2 lost detections of n = 15",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "Recall at 2, smoke suite: the tolerance is (k − 0.5)/n with k = 2 lost detections of n = 15",
+      "value": 0.5,
+      "source": "literal:0.5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (the registered tolerance (k − 0.5)/n)"
+    },
+    {
+      "quote": "Recall at 2, smoke suite: the tolerance is (k − 0.5)/n with k = 2 lost detections of n = 15",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/guard_k_lost",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Recall at 2, smoke suite: the tolerance is (k − 0.5)/n with k = 2 lost detections of n = 15",
+      "value": 15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/flawed_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "whose 80% Newcombe interval lies wholly below 0, from",
+      "value": 80,
+      "source": "expr:100 * {json:lab/experiments/EXP-0001/results.json#/settings/guard_level}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "whose 80% Newcombe interval lies wholly below 0, from",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (the interval's registered reference 0)"
+    },
+    {
+      "quote": "so 0.1. With churn 0.10 and no true change, the CI rule fails 12% of the time (0.118)",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/recall_tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "so 0.1. With churn 0.10 and no true change, the CI rule fails 12% of the time (0.118)",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "exact"
+    },
+    {
+      "quote": "so 0.1. With churn 0.10 and no true change, the CI rule fails 12% of the time (0.118)",
+      "value": 12,
+      "source": "expr:100 * {json:lab/experiments/EXP-0001/results.json#/at_budget/0/ci_rule_false_alarm_delta_0}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "so 0.1. With churn 0.10 and no true change, the CI rule fails 12% of the time (0.118)",
+      "value": 0.118,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/ci_rule_false_alarm_delta_0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "catches a true drop of 0.2 81% of the time and a drop of 0.1 49% of the time",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/curve/3/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "catches a true drop of 0.2 81% of the time and a drop of 0.1 49% of the time",
+      "value": 81,
+      "source": "expr:100 * {json:lab/experiments/EXP-0001/results.json#/at_budget/0/curve/3/ci_rule_flags_drop}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "catches a true drop of 0.2 81% of the time and a drop of 0.1 49% of the time",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/curve/1/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "catches a true drop of 0.2 81% of the time and a drop of 0.1 49% of the time",
+      "value": 49,
+      "source": "expr:100 * {json:lab/experiments/EXP-0001/results.json#/at_budget/0/curve/1/ci_rule_flags_drop}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "Coverage, smoke suite: 0.05, the 80th percentile",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`|coverage − 0.8|` that churn alone produces",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (the registered reference 0.8 of the coverage rule)"
+    },
+    {
+      "quote": "would be 0.014, with a false-alarm rate of 0.34",
+      "value": 0.014,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/recall_tolerance",
+      "rounding": "exact"
+    },
+    {
+      "quote": "would be 0.014, with a false-alarm rate of 0.34",
+      "value": 0.34,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ci_rule_false_alarm_delta_0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "guard (the 80% interval of the drop wholly below 0)",
+      "value": 80,
+      "source": "expr:100 * {json:lab/experiments/EXP-0001/results.json#/settings/guard_level}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "guard (the 80% interval of the drop wholly below 0)",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (the interval's registered reference 0)"
+    },
+    {
+      "quote": "false alarms 0.098 (smoke), 0.093 (full, 80 games) and 0.090 (full, 120)",
+      "value": 0.098,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/guard_false_alarm_delta_0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "false alarms 0.098 (smoke), 0.093 (full, 80 games) and 0.090 (full, 120)",
+      "value": 0.093,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/guard_false_alarm_delta_0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "false alarms 0.098 (smoke), 0.093 (full, 80 games) and 0.090 (full, 120)",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "false alarms 0.098 (smoke), 0.093 (full, 80 games) and 0.090 (full, 120)",
+      "value": 0.09,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/guard_false_alarm_delta_0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "false alarms 0.098 (smoke), 0.093 (full, 80 games) and 0.090 (full, 120)",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 80% of the time 0.3, 0.1 and 0.1",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "smallest drop caught 80% of the time 0.3, 0.1 and 0.1",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/mde_guard_drop",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 80% of the time 0.3, 0.1 and 0.1",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_guard_drop",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 80% of the time 0.3, 0.1 and 0.1",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/mde_guard_drop",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 0.05 (80 games) and 0.1 (120), false alarms 0.34 and 0.30",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_ci_rule_drop",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 0.05 (80 games) and 0.1 (120), false alarms 0.34 and 0.30",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 0.05 (80 games) and 0.1 (120), false alarms 0.34 and 0.30",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/mde_ci_rule_drop",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 0.05 (80 games) and 0.1 (120), false alarms 0.34 and 0.30",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "smallest drop caught 0.05 (80 games) and 0.1 (120), false alarms 0.34 and 0.30",
+      "value": 0.34,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ci_rule_false_alarm_delta_0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "smallest drop caught 0.05 (80 games) and 0.1 (120), false alarms 0.34 and 0.30",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/2/ci_rule_false_alarm_delta_0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "their tolerances stay at 0.2, 0.2 and 0.25",
+      "value": 0.2,
+      "source": "json:bench/baseline.json#/tolerance/top1_precision",
+      "rounding": "exact"
+    },
+    {
+      "quote": "their tolerances stay at 0.2, 0.2 and 0.25",
+      "value": 0.2,
+      "source": "json:bench/baseline.json#/tolerance/plan_hit_rate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "their tolerances stay at 0.2, 0.2 and 0.25",
+      "value": 0.25,
+      "source": "json:bench/baseline.json#/tolerance/top2_agreement",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Coverage of the target's 80% intervals over the checkpoints up to 80 games",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/benchmark.md:21 (the benchmark's 80% intervals)"
+    },
+    {
+      "quote": "Coverage of the target's 80% intervals over the checkpoints up to 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/games_up_to",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.575 [0.467, 0.683] (95% cluster bootstrap over players), from 120 intervals",
+      "value": 0.575,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.575 [0.467, 0.683] (95% cluster bootstrap over players), from 120 intervals",
+      "value": 0.467,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/ci95_cluster_bootstrap/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.575 [0.467, 0.683] (95% cluster bootstrap over players), from 120 intervals",
+      "value": 0.683,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/ci95_cluster_bootstrap/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.575 [0.467, 0.683] (95% cluster bootstrap over players), from 120 intervals",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:79 (the registered 95% level)"
+    },
+    {
+      "quote": "0.575 [0.467, 0.683] (95% cluster bootstrap over players), from 120 intervals",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/intervals",
+      "rounding": "exact"
+    },
+    {
+      "quote": "up to 120 games 0.58 [0.48, 0.67]",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/4/games_up_to",
+      "rounding": "exact"
+    },
+    {
+      "quote": "up to 120 games 0.58 [0.48, 0.67]",
+      "value": 0.58,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "up to 120 games 0.58 [0.48, 0.67]",
+      "value": 0.48,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/4/ci95_cluster_bootstrap/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "up to 120 games 0.58 [0.48, 0.67]",
+      "value": 0.67,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/4/ci95_cluster_bootstrap/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Within-player ICC 0.30",
+      "value": 0.3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/icc_within_player",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 held the true rate in 0.42 of its intervals",
+      "value": 0.42,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/per_flaw/hang",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.79, W7.traps 0.38, W9b 0.63, W5 0.67",
+      "value": 0.79,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/per_flaw/miss_mate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.79, W7.traps 0.38, W9b 0.63, W5 0.67",
+      "value": 0.38,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/per_flaw/opening_blunder",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.79, W7.traps 0.38, W9b 0.63, W5 0.67",
+      "value": 0.63,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/per_flaw/low_clock_blunder",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W4.missed 0.79, W7.traps 0.38, W9b 0.63, W5 0.67",
+      "value": 0.67,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/per_flaw/no_convert",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "at 20 players a flaw (the nearest grid size to the full suite's 22)",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/7/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "at 20 players a flaw (the nearest grid size to the full suite's 22)",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the 95% half-width is 0.057 (0.091 at 8 a flaw, 0.153 at the smoke size)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:44 (the registered 95% half-width)"
+    },
+    {
+      "quote": "the 95% half-width is 0.057 (0.091 at 8 a flaw, 0.153 at the smoke size)",
+      "value": 0.057,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/7/half_width_95",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the 95% half-width is 0.057 (0.091 at 8 a flaw, 0.153 at the smoke size)",
+      "value": 0.091,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/5/half_width_95",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the 95% half-width is 0.057 (0.091 at 8 a flaw, 0.153 at the smoke size)",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/5/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the 95% half-width is 0.057 (0.091 at 8 a flaw, 0.153 at the smoke size)",
+      "value": 0.153,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/2/half_width_95",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the paired power for +0.05 in coverage at 20 a flaw is 0.52",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta_coverage",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the paired power for +0.05 in coverage at 20 a flaw is 0.52",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/7/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the paired power for +0.05 in coverage at 20 a flaw is 0.52",
+      "value": 0.52,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/7/power_interval_flips",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.23 with player-by-player flips",
+      "value": 0.23,
+      "source": "json:lab/experiments/EXP-0001/results.json#/coverage_power/7/power_player_flips",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 19,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/hits",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 0.63,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 0.46,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 0.78,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Recall at 2 in the pilot, 80 games: 19 of 30, 0.63 [0.46, 0.78] (Wilson 95%)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:79 (the registered 95% level)"
+    },
+    {
+      "quote": "`hang` 6 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/hang/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`hang` 6 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/hang/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`low_clock_blunder` 6 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/low_clock_blunder/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`low_clock_blunder` 6 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/low_clock_blunder/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`no_convert` 5 of 6",
+      "value": 5,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/no_convert/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`no_convert` 5 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/no_convert/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`opening_blunder` 2 of 6",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/opening_blunder/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`opening_blunder` 2 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/opening_blunder/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`miss_mate` 0 of 6",
+      "value": 0,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/miss_mate/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "`miss_mate` 0 of 6",
+      "value": 6,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/per_flaw/miss_mate/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 games 22 of 30, 0.73 [0.56, 0.86]",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 games 22 of 30, 0.73 [0.56, 0.86]",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/hits",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 games 22 of 30, 0.73 [0.56, 0.86]",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 120 games 22 of 30, 0.73 [0.56, 0.86]",
+      "value": 0.73,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "At 120 games 22 of 30, 0.73 [0.56, 0.86]",
+      "value": 0.56,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "At 120 games 22 of 30, 0.73 [0.56, 0.86]",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/4/ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "rank 1 is W1 at 29 of their 30 checkpoints",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:316 (section 5, W1 rank 1, counted by math_check.py numbers)"
+    },
+    {
+      "quote": "rank 1 is W1 at 29 of their 30 checkpoints",
+      "value": 29,
+      "source": "literal:29",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:316 (section 5, counted from results.json pilot.players[].checkpoints[].rank1 by math_check.py numbers)"
+    },
+    {
+      "quote": "rank 1 is W1 at 29 of their 30 checkpoints",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/math.md:316 (section 5, six opening players times five checkpoints)"
+    },
+    {
+      "quote": "(one had nothing ranked at 30 games)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "reaches the top 2 only as second",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "had a rank-1 weakness at 45 games (W9a)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:46 (the registered clean controls with a rank-1 weakness)"
+    },
+    {
+      "quote": "had a rank-1 weakness at 45 games (W9a)",
+      "value": 45,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the other at 80 games (W5)",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "neither at 30, 60 or 120",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "neither at 30, 60 or 120",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "neither at 30, 60 or 120",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/4/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "two of 10 clean checkpoints",
+      "value": 10,
+      "source": "expr:{json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/0/clean_players} + {json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/1/clean_players} + {json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/2/clean_players} + {json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/3/clean_players} + {json:lab/experiments/EXP-0001/results.json#/observed/clean_rank1/4/clean_players}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the pilot's recall at 2 (0.63 at 80 games) is below 0.8",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "the pilot's recall at 2 (0.63 at 80 games) is below 0.8",
+      "value": 0.63,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the pilot's recall at 2 (0.63 at 80 games) is below 0.8",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the pilot's recall at 2 (0.63 at 80 games) is below 0.8",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:91 (the absolute threshold, recall at 2 at least 0.8)"
+    },
+    {
+      "quote": "its coverage (0.575) is below 0.65",
+      "value": 0.575,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/coverage/3/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "its coverage (0.575) is below 0.65",
+      "value": 0.65,
+      "source": "literal:0.65",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:91 (the absolute threshold, coverage in [0.65, 0.95])"
+    },
+    {
+      "quote": "uses 16 opponents (the pilot's) instead of 20",
+      "value": 16,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/suite/opponents",
+      "rounding": "exact"
+    },
+    {
+      "quote": "uses 16 opponents (the pilot's) instead of 20",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:51 (the full suite's opponents before the resize; unverified: no committed source)"
+    },
+    {
+      "quote": "its checkpoints stop at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "timeout rises from 180 to 300 minutes",
+      "value": 180,
+      "source": "literal:180",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:86 (bench.yml's registered 180-minute job)"
+    },
+    {
+      "quote": "timeout rises from 180 to 300 minutes",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": ".github/workflows/bench.yml:46 (timeout-minutes)"
+    },
+    {
+      "quote": "`lab.yml`'s from 90 to 300",
+      "value": 90,
+      "source": "literal:90",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:52 (lab.yml's timeout before the change; unverified: no committed source)"
+    },
+    {
+      "quote": "`lab.yml`'s from 90 to 300",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": ".github/workflows/lab.yml:66 (timeout-minutes)"
+    },
+    {
+      "quote": "The 9,000-game budget of section 9 is kept: the 180-minute job",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The 9,000-game budget of section 9 is kept: the 180-minute job",
+      "value": 180,
+      "source": "literal:180",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:86 (bench.yml's registered 180-minute job)"
+    },
+    {
+      "quote": "At the documented 0.544 s a game, the 40-a-flaw suite (16,160 games) would take about 147 minutes",
+      "value": 0.544,
+      "source": "literal:0.544",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:59 (the documented 0.544 seconds a game)"
+    },
+    {
+      "quote": "At the documented 0.544 s a game, the 40-a-flaw suite (16,160 games) would take about 147 minutes",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At the documented 0.544 s a game, the 40-a-flaw suite (16,160 games) would take about 147 minutes",
+      "value": 16160,
+      "source": "expr:({json:lab/experiments/EXP-0001/results.json#/power_recall/235/flawed_players} + {json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players}) * {json:lab/experiments/EXP-0001/results.json#/power_recall/235/games}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At the documented 0.544 s a game, the 40-a-flaw suite (16,160 games) would take about 147 minutes",
+      "value": 147,
+      "source": "expr:({json:lab/experiments/EXP-0001/results.json#/power_recall/235/flawed_players} + {json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players}) * {json:lab/experiments/EXP-0001/results.json#/power_recall/235/games} * 0.544 / 60",
+      "rounding": "0dp",
+      "note": "lab/experiments/EXP-0001/preregistration.md:59 (the documented 0.544 seconds a game)"
+    },
+    {
+      "quote": "so a 300-minute job could hold it",
+      "value": 300,
+      "source": "literal:300",
+      "rounding": "exact",
+      "note": ".github/workflows/bench.yml:46 (timeout-minutes)"
+    },
+    {
+      "quote": "one clean control at 80 games (1,280 games;",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "one clean control at 80 games (1,280 games;",
+      "value": 1280,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the full suite 22 players per flaw and two clean controls at 80 games (8,960 games)",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the full suite 22 players per flaw and two clean controls at 80 games (8,960 games)",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the full suite 22 players per flaw and two clean controls at 80 games (8,960 games)",
+      "value": 8960,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a recall tolerance of 0.1 and a coverage tolerance of 0.05",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/recall_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a recall tolerance of 0.1 and a coverage tolerance of 0.05",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The 0.1 target needs about 16,000 games a week at 80 games a player, about 147 minutes",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The 0.1 target needs about 16,000 games a week at 80 games a player, about 147 minutes",
+      "value": 16000,
+      "source": "expr:({json:lab/experiments/EXP-0001/results.json#/power_recall/235/flawed_players} + {json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players}) * {json:lab/experiments/EXP-0001/results.json#/power_recall/235/games}",
+      "rounding": "2sf"
+    },
+    {
+      "quote": "The 0.1 target needs about 16,000 games a week at 80 games a player, about 147 minutes",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The 0.1 target needs about 16,000 games a week at 80 games a player, about 147 minutes",
+      "value": 147,
+      "source": "expr:({json:lab/experiments/EXP-0001/results.json#/power_recall/235/flawed_players} + {json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players}) * {json:lab/experiments/EXP-0001/results.json#/power_recall/235/games} * 0.544 / 60",
+      "rounding": "0dp",
+      "note": "lab/experiments/EXP-0001/preregistration.md:59 (the documented 0.544 seconds a game)"
+    },
+    {
+      "quote": "or accept 0.15",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_ship",
+      "rounding": "exact"
+    },
+    {
+      "quote": "budget for a 0.1 change in recall at 2",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "budget for a 0.1 change in recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    }
+  ]
+}

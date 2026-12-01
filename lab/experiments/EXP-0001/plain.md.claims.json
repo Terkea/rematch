@@ -1,0 +1,161 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "can afford 22 made-up players per flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_players_per_flaw/80",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a pilot of 30 flawed players and 2 clean ones (3,840 games)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a pilot of 30 flawed players and 2 clean ones (3,840 games)",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a pilot of 30 flawed players and 2 clean ones (3,840 games)",
+      "value": 3840,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the top two for 19 of 30 at 80 games",
+      "value": 19,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/hits",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the top two for 19 of 30 at 80 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the top two for 19 of 30 at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 6 in 10",
+      "value": 6,
+      "source": "expr:10 * {json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/recall}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "about 6 in 10",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/plain.md:15 (text-only denominator of 'about 6 in 10')"
+    },
+    {
+      "quote": "we'd need 40 players per flaw at 80 games",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "we'd need 40 players per flaw at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The weekly budget of 9,000 games allows 22",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The weekly budget of 9,000 games allows 22",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_players_per_flaw/80",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the full suite is 22 players per flaw at 80 games and the smoke suite 3",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the full suite is 22 players per flaw at 80 games and the smoke suite 3",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the full suite is 22 players per flaw at 80 games and the smoke suite 3",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/smoke_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "drops by more than 0.1 (two of its 15 flawed players)",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/recall_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "drops by more than 0.1 (two of its 15 flawed players)",
+      "value": 15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/0/flawed_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "whose coverage moves by more than 0.05",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "trips on noise alone 19% to 70% of the time",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/plain.md:27 (percent form of math.md:264's 0.189 (interval flips, R16); math_check.out is not committed; unverified: no committed source)"
+    },
+    {
+      "quote": "trips on noise alone 19% to 70% of the time",
+      "value": 70,
+      "source": "literal:70",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/plain.md:27 (percent form of math.md:265's 0.705 (player flips, R16); math_check.out is not committed; unverified: no committed source)"
+    },
+    {
+      "quote": "not the 20% we meant",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:77 (the registered 'churn alone exceeds it 20% of the time')"
+    },
+    {
+      "quote": "and 40% to 70% under the model",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/plain.md:27 (percent form of math.md:265's 0.399 (player flips, R16); math_check.out is not committed; unverified: no committed source)"
+    },
+    {
+      "quote": "and 40% to 70% under the model",
+      "value": 70,
+      "source": "literal:70",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/plain.md:27 (percent form of math.md:265's 0.705 (player flips, R16); math_check.out is not committed; unverified: no committed source)"
+    },
+    {
+      "quote": "real coverage moves of up to 0.05 still pass",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "detect a change of 0.1 in recall at 2",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/delta",
+      "rounding": "exact"
+    },
+    {
+      "quote": "detect a change of 0.1 in recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "at least 80% of the time",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "a pilot of 30 flawed players",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0001/results.json#/observed/recall_at_2/3/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "and 2 clean controls (3,840 games",
+      "value": 2,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/scorecard_metrics/clean_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "and 2 clean controls (3,840 games",
+      "value": 3840,
+      "source": "json:lab/experiments/EXP-0001/results.json#/pilot/games_total",
+      "rounding": "exact"
+    },
+    {
+      "quote": "25 minutes with 8 engines",
+      "value": 25,
+      "source": "literal:25",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/summary.md:11 (run_minutes in the front matter; 1,489 s in decision.md:5 is 24.8 minutes; the wall time is not in results.json; unverified: no committed source)"
+    },
+    {
+      "quote": "25 minutes with 8 engines",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:67 (the registered 8 engines)"
+    },
+    {
+      "quote": "40 players a flaw at 80 games",
+      "value": 40,
+      "source": "json:lab/experiments/EXP-0001/results.json#/required_players_per_flaw/80~10.1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "40 players a flaw at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84]",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84]",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "give a power of 0.83 [0.81, 0.84]",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0001/results.json#/power_recall/235/ship_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(95% Monte Carlo) under",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:79 (the registered 95% level)"
+    },
+    {
+      "quote": "an assumed churn of 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/settings/primary_churn",
+      "rounding": "exact"
+    },
+    {
+      "quote": "budget of 9,000 games allows 22",
+      "value": 9000,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "budget of 9,000 games allows 22",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/budgets/full_players_per_flaw/80",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a power of 0.52 [0.51, 0.54]",
+      "value": 0.52,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_delta_0_1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "a power of 0.52 [0.51, 0.54]",
+      "value": 0.51,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_mc_ci95/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "a power of 0.52 [0.51, 0.54]",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/ship_power_mc_ci95/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "a change of 0.15 is detected 80% of the time",
+      "value": 0.15,
+      "source": "json:lab/experiments/EXP-0001/results.json#/at_budget/1/mde_ship",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a change of 0.15 is detected 80% of the time",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:13 (the registered 80% power target)"
+    },
+    {
+      "quote": "full suite is now 22 players a flaw",
+      "value": 22,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/full_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the smoke suite 3, at 80 games",
+      "value": 3,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/smoke_suite/players_per_flaw",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the smoke suite 3, at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/smoke_suite/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.1 for recall at 2",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/recall_tolerance_smoke",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.1 for recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/preregistration.md:41 (the registered metric, recall at 2)"
+    },
+    {
+      "quote": "0.05 for coverage",
+      "value": 0.05,
+      "source": "json:lab/experiments/EXP-0001/results.json#/decision/coverage_tolerance_smoke",
+      "rounding": "exact"
+    }
+  ]
+}
