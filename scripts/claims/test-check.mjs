@@ -19,6 +19,7 @@ import {
   region,
   resolveSource,
   run,
+  siteChangedClaims,
   siteText,
   stampOf,
   stampProblems,
@@ -541,6 +542,33 @@ const change = (over = {}) => ({
   baseClaims: [],
   backfilled: true,
   ...over,
+});
+
+test("recheck: a site page's new or edited claims need the stamp too", () => {
+  const c = (quote, value) => ({ quote, value, source: `literal:${value}`, rounding: "exact" });
+  const base = { claims: [c("about 2000", 2000), c("Stockfish 19", 19)] };
+  const head = { claims: [c("about 2000", 2000), c("Stockfish 18", 18), c("80% range", 80)] };
+  const got = siteChangedClaims(
+    ["site/claims/index.html.claims.json", "README.md"],
+    (p) => (p === "site/claims/index.html.claims.json" ? JSON.stringify(base) : null),
+    (p) => (p === "site/claims/index.html.claims.json" ? JSON.stringify(head) : null),
+  );
+  assert.deepEqual(
+    got.map((x) => [x.path, x.quote]),
+    [
+      ["site:index.html", "Stockfish 18"],
+      ["site:index.html", "80% range"],
+    ],
+  );
+  // A new sidecar: every claim is new.
+  assert.equal(
+    siteChangedClaims(
+      ["site/claims/index.html.claims.json"],
+      () => null,
+      () => JSON.stringify(head),
+    ).length,
+    3,
+  );
 });
 
 test("recheck: the stamp's path, and what changed", () => {

@@ -724,6 +724,38 @@ export function changedClaims(changes) {
 }
 
 /** The stamp for what changed: its hash covers every claim and file entry. */
+/**
+ * The new or edited claims of the site sidecars a branch changed (site/claims/<page>.claims.json),
+ * keyed by page as site:<page>. The built page is not in git, so every claim not in the base
+ * sidecar counts, and a recheck must cover them like a covered file's.
+ */
+export function siteChangedClaims(changedPaths, readBase, readHead) {
+  const parse = (raw) => {
+    try {
+      return JSON.parse(raw)?.claims ?? [];
+    } catch {
+      return [];
+    }
+  };
+  const out = [];
+  for (const page of SITE_PAGES) {
+    const path = siteSidecar(page);
+    if (!changedPaths.includes(path)) continue;
+    const base = new Set(parse(readBase(path)).map(claimKey));
+    for (const c of parse(readHead(path))) {
+      if (base.has(claimKey(c))) continue;
+      out.push({
+        path: `site:${page}`,
+        quote: c.quote,
+        value: c.value,
+        source: c.source,
+        rounding: c.rounding,
+      });
+    }
+  }
+  return out;
+}
+
 export function stampOf(changed) {
   const body = { claims: changed.claims, files: changed.files };
   return { schema: STAMP_SCHEMA, hash: sha256(JSON.stringify(body)), ...body };
@@ -1192,6 +1224,19 @@ export function run({
     }
     const stampPath = recheckPath(head);
     const changedSet = changedClaims(changes);
+    changedSet.claims.push(
+      ...siteChangedClaims(
+        [...changed],
+        (p) => {
+          try {
+            return git(root, ["show", `${base}:${p}`]);
+          } catch {
+            return null;
+          }
+        },
+        (p) => ctx.read(p),
+      ),
+    );
     if (writeStamp) {
       if (failures.length) {
         failures.push(`${stampPath}: not written, the claims above fail`);
