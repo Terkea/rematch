@@ -1,0 +1,6 @@
+# The one run of analysis.py before registration (preregistration.md, section 6): rematch_lab.experiments.run_measured
+# into a temporary directory in rematch-lab:main (cli algo-6.0.0+f40a2b27677a), printing only these four lines.
+exit 0
+compute {"actual": {"profile_calls": 2322, "rank_calls": 2322}, "budget": {"profile_calls": 2322, "rank_calls": 2322}, "cap": 1.5}
+peak_mb 284.5
+seconds 62.5
