@@ -261,10 +261,10 @@ const faq = [
   <section id="how-it-works" class="wrap" aria-labelledby="how-title">
     <h2 id="how-title" class="section-title">How it works</h2>
     {/* Generated from the README's "How it works" (sync-content.mjs): one source, never two. */}
-    <p class="section-intro">{howItWorks.overview}</p>
+    <p class="section-intro" data-claims="generated:README.md">{howItWorks.overview}</p>
     <div class="split how">
       <div>
-        <ol class="stages">
+        <ol class="stages" data-claims="generated:README.md">
         {
           howItWorks.stages.map((s) => (
             <li>

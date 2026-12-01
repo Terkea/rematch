@@ -41,7 +41,7 @@ const { experiments, milestone } = lab;
       <h3 class="lab-sub">Newest milestone</h3>
       {
         milestone ? (
-          <p class="lab-milestone">
+          <p class="lab-milestone" data-claims="generated:docs/progress.md">
             <span class="lab-meta">{milestone.date}</span>
             <a class="lab-question" href={milestone.href}>{milestone.title}</a>
             <span class="lab-detail">{milestone.first}</span>

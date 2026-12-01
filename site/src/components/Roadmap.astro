@@ -15,13 +15,13 @@ import { GOOD_FIRST_ISSUES_URL, href, REPO_URL } from "../data/site";
         <ol class="roadmap-list" role="list">
           {milestonesIn(h.id).map((m) => (
             <li>
-              <a class="roadmap-item" href={m.url}>
+              <a class="roadmap-item" href={m.url} data-claims="generated:.github/settings/milestones.json">
                 {m.title}
               </a>
-              <span class="roadmap-detail">{m.description}</span>
+              <span class="roadmap-detail" data-claims="generated:.github/settings/milestones.json">{m.description}</span>
               <ul class="roadmap-epics" role="list">
                 {m.epics.map((e) => (
-                  <li>
+                  <li data-claims="generated:.github/settings/roadmap-issues.json">
                     {e.url ? <a href={e.url}>{epicName(e.title)}</a> : epicName(e.title)}
                     <span class="roadmap-progress">
                       {progressText(e.done, e.total, "sub-issue")}

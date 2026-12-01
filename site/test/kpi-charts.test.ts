@@ -1,8 +1,9 @@
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { siteText } from "../../scripts/claims/check.mjs";
 import {
   arenaVersions,
   buildScorecard,
@@ -51,6 +52,9 @@ const live = () => buildScorecard(board, null, { champion: PINNED, changelog, ba
 const withFixture = () =>
   buildScorecard(board, loadBenchHistory(FIXTURE), { champion: PINNED, changelog, baseline });
 const row = (m: { rows: Row[] }, id: string) => m.rows.find((r) => r.id === id) as Row;
+/** The page without its claims markers' spans, for the tests that read its words. */
+const unmark = (html: string) =>
+  html.replace(/<span data-claims="generated:[^"]+">([^<]*)<\/span>/g, "$1");
 
 // A colour written into the markup instead of a token: a hex colour, rgb() or a fill/stroke value.
 // An issue link's text ("#107") is not a colour.
@@ -64,6 +68,8 @@ describe("numbers", () => {
     expect(wilson(0, 0)).toBeNull();
     // Six of six still starts below 0.80: six players cannot show a type is found.
     expect((wilson(6, 6) as number[])[0]).toBeLessThan(0.8);
+    // The flaw chart's caption: "its interval starts at 0.78".
+    expect(fmtInterval(wilson(6, 6))).toBe("[0.78, 1.00]");
   });
   it("rounds an interval outward and writes a real minus", () => {
     expect(fmtInterval([0.5164, 0.7364])).toBe("[0.51, 0.74]");
@@ -129,7 +135,7 @@ describe("the bench history", () => {
 
 describe("the scorecard from the real leaderboard", () => {
   const m = live();
-  const page = scorecardPage(m);
+  const page = unmark(scorecardPage(m));
   it("has a row for every KPI of the tree", () => {
     for (const id of [
       "north-star",
@@ -243,7 +249,7 @@ describe("the scorecard from the real leaderboard", () => {
     expect(verdictText(fm, "EXP-0001", "recall_at_2", "Recall")).toContain("no clear difference");
   });
   it("never writes 'no clear difference' beside an interval that excludes 0, anywhere on the page", () => {
-    for (const p of [page, scorecardPage(withFixture())]) {
+    for (const p of [page, unmark(scorecardPage(withFixture()))]) {
       const sentences = p.replace(/<[^>]+>/g, " ").split(/(?<=[.;])\s+/);
       for (const s of sentences.filter((x) => /no clear difference/.test(x))) {
         for (const iv of s.matchAll(/\[(−?\d+\.\d+), (−?\d+\.\d+)\]/g)) {
@@ -312,7 +318,7 @@ describe("the scorecard from the real leaderboard", () => {
 
 describe("the scorecard from the bench fixture", () => {
   const m = withFixture();
-  const page = scorecardPage(m);
+  const page = unmark(scorecardPage(m));
   it("fills the bench rows, labelled as a fixture and never as a measurement", () => {
     expect(row(m, "d3").tier).toBe("fixture");
     expect(row(m, "d3").status).toBe("unclear");
@@ -420,7 +426,7 @@ describe("the motif guard's floor", () => {
     expect(r.target).toBe("Every trusted tag at or above 0.97");
     expect(r.context).toContain("floor 0.97;");
     expect((r as unknown as { question: string }).question).toContain("at least 97% of the time");
-    const page = scorecardPage(buildScorecard(b, null, { champion, changelog, baseline }));
+    const page = unmark(scorecardPage(buildScorecard(b, null, { champion, changelog, baseline })));
     expect(page).toContain("A trusted tag must stay at or above 0.97 precision");
     expect(r.status).toBe(statusFor(r.interval, { kind: "min", value: 0.97 }));
   });
@@ -430,5 +436,57 @@ describe("the motif guard's floor", () => {
     const r = motif(b);
     expect(r.floor).toBeNull();
     expect(r.status).toBe("unjudged");
+  });
+});
+
+describe("the claims markers (ADR 0121)", () => {
+  // The site's claims gate reads the page less every element marked
+  // data-claims="generated:<source>": those numbers are checked in the data they come from, and
+  // these tests pin the rendering to it.
+  const m = live();
+  const page = scorecardPage(m);
+  const LB = 'data-claims="generated:lab/leaderboard.json"';
+  it("marks the measured value, pinned to the leaderboard", () => {
+    expect(page).toContain(
+      `<p class="sc-value" ${LB}><span class="sc-num">0.633</span><span class="sc-sub">[0.51, 0.74], 80%</span>`,
+    );
+    expect(page).toContain(`<span ${LB}>19 of 30</span> simulated players, 80 games each`);
+    expect(page).toContain(`<span ${LB}>700</span> constant-strength and <span ${LB}>600</span>`);
+  });
+  it("marks the body of every table, never its hand-written header", () => {
+    expect(page).toContain(
+      `<tbody ${LB}><tr><th scope="row">2.0.0</th><td>0.633 [0.51, 0.74]</td><td>19 of 30</td></tr>`,
+    );
+    expect(page).toContain('<th scope="col">100-point fall caught</th>');
+    expect(page).not.toMatch(/<(thead|table|details)[^>]*data-claims/);
+  });
+  it("marks a verdict after its hand-written label", () => {
+    expect(page).toContain(
+      `Detection of a 200-point fall: <span ${LB}>6.0.0 is lower than 5.0.0 (the paired change −0.130, 80% interval [−0.15, −0.11], which excludes 0)`,
+    );
+  });
+  it("marks the smoke bench's numbers with bench/baseline.json", () => {
+    const B = 'data-claims="generated:bench/baseline.json"';
+    expect(page).toContain(
+      `mean games to a detection is <span ${B}>${baseline.metrics.mean_games_to_detection}</span>`,
+    );
+    expect(page).toContain(
+      `<p class="sc-value" ${B}><span class="sc-num">${fmt(baseline.metrics.top2_agreement)}</span>`,
+    );
+  });
+  it("names only files that exist, and leaves no leaderboard number in the checked text", () => {
+    const sources = [...page.matchAll(/data-claims="generated:([^"]+)"/g)].map((x) => x[1]);
+    expect(sources.length).toBeGreaterThan(20);
+    for (const s of new Set(sources)) expect(existsSync(join(ROOT, s as string)), s).toBe(true);
+    const { text, problems } = siteText(`<main>${page}</main>`, {
+      exists: (p: string) => existsSync(join(ROOT, p)),
+    });
+    expect(problems).toEqual([]);
+    for (const n of ["0.633", "19 of 30", "0.835", "0.797", "0.887", "0.523", "9 of 15"])
+      expect(text, n).not.toContain(n);
+  });
+  it("marks the bench history's rows with their file", () => {
+    const fx = scorecardPage(withFixture());
+    expect(fx).toContain('data-claims="generated:site/test/fixtures/bench-history.json"');
   });
 });
