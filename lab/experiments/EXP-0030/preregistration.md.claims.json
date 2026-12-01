@@ -1,0 +1,204 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Section 2's lag-1 bias is 0.0185",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:103 (lag-1 correlation) and lab/experiments/EXP-0030/preregistration.md:36"
+    },
+    {
+      "quote": "Section 2's lag-1 bias is 0.0185",
+      "value": 0.0185,
+      "source": "expr:0.984 - {json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1}",
+      "rounding": "4dp",
+      "note": "the model at φ = 0.984 (lab/experiments/EXP-0030/preregistration.md:36) less EXP-0015's measured lag-1; lab/experiments/EXP-0030/math.md:237 (Finding 1)"
+    },
+    {
+      "quote": "not \"about 0.015\"",
+      "value": 0.015,
+      "source": "literal:0.015",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:36 (biased down by about 0.015)"
+    },
+    {
+      "quote": "the model at φ = 0.984 reproduces",
+      "value": 0.984,
+      "source": "literal:0.984",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:36 (φ ≈ 0.984)"
+    },
+    {
+      "quote": "EXP-0015's measured 0.9655 exactly",
+      "value": 0.9655,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "\"σ ≈ 31, φ ≈ 0.984 at K ≈ 11.6\"",
+      "value": 31,
+      "source": "literal:31",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:36 (σ ≈ 31)"
+    },
+    {
+      "quote": "\"σ ≈ 31, φ ≈ 0.984 at K ≈ 11.6\"",
+      "value": 0.984,
+      "source": "literal:0.984",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:36 (φ ≈ 0.984)"
+    },
+    {
+      "quote": "\"σ ≈ 31, φ ≈ 0.984 at K ≈ 11.6\"",
+      "value": 11.6,
+      "source": "literal:11.6",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:36 (an effective K of about 11.6)"
+    },
+    {
+      "quote": "is 31.9 and 0.983 under its own assumptions",
+      "value": 31.9,
+      "source": "literal:31.9",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/math.md:239 (Finding 2: σ = 31.9 at K = 11.6 under p(1 − p) = 1/4); needs a square root, which an expr cannot take"
+    },
+    {
+      "quote": "is 31.9 and 0.983 under its own assumptions",
+      "value": 0.983,
+      "source": "expr:1 - 2.302585092994046 / 400 * 11.6 * 0.5 / 2",
+      "rounding": "3dp",
+      "note": "φ = 1 − a, a = q s / 2, s = K √(1/4) at K = 11.6 (lab/experiments/EXP-0030/preregistration.md:36), q = ln 10 / 400 (lab/experiments/EXP-0030/analysis.py:101); lab/experiments/EXP-0030/math.md:239 gives 0.9833"
+    },
+    {
+      "quote": "level is about 0.024, not the stated 5%",
+      "value": 0.024,
+      "source": "literal:0.024",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/math.md:195 (Finding 3: four looks spend at most 0.024); lab/experiments/EXP-0030/math.md:301 (exact size 0.00598 a look)"
+    },
+    {
+      "quote": "level is about 0.024, not the stated 5%",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/preregistration.md:116 (the 5% is split between the two candidates and the two looks)"
+    },
+    {
+      "quote": "the detection upper end at 250 games is 0.9951",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the detection upper end at 250 games is 0.9951",
+      "value": 0.9951,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/1",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "(quoted 0.99)",
+      "value": 0.99,
+      "source": "literal:0.99",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/decision.md:32 (the detection table's 0.99 [0.98, 0.99])"
+    },
+    {
+      "quote": "`run_minutes: 15`",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/math.md:241 (the old figure, Finding 4)"
+    },
+    {
+      "quote": "` is 14.3;",
+      "value": 14.3,
+      "source": "expr:858 / 60",
+      "rounding": "1dp",
+      "note": "858 s from lab/experiments/EXP-0030/review.md:60"
+    },
+    {
+      "quote": "\"17%\" is 17.7%",
+      "value": 17,
+      "source": "literal:17",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/math.md:241 (the old figure, Finding 4)"
+    },
+    {
+      "quote": "\"17%\" is 17.7%",
+      "value": 17.7,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "\"74 games apart\" is the month's game count",
+      "value": 74,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/games_median",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the windows start about 69 games apart",
+      "value": 69,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/cohort/games_median} - 5",
+      "rounding": "exact",
+      "note": "the five-game windows' starts are n_g − 5 apart (lab/experiments/EXP-0030/math.md:241, Finding 4 (d))"
+    },
+    {
+      "quote": "mean z² of 2.37 at every window",
+      "value": 2.37,
+      "source": "json:lab/experiments/EXP-0030/results.json#/cohort/settled/mean_z2",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "which gives 0.20 a side",
+      "value": 0.2,
+      "source": "literal:0.203",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0030/math.md:243 (Finding 5: Φ(−1.2816/κ) = 0.203 a side at κ² = 2.37); needs Φ and a square root, which an expr cannot take"
+    },
+    {
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 0.99,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/share",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 0.98,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/0",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 1.0,
+      "source": "json:lab/experiments/EXP-0030/results.json#/candidates/memory-halves/detection/5/ci80/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 69,
+      "source": "expr:{json:lab/experiments/EXP-0030/results.json#/cohort/games_median} - 5",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 18,
+      "source": "expr:100 * {json:lab/experiments/EXP-0030/results.json#/exploratory/new_account/2/memory-halves/falling/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "0.99 [0.98, 1.00] and the cohort's windows as about 69 games apart, and `summary.md` gives the new-account cell as 18% and `run_minutes` as 14.3",
+      "value": 14.3,
+      "source": "expr:858 / 60",
+      "rounding": "1dp",
+      "note": "lab/experiments/EXP-0030/review.md:60 gives the run's 858 s"
+    },
+    {
+      "quote": "the 250-game detection",
+      "value": 250,
+      "source": "literal:250",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0030/decision.md:32 (the 250-game row)"
+    }
+  ]
+}
