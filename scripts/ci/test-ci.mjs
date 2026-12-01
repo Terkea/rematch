@@ -607,6 +607,8 @@ test("every Dockerfile download retries, so a CDN blip does not turn main red (#
     .map((f) => [f, readFileSync(join(root, f), "utf8")]);
   assert.ok(dockerfiles.length >= 5);
   assert.deepEqual(curlWithoutRetry(dockerfiles), []);
+});
+
 // ---- the metric registry: G13, G14, G15 ---------------------------------------------------------
 
 const metricsFixture = () => ({
