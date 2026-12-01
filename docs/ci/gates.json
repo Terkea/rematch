@@ -1,6 +1,6 @@
 {
   "schema": "gates-v1",
-  "note": "The error rate of every required check (ADR 0121, gate G6): exact (a deterministic pass/fail), proven (a math.md result proving its false-alarm rate) or waived until an experiment decides. scripts/ci/gate-liveness.mjs enforces it.",
+  "note": "The error rate of every required check (ADR 0121, gate G6): exact (a deterministic pass/fail), proven (a math.md result proving its false-alarm rate) or waived until an experiment decides. scripts/ci/gate-liveness.mjs enforces it. required_since, when present, is when the ruleset began requiring the check; the online liveness check holds only pull requests merged after it.",
   "checks": {
     "ts": {
       "kind": "exact",
@@ -36,6 +36,7 @@
     },
     "lab": {
       "kind": "parts",
+      "required_since": "2026-11-29T00:52:44Z",
       "parts": {
         "experiments": {
           "kind": "exact",
@@ -50,6 +51,7 @@
     },
     "bench": {
       "kind": "parts",
+      "required_since": "2026-11-29T00:52:44Z",
       "parts": {
         "recall_at_2": {
           "kind": "proven",
@@ -88,6 +90,7 @@
     },
     "lean": {
       "kind": "exact",
+      "required_since": "2026-11-29T00:52:44Z",
       "why": "A proof checks or it does not; sorry and non-standard axioms fail."
     },
     "sensitive-paths": {
@@ -96,10 +99,12 @@
     },
     "claims": {
       "kind": "exact",
+      "required_since": "2026-11-29T00:52:44Z",
       "why": "Each claim recomputes from its source within its stated rounding, and the recheck stamp's hash matches or not."
     },
     "gate-liveness": {
       "kind": "exact",
+      "required_since": "2026-11-29T00:52:44Z",
       "why": "Structural rules over the workflow files, this registry and the main-red issue."
     }
   }

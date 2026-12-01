@@ -134,6 +134,53 @@ test("G4 online: every merged PR's head commit passed every required check", () 
   );
 });
 
+test("G4 online: a check is owed only by pull requests merged after it became required", () => {
+  const now = Date.parse("2026-11-30T12:00:00Z");
+  const before = {
+    number: 142,
+    head: "b1bb719af143",
+    mergedAt: "2026-11-28T23:40:42Z",
+    checks: new Map([["ts", "success"]]),
+  };
+  const after = { ...before, number: 150, mergedAt: "2026-11-29T09:00:00Z" };
+  const requiredSince = { lab: "2026-11-29T00:52:44Z" };
+  const run = (prs) =>
+    onlineProblems({ required: ["ts", "lab"], mergedPrs: prs, scheduled: {}, now, requiredSince })
+      .problems;
+  assert.deepEqual(run([before]), []);
+  assert.deepEqual(run([after]), [
+    "#150 merged with `lab` never reported on its head b1bb719af143",
+  ]);
+  // ts has no required_since, so every merged pull request owes it.
+  const noTs = { ...before, checks: new Map() };
+  assert.deepEqual(run([noTs]), ["#142 merged with `ts` never reported on its head b1bb719af143"]);
+});
+
+test("G6: a required_since must be an ISO time with its zone", () => {
+  const gates = (since) => ({
+    schema: "gates-v1",
+    checks: { ts: { kind: "exact", why: "x", required_since: since } },
+  });
+  const run = (since) =>
+    gatesProblems({
+      required: ["ts"],
+      gates: gates(since),
+      exists: () => false,
+      read: () => null,
+      today: "2026-11-30",
+    }).problems;
+  assert.deepEqual(run("2026-11-29T00:52:44Z"), []);
+  assert.match(run("29 Nov").join(), /ts's required_since/);
+  assert.match(run("2026-11-29").join(), /ts's required_since/);
+});
+
+test("G4 online: gates.json dates the five checks the ruleset gained in #140", () => {
+  const g = JSON.parse(readFileSync(join(root, "docs/ci/gates.json"), "utf8"));
+  for (const c of ["lab", "bench", "lean", "claims", "gate-liveness"]) {
+    assert.equal(g.checks[c].required_since, "2026-11-29T00:52:44Z", c);
+  }
+});
+
 test("G4 online: a scheduled gate with no success in 8 days fails; one that never ran warns", () => {
   const stale = { "lean.yml": [{ conclusion: "success", created_at: "2026-11-15T05:17:00Z" }] };
   assert.match(
