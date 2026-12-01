@@ -7,7 +7,8 @@
 //!    runners drain again until 90 %;
 //! 3. runners still busy are forced within the rest of the grace (90 %-100 %): their handlers
 //!    are cancelled, then aborted, and their jobs always released (`release_owned`), again
-//!    without using an attempt. The window bounds the wait for the handlers, not the release:
+//!    without using an attempt; each released job's `Handler::on_released` then undoes what its
+//!    aborted handler could not (an analysis puts its game back to `pending`). The window bounds the wait for the handlers, not the release:
 //!    the release runs to completion (or to the hard deadline), since a release cut short
 //!    leaves its jobs leased for a whole lease;
 //! 4. the engines (if not closed yet) and the database pool are closed.

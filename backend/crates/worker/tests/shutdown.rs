@@ -616,3 +616,82 @@ async fn a_release_slower_than_the_force_budget_still_lands(pool: PgPool) {
     aborted(&dropped).await;
     assert_eq!(job_state(&pool, id).await, ("queued".to_owned(), 0, true));
 }
+
+/// An analyse hook that never finishes and never looks at its cancel token, so the force step
+/// has to abort the handler before it can put its game back to `pending` itself.
+struct StuckHook {
+    entered: Arc<AtomicUsize>,
+}
+
+impl analysis::hook::AnalyseHook for StuckHook {
+    fn prepare<'a>(
+        &'a self,
+        _input: analysis::hook::HookInput<'a>,
+    ) -> BoxFuture<'a, Result<Box<dyn analysis::hook::PreparedHook>, analysis::hook::HookError>>
+    {
+        self.entered.fetch_add(1, Ordering::SeqCst);
+        futures::future::pending().boxed()
+    }
+}
+
+/// A forced shutdown leaves no game `analysing`: the handler is aborted before its own
+/// `pending` write, so the runner's release puts the game back (issue #202). Asserted on state:
+/// the hook blocks until the abort, whatever the host's speed.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_forced_shutdown_puts_the_aborted_game_back_to_pending(pool: PgPool) {
+    let (acct, id) = add_game(&pool, RUY, "forced").await;
+    let queue = Queue::new(pool.clone());
+    assert!(
+        analysis::jobs::analyse::enqueue_analyse(&queue, id, acct)
+            .await
+            .unwrap()
+    );
+    let entered = Arc::new(AtomicUsize::new(0));
+    let mut stuck = deps(&pool, Arc::new(FakeAnalyser::new()));
+    stuck.hook = Some(Arc::new(StuckHook {
+        entered: entered.clone(),
+    }));
+    let runner = spawn_analyse_runner(queue, stuck, &RunnerConfig::fast_for_tests(), 1);
+    wait_until(
+        "the handler to block in the hook",
+        Duration::from_secs(20),
+        || {
+            let entered = entered.clone();
+            async move { (entered.load(Ordering::SeqCst) == 1).then_some(()) }
+        },
+    )
+    .await;
+    assert_eq!(
+        game(&pool, id).await.analysis_status,
+        AnalysisStatus::Analysing
+    );
+
+    let handles = ShutdownHandles {
+        runners: vec![Box::new(runner)],
+        engines: Box::new(Noop),
+        db: Box::new(Noop),
+    };
+    assert_eq!(
+        shutdown(handles, ShutdownOptions::with_grace(Duration::from_secs(1))).await,
+        0
+    );
+    assert_eq!(analyse_job(&pool, id).await, ("queued".to_owned(), 0));
+    assert_eq!(
+        game(&pool, id).await.analysis_status,
+        AnalysisStatus::Pending
+    );
+
+    // Nothing is lost: the next worker finishes the game.
+    let next = spawn_analyse_runner(
+        Queue::new(pool.clone()),
+        deps(&pool, Arc::new(FakeAnalyser::new())),
+        &RunnerConfig::fast_for_tests(),
+        1,
+    );
+    wait_until("the next worker to finish the game", Duration::from_secs(20), || {
+        let pool = pool.clone();
+        async move { (game(&pool, id).await.analysis_status == AnalysisStatus::Done).then_some(()) }
+    })
+    .await;
+    next.shutdown(Duration::from_secs(5)).await;
+}

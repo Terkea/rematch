@@ -12,7 +12,8 @@
 //!   generation and resets `analysis_attempts`;
 //! - a closed engine pool or a cancelled job token (shutdown, lost lease) leaves the game
 //!   `pending` and releases the job without using an attempt, on any attempt (TS dead-lettered
-//!   it on the final attempt);
+//!   it on the final attempt); a handler aborted by a forced shutdown before that write gets it
+//!   from `on_released`;
 //! - a deadline overrun is a retryable `timeout`;
 //! - every attempt that claimed the game records a `job_metrics` row (ADR 0036).
 
@@ -278,7 +279,44 @@ impl Handler for AnalyseGameHandler {
         }
         .boxed()
     }
+
+    /// A forced shutdown aborted the handler, possibly before its own `pending` write (issue
+    /// #202): put the game back to `pending`, as that write would have, so no game is left
+    /// `analysing` with nothing running it. The job is `queued` again by now, so a worker that
+    /// already claimed it owns the game: the write applies only while the game is still
+    /// `analysing` and no analyse job for it is running. A claim that commits after this write
+    /// sets `analysing` again, as it should.
+    fn on_released<'a>(&'a self, job: &'a Job) -> BoxFuture<'a, ()> {
+        async move {
+            let deps = &self.0;
+            let Ok(payload) = serde_json::from_value::<AnalyseGamePayload>(job.payload.clone())
+            else {
+                return;
+            };
+            let reset = sqlx::query(
+                "UPDATE games SET analysis_status = 'pending', analysis_error = $2, \
+                 pending_since = now() \
+                 WHERE id = $1 AND analysis_status = 'analysing' \
+                 AND NOT EXISTS (SELECT 1 FROM jobs WHERE state = 'running' \
+                   AND (id = $3 OR (kind = $4 AND dedupe_key = $5)))",
+            )
+            .bind(payload.game_id)
+            .bind(SHUTDOWN_MESSAGE)
+            .bind(job.id)
+            .bind(KIND_ANALYSE)
+            .bind(analyse_key(payload.game_id))
+            .execute(&deps.pool)
+            .await;
+            if let Err(e) = reset {
+                tracing::warn!(game_id = %payload.game_id, error = %e, "on_released write failed");
+            }
+        }
+        .boxed()
+    }
 }
+
+/// The game's `analysis_error` when a shutdown interrupted its analysis.
+const SHUTDOWN_MESSAGE: &str = "analysis interrupted by shutdown";
 
 /// Why an attempt stopped before `done` or `skipped`.
 #[derive(thiserror::Error, Debug)]
@@ -538,7 +576,7 @@ async fn on_failure(
         let message = if pool_closed || hook_cancelled {
             failure.to_string()
         } else {
-            "analysis interrupted by shutdown".to_owned()
+            SHUTDOWN_MESSAGE.to_owned()
         };
         let message = truncate_chars(&message, MAX_ERROR_CHARS);
         if let Err(e) = fence

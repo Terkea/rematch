@@ -30,8 +30,8 @@
 //! - **Shutdown:** [`RunnerHandle::stop`] stops claiming and lets in-flight jobs finish
 //!   ([`RunnerHandle::wait_idle`]); [`RunnerHandle::force`] cancels every handler, waits up to
 //!   1 s, then hands the remaining jobs back with [`Queue::release_owned`] without using an
-//!   attempt. A retryable failure after `force` (handler error, hard timeout or panic) is
-//!   recorded as a release too; an `Unrecoverable` one stays failed, provided its write lands
+//!   attempt and calls [`Handler::on_released`] for each. A retryable failure after `force`
+//!   (handler error, hard timeout or panic) is recorded as a release too; an `Unrecoverable` one stays failed, provided its write lands
 //!   within [`FORCE_GRACE`] (otherwise `release_owned` re-queues it). Both are re-entrant;
 //!   [`RunnerHandle::shutdown`] combines them with a grace period.
 
@@ -83,6 +83,16 @@ pub trait Handler: Send + Sync + 'static {
     /// [`STALLED_REASON`]). The default does nothing.
     fn on_dead<'a>(&'a self, job: &'a Job, reason: &'a str) -> BoxFuture<'a, ()> {
         let _ = (job, reason);
+        Box::pin(async {})
+    }
+
+    /// Called once for each job a forced shutdown handed back to the queue
+    /// ([`RunnerHandle::force_within`]), after the release committed. The job's handler was
+    /// cancelled and may have been aborted before it recorded anything, so this is where a kind
+    /// undoes state its handler set while running (the job is `queued` again by now and may be
+    /// claimed by another worker: fence the write). The default does nothing.
+    fn on_released<'a>(&'a self, job: &'a Job) -> BoxFuture<'a, ()> {
+        let _ = job;
         Box::pin(async {})
     }
 }
@@ -342,8 +352,8 @@ impl RunnerHandle {
     /// lossless, and a release cut off on a loaded host or behind a row lock would leave the
     /// job leased for a whole lease and cost it a stall. So a handler that ignores its
     /// cancellation cannot keep its job leased, and this returns within `budget` plus one
-    /// release; a caller that needs a hard bound (the worker's shutdown deadline) applies it
-    /// around the call. Re-entrant.
+    /// release and the released jobs' [`Handler::on_released`] calls; a caller that needs a hard
+    /// bound (the worker's shutdown deadline) applies it around the call. Re-entrant.
     pub async fn force_within(&self, budget: Duration) {
         let s = &self.shared;
         let deadline = Instant::now() + budget;
@@ -357,14 +367,19 @@ impl RunnerHandle {
         let abort = FORCE_GRACE.min(left() / 4);
         let _ = tokio::time::timeout(abort, s.finished.cancelled()).await;
         let _ = tokio::time::timeout(abort, rx.wait_for(|n| *n == 0)).await;
-        match s.queue.release_owned(&s.owner).await {
-            Ok(0) => {}
-            Ok(n) => tracing::warn!(
-                lease_owner = %s.owner,
-                kind = s.handler.kind(),
-                released = n,
-                "force-released in-flight jobs without using an attempt"
-            ),
+        match s.queue.release_owned_jobs(&s.owner).await {
+            Ok(jobs) if jobs.is_empty() => {}
+            Ok(jobs) => {
+                tracing::warn!(
+                    lease_owner = %s.owner,
+                    kind = s.handler.kind(),
+                    released = jobs.len(),
+                    "force-released in-flight jobs without using an attempt"
+                );
+                for job in &jobs {
+                    s.handler.on_released(job).await;
+                }
+            }
             Err(e) => tracing::error!(
                 lease_owner = %s.owner,
                 kind = s.handler.kind(),
