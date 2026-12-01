@@ -152,5 +152,13 @@ export async function enterAge(page: Page, year: number, month: number): Promise
   await hydrated(page);
   await page.getByLabel("Month").selectOption(String(month));
   await page.getByLabel("Year").selectOption(String(year));
+  // Wait for the answer to be stored and the form to move on. Returning at the click let the
+  // next goto overtake POST /api/age: the user still had no age, the guard sent them back to
+  // /welcome/age, and games.spec step 8 waited for a not-found that never came (#172).
+  const stored = page.waitForResponse(
+    (r) => new URL(r.url()).pathname === "/api/age" && r.request().method() === "POST",
+  );
   await page.getByRole("button", { name: "Continue" }).click();
+  await stored;
+  await expect(page).not.toHaveURL(/\/welcome\/age$/);
 }
