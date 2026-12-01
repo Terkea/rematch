@@ -23,8 +23,8 @@
     {
       "id": "player-gains-one-short",
       "why": "A player whose misses flip gains one interval fewer than it missed, so the law is not the generating function's.",
-      "find": "                n = (0 if lost else h) + ((R - h) if gained else 0)",
-      "replace": "                n = (0 if lost else h) + ((R - h - 1) if gained and h < R else 0)",
+      "find": "                n = (0 if lost else h) + ((size - h) if gained else 0)",
+      "replace": "                n = (0 if lost else h) + ((size - h - 1) if gained and h < size else 0)",
       "must_fail": [
         "R3 the convolution is the generating function's expansion (player, 12x4+3x0)",
         "R9 analysis.py's rates, law and rule equal this file's, fraction for fraction"
@@ -38,6 +38,16 @@
       "must_fail": [
         "R1 the rule and the band are the bench crate's (results.rs)",
         "R8 at 48 of 60 the band [0.65, 0.95] passes exactly the runs the rule passes at k = 9"
+      ]
+    },
+    {
+      "id": "flaw-splits-one-short",
+      "why": "The flaw splits allow at most 11 covered intervals a flaw instead of 12, so some splits of the baseline are never enumerated.",
+      "find": "    units, size = (F, FLAW_SIZE) if model == \"flaw\" else (P, R)",
+      "replace": "    units, size = (F, FLAW_SIZE - 1) if model == \"flaw\" else (P, R)",
+      "must_fail": [
+        "R6 analysis.mixes lists every split once: the Gaussian binomial count, every i0, both units",
+        "R7 the worst trip rate over splits and both models falls with k to 0; analysis finds it"
       ]
     }
   ]

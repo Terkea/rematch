@@ -6,9 +6,9 @@ Run from this folder in the lab image:
 
 Each check prints one line, PASS or FAIL; the script exits 1 if any fails. The law of the rule is
 implemented here a second time from math.md section 3, not imported, and compared with
-analysis.py's. Before the results exist no check prints the decision's numbers (the trip rates
-at the registered null, k* or the tolerance); with the decision, `numbers` will recompute them
-from results.json.
+analysis.py's. `evidence` reads EXP-0001's arena records for section 7's evidence on the flip
+model, and `disclosed` recomputes what section 6 says the author's scratch run showed; with the
+decision, `numbers` will recompute the rest from results.json.
 
 1. Symbolic (sympy): Results 2 to 5 and the enumeration count of Result 6.
 2. Exhaustive on the lattice, in IEEE doubles as the Rust computes them: Results 1 and 8.
@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE))
 import analysis  # noqa: E402
 
 P, R = 15, 4  # players, intervals a player
+F, FLAW_SIZE = 5, 12  # flaws, intervals a flaw (3 players of 4)
 N = P * R
 M = 48  # 0.8 * N
 I0 = 48  # the registered baseline
@@ -64,13 +65,16 @@ def own_rates(i0: int, b: Fraction, delta: Fraction) -> tuple[Fraction, Fraction
     return b + (-delta) / c0, b * c0 / (1 - c0)
 
 
-def own_player(h: int, loss, gain, model: str) -> dict[int, Fraction]:
+def own_unit(h: int, loss, gain, model: str) -> dict[int, Fraction]:
+    """One unit: a player (4 intervals) or a flaw (12), flipping together; or a player whose
+    intervals flip one by one."""
+    size = FLAW_SIZE if model == "flaw" else R
     out: dict[int, Fraction] = {}
-    if model == "player":
+    if model in ("player", "flaw"):
         for lost in (0, 1):
             for gained in (0, 1):
                 p = (loss if lost else 1 - loss) * (gain if gained else 1 - gain)
-                n = (0 if lost else h) + ((R - h) if gained else 0)
+                n = (0 if lost else h) + ((size - h) if gained else 0)
                 out[n] = out.get(n, 0) + p
         return out
     for kept in range(h + 1):
@@ -92,7 +96,7 @@ def own_law(split, loss, gain, model):
     for h in split:
         nxt: dict[int, Fraction] = {}
         for x, p in out.items():
-            for y, q in own_player(h, loss, gain, model).items():
+            for y, q in own_unit(h, loss, gain, model).items():
                 nxt[x + y] = nxt.get(x + y, 0) + p * q
         out = nxt
     return out
@@ -102,18 +106,19 @@ def own_trips(now: int, was: int, k: int) -> bool:
     return abs(now - M) - abs(was - M) >= k + 1
 
 
-def own_splits(i0: int) -> list[tuple[int, ...]]:
+def own_splits(i0: int, model: str = "player") -> list[tuple[int, ...]]:
+    units, size = (F, FLAW_SIZE) if model == "flaw" else (P, R)
     out = []
 
     def rec(left, top, cur):
-        if len(cur) == P:
+        if len(cur) == units:
             if left == 0:
                 out.append(tuple(cur))
             return
         for x in range(min(top, left), -1, -1):
             rec(left - x, x, [*cur, x])
 
-    rec(i0, R, [])
+    rec(i0, size, [])
     return out
 
 
@@ -200,6 +205,15 @@ def symbolic() -> None:
             check(
                 f"R3 the convolution is the generating function's expansion ({model}, {label})", ok
             )
+    for split in ((12, 12, 12, 12, 0), (12, 12, 11, 9, 4)):
+        G = sp.prod(
+            [((1 - ell) * t**hj + ell) * ((1 - g) + g * t ** (FLAW_SIZE - hj)) for hj in split]
+        )
+        poly = sp.Poly(sp.expand(G.subs({ell: sp.Rational(1, 10), g: sp.Rational(2, 5)})), t)
+        law = own_law(split, Fraction(1, 10), Fraction(2, 5), "flaw")
+        ok = all(sp.Rational(law.get(x, 0)) == poly.coeff_monomial(t**x) for x in range(N + 1))
+        label = "+".join(f"{split.count(v)}x{v}" for v in sorted(set(split), reverse=True))
+        check(f"R3 the convolution is the generating function's expansion (flaw, {label})", ok)
     # Result 4: interval flips do not depend on the split.
     ref = own_law((4,) * 12 + (0,) * 3, B, Fraction(2, 5), "interval")
     same = all(own_law(s, B, Fraction(2, 5), "interval") == ref for s in own_splits(I0))
@@ -240,22 +254,24 @@ def symbolic() -> None:
 
 def enumeration() -> None:
     q = sp.Symbol("q")
-    gauss = sp.Poly(
-        sp.expand(
-            sp.cancel(
-                sp.prod([1 - q ** (P + R - i) for i in range(R)])
-                / sp.prod([1 - q ** (i + 1) for i in range(R)])
-            )
-        ),
-        q,
-    )
+
+    def gauss(units: int, size: int) -> sp.Poly:
+        num = sp.prod([1 - q ** (units + size - i) for i in range(size)])
+        return sp.Poly(
+            sp.expand(sp.cancel(num / sp.prod([1 - q ** (i + 1) for i in range(size)]))), q
+        )
+
     ok = True
-    for i0 in range(N + 1):
-        got = analysis.mixes(i0)
-        ok &= len(got) == len(set(got)) == gauss.coeff_monomial(q**i0) == len(own_splits(i0))
-        ok &= all(len(s) == P and sum(s) == i0 and all(0 <= h <= R for h in s) for s in got)
+    for model, units, size in (("player", P, R), ("flaw", F, FLAW_SIZE)):
+        gq = gauss(units, size)
+        for i0 in range(N + 1):
+            got = analysis.mixes(i0, units, size)
+            ok &= len(got) == len(set(got)) == gq.coeff_monomial(q**i0)
+            ok &= len(got) == len(own_splits(i0, model))
+            ok &= all(len(s) == units and sum(s) == i0 and max(s, default=0) <= size for s in got)
     check(
-        "R6 analysis.mixes lists every split once: the Gaussian binomial count, every i0", bool(ok)
+        "R6 analysis.mixes lists every split once: the Gaussian binomial count, every i0, both units",
+        bool(ok),
     )
 
 
@@ -281,8 +297,19 @@ def simulation(sims: int = 200_000) -> None:
                 se = math.sqrt(max(p * (1 - p), 1e-12) / sims)
                 worst = max(worst, abs(hat - p) / se if se > 1e-6 else abs(hat - p) * 1e6)
             worst = worst if mean_ok else float("inf")
+    for split in ((12, 12, 12, 12, 0), (12, 9, 9, 9, 9)):
+        hv = np.array(split)
+        kept = hv * (rng.random((sims, F)) >= float(loss))
+        got = (FLAW_SIZE - hv) * (rng.random((sims, F)) < float(gain))
+        now = (kept + got).sum(1)
+        law = own_law(split, loss, gain, "flaw")
+        for k in range(13):
+            p = float(sum(v for x, v in law.items() if own_trips(x, I0, k)))
+            hat = float(np.mean(np.abs(now - M) - abs(I0 - M) >= k + 1))
+            se = math.sqrt(max(p * (1 - p), 1e-12) / sims)
+            worst = max(worst, abs(hat - p) / se if se > 1e-6 else abs(hat - p) * 1e6)
     check(
-        "R3 the exact trip rates match draws of the model, both flips, three splits, k = 0 to 12",
+        "R3 the exact trip rates match draws of the model, three flip models, k = 0 to 12",
         worst < 4,
         f"largest gap {worst:.2f} SE",
     )
@@ -295,8 +322,8 @@ def agreement() -> None:
     ok = analysis.rates(I0, B, zero) == (loss, gain)
     for delta in (Fraction(-3, 20), Fraction(-1, 20), Fraction(1, 10)):
         ok &= analysis.rates(I0, B, delta) == own_rates(I0, B, delta)
-    for model in ("player", "interval"):
-        for s in own_splits(I0):
+    for model in ("player", "flaw", "interval"):
+        for s in own_splits(I0, "flaw" if model == "flaw" else "player"):
             ok &= analysis.law(s, loss, gain, model, budget) == own_law(s, loss, gain, model)
     ok &= all(
         analysis.trips(i, w, k) == own_trips(i, w, k)
@@ -305,25 +332,26 @@ def agreement() -> None:
         for i in range(N + 1)
     )
     check("R9 analysis.py's rates, law and rule equal this file's, fraction for fraction", bool(ok))
-    # Result 7: the worst rate over splits is non-increasing in k and reaches 0.
+    # Result 7: the worst rate over splits and the registered models falls with k and reaches 0.
     worst = [Fraction(0)] * (N + 1)
-    for s in own_splits(I0):
-        law = own_law(s, loss, gain, "player")
+    for model, s in [(m, s) for m in ("player", "flaw") for s in own_splits(I0, m)]:
+        law = own_law(s, loss, gain, model)
         for k in range(N + 1):
             worst[k] = max(
                 worst[k], sum((p for x, p in law.items() if own_trips(x, I0, k)), Fraction(0))
             )
     mono = all(worst[k + 1] <= worst[k] for k in range(N)) and worst[N] == 0
-    res = analysis.over_mixes(I0, B, zero, "player", budget)
+    res = {m: analysis.over_mixes(I0, B, zero, m, budget) for m in ("player", "flaw")}
     check(
-        "R7 the worst split's trip rate falls with k to 0, and analysis.over_mixes finds it",
-        mono and res["worst"] == worst,
+        "R7 the worst trip rate over splits and both models falls with k to 0; analysis finds it",
+        mono and analysis.registered_worst(res) == worst,
     )
     # The rule of section 9 on cases whose answer is known; and on this file's own worst rates.
     a = Fraction(1, 5)
     cases = [
         ([Fraction(1, 2), Fraction(3, 10), a, Fraction(0)], 2, "ship"),
-        ([Fraction(1, 2)] * 9 + [Fraction(1, 10), Fraction(0)], 9, "drop"),
+        ([Fraction(1, 2)] * 9 + [Fraction(1, 10), Fraction(0)], 9, "tripwire"),
+        ([Fraction(1, 2)] * 48 + [Fraction(0)] * 13, 48, "drop"),
         ([Fraction(1, 2)] * 8 + [a, Fraction(0)], 8, "ship"),
     ]
     ok = all(
@@ -332,19 +360,81 @@ def agreement() -> None:
     kstar = next(k for k, w in enumerate(worst) if w <= a)
     d = analysis.decide(worst)
     ok &= d["k"] == kstar and d["tolerance"] == round((kstar + 0.5) / N, 3)
-    ok &= d["outcome"] == ("ship" if kstar < 9 else "drop")
+    ok &= d["outcome"] == ("ship" if kstar < 9 else "tripwire" if kstar < 48 else "drop")
     check(
-        "R9 decide takes the smallest k at or under 0.20 and ships only below the band's 9",
+        "R9 decide takes the smallest k at or under 0.20: a gate below 9, a tripwire below 48",
         bool(ok),
     )
-    again = analysis.over_mixes(I0, B, zero, "player", budget)
+    again = analysis.over_mixes(I0, B, zero, "flaw", budget)
     check(
         "R9 two runs give the same fractions",
-        again["worst"] == res["worst"] and again["best"] == res["best"],
+        again["worst"] == res["flaw"]["worst"] and again["best"] == res["flaw"]["best"],
+    )
+
+
+def evidence() -> None:
+    """Section 7's evidence on the flip model: EXP-0001's arena records (lab/leaderboard.json),
+    each version against the one before on the same 30 pilot players (6 a flaw, 4 intervals up to
+    80 games). Which players' coverage flags changed, by flaw."""
+    board = json.loads((REPO / "lab/leaderboard.json").read_text(encoding="utf-8"))
+    recs = {r["algorithm_id"]: r for r in board["records"] if r["experiment"] == "EXP-0001"}
+    pairs = []
+    for r in recs.values():
+        a = recs.get(r["against"])
+        if a is None or a is r:
+            continue
+        moved: dict[str, int] = {}
+        partial = 0
+        for name, p in r["measures"]["flawed"].items():
+            q = a["measures"]["flawed"][name]
+            d = [int(x) - int(y) for x, y in zip(p["covered"], q["covered"], strict=True)]
+            moved.setdefault(p["flaw"], 0)
+            if any(d):
+                moved[p["flaw"]] += 1
+                partial += sum(1 for x in q["covered"] if not x) != sum(1 for x in d if x > 0)
+        pairs.append((r["against"].split("+")[0], r["algorithm_id"].split("+")[0], moved, partial))
+    changed = [x for x in pairs if sum(x[2].values())]
+    ok = len(changed) == 1 and changed[0][:2] == ("algo-1.1.0", "algo-2.0.0")
+    moved = changed[0][2] if changed else {}
+    by = ", ".join(f"{f} {moved[f]}" for f in sorted(moved, key=lambda f: (-moved[f], f)))
+    check(
+        "E1 the arena records: one version pair moved coverage flags, clustered by flaw",
+        ok and sorted(moved.values()) == [0, 0, 3, 3, 5],
+        f"of {len(pairs)} pairs, players moved of 6 a flaw: {by}; {sum(moved.values())} of 30 "
+        f"in all; {changed[0][3] if changed else -1} of them gained only part of their misses",
+    )
+
+
+def disclosed() -> None:
+    """Section 6's disclosure: what the author's scratch run showed, recomputed."""
+    budget = analysis.Budget({"laws": 10_000})
+    zero = Fraction(0)
+    null = {m: analysis.over_mixes(I0, B, zero, m, budget) for m in ("player", "flaw")}
+    kp, kf = (analysis.smallest_k(null[m]["worst"]) for m in ("player", "flaw"))
+    wp, wf = float(null["player"]["worst"][kp]), float(null["flaw"]["worst"][kf])
+    check(
+        "D1 the scratch run: k* under player flips, under flaw flips, and their worst rates",
+        (kp, kf) == (8, 12),
+        f"player k* {kp} at {wp:.4f}, flaw k* {kf} at {wf:.4f}",
+    )
+    fall = {m: analysis.over_mixes(I0, B, Fraction(-1, 20), m, budget) for m in analysis.MODELS}
+
+    def span(k: int, models: tuple[str, ...]) -> tuple[float, float]:
+        lo = min(float(fall[m]["best"][k]) for m in models)
+        return lo, max(float(fall[m]["worst"][k]) for m in models)
+
+    a8 = span(8, ("player", "interval"))
+    a12 = span(12, ("player", "flaw"))
+    check(
+        "D2 a fall of 0.05 caught at k 8 (player and interval flips) and at k 12 (registered)",
+        a8[0] < a8[1] and a12[0] < a12[1],
+        f"at k 8, {a8[0]:.3f} to {a8[1]:.3f}; at k 12, {a12[0]:.3f} to {a12[1]:.3f}",
     )
 
 
 if __name__ == "__main__":
+    evidence()
+    disclosed()
     source()
     lattice()
     symbolic()
