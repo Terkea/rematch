@@ -135,7 +135,7 @@ The arena caps the CPU-hours one run may plan (`MAX_CPU_HOURS` in `lab/rematch_l
 
 EXP-0029's run was killed by the kernel at 11.2 GB on a 16 GB host, and nobody logged the number: it came from Docker's live reading. No run recorded its memory, and CI set no limit, so a runaway analysis could take a hosted runner down instead of failing the job.
 
-- **The measurement.** `experiments.run_measured` runs `analysis.py` and reads the child's own peak resident memory (`ru_maxrss` from `wait4`, so no other process counts). `experiments check` prints it for every rerun.
+- **The measurement.** `experiments.run_measured` runs `analysis.py` as before, and the analysis's own process writes its VmHWM at exit (`lab/sitecustomize.py`, only when `REMATCH_PEAK_FILE` is set). A child's `ru_maxrss` does not work: Linux carries the parent's high-water mark across fork and exec, which made a 64 MB script read as 627 MB in CI. `experiments check` prints it for every rerun.
 - **The rule.** A live experiment's `summary.md` declares `run_peak_mem_mb`. A rerun that peaks above 1.1 times the declared figure is a problem. The seven live experiments decided before G17 have no figure; they are under `peak_memory` in `lab/gates-baseline.json` and warn, and a test holds that list to exactly the live experiments without one.
 - **The cap.** In `lab.yml`, the experiments check and the arena run with `docker run --memory=12g`, under a hosted runner's 16 GB.
 

@@ -616,7 +616,10 @@ out.mkdir(parents=True, exist_ok=True)
 def test_run_measured_reports_the_childs_peak(tmp_path: Path) -> None:
     exp = make(tmp_path)
     (exp / "analysis.py").write_text(ALLOCATES_64_MB, encoding="utf-8")
+    # Grow this process first: a child's ru_maxrss would inherit it, VmHWM does not (#177).
+    ballast = bytearray(512 * 1024 * 1024)
     raw, peak = experiments.run_measured(exp, tmp_path / "out")
+    del ballast
     assert json.loads(raw) == {"n": 64 * 1024 * 1024}
-    assert 64 <= peak < 400
+    assert peak is not None and 64 <= peak < 400
 

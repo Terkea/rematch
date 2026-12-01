@@ -316,24 +316,27 @@ def run_once(exp: Path, out: Path) -> bytes:
     return run_measured(exp, out)[0]
 
 
-def run_measured(exp: Path, out: Path) -> tuple[bytes, float]:
-    """One run of analysis.py: its results.json and the run's peak resident memory in MB (the
-    child's own `ru_maxrss` from wait4, so another process's memory never counts)."""
-    env = {
-        **os.environ,
-        "PYTHONPATH": str(LAB_ROOT),
-        "PYTHONHASHSEED": "0",
-        "MPLBACKEND": "Agg",
-    }
-    proc = subprocess.Popen(
-        [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out)], cwd=exp, env=env
-    )
-    _, status, usage = os.wait4(proc.pid, 0)
-    proc.returncode = os.waitstatus_to_exitcode(status)
-    if proc.returncode != 0:
-        raise subprocess.CalledProcessError(proc.returncode, proc.args)
-    # Linux reports ru_maxrss in KiB.
-    return (out / "results.json").read_bytes(), usage.ru_maxrss / 1024
+def run_measured(exp: Path, out: Path) -> tuple[bytes, float | None]:
+    """One run of analysis.py: its results.json and the run's peak resident memory in MB, or None
+    when it was not recorded. The analysis's own process writes its VmHWM at exit (the lab's
+    `sitecustomize.py`); a child's `ru_maxrss` would carry this process's high-water mark."""
+    with tempfile.TemporaryDirectory() as tmp:
+        peak_file = Path(tmp) / "peak_kib"
+        env = {
+            **os.environ,
+            "PYTHONPATH": str(LAB_ROOT),
+            "PYTHONHASHSEED": "0",
+            "MPLBACKEND": "Agg",
+            "REMATCH_PEAK_FILE": str(peak_file),
+        }
+        subprocess.run(
+            [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out)],
+            cwd=exp,
+            check=True,
+            env=env,
+        )
+        peak = int(peak_file.read_text(encoding="ascii")) / 1024 if peak_file.is_file() else None
+    return (out / "results.json").read_bytes(), peak
 
 
 def peak_memory_problems(exp: Path, measured_mb: float | None = None) -> list[str]:
@@ -725,10 +728,14 @@ def check(
     with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
         first, peak_a = run_measured(exp, Path(a))
         second, peak_b = run_measured(exp, Path(b))
-    peak = max(peak_a, peak_b)
-    print(f"{exp.name}: peak memory {peak:.0f} MB")
-    if _positive(summary_meta(exp).get("run_peak_mem_mb")):
-        problems += peak_memory_problems(exp, peak)
+    peaks = [p for p in (peak_a, peak_b) if p is not None]
+    if peaks:
+        peak = max(peaks)
+        print(f"{exp.name}: peak memory {peak:.0f} MB")
+        if _positive(summary_meta(exp).get("run_peak_mem_mb")):
+            problems += peak_memory_problems(exp, peak)
+    else:
+        print(f"{exp.name}: peak memory not recorded (the run exited without its atexit hook)")
     if first != second:
         problems.append(f"{exp.name}: two runs gave different results.json")
     if committed.read_bytes() != first:
