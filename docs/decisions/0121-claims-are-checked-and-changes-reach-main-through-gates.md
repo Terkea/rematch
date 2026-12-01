@@ -116,6 +116,13 @@ A decision could name a new experiment that its own maths shows cannot be run or
 - **The rule.** A `## Next` item of `decision.md` that names a new experiment, an EXP-NNNN with no folder in `lab/experiments` or the words "follow-up experiment", cites the parent's feasibility result as `math.md#Result N`, and `math.md` states that result (`**Result N`). Otherwise it is a `[math]` problem, under `REMATCH_MATH_RULE`.
 - **Today.** 13 items across EXP-0005, EXP-0006, EXP-0007, EXP-0008, EXP-0009 and EXP-0030 name an experiment with no folder and cite no result. All are in the baseline and warn. EXP-0029 is among them: it is frozen by its tag but has no folder on this branch.
 
+## G16, a live experiment fits the arena's budget (2026-12-01, lane `g16`)
+
+The arena caps the CPU-hours one run may plan (`MAX_CPU_HOURS` in `lab/rematch_lab/arena.py`: 1 per pull request, 4 a week, 8 a release) and refuses a plan past it, but only when it runs. EXP-0029 found by hand that going live would have taken the release arena to 8.47 of 8, which would have stopped every release.
+
+- **The rule** (`arena.budget_problems`, run by `experiments check` with no ids). For each scope it sums `run_cpu_hours` of the decided `live: true` summaries that the scope re-runs (its own and every cheaper scope's). A total over the cap is a `[budget]` problem naming the scope, the total and each experiment's share. The summary that goes live fails, not the next arena run.
+- **Today.** The live experiments re-run 0.47 CPU-hours a pull request (EXP-0002 and EXP-0015), the same 0.47 a week (no live experiment is weekly), and 5.02 a release, all inside their budgets. The release scope has 2.98 CPU-hours of room.
+
 ## What G9 to G11 cost
 
 On the maintainer's machine, G9 and G11 over all ten experiments take 2.7 s in the lab image, 2.3 s of which is EXP-0019's equivalence check. G10 takes about 1 s for the two tags. Next to the maths rule's minutes, that is noise.
