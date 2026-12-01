@@ -1076,6 +1076,29 @@ impl GenerateReportHandler {
         }
     }
 
+    /// See [`Handler::on_released`] for this handler.
+    async fn hand_back_released(&self, job: &Job) -> anyhow::Result<()> {
+        let payload: GenerateReportPayload = serde_json::from_value(job.payload.clone())?;
+        let mut tx = self.0.pool.begin().await?;
+        let queued: Option<i32> = sqlx::query_scalar(
+            "SELECT 1 FROM jobs WHERE id = $1 AND state = 'queued' FOR UPDATE SKIP LOCKED",
+        )
+        .bind(job.id)
+        .fetch_optional(&mut *tx)
+        .await?;
+        if queued.is_none() {
+            return Ok(());
+        }
+        sqlx::query(
+            "UPDATE report_runs SET status = 'queued' WHERE id = $1 AND status = 'running'",
+        )
+        .bind(payload.report_run_id)
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
+        Ok(())
+    }
+
     async fn dead(&self, job: &Job) -> anyhow::Result<()> {
         let payload: GenerateReportPayload = serde_json::from_value(job.payload.clone())?;
         let mut tx = self.0.pool.begin().await?;
@@ -1106,6 +1129,20 @@ impl Handler for GenerateReportHandler {
 
     fn handle(&self, job: Job, ctx: JobContext) -> BoxFuture<'_, Result<Value, JobError>> {
         Box::pin(self.run(job, ctx))
+    }
+
+    /// A forced shutdown aborted the handler, possibly before it handed its run back (the
+    /// runner gives handlers 1 s, less than [`CANCEL_GRACE`]): hand it back here, so the next
+    /// delivery resumes at once instead of waiting for the run to look stale. Fenced like the
+    /// analyse reset: the job is locked while still `queued` (`FOR UPDATE SKIP LOCKED`, like the
+    /// claims), so a run whose job was claimed again is left to its new worker. Paid calls the
+    /// aborted handler had not metered yet are lost with its ledger.
+    fn on_released<'a>(&'a self, job: &'a Job) -> BoxFuture<'a, ()> {
+        Box::pin(async move {
+            if let Err(e) = self.hand_back_released(job).await {
+                tracing::warn!(job = job.id, error = %format!("{e:#}"), "released run not handed back");
+            }
+        })
     }
 
     /// The job's retryable attempts ran out: the run fails (`job_dead`) with `job.failed`.

@@ -341,6 +341,14 @@ So a non-overlap claim is a test at about 7% two-sided, stricter than its 80% ra
 
 Each section states what changed between versions as a map from inputs to outputs. "No output change" means the new map equals the old one on every input. The replay goldens' byte identity is the evidence for that, and each section says why it holds.
 
+## algo-7.0.1
+
+**What changed.** Nothing in the output, and the maths is unchanged. The only change is to what a forced shutdown writes: the game of an aborted analysis goes back to `pending`, which is the status the handler itself writes when it stops in time.
+
+**Justified by** this lemma: no function from a game's moves and evaluations to an output reads the shutdown path, so $f_{7.0.1} = f_{7.0.0}$. Evidence: byte-identical replay goldens and lab golden responses; only `analysis.source_digest` moved.
+
+**Decided by** nothing: it fixes a status left wrong after a forced shutdown (#202).
+
 ## algo-7.0.0
 
 **What changed.** The weekly focus no longer sets a target that is no step (Finding 2). Before, $\tau$ was the higher candidate even when rounding put it at or above $b$, or at 0. After, a candidate counts only if $0 < c < b$ and it reads lower than $b$ on the card, and with no such candidate there is no target (`no_target`, A13 (d)). The focus rules are `focus-v2`. A target is dropped only for $b < 0.0035$. Up to $b = 0.0095$, a peer target that read the same as $b$ gives way to the relative step. Nothing changes for $b > 0.0095$.

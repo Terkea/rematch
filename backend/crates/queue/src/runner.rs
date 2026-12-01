@@ -31,9 +31,10 @@
 //!   ([`RunnerHandle::wait_idle`]); [`RunnerHandle::force`] cancels every handler, waits up to
 //!   1 s, then hands the remaining jobs back with [`Queue::release_owned`] without using an
 //!   attempt and calls [`Handler::on_released`] for each. A retryable failure after `force`
-//!   (handler error, hard timeout or panic) is recorded as a release too; an `Unrecoverable` one stays failed, provided its write lands
-//!   within [`FORCE_GRACE`] (otherwise `release_owned` re-queues it). Both are re-entrant;
-//!   [`RunnerHandle::shutdown`] combines them with a grace period.
+//!   (handler error, hard timeout or panic) is recorded as a release too; an `Unrecoverable`
+//!   one stays failed, provided its write lands within [`FORCE_GRACE`] (otherwise
+//!   `release_owned` re-queues it). Both are re-entrant; [`RunnerHandle::shutdown`] combines
+//!   them with a grace period.
 
 use std::any::Any;
 use std::panic::AssertUnwindSafe;

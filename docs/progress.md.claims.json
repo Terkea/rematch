@@ -845,28 +845,28 @@
       "value": 112,
       "source": "literal:112",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:78 (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
+      "note": "algorithm/CHANGELOG.md@\"rerun in 1,438 seconds),\" (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
     },
     {
       "quote": "lose 112 of 435 series points",
       "value": 435,
       "source": "literal:435",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:78 (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
+      "note": "algorithm/CHANGELOG.md@\"rerun in 1,438 seconds),\" (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
     },
     {
       "quote": "234 of 2,964 KPI rows",
       "value": 234,
       "source": "literal:234",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:78 (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
+      "note": "algorithm/CHANGELOG.md@\"rerun in 1,438 seconds),\" (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
     },
     {
       "quote": "234 of 2,964 KPI rows",
       "value": 2964,
       "source": "literal:2964",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:78 (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
+      "note": "algorithm/CHANGELOG.md@\"rerun in 1,438 seconds),\" (algo-3.0.0's replay goldens: 112 of 435 weakness_series_point rows, 234 of 2,964 kpi_snapshot rows)"
     },
     {
       "quote": "ships algo-2.0.0, the 80% ranges calibrated",

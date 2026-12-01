@@ -708,3 +708,133 @@ async fn a_forced_shutdown_puts_the_aborted_game_back_to_pending(pool: PgPool) {
     .await;
     next.shutdown(Duration::from_secs(5)).await;
 }
+
+/// A game left `analysing` by an aborted handler whose job a forced shutdown released: the
+/// state `on_released` sees. Returns the released job.
+async fn released_mid_analysis(pool: &PgPool, id: uuid::Uuid, acct: uuid::Uuid) -> queue::Job {
+    let queue = Queue::new(pool.clone());
+    assert!(
+        analysis::jobs::analyse::enqueue_analyse(&queue, id, acct)
+            .await
+            .unwrap()
+    );
+    let claimed = queue
+        .dequeue(
+            &[queue::KIND_ANALYSE],
+            "old/analyse-game",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert_eq!(claimed.len(), 1);
+    sqlx::query(
+        "UPDATE games SET analysis_status = 'analysing', analysis_attempts = 1 WHERE id = $1",
+    )
+    .bind(id)
+    .execute(pool)
+    .await
+    .unwrap();
+    let mut released = queue.release_owned_jobs("old/analyse-game").await.unwrap();
+    assert_eq!(released.len(), 1);
+    released.remove(0)
+}
+
+fn analyse_handler(pool: &PgPool) -> analysis::jobs::analyse::AnalyseGameHandler {
+    analysis::jobs::analyse::AnalyseGameHandler(Arc::new(deps(pool, Arc::new(FakeAnalyser::new()))))
+}
+
+/// Another worker claimed the released job and the game before `on_released` ran: the game is
+/// that worker's, and stays `analysing`.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn on_released_leaves_a_game_another_worker_reclaimed(pool: PgPool) {
+    use queue::runner::Handler;
+    let (acct, id) = add_game(&pool, RUY, "reclaimed").await;
+    let job = released_mid_analysis(&pool, id, acct).await;
+    let queue = Queue::new(pool.clone());
+    let again = queue
+        .dequeue(
+            &[queue::KIND_ANALYSE],
+            "new/analyse-game",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert_eq!(again.len(), 1);
+    sqlx::query("UPDATE games SET analysis_attempts = analysis_attempts + 1 WHERE id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    analyse_handler(&pool).on_released(&job).await;
+
+    assert_eq!(
+        game(&pool, id).await.analysis_status,
+        AnalysisStatus::Analysing
+    );
+}
+
+/// The reset must not race a claim (review of #208): the claim commits the job as `running`
+/// while the reset waits on the game row (here held by a transaction standing in for the new
+/// worker's claim of the game). Under READ COMMITTED a reset that checked the job in its own
+/// snapshot then resets a game the new worker owns. The reset locks the queued job instead, so
+/// the claim skips it: either the reset applies and the job stays queued, or the claim wins and
+/// the game is left alone.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn on_released_never_resets_a_game_whose_job_was_claimed_meanwhile(pool: PgPool) {
+    use queue::runner::Handler;
+    let (acct, id) = add_game(&pool, RUY, "race").await;
+    let job = released_mid_analysis(&pool, id, acct).await;
+
+    let mut game_lock = pool.begin().await.unwrap();
+    sqlx::query("SELECT 1 FROM games WHERE id = $1 FOR UPDATE")
+        .bind(id)
+        .execute(&mut *game_lock)
+        .await
+        .unwrap();
+    let reset = tokio::spawn({
+        let pool = pool.clone();
+        async move { analyse_handler(&pool).on_released(&job).await }
+    });
+    wait_until("the reset to wait on the game row", Duration::from_secs(10), || {
+        let pool = pool.clone();
+        async move {
+            let waiting: bool = sqlx::query_scalar(
+                "SELECT EXISTS (SELECT 1 FROM pg_stat_activity
+                 WHERE wait_event_type = 'Lock' AND query LIKE '%UPDATE games SET analysis_status = ''pending''%')",
+            )
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+            waiting.then_some(())
+        }
+    })
+    .await;
+    let claimed = Queue::new(pool.clone())
+        .dequeue(
+            &[queue::KIND_ANALYSE],
+            "new/analyse-game",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    game_lock.commit().await.unwrap();
+    reset.await.unwrap();
+
+    let status = game(&pool, id).await.analysis_status;
+    let (state, _) = analyse_job(&pool, id).await;
+    if claimed.is_empty() {
+        assert_eq!(
+            (state.as_str(), status),
+            ("queued", AnalysisStatus::Pending)
+        );
+    } else {
+        assert_eq!(
+            (state.as_str(), status),
+            ("running", AnalysisStatus::Analysing)
+        );
+    }
+}

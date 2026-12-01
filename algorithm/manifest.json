@@ -28,7 +28,7 @@
       "phase_metrics_version": 3,
       "player_game_metrics_version": 3,
       "source_digest": {
-        "backend/crates/analysis/src": "76e1a74c67917f5743bd85c77d0476656937f10493b96faf15e885e52f26fb5f",
+        "backend/crates/analysis/src": "a581b0a5588e7844b9756e6dbcf8134c2fc964dbe3b1c3eb8ebd95c6e215b717",
         "backend/crates/chess-core/src": "4c2be1483a53de496a37d2dce3a1a63e44070049410cf5c9a0b1090bbd455abf",
         "backend/crates/engine/src": "bb29f3829fa88ff569c47e6f64e6fc7519be8113e168e27898cc541e7f2c85fc",
         "backend/crates/enrich/src": "68c6f5e432ca274e588723ca60c9f35e3adb07e96114e265f2f5d4c99dfe13e6"
@@ -106,6 +106,6 @@
       "weekly_input_version": "weekly-input-v1"
     }
   },
-  "id": "algo-7.0.0+0339e880f3bd",
-  "version": "7.0.0"
+  "id": "algo-7.0.1+e90f85190426",
+  "version": "7.0.1"
 }

@@ -69,28 +69,28 @@
       "value": 335,
       "source": "literal:335",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:529 (Finding 2: targets equal to or above the baseline without a peer)"
+      "note": "algorithm/MATH.md@\"can set a target that is\" (Finding 2: targets equal to or above the baseline without a peer)"
     },
     {
       "quote": "666 at 0 and",
       "value": 666,
       "source": "literal:666",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:529 (Finding 2: targets of 0 without a peer)"
+      "note": "algorithm/MATH.md@\"can set a target that is\" (Finding 2: targets of 0 without a peer)"
     },
     {
       "quote": "666 at 0 and",
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:529 (Finding 2: the target is 0 below 0.000667)"
+      "note": "algorithm/MATH.md@\"can set a target that is\" (Finding 2: the target is 0 below 0.000667)"
     },
     {
       "quote": "1,165 that read the same as it",
       "value": 1165,
       "source": "literal:1165",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:529 (Finding 2: targets that only read the same as the baseline, without a peer)"
+      "note": "algorithm/MATH.md@\"can set a target that is\" (Finding 2: targets that only read the same as the baseline, without a peer)"
     },
     {
       "quote": "median, 0.9 of the baseline",
@@ -163,21 +163,21 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:18 (2 x 10^5 = 200,000: apps/web/test/focus/target.property.test.ts runs 100,000 seeded baselines without a peer and 100,000 with one (its two `it` blocks))"
+      "note": "algorithm/CHANGELOG.md@\"fixture has a focus. The\" (2 x 10^5 = 200,000: apps/web/test/focus/target.property.test.ts runs 100,000 seeded baselines without a peer and 100,000 with one (its two `it` blocks))"
     },
     {
       "quote": "checks 2 x 10^5 seeded baselines",
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:18 (the base of 2 x 10^5; apps/web/test/focus/target.property.test.ts runs 100,000 + 100,000 seeded baselines)"
+      "note": "algorithm/CHANGELOG.md@\"fixture has a focus. The\" (the base of 2 x 10^5; apps/web/test/focus/target.property.test.ts runs 100,000 + 100,000 seeded baselines)"
     },
     {
       "quote": "checks 2 x 10^5 seeded baselines",
       "value": 5,
       "source": "literal:5",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:18 (the exponent of 2 x 10^5; apps/web/test/focus/target.property.test.ts runs 100,000 + 100,000 seeded baselines)"
+      "note": "algorithm/CHANGELOG.md@\"fixture has a focus. The\" (the exponent of 2 x 10^5; apps/web/test/focus/target.property.test.ts runs 100,000 + 100,000 seeded baselines)"
     },
     {
       "quote": "no bad target on the 10^6 grid",
@@ -833,7 +833,7 @@
       "value": 1360,
       "source": "literal:1360",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:51 (unverified: no committed source; the arena records no run time)"
+      "note": "algorithm/CHANGELOG.md@\"(4.78 CPU-hours planned)\" (unverified: no committed source; the arena records no run time)"
     },
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
@@ -1162,7 +1162,7 @@
       "value": 1311,
       "source": "literal:1311",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:69 (unverified: no committed source; the arena records no run time)"
+      "note": "algorithm/CHANGELOG.md@\"finds EXP-0008 better on\" (unverified: no committed source; the arena records no run time)"
     },
     {
       "quote": "its own 12,000 nodes",
@@ -1279,7 +1279,7 @@
       "value": 1438,
       "source": "literal:1438",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:78 (unverified: no committed source; the arena records no run time)"
+      "note": "algorithm/CHANGELOG.md@\"rerun in 1,438 seconds),\" (unverified: no committed source; the arena records no run time)"
     },
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
@@ -1356,7 +1356,7 @@
       "value": 3,
       "source": "literal:3",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:78 (no committed source states it; checked against git: 3 game_metrics rows of backend/fixtures/replay/facts.golden.txt differ between fdf7bcbf (algo-2.0.0) and 8f9757c1 (algo-3.0.0))"
+      "note": "algorithm/CHANGELOG.md@\"rerun in 1,438 seconds),\" (no committed source states it; checked against git: 3 game_metrics rows of backend/fixtures/replay/facts.golden.txt differ between fdf7bcbf (algo-2.0.0) and 8f9757c1 (algo-3.0.0))"
     },
     {
       "quote": "the 80% ranges hold the true rate",
@@ -1730,14 +1730,14 @@
       "value": 521,
       "source": "literal:521",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:87 (unverified: no committed source; the smoke run's time is in no committed file)"
+      "note": "algorithm/CHANGELOG.md@\"suite, before and after:\" (unverified: no committed source; the smoke run's time is in no committed file)"
     },
     {
       "quote": "(521 seconds, 8 engines)",
       "value": 8,
       "source": "literal:8",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:87 (unverified: no committed source; the smoke run's engine count is in no committed file)"
+      "note": "algorithm/CHANGELOG.md@\"suite, before and after:\" (unverified: no committed source; the smoke run's engine count is in no committed file)"
     },
     {
       "quote": "**Stockfish 19** (`sf_19`",
