@@ -899,7 +899,7 @@ export function htmlText(html) {
     .replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(
-      /<\/?(p|div|li|tr|h[1-6]|section|article|header|footer|table|ul|ol|br|figure|figcaption|details|summary)\b[^>]*>/gi,
+      /<\/?(p|div|li|tr|h[1-6]|section|article|header|footer|table|ul|ol|br|figure|figcaption|details|summary|dl|dt|dd)\b[^>]*>/gi,
       "\n",
     )
     .replace(/<\/?t[dh]\b[^>]*>/gi, " | ")

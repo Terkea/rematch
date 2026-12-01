@@ -442,6 +442,13 @@ test("the built site's visible text: no scripts, styles or charts", () => {
   assert.equal(htmlText(html), "Recall 0.60\n9 of 15 players & more\n| W1 | | 0.8 |");
 });
 
+test("the built site's visible text: a definition's term and its description are apart", () => {
+  assert.equal(
+    htmlText("<dl><div><dt>Based on</dt><dd>3,600 players</dd></div></dl>"),
+    "Based on\n3,600 players",
+  );
+});
+
 test("the built site: only <main> is read", () => {
   const html =
     '<html><body><nav><a>0121 Claims</a></nav><main id="main"><h1>Recall 0.60</h1></main><footer>v0.9</footer></body></html>';
