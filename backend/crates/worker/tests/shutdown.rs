@@ -228,6 +228,19 @@ async fn does_not_wait_past_the_grace_for_a_stuck_runner() {
 const LONG: &str = "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 \
     8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5 a4 *";
 
+/// `fast_for_tests` with a lease sized against the shutdown like production's: there a 60 s
+/// lease renewed every 20 s has at least 40 s left at the signal, more than the 28 s a shutdown
+/// can take (grace plus hard deadline), so a job never stalls mid-shutdown. The 4 s test lease
+/// is shorter than these tests' 5 s worst case, and on a loaded host a missed renew let it
+/// lapse: the reaper re-queued the job and a second claim bumped `analysis_attempts` (attempt
+/// given back, one stall counted). These tests are about the shutdown, not about stalls.
+fn shutdown_test_runner() -> RunnerConfig {
+    RunnerConfig {
+        lease: Duration::from_secs(30),
+        ..RunnerConfig::fast_for_tests()
+    }
+}
+
 fn pid_alive(pid: u32) -> bool {
     std::path::Path::new(&format!("/proc/{pid}")).exists()
 }
@@ -243,7 +256,7 @@ async fn sigterm_loses_nothing(pool_opts: PgPoolOptions, opts_: PgConnectOptions
         &env,
         StartOptions {
             pool_size: Some(1),
-            runner: Some(RunnerConfig::fast_for_tests()),
+            runner: Some(shutdown_test_runner()),
             with_reconciler: false,
             ..StartOptions::default()
         },
@@ -302,7 +315,7 @@ async fn sigterm_loses_nothing(pool_opts: PgPoolOptions, opts_: PgConnectOptions
     let next = spawn_analyse_runner(
         Queue::new(pool.clone()),
         deps(&pool, Arc::new(FakeAnalyser::new())),
-        &RunnerConfig::fast_for_tests(),
+        &shutdown_test_runner(),
         1,
     );
     wait_until("the next worker to finish the game", Duration::from_secs(20), || {
@@ -381,7 +394,7 @@ async fn sigterm_on_final_attempt_then_fresh_worker_completes(
     let runner = spawn_analyse_runner(
         queue.clone(),
         deps(&pool, slow.clone()),
-        &RunnerConfig::fast_for_tests(),
+        &shutdown_test_runner(),
         1,
     );
     wait_until("analysis to start", Duration::from_secs(20), || {
@@ -414,7 +427,7 @@ async fn sigterm_on_final_attempt_then_fresh_worker_completes(
         &env,
         StartOptions {
             pool_size: Some(1),
-            runner: Some(RunnerConfig::fast_for_tests()),
+            runner: Some(shutdown_test_runner()),
             with_reconciler: false,
             ..StartOptions::default()
         },
@@ -615,4 +628,213 @@ async fn a_release_slower_than_the_force_budget_still_lands(pool: PgPool) {
     force.await.unwrap();
     aborted(&dropped).await;
     assert_eq!(job_state(&pool, id).await, ("queued".to_owned(), 0, true));
+}
+
+/// An analyse hook that never finishes and never looks at its cancel token, so the force step
+/// has to abort the handler before it can put its game back to `pending` itself.
+struct StuckHook {
+    entered: Arc<AtomicUsize>,
+}
+
+impl analysis::hook::AnalyseHook for StuckHook {
+    fn prepare<'a>(
+        &'a self,
+        _input: analysis::hook::HookInput<'a>,
+    ) -> BoxFuture<'a, Result<Box<dyn analysis::hook::PreparedHook>, analysis::hook::HookError>>
+    {
+        self.entered.fetch_add(1, Ordering::SeqCst);
+        futures::future::pending().boxed()
+    }
+}
+
+/// A forced shutdown leaves no game `analysing`: the handler is aborted before its own
+/// `pending` write, so the runner's release puts the game back (issue #202). Asserted on state:
+/// the hook blocks until the abort, whatever the host's speed.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_forced_shutdown_puts_the_aborted_game_back_to_pending(pool: PgPool) {
+    let (acct, id) = add_game(&pool, RUY, "forced").await;
+    let queue = Queue::new(pool.clone());
+    assert!(
+        analysis::jobs::analyse::enqueue_analyse(&queue, id, acct)
+            .await
+            .unwrap()
+    );
+    let entered = Arc::new(AtomicUsize::new(0));
+    let mut stuck = deps(&pool, Arc::new(FakeAnalyser::new()));
+    stuck.hook = Some(Arc::new(StuckHook {
+        entered: entered.clone(),
+    }));
+    let runner = spawn_analyse_runner(queue, stuck, &RunnerConfig::fast_for_tests(), 1);
+    wait_until(
+        "the handler to block in the hook",
+        Duration::from_secs(20),
+        || {
+            let entered = entered.clone();
+            async move { (entered.load(Ordering::SeqCst) == 1).then_some(()) }
+        },
+    )
+    .await;
+    assert_eq!(
+        game(&pool, id).await.analysis_status,
+        AnalysisStatus::Analysing
+    );
+
+    let handles = ShutdownHandles {
+        runners: vec![Box::new(runner)],
+        engines: Box::new(Noop),
+        db: Box::new(Noop),
+    };
+    assert_eq!(
+        shutdown(handles, ShutdownOptions::with_grace(Duration::from_secs(1))).await,
+        0
+    );
+    assert_eq!(analyse_job(&pool, id).await, ("queued".to_owned(), 0));
+    assert_eq!(
+        game(&pool, id).await.analysis_status,
+        AnalysisStatus::Pending
+    );
+
+    // Nothing is lost: the next worker finishes the game.
+    let next = spawn_analyse_runner(
+        Queue::new(pool.clone()),
+        deps(&pool, Arc::new(FakeAnalyser::new())),
+        &RunnerConfig::fast_for_tests(),
+        1,
+    );
+    wait_until("the next worker to finish the game", Duration::from_secs(20), || {
+        let pool = pool.clone();
+        async move { (game(&pool, id).await.analysis_status == AnalysisStatus::Done).then_some(()) }
+    })
+    .await;
+    next.shutdown(Duration::from_secs(5)).await;
+}
+
+/// A game left `analysing` by an aborted handler whose job a forced shutdown released: the
+/// state `on_released` sees. Returns the released job.
+async fn released_mid_analysis(pool: &PgPool, id: uuid::Uuid, acct: uuid::Uuid) -> queue::Job {
+    let queue = Queue::new(pool.clone());
+    assert!(
+        analysis::jobs::analyse::enqueue_analyse(&queue, id, acct)
+            .await
+            .unwrap()
+    );
+    let claimed = queue
+        .dequeue(
+            &[queue::KIND_ANALYSE],
+            "old/analyse-game",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert_eq!(claimed.len(), 1);
+    sqlx::query(
+        "UPDATE games SET analysis_status = 'analysing', analysis_attempts = 1 WHERE id = $1",
+    )
+    .bind(id)
+    .execute(pool)
+    .await
+    .unwrap();
+    let mut released = queue.release_owned_jobs("old/analyse-game").await.unwrap();
+    assert_eq!(released.len(), 1);
+    released.remove(0)
+}
+
+fn analyse_handler(pool: &PgPool) -> analysis::jobs::analyse::AnalyseGameHandler {
+    analysis::jobs::analyse::AnalyseGameHandler(Arc::new(deps(pool, Arc::new(FakeAnalyser::new()))))
+}
+
+/// Another worker claimed the released job and the game before `on_released` ran: the game is
+/// that worker's, and stays `analysing`.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn on_released_leaves_a_game_another_worker_reclaimed(pool: PgPool) {
+    use queue::runner::Handler;
+    let (acct, id) = add_game(&pool, RUY, "reclaimed").await;
+    let job = released_mid_analysis(&pool, id, acct).await;
+    let queue = Queue::new(pool.clone());
+    let again = queue
+        .dequeue(
+            &[queue::KIND_ANALYSE],
+            "new/analyse-game",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert_eq!(again.len(), 1);
+    sqlx::query("UPDATE games SET analysis_attempts = analysis_attempts + 1 WHERE id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    analyse_handler(&pool).on_released(&job).await;
+
+    assert_eq!(
+        game(&pool, id).await.analysis_status,
+        AnalysisStatus::Analysing
+    );
+}
+
+/// The reset must not race a claim (review of #208): the claim commits the job as `running`
+/// while the reset waits on the game row (here held by a transaction standing in for the new
+/// worker's claim of the game). Under READ COMMITTED a reset that checked the job in its own
+/// snapshot then resets a game the new worker owns. The reset locks the queued job instead, so
+/// the claim skips it: either the reset applies and the job stays queued, or the claim wins and
+/// the game is left alone.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn on_released_never_resets_a_game_whose_job_was_claimed_meanwhile(pool: PgPool) {
+    use queue::runner::Handler;
+    let (acct, id) = add_game(&pool, RUY, "race").await;
+    let job = released_mid_analysis(&pool, id, acct).await;
+
+    let mut game_lock = pool.begin().await.unwrap();
+    sqlx::query("SELECT 1 FROM games WHERE id = $1 FOR UPDATE")
+        .bind(id)
+        .execute(&mut *game_lock)
+        .await
+        .unwrap();
+    let reset = tokio::spawn({
+        let pool = pool.clone();
+        async move { analyse_handler(&pool).on_released(&job).await }
+    });
+    wait_until("the reset to wait on the game row", Duration::from_secs(10), || {
+        let pool = pool.clone();
+        async move {
+            let waiting: bool = sqlx::query_scalar(
+                "SELECT EXISTS (SELECT 1 FROM pg_stat_activity
+                 WHERE wait_event_type = 'Lock' AND query LIKE '%UPDATE games SET analysis_status = ''pending''%')",
+            )
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+            waiting.then_some(())
+        }
+    })
+    .await;
+    let claimed = Queue::new(pool.clone())
+        .dequeue(
+            &[queue::KIND_ANALYSE],
+            "new/analyse-game",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    game_lock.commit().await.unwrap();
+    reset.await.unwrap();
+
+    let status = game(&pool, id).await.analysis_status;
+    let (state, _) = analyse_job(&pool, id).await;
+    if claimed.is_empty() {
+        assert_eq!(
+            (state.as_str(), status),
+            ("queued", AnalysisStatus::Pending)
+        );
+    } else {
+        assert_eq!(
+            (state.as_str(), status),
+            ("running", AnalysisStatus::Analysing)
+        );
+    }
 }

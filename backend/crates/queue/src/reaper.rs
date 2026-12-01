@@ -45,6 +45,12 @@ pub struct LeaseMark {
 }
 
 #[derive(FromRow)]
+struct ReleasedRow {
+    #[sqlx(flatten)]
+    job: JobRow,
+}
+
+#[derive(FromRow)]
 struct RecoveredRow {
     #[sqlx(flatten)]
     job: JobRow,
@@ -119,17 +125,19 @@ const RECOVER_MARKED_SQL: &str = concat!(
 );
 
 /// Every running job of `owner` back to queued, due at once in its old place (`run_at` kept),
-/// with the attempt given back.
+/// with the attempt given back. Returns the released rows.
 const RELEASE_OWNED_SQL: &str = concat!(
     "WITH upd AS (
-  UPDATE jobs SET state = 'queued', attempts = greatest(attempts - 1, 0),
+  UPDATE jobs j SET state = 'queued', attempts = greatest(j.attempts - 1, 0),
     lease_owner = NULL, lease_token = NULL, lease_until = NULL,
     error_code = 'shutdown', last_error = 'released: shutdown'
-  WHERE state = 'running' AND lease_owner = $1
-  RETURNING kind)
-SELECT pg_notify('",
+  WHERE j.state = 'running' AND j.lease_owner = $1
+  RETURNING ",
+    job_columns!(),
+    ")
+SELECT upd.*, pg_notify('",
     jobs_channel!(),
-    "', kind) IS NULL FROM upd"
+    "', upd.kind) IS NULL AS not_notified FROM upd"
 );
 
 impl Queue {
@@ -201,7 +209,13 @@ impl Queue {
     /// (`run_at` kept) and without using an attempt (`error_code = 'shutdown'`), and returns how
     /// many. A late write by the old holder is fenced out because the lease token is cleared.
     pub async fn release_owned(&self, owner: &str) -> Result<u64> {
-        let fut = sqlx::query_scalar::<_, bool>(RELEASE_OWNED_SQL).bind(owner);
+        Ok(self.release_owned_jobs(owner).await?.len() as u64)
+    }
+
+    /// [`release_owned`](Self::release_owned), returning the released rows (queued, no lease:
+    /// their token is nil), ordered by id.
+    pub async fn release_owned_jobs(&self, owner: &str) -> Result<Vec<Job>> {
+        let fut = sqlx::query_as::<_, ReleasedRow>(RELEASE_OWNED_SQL).bind(owner);
         let rows = self
             .guard("release_owned", async {
                 let mut tx = self.begin().await?;
@@ -210,7 +224,9 @@ impl Queue {
                 Ok(rows)
             })
             .await?;
-        Ok(rows.len() as u64)
+        let mut jobs: Vec<Job> = rows.into_iter().map(|r| r.job.into_job()).collect();
+        jobs.sort_by_key(|j| j.id);
+        Ok(jobs)
     }
 }
 

@@ -8,6 +8,16 @@ One entry per algorithm version, newest first. The id is `algo-<version>+<hash>`
 
 Each entry says what changed, why, the ADR, and the benchmark delta (the scorecard before and after; `cli bench compare` once it exists).
 
+## algo-7.0.1+e90f85190426
+
+2026-12-01. A forced shutdown puts the game of an aborted analysis back to pending, with no output change (#202, #208).
+
+- What changed: `AnalyseGameHandler` implements the queue's new `Handler::on_released`. When a forced shutdown aborts an analysis before its own `pending` write and releases its job, the game goes back to `pending` instead of staying `analysing` until the job is claimed again or the reconciler's stale sweep. The reset runs in one transaction that first locks the job while it is still `queued` (`FOR UPDATE SKIP LOCKED`), so a game whose job another worker has claimed is left alone. Only `analysis.source_digest` moved.
+- Why: `sigterm_loses_nothing` failed on main when the force step aborted the handler before that write. The game was not lost, since its job was queued again without using an attempt, but its status was wrong until a worker picked it up.
+- ADRs: 0105 (the version policy).
+- Benchmark: no change. Nothing in the analysis, the evaluation or any recommendation changed, the replay goldens and the lab's golden responses are byte-identical, and no component other than a source digest moved, so the Tier 1 scorecard of 7.0.0 stands.
+- Prose: unchanged, because the change is to shutdown handling, which no section of the README describes.
+
 ## algo-7.0.0+0339e880f3bd
 
 2026-12-01. The weekly focus no longer sets a target that is no step down (algorithm/MATH.md, Findings 2).

@@ -2004,3 +2004,70 @@ async fn two_racing_beta_manual_runs_get_one_report(pool: PgPool) {
         .unwrap();
     assert_eq!(reports, 1);
 }
+
+/// The report run of a `generate-report` job that a forced shutdown released after aborting its
+/// handler mid-run: the run is still `running` (with a fresh heartbeat), the job `queued`.
+async fn released_mid_run(pool: &PgPool, run: Uuid) -> Job {
+    let queue = Queue::new(pool.clone());
+    let claimed = queue
+        .dequeue(
+            &[KIND_GENERATE_REPORT],
+            "old/generate-report",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert_eq!(claimed.len(), 1);
+    let mut c = pool.acquire().await.unwrap();
+    runs::claim_run_or_stale(&mut c, run, Duration::from_secs(60))
+        .await
+        .unwrap()
+        .expect("claimed the run");
+    let mut released = queue
+        .release_owned_jobs("old/generate-report")
+        .await
+        .unwrap();
+    assert_eq!(released.len(), 1);
+    released.remove(0)
+}
+
+/// A forced shutdown can abort the handler before it hands its run back: `on_released` does it,
+/// so the next delivery resumes at once instead of waiting for the run to look stale.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_force_released_job_hands_its_run_back(pool: PgPool) {
+    let a = account(&pool).await;
+    let d = deps(
+        &pool,
+        Some(Arc::new(valid_fake(some_usage()))),
+        now_micros(),
+    );
+    let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
+    let job = released_mid_run(&pool, run).await;
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Running);
+    GenerateReportHandler(d.clone()).on_released(&job).await;
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Queued);
+    handle(&d, run).await.unwrap();
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Done);
+}
+
+/// Another worker claimed the released job before `on_released` ran: the run is left to it.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn on_released_leaves_a_run_whose_job_was_claimed_again(pool: PgPool) {
+    let a = account(&pool).await;
+    let d = deps(&pool, None, now_micros());
+    let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
+    let job = released_mid_run(&pool, run).await;
+    let again = Queue::new(pool.clone())
+        .dequeue(
+            &[KIND_GENERATE_REPORT],
+            "new/generate-report",
+            1,
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert_eq!(again.len(), 1);
+    GenerateReportHandler(d).on_released(&job).await;
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Running);
+}

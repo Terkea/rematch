@@ -12,7 +12,8 @@
 //!   generation and resets `analysis_attempts`;
 //! - a closed engine pool or a cancelled job token (shutdown, lost lease) leaves the game
 //!   `pending` and releases the job without using an attempt, on any attempt (TS dead-lettered
-//!   it on the final attempt);
+//!   it on the final attempt); a handler aborted by a forced shutdown before that write gets it
+//!   from `on_released`;
 //! - a deadline overrun is a retryable `timeout`;
 //! - every attempt that claimed the game records a `job_metrics` row (ADR 0036).
 
@@ -278,7 +279,56 @@ impl Handler for AnalyseGameHandler {
         }
         .boxed()
     }
+
+    /// A forced shutdown aborted the handler, possibly before its own `pending` write (issue
+    /// #202): put the game back to `pending`, as that write would have, so no game is left
+    /// `analysing` with nothing running it. The job is `queued` again by now and another worker
+    /// may claim it, so the reset runs in one transaction that first locks the job while it is
+    /// still `queued` (`FOR UPDATE SKIP LOCKED`, like the claims): a job already claimed, or
+    /// being claimed, is skipped and its game left to the new owner, and a claim that comes
+    /// while the lock is held skips the job until the reset has committed. Neither side waits.
+    fn on_released<'a>(&'a self, job: &'a Job) -> BoxFuture<'a, ()> {
+        async move {
+            let deps = &self.0;
+            let Ok(payload) = serde_json::from_value::<AnalyseGamePayload>(job.payload.clone())
+            else {
+                return;
+            };
+            if let Err(e) = reset_released(&deps.pool, job.id, payload.game_id).await {
+                tracing::warn!(game_id = %payload.game_id, error = %e, "on_released write failed");
+            }
+        }
+        .boxed()
+    }
 }
+
+/// The reset of [`AnalyseGameHandler::on_released`]; `false` when the job was claimed again
+/// (or is being claimed) and the game left alone.
+async fn reset_released(pool: &PgPool, job_id: i64, game_id: Uuid) -> Result<bool, sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    let queued: Option<i32> = sqlx::query_scalar(
+        "SELECT 1 FROM jobs WHERE id = $1 AND state = 'queued' FOR UPDATE SKIP LOCKED",
+    )
+    .bind(job_id)
+    .fetch_optional(&mut *tx)
+    .await?;
+    if queued.is_none() {
+        return Ok(false);
+    }
+    sqlx::query(
+        "UPDATE games SET analysis_status = 'pending', analysis_error = $2, \
+         pending_since = now() WHERE id = $1 AND analysis_status = 'analysing'",
+    )
+    .bind(game_id)
+    .bind(SHUTDOWN_MESSAGE)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(true)
+}
+
+/// The game's `analysis_error` when a shutdown interrupted its analysis.
+const SHUTDOWN_MESSAGE: &str = "analysis interrupted by shutdown";
 
 /// Why an attempt stopped before `done` or `skipped`.
 #[derive(thiserror::Error, Debug)]
@@ -538,7 +588,7 @@ async fn on_failure(
         let message = if pool_closed || hook_cancelled {
             failure.to_string()
         } else {
-            "analysis interrupted by shutdown".to_owned()
+            SHUTDOWN_MESSAGE.to_owned()
         };
         let message = truncate_chars(&message, MAX_ERROR_CHARS);
         if let Err(e) = fence

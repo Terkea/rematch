@@ -1819,7 +1819,7 @@
       "value": 60,
       "source": "literal:60",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:528 (lab-hangs' W1, 60 games)"
+      "note": "algorithm/MATH.md@\"posterior is the `algo-1\" (lab-hangs' W1, 60 games)"
     },
     {
       "quote": "$\\tilde n = 2885.42$, so",
@@ -1847,7 +1847,7 @@
       "value": 60,
       "source": "literal:60",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:528 (lab-hangs' W1, 60 games)"
+      "note": "algorithm/MATH.md@\"posterior is the `algo-1\" (lab-hangs' W1, 60 games)"
     },
     {
       "quote": "= 96.18$, not",
@@ -2853,14 +2853,14 @@
       "value": 44,
       "source": "literal:44",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:377 (EXP-0015: the trajectory told 44%, 62% and 78% that they were falling)"
+      "note": "algorithm/MATH.md@\"by** EXP-0015 (ADR 0116)\" (EXP-0015: the trajectory told 44%, 62% and 78% that they were falling)"
     },
     {
       "quote": "said \"falling\" to 44% to 78%",
       "value": 78,
       "source": "literal:78",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:377 (EXP-0015: the trajectory told 44%, 62% and 78% that they were falling)"
+      "note": "algorithm/MATH.md@\"by** EXP-0015 (ADR 0116)\" (EXP-0015: the trajectory told 44%, 62% and 78% that they were falling)"
     },
     {
       "quote": "two 30-game averages",
@@ -3749,7 +3749,7 @@
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "backend/crates/analysis/src/jobs/analyse.rs:49 (DEFAULT_HEARTBEAT_EVERY)"
+      "note": "backend/crates/analysis/src/jobs/analyse.rs@\"DEFAULT_HEARTBEAT_EVERY: Duration = Duration::from_secs(10)\" (DEFAULT_HEARTBEAT_EVERY)"
     },
     {
       "quote": "a reconciler every 300 s",
