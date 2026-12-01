@@ -198,14 +198,14 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
@@ -238,16 +238,16 @@
     {
       "quote": "EXP-0007 trusts the same 9 of 15 tags; EXP-0008's",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-7.0.0+0339e880f3bd]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:11861 (EXP-0007 on algo-7.0.0+0339e880f3bd, trusted_tags: 9 of 15)"
+      "note": "EXP-0007 on algo-7.0.0+0339e880f3bd: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "EXP-0007 trusts the same 9 of 15 tags; EXP-0008's",
       "value": 15,
       "source": "literal:15",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14789 (EXP-0007 scores 15 tags)"
+      "note": "lab/experiments/EXP-0007/arena.py:67 (EXP-0007's trusted_tags label: the 15 tags)"
     },
     {
       "quote": "EXP-0009's mean split-half reliability is 0.465;",
@@ -268,7 +268,7 @@
       "value": 120,
       "source": "literal:120",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:15071 (EXP-0015's and EXP-0030's 120-game cell)"
+      "note": "lab/experiments/EXP-0015/arena.py:24 (EXP-0015's checkpoints; EXP-0030's are the same, lab/experiments/EXP-0030/arena.py:25)"
     },
     {
       "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
@@ -601,21 +601,21 @@
       "value": 60,
       "source": "literal:60",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:15065 (EXP-0015's 60-game cell)"
+      "note": "lab/experiments/EXP-0015/arena.py:24 (EXP-0015's checkpoints: 60, 120 and 250 games)"
     },
     {
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 120,
       "source": "literal:120",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:15071 (EXP-0015's 120-game cell)"
+      "note": "lab/experiments/EXP-0015/arena.py:24 (EXP-0015's checkpoints: 60, 120 and 250 games)"
     },
     {
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
       "value": 250,
       "source": "literal:250",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:15077 (EXP-0015's 250-game cell)"
+      "note": "lab/experiments/EXP-0015/arena.py:24 (EXP-0015's checkpoints: 60, 120 and 250 games)"
     },
     {
       "quote": "told \"falling\" 0.094, 0.110 and 0.081 of the time at 60, 120 and 250 games, against 0.443, 0.621 and 0.784",
@@ -643,7 +643,7 @@
       "value": 200,
       "source": "literal:200",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:15083 (EXP-0015's detection metric)"
+      "note": "lab/experiments/EXP-0015/arena.py:42 (EXP-0015's guard label: players falling 200 points)"
     },
     {
       "quote": "A 200-point fall was caught 0.848 of the time, against 0.978",
@@ -664,14 +664,14 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides, and its coverage 0.775",
@@ -690,16 +690,16 @@
     {
       "quote": "EXP-0007 trusts the same 9 of 15 tags. EXP-0009",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:11008 (EXP-0007 on algo-6.0.0+f40a2b27677a, trusted_tags: 9 of 15)"
+      "note": "EXP-0007 on algo-6.0.0+f40a2b27677a: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "EXP-0007 trusts the same 9 of 15 tags. EXP-0009",
       "value": 15,
       "source": "literal:15",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14789 (EXP-0007 scores 15 tags)"
+      "note": "lab/experiments/EXP-0007/arena.py:67 (EXP-0007's trusted_tags label: the 15 tags)"
     },
     {
       "quote": "The four release-only experiments were planned at about 4.3 CPU-hours",
@@ -805,14 +805,14 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,360 seconds)",
@@ -852,16 +852,16 @@
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-5.0.0+3cabedf4c935]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:10155 (EXP-0007 on algo-5.0.0+3cabedf4c935, trusted_tags: 9 of 15)"
+      "note": "EXP-0007 on algo-5.0.0+3cabedf4c935: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797), EXP-0007 (the same 9 of 15 tags trusted), EXP-0008",
       "value": 15,
       "source": "literal:15",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14789 (EXP-0007 scores 15 tags)"
+      "note": "lab/experiments/EXP-0007/arena.py:67 (EXP-0007's trusted_tags label: the 15 tags)"
     },
     {
       "quote": "(mean split-half reliability 0.465, no key",
@@ -1118,30 +1118,30 @@
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-4.0.0+51733d23895f]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:8449 (EXP-0007 on algo-4.0.0+51733d23895f, trusted_tags: 9 of 15)"
+      "note": "EXP-0007 on algo-4.0.0+51733d23895f: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged); and",
       "value": 15,
       "source": "literal:15",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14789 (EXP-0007 scores 15 tags)"
+      "note": "lab/experiments/EXP-0007/arena.py:67 (EXP-0007's trusted_tags label: the 15 tags)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,311 seconds)",
@@ -1251,14 +1251,14 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14755 (EXP-0001's arena metric)"
+      "note": "lab/experiments/EXP-0001/arena.py:39 (EXP-0001's primary metric label: Recall at 2, 80 games)"
     },
     {
       "quote": "(recall at 2 at 80 games 0.633 on both sides, coverage 0.775; pilot rerun in 1,438 seconds)",
@@ -1298,16 +1298,16 @@
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:7596 (EXP-0007 on algo-3.0.0+554036a3b27c, trusted_tags: 9 of 15)"
+      "note": "EXP-0007 on algo-3.0.0+554036a3b27c: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "EXP-0002 (worst coverage 0.835, coverage at the peers' rate 0.797) or EXP-0007 (the same 9 of 15 tags trusted, every precision and recall unchanged), so",
       "value": 15,
       "source": "literal:15",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14789 (EXP-0007 scores 15 tags)"
+      "note": "lab/experiments/EXP-0007/arena.py:67 (EXP-0007's trusted_tags label: the 15 tags)"
     },
     {
       "quote": "112 of 435 `weakness_series_point` rows",
@@ -1926,7 +1926,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:14767 (the clean-control metric's rank 1)"
+      "note": "lab/experiments/EXP-0001/arena.py:51 (EXP-0001's clean-control metric label: a rank-1 weakness)"
     },
     {
       "quote": "clean controls with a rank-1 weakness 0 of 1",
