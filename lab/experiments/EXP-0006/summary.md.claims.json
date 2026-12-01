@@ -1,0 +1,152 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "EXP-0002's 20 key × sample-size coverages",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/preregistration.md:46 (EXP-0002's 20 key × checkpoint coverages, registered)"
+    },
+    {
+      "quote": "coverages of the 80% ranges into [0.75, 0.85]",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/preregistration.md:1 (the registered 80% ranges)"
+    },
+    {
+      "quote": "coverages of the 80% ranges into [0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0006/preregistration.md:60 (the registered band [0.75, 0.85])"
+    },
+    {
+      "quote": "coverages of the 80% ranges into [0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0006/preregistration.md:60 (the registered band [0.75, 0.85])"
+    },
+    {
+      "quote": "every one of the 20 coverages is inside the band",
+      "value": 20,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/within",
+      "rounding": "exact"
+    },
+    {
+      "quote": "the worst 0.828, W5 at 30 games",
+      "value": 0.828,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the worst 0.828, W5 at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/challenger/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "production's worst of 0.103 (W4.missed at 30 games)",
+      "value": 0.103,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/worst/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "production's worst of 0.103 (W4.missed at 30 games)",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/per_rule/champion/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "moves from 0.874 to 0.804",
+      "value": 0.874,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/rho1_deviation/champion",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "moves from 0.874 to 0.804",
+      "value": 0.804,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/rho1_deviation/challenger",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "rise by 0.009, inside the 0.01 margin",
+      "value": 0.009,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/worse_by",
+      "rounding": "3dp",
+      "note": "pooled over players at or below the peers' rate (ρ in {0.5, 1}), analysis.py:285"
+    },
+    {
+      "quote": "rise by 0.009, inside the 0.01 margin",
+      "value": 0.01,
+      "source": "json:lab/experiments/EXP-0006/results.json#/guards/false_credible/margin",
+      "rounding": "exact"
+    },
+    {
+      "quote": "with 0.0007 to spare",
+      "value": 0.0007,
+      "source": "expr:{json:lab/experiments/EXP-0006/results.json#/guards/false_credible/margin} - {json:lab/experiments/EXP-0006/results.json#/guards/false_credible/ci80/1}",
+      "rounding": "4dp",
+      "note": "the margin less the 80% upper end, 0.01 - 0.009287"
+    },
+    {
+      "quote": "Tier 1 recall at 2 is unchanged",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0006/preregistration.md:52 (the registered guard, recall at 2)"
+    },
+    {
+      "quote": "rises from 0.65 to 0.80",
+      "value": 0.65,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/scorecard/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "rises from 0.65 to 0.80",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0006/results.json#/tier1/scorecards/smoke/variant_scorecard/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W1 against peers at 0.0008",
+      "value": 0.0008,
+      "source": "literal:0.0008",
+      "rounding": "4dp",
+      "note": "lab/experiments/EXP-0006/preregistration.md:54 (the registered #13 cell, peers at 0.0008)"
+    },
+    {
+      "quote": "reaches 0.766 [0.738, 0.791] at 30 games",
+      "value": 0.766,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/coverage",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "reaches 0.766 [0.738, 0.791] at 30 games",
+      "value": 0.738,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/ci_bonferroni_wilson/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "reaches 0.766 [0.738, 0.791] at 30 games",
+      "value": 0.791,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/challenger/ci_bonferroni_wilson/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "reaches 0.766 [0.738, 0.791] at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0006/results.json#/exploratory/issue13/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "below 0.80 and not shown inside the band, so #13 stays open",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0006/analysis.py:49 (NOMINAL = 0.80)"
+    }
+  ]
+}

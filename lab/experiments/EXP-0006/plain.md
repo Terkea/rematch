@@ -24,4 +24,4 @@ It changed the weakness estimate itself. It is retired from the live arena, beca
 
 ## What we still don't know
 
-Whether players at their peers' rate see more "worth working on" in practice (EXP-0013). Real players' game-to-game spread; every number here is on made-up players. The maths audit found the recall guard's level is 0.149 under the plan's flip model (it was registered as a tripwire for gross losses, not a test at 0.10) and the planned 50 players a cell had power 0.16; the decision stands. (corrected 2026-11-28 after an independent recheck)
+Whether players at their peers' rate see more "worth working on" in practice (EXP-0013). Real players' game-to-game spread; every number here is on made-up players. The maths audit found the recall guard's level is 0.149 under the plan's flip model (it was registered as a tripwire for gross losses, not a test at 0.10) and section 6's 50 players a cell had power 0.16; the decision stands. (corrected 2026-11-28 after an independent recheck)
