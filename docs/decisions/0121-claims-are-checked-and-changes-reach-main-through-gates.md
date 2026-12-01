@@ -139,6 +139,13 @@ EXP-0029's run was killed by the kernel at 11.2 GB on a 16 GB host, and nobody l
 - **The rule.** A live experiment's `summary.md` declares `run_peak_mem_mb`. A rerun that peaks above 1.1 times the declared figure is a problem. The seven live experiments decided before G17 have no figure; they are under `peak_memory` in `lab/gates-baseline.json` and warn, and a test holds that list to exactly the live experiments without one.
 - **The cap.** In `lab.yml`, the experiments check and the arena run with `docker run --memory=12g`, under a hosted runner's 16 GB.
 
+## G18, the lab's tests run in parallel (2026-12-01, lane `g18`)
+
+The lab's pytest took 5 minutes 7 seconds of an 18-minute lab job (run 46334865300). The old plan was a fast/slow split, but that skips the slow tests on every pull request. They run in parallel instead, so no pull request skips one.
+
+- **The change.** `pytest-xdist==3.8.0` (and `execnet==2.1.2`) is in the lab's dev group, inside the lock's `exclude-newer` cut-off and passing `scripts/check-pypi-age.mjs`. `lab/pyproject.toml`'s `addopts` is `-q -n auto`, one worker a CPU, locally and in CI.
+- **Measured.** On the maintainer's 24-CPU machine the whole suite took 214 s serially and 102 s with `-n auto`, with the same results. Every test already works in its own `tmp_path` and git repository, so none needed to be grouped.
+
 ## What G9 to G11 cost
 
 On the maintainer's machine, G9 and G11 over all ten experiments take 2.7 s in the lab image, 2.3 s of which is EXP-0019's equivalence check. G10 takes about 1 s for the two tags. Next to the maths rule's minutes, that is noise.
