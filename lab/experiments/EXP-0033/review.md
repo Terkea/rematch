@@ -1,0 +1,59 @@
+# EXP-0033: review
+
+## Part one: the pre-registration, before the run
+
+A fresh critic (an agent with no part in the design) read `preregistration.md`, `analysis.py`, `math.md`, `math_check.py` and its mutants as committed in `42d61073` and `9f6fc264`, step 3 of `lab/experiments/README.md`, `docs/experiments/TEMPLATE.md`, EXP-0001's registration (section 8 and Findings 1 and 2), its `analysis.py` (the coverage tolerance and `simulate_coverage`), its `math.md` Finding 2, the EXP-0001 rows of `lab/findings.md`, `bench/baseline.json`, the bench gate as CI runs it (`backend/crates/bench/src/results.rs` `score`, `THRESHOLDS` and `named_regressions`; `backend/crates/cli/src/bench_cmd.rs`; `.github/workflows/bench.yml`), `docs/ci/gates.json`, `docs/benchmark.md`, and ADRs 0119 and 0121, on 2026-12-01, before any run of `analysis.py`.
+
+What it checked and found right:
+
+- **The proofs.** Results 1 to 8 read line by line. Result 1's margin ($n\tau_k \in [k + 0.47, k + 0.53]$ for $n = 60$) is right, so the rounding to three decimals cannot move the pass set. Result 2's two branches and Result 3's generating functions are right. Result 4 follows from Result 3. Result 5's vertex argument is right. Result 6 is the standard Gaussian-binomial count. Result 7 holds because $D \le 48 < 61$. Result 8 holds in doubles because $39/60$ and $57/60$ round to the literals 0.65 and 0.95.
+- **The rule against the code, not the prose.** `named_regressions` compares `(is - 0.8).abs() > (was - 0.8).abs() + t.coverage + 1e-9`, with `is` the mean of 0/1 flags (`score`, `mean`), so `is` is the correctly rounded $I/n$, and `was` is the JSON literal 0.8, the same double as $48/60$. `bench.yml` passes `bench/baseline.json` and the live waivers; `bench_cmd.rs` exits 2 only on an unwaived regression. So (M1) is what CI computes, with one caveat (concern 5).
+- **An independent re-derivation of $k^\*$**, written without `analysis.py`: its own partition enumeration (34 splits of 48 over 15 players, at most 4 each), its own four-point player law, exact `Fraction` convolution. It gives $k^\* = 8$, worst-split rate $0.0988$ ($W_6 = W_7 = 0.2527$, $W_9 = 0.0730$), tolerance 0.142, and in IEEE doubles the rule at 0.142 passes exactly $I = 40, \dots, 56$. That agrees with the number the author disclosed seeing (section 6).
+- **`math_check.py`** in the lab image (`rematch-lab:main`): 20 checks, all PASS (simulation gap 2.46 SE). **Mutants** (`python -m rematch_lab.mutants experiments/EXP-0033`): 4 mutants, 0 problems.
+- **Section 10's hash** matches `analysis.py` (`f3dac5e1…51a3e`), unchanged between the two commits. **The budget**: $34 + 34 + 4 \times 34 + 10 \times 34 + 744 = 1{,}288$ laws, exactly the cap's base.
+
+### The registered choices, and whether each was free
+
+Because the answer is exact and the author saw it before registering, the risk is a choice fitted to it. Each choice that could move $k^\*$ or the outcome, recomputed by the critic at the alternatives:
+
+| Choice | Fixed before this branch? | Would a defensible alternative change the outcome? |
+|---|---|---|
+| The rate 0.20 | Yes: EXP-0001 section 8 ("churn alone exceeds it 20% of the time"), `analysis.py` line 619 | No down to 0.0988: at 0.10, $k^\* = 8$ still (0.0988, on the edge); at 0.30, $k^\* = 6$. At 0.05, $k^\* = 12$, drop. |
+| Churn 0.10 | Yes: EXP-0001 `PRIMARY_CHURN` | No: player flips give $k^\* = 5, 8, 8, 8$ at churn 0.05, 0.10, 0.15, 0.20. |
+| Player flips, independent loss and gain | Yes: EXP-0001 lines 633 to 637 draw `ul` and `ug` per player, exactly (M2) | No against interval flips ($k^\* = 3$). **Yes against flaw-level flips** (concern 2). |
+| Worst split over 34 | No: EXP-0001 resampled the pilot's players, an average over splits. A free choice. | No: the best split gives $k^\* = 5$, the worst 8. It moves the shipped tolerance (0.092 to 0.142), not ship against drop. It pushes towards drop, against the answer the author saw, which argues against tuning. |
+| The threshold 9 and Result 8 | Yes: `THRESHOLDS` in `results.rs` predates the branch | The arithmetic is right; its reading is not (concern 1). |
+| The rounding $(k + \tfrac12)/60$ | Cosmetic | No: by Result 1 any value strictly between $k/60$ and $(k+1)/60$ gives the same pass set, as does EXP-0001's $k/60$ convention, thanks to the $10^{-9}$. |
+| `proven` | Yes: ADR 0121 defines it as a `math.md` result proving the false-alarm rate; recall at 2 uses it the same way | It is proven under (M2) only (concern 4). |
+
+So the outcome is robust to every free or inherited choice but one, and that one (concern 2) is inherited, not chosen. The choices look fixed by prior commitments, not by the known answer.
+
+### Concerns, and what is required
+
+1. **The drop branch misreads Result 8: the band is not a gate.** Sections 0 and 9 say that at $k^\* \ge 9$ the paired comparison "could only catch what the scorecard's absolute band already shows" and "would add nothing". But the band is report-only: `bench_cmd.rs` exits 2 only on `named_regressions`, the band's verdict only prints "Thresholds: not all met" in the Markdown, and `docs/benchmark.md` says "The absolute thresholds are reported, not enforced, because the first baseline does not meet them" (recall at 2 is 0.6 against 0.8). Result 8 shows the two pass sets are equal, not that the band fails anything. Why it matters: drop does not swap one gate for an equivalent one; it leaves coverage with no gate in CI at all. *Required:* sections 0 and 9 say plainly that drop leaves the smoke coverage ungated in CI, and either keep that (with the reason) or register a different drop branch now (for example, the paired rule at $\tau_{k^\*}$ whatever $k^\*$ is). Whichever is registered, say it before the run.
+
+2. **Player independence within a flaw carries the ship outcome, and "the wider model" is not the widest.** Section 2 calls player flips "the wider one", and (M2) makes players independent. The smoke suite's 15 flawed players are 3 seeds of each of 5 flaws at one rate, scored on one target key, so a change to a detector or its prior moves the three together. Under flaw-level flips (5 blocks of 12 intervals, the same independent loss and gain, churn 0.10), the critic's exact computation over the 47 splits of 48 gives a worst-split $k^\* = 12$ (rate 0.063), which is drop, and a best-split $k^\* = 8$. At churn 0.05 the worst is again 12. The known gap in `bench/baseline.json` (W1's intervals still under-read for `bench-hang`) makes the packed split, a whole flaw missed, plausible. The model is EXP-0001's, so changing the primary now would be the post hoc choice; keep it. *Required:* add flaw-level flips as a reported secondary (exploratory, deciding nothing), correct "the wider one" in section 2, and name in section 9's trade-offs that the ship outcome rests on independence between the three players of a flaw, and that flaw-level dependence gives drop.
+
+3. **The value case.** (a) Uncertainty 2 overstates it: the author has seen $k^\* = 8$, so what is uncertain is the model, not the number. Score it on that, or say why 2 stands. (b) ADR 0119, step 3, already says "To retire later: the smoke coverage gate, after EXP-0033; coverage is then gated by EXP-0002 in the arena". Section 0 must cite it and say how a shipped tolerance fits that plan: how long the gate is expected to live and what retires it. (c) Say what the gate can catch. At $k = 8$ a ship passes $0.667 \le c' \le 0.933$, one interval inside the band on each side. By the critic's computation, it fails a real fall of 0.05 (the size section 5 says the gate is for) 0.13 to 0.19 of the time under player flips and 0.04 under interval flips; a fall of 0.10, 0.23 to 0.35; a fall of 0.15, 0.44 to 0.55. It is a tripwire for gross failure. The value case should say so instead of leaving it to the detection secondaries.
+
+4. **`proven` is conditional on the model.** Result 7 says "whatever its unknown split" without naming (M2), $b = 0.10$ or player flips, and section 9 links `docs/ci/gates.json` to it as the proof. *Required:* Result 7's statement names (M2) with $b = 0.10$ and player flips; section 9 says the `proven` entry proves the rate under EXP-0001's churn model, which no experiment has measured, and the entry's text says so too.
+
+5. **$n$ is not fixed in CI.** `score` pushes a coverage flag only when a checkpoint has both a truth and an estimate, so a change can alter `coverage_samples`. Then $I/n'$ is off the 60-lattice and Result 1 does not apply. A change that removes every estimate is caught separately (`(Some(_), None)`), but a partial loss is not modelled. *Required:* list it in section 7's held-fixed items (the rule is calibrated at $n = 60$) and in `math.md` section 6 when it is written.
+
+6. **The negative-change branch is not EXP-0001's.** For $\Delta < 0$, (M2) keeps the null's gain $bc_0/(1 - c_0)$ and raises the loss. EXP-0001's recall model keeps the gain at the churn and raises the loss instead. The detection rows are exploratory, so nothing is decided by it. *Required:* one sentence in section 4 saying this branch is new to EXP-0033.
+
+7. **Result 5's closing sentence can be misread.** The variance is largest at the packed split, but the worst trip rate at $k = 8$ is at $(4^{11}, 1^4)$, not the packed $(4^{12}, 0^3)$, which is worst at $k = 6$ and 7. *Required:* say the variance motivates the worst split, and the enumeration, not Result 5, finds it.
+
+8. **The issue.** The template needs `Issue: #<number>`; section 0 says "to be filed (owner approval pending)". *Required:* file it before the run.
+
+Minor, not required: the claims sidecar is named `preregistration.md.freeze.claims.json`; check that `scripts/claims/check.mjs` reads that name.
+
+### The scratch run
+
+The disclosure is honest and in the right place, and the critic's checks bear it out: the rate, churn and flip model are EXP-0001's, the band's $k$ is `THRESHOLDS`', the rounding is cosmetic, and the one free choice (the worst split) works against the ship outcome the author saw. It is too vague, though. "To check that the enumeration was small and the answer bounded" does not say what the answer was. *Required:* section 6 says what the scratch run showed ($k^\* = 8$ at the worst split, rate about 0.099) and that no constant changed after it. A reader should not need the critic to find out.
+
+No leakage (nothing is predicted). No pseudoreplication in the computation. Concern 2 is the dependence the model leaves out, which is the same issue at the level of flaws. No p-hacking room in the run: one exact computation, one quantity, no stopping. The decision rule can fail: drop is reachable under defensible inputs (α at 0.05, or flaw-level flips), just not under the registered ones, which is now known.
+
+### Verdict
+
+Accept with changes: concerns 1 to 8 and the disclosure, each in the pre-registration (and Result 7 in `math.md`), in their own commit before the run, with each edit listed under this part. None changes a registered constant or the primary, so the hash in section 10 does not move unless `analysis.py` gains the flaw-level secondary of concern 2, in which case it is recomputed in the same commit.
