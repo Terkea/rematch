@@ -1,4 +1,11 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,7 +61,9 @@ const withFixture = () =>
 const row = (m: { rows: Row[] }, id: string) => m.rows.find((r) => r.id === id) as Row;
 /** The page without its claims markers' spans, for the tests that read its words. */
 const unmark = (html: string) =>
-  html.replace(/<span data-claims="generated:[^"]+">([^<]*)<\/span>/g, "$1");
+  html
+    .replace(/<span data-claims="generated:[^"]+">([^<]*)<\/span>/g, "$1")
+    .replace(/ data-claims="generated:[^"]+"/g, "");
 
 // A colour written into the markup instead of a token: a hex colour, rgb() or a fill/stroke value.
 // An issue link's text ("#107") is not a colour.
@@ -425,7 +434,7 @@ describe("the motif guard's floor", () => {
     const r = motif(board);
     expect(r.floor).toBe(0.8);
     expect(r.target).toBe("Every trusted tag at or above 0.80");
-    expect(r.context).toContain(
+    expect(unmark(r.context)).toContain(
       "floor 0.80; weakest trusted tag's lower bound 0.95 (smotheredMate",
     );
   });
@@ -437,7 +446,7 @@ describe("the motif guard's floor", () => {
     const r = motif(b);
     expect(r.floor).toBe(0.97);
     expect(r.target).toBe("Every trusted tag at or above 0.97");
-    expect(r.context).toContain("floor 0.97;");
+    expect(unmark(r.context)).toContain("floor 0.97;");
     expect((r as unknown as { question: string }).question).toContain("at least 97% of the time");
     const page = unmark(scorecardPage(buildScorecard(b, null, { champion, changelog, baseline })));
     expect(page).toContain("A trusted tag must stay at or above 0.97 precision");
@@ -461,10 +470,20 @@ describe("the claims markers (ADR 0121)", () => {
   const LB = 'data-claims="generated:lab/leaderboard.json"';
   it("marks the measured value, pinned to the leaderboard", () => {
     expect(page).toContain(
-      `<p class="sc-value" ${LB}><span class="sc-num">0.633</span><span class="sc-sub">[0.51, 0.74], 80%</span>`,
+      `<p class="sc-value"><span class="sc-num" ${LB}>0.633</span><span class="sc-sub" ${LB}>[0.51, 0.74], 80%</span>`,
     );
+    expect(page).not.toMatch(/<p class="sc-value"[^>]*data-claims/);
     expect(page).toContain(`<span ${LB}>19 of 30</span> simulated players, 80 games each`);
     expect(page).toContain(`<span ${LB}>700</span> constant-strength and <span ${LB}>600</span>`);
+  });
+  it("leaves a written-in threshold checked: only the numbers from the data are marked", () => {
+    expect(page).toContain('<span class="sc-context">types clearly at or above 0.80</span>');
+    expect(page).toContain(
+      `<span class="sc-sub"><span ${LB}>3</span> no clear difference from 0.80, <span ${LB}>2</span> wholly below; <span ${LB}>3 of 5</span> at or above 0.80 by point estimate alone</span>`,
+    );
+    expect(page).toContain(
+      `floor <span ${LB}>0.80</span>; weakest trusted tag's lower bound <span ${LB}>0.95</span> (smotheredMate, estimate <span ${LB}>1.000</span>, of <span ${LB}>9</span> trusted tags)`,
+    );
   });
   it("marks the body of every table, never its hand-written header", () => {
     expect(page).toContain(
@@ -484,7 +503,7 @@ describe("the claims markers (ADR 0121)", () => {
       `mean games to a detection is <span ${B}>${baseline.metrics.mean_games_to_detection}</span>`,
     );
     expect(page).toContain(
-      `<p class="sc-value" ${B}><span class="sc-num">${fmt(baseline.metrics.top2_agreement)}</span>`,
+      `<p class="sc-value"><span class="sc-num" ${B}>${fmt(baseline.metrics.top2_agreement)}</span>`,
     );
   });
   it("names only files that exist, and leaves no leaderboard number in the checked text", () => {
@@ -493,6 +512,7 @@ describe("the claims markers (ADR 0121)", () => {
     for (const s of new Set(sources)) expect(existsSync(join(ROOT, s as string)), s).toBe(true);
     const { text, problems } = siteText(`<main>${page}</main>`, {
       exists: (p: string) => existsSync(join(ROOT, p)),
+      isFile: (p: string) => existsSync(join(ROOT, p)) && statSync(join(ROOT, p)).isFile(),
     });
     expect(problems).toEqual([]);
     for (const n of ["0.633", "19 of 30", "0.835", "0.797", "0.887", "0.523", "9 of 15"])

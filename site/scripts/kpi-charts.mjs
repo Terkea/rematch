@@ -448,7 +448,8 @@ export function buildScorecard(board, history = null, opts = {}) {
       display: `${clear} of ${types.length}`,
       context: "types clearly at or above 0.80",
       interval: null,
-      intervalText: `${unclear} no clear difference from 0.80, ${below.length} wholly below; ${at} of ${types.length} at or above 0.80 by point estimate alone`,
+      // The threshold is written here (RECALL_TARGET); only the counts come from the data.
+      intervalHtml: `${gen(unclear)} no clear difference from 0.80, ${gen(below.length)} wholly below; ${gen(`${at} of ${types.length}`)} at or above 0.80 by point estimate alone`,
       basis: `${gen(now.recall.n / types.length)} simulated players per type, 80 games each (${expLink("EXP-0001")})`,
       target: "Every type at or above 0.80",
       status,
@@ -751,7 +752,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       generated: floor === null ? [] : ["question", "target"],
       value: w.m.value,
       display: `at least ${fmt(lower, 2)}`,
-      context: `floor ${floor === null ? "not stated" : fmt(floor, 2)}; weakest trusted tag's lower bound ${fmt(lower, 2)} (${esc(w.tag)}, estimate ${fmt(w.m.value)}, of ${now.trusted?.count ?? ""} trusted tags)`,
+      context: `floor ${floor === null ? "not stated" : gen(fmt(floor, 2))}; weakest trusted tag's lower bound ${gen(fmt(lower, 2))} (${esc(w.tag)}, estimate ${gen(fmt(w.m.value))}, of ${gen(now.trusted?.count ?? "")} trusted tags)`,
       floor,
       interval: w.m.interval,
       level: w.m.level,
@@ -1383,8 +1384,12 @@ function rowHtml(row) {
   // A field whose number the data sets (the motif floor) is marked as generated.
   const mark = (field) =>
     (row.generated ?? []).includes(field) ? claimsAttr(row.source ?? SOURCES.leaderboard) : "";
+  // The value and its interval come from the data; a row whose interval line mixes in a written
+  // threshold (D1a) marks its own numbers (intervalHtml), and the context marks its own.
+  const src = claimsAttr(row.source ?? SOURCES.leaderboard);
+  const subSrc = !row.intervalHtml && /\d/.test(`${ivText}${lvl}`) ? src : "";
   const value = measured
-    ? `<p class="sc-value"${claimsAttr(row.source ?? SOURCES.leaderboard)}><span class="sc-num">${row.display}</span>${row.context ? ` <span class="sc-context">${row.context}</span>` : ""}<span class="sc-sub">${esc(ivText)}${lvl}</span></p>`
+    ? `<p class="sc-value"><span class="sc-num"${src}>${row.display}</span>${row.context ? ` <span class="sc-context">${row.context}</span>` : ""}<span class="sc-sub"${subSrc}>${row.intervalHtml ?? `${esc(ivText)}${lvl}`}</span></p>`
     : `<p class="sc-value"><span class="sc-dash">—</span><span class="sc-sub">No measurement yet</span></p>`;
   // A trade-off row draws both halves, so the scan never shows the good half alone.
   const spark = (pts, label) =>

@@ -124,17 +124,14 @@ describe("the README block", () => {
 });
 
 describe("the landing page's roadmap, for the claims gate (ADR 0121)", () => {
-  // The gate drops the roadmap's generated parts from the checked text; these pin them to the
-  // seed files they name.
+  // Titles, descriptions and epic names are hand-written prose in the seed files: the landing
+  // page's sidecar claims their numbers. Only the computed count is marked as generated.
   const ROADMAP = readFileSync(join(ROOT, "site", "src", "components", "Roadmap.astro"), "utf8");
-  it("marks each milestone's title and description, and each epic, with its seed file", () => {
+  it("marks only the sub-issue count, never the prose", () => {
     expect(ROADMAP).toContain(
-      '<a class="roadmap-item" href={m.url} data-claims="generated:.github/settings/milestones.json">',
+      '<span class="roadmap-progress" data-claims="generated:.github/settings/roadmap-issues.json">',
     );
-    expect(ROADMAP).toContain(
-      '<span class="roadmap-detail" data-claims="generated:.github/settings/milestones.json">',
-    );
-    expect(ROADMAP).toContain('<li data-claims="generated:.github/settings/roadmap-issues.json">');
+    expect(ROADMAP.match(/data-claims=/g)).toHaveLength(1);
   });
   it("renders the seed's numbers: descriptions verbatim, an epic's count of its sub-issues", () => {
     const model = fromSeed(seed);
