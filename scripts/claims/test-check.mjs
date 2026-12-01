@@ -19,6 +19,7 @@ import {
   region,
   resolveSource,
   run,
+  siteText,
   stampOf,
   stampProblems,
   withinRounding,
@@ -439,6 +440,39 @@ test("the built site's visible text: no scripts, styles or charts", () => {
   const html =
     "<html><head><style>.a{width:12px}</style><script>var x=99</script></head><body><h1>Recall 0.60</h1><p>9 of 15&nbsp;players &amp; more</p><svg><text>42</text></svg><table><tr><td>W1</td><td>0.8</td></tr></table></body></html>";
   assert.equal(htmlText(html), "Recall 0.60\n9 of 15 players & more\n| W1 | | 0.8 |");
+});
+
+test("the built site: only <main> is read", () => {
+  const html =
+    '<html><body><nav><a>0121 Claims</a></nav><main id="main"><h1>Recall 0.60</h1></main><footer>v0.9</footer></body></html>';
+  assert.deepEqual(siteText(html, ctxOf()), { text: "Recall 0.60", problems: [] });
+  const starlight = '<div><main data-pagefind-body class="x"><p>9 of 15</p></main></div>';
+  assert.equal(siteText(starlight, ctxOf()).text, "9 of 15");
+});
+
+test("the built site: a page without <main> fails", () => {
+  const r = siteText("<html><body><p>42 games</p></body></html>", ctxOf());
+  assert.equal(r.text, "");
+  assert.match(r.problems[0], /no <main> element/);
+});
+
+test("the built site: a generated element and its children are dropped", () => {
+  const files = { "lab/leaderboard.json": "{}" };
+  const html =
+    '<main><p>Stockfish 19</p><div data-claims="generated:lab/leaderboard.json"><div><p>0.83</p></div><span>12 of 30</span></div><p>after 7</p></main>';
+  assert.deepEqual(siteText(html, ctxOf(files)), {
+    text: "Stockfish 19\nafter 7",
+    problems: [],
+  });
+});
+
+test("the built site: a generated marker must name a file in the repository", () => {
+  const html =
+    '<main><p data-claims="generated:lab/nowhere.json">0.83</p><p data-claims="hand">3</p></main>';
+  const r = siteText(html, ctxOf());
+  assert.equal(r.text, "3");
+  assert.match(r.problems[0], /"generated:lab\/nowhere\.json" names no file/);
+  assert.match(r.problems[1], /data-claims="hand" is not generated:<source>/);
 });
 
 const change = (over = {}) => ({

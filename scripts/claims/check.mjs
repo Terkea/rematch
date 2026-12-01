@@ -37,7 +37,8 @@
 // or a stamp written by hand, fails. The fresh agent that rechecks the records writes it.
 // --prereg EXP-NNNN: sections 0 to 10 of that pre-registration against
 // preregistration.md.freeze.claims.json, no baseline (the freeze step calls it).
-// --site <dist>: the built landing page and scorecard (SITE_PAGES) against site/claims/.
+// --site <dist>: the built landing page and scorecard (SITE_PAGES) against site/claims/: only
+// their <main>, less the elements marked data-claims="generated:<source>" (siteText).
 //
 // Run: node scripts/claims/check.mjs [--root DIR] [--recheck BASE [--branch NAME] [--write-stamp]]
 //      [--prereg EXP-NNNN] [--site DIST].
@@ -916,6 +917,60 @@ export function htmlText(html) {
     .join("\n");
 }
 
+const VOID_TAGS = new Set(
+  "area base br col embed hr img input link meta source track wbr".split(" "),
+);
+
+/** The index just past the element whose opening tag starts at `start` (its tag is `name`). */
+function elementEnd(html, start, name) {
+  const open = html.indexOf(">", start) + 1;
+  if (VOID_TAGS.has(name) || html[open - 2] === "/") return open;
+  const tag = new RegExp(`<(/?)${name}(?![\\w-])[^>]*?(/?)>`, "gi");
+  tag.lastIndex = open;
+  let depth = 1;
+  for (let m = tag.exec(html); m; m = tag.exec(html)) {
+    if (m[1]) depth--;
+    else if (!m[2]) depth++;
+    if (depth === 0) return m.index + m[0].length;
+  }
+  return html.length;
+}
+
+/**
+ * The text the site check reads from a built page: its <main> element only (the docs sidebar and
+ * the footer are navigation), less every element marked data-claims="generated:<source>" with
+ * its descendants. Those numbers are rendered from committed data, checked where it lives, and
+ * the generator's own tests pin the rendering; `<source>` must name a file in the repository, so
+ * a marker is never a free pass. Returns { text, problems }.
+ */
+export function siteText(html, ctx) {
+  const page = html.replace(/<!--[\s\S]*?-->/g, " ");
+  const main = /<main(?![\w-])[^>]*>/i.exec(page);
+  if (!main) return { text: "", problems: ["no <main> element: the site check reads only <main>"] };
+  let body = page.slice(main.index + main[0].length, elementEnd(page, main.index, "main"));
+  body = body.replace(/<\/main>\s*$/i, "");
+  const problems = [];
+  const marked = /<([a-z][\w-]*)(?![\w-])[^>]*?\sdata-claims\s*=\s*(["'])(.*?)\2[^>]*>/gi;
+  let from = 0;
+  for (;;) {
+    marked.lastIndex = from;
+    const m = marked.exec(body);
+    if (!m) break;
+    const gen = /^generated:(.+)$/.exec(m[3]);
+    if (!gen) {
+      problems.push(`data-claims="${m[3]}" is not generated:<source>`);
+      from = m.index + m[0].length;
+      continue;
+    }
+    const source = gen[1];
+    if (source.startsWith("/") || source.split("/").includes("..") || !ctx.exists(source))
+      problems.push(`data-claims="generated:${source}" names no file in the repository`);
+    body = body.slice(0, m.index) + body.slice(elementEnd(body, m.index, m[1].toLowerCase()));
+    from = m.index;
+  }
+  return { text: htmlText(body), problems };
+}
+
 function runSite({ ctx, dist, quiet }) {
   const baselineRaw = ctx.read(BASELINE);
   const baseline = new Set(baselineRaw ? JSON.parse(baselineRaw).files : []);
@@ -938,8 +993,12 @@ function runSite({ ctx, dist, quiet }) {
       failures.push(`${siteSidecar(page)} is not JSON: ${e.message}`);
       continue;
     }
-    const { problems } = checkFile(key, htmlText(html), sidecar, ctx);
-    const lines = problems.map((p) => `${key} (text line ${p.line}): ${p.msg}`);
+    const checked = siteText(html, ctx);
+    const { problems } = checkFile(key, checked.text, sidecar, ctx);
+    const lines = [
+      ...checked.problems.map((p) => `${key}: ${p}`),
+      ...problems.map((p) => `${key} (text line ${p.line}): ${p.msg}`),
+    ];
     if (baseline.has(key)) {
       if (lines.length)
         warnings.push(
