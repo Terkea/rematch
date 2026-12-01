@@ -130,3 +130,17 @@ Made in one commit after this review. `analysis.py` is unchanged, so section 10'
 6. **G17 (concern 6).** Section 0 marks 284.5 MB as provisional; `summary.md` will declare the registered run's figure.
 
 The freeze claims were regenerated (`check.mjs --prereg EXP-0013`: 0 failures).
+
+### Second round: `0bd4e0e2`
+
+Accepted for freeze. Concerns 1 to 6 are addressed:
+- the raise branch now names the floor or the minimums, as the per-key shares point;
+- the arena guard reads the 60-game share too;
+- the hold branch scopes D3;
+- the bounds run both ways (low-sample rows and the exemplar rule);
+- section 6 says the feasibility run used the registered seeds;
+- `run_peak_mem_mb` will be the registered run's figure.
+
+The new Result 8 agrees with this review's independent computation: 0.0331 hold and 0.0339 raise at 0.05, and hold by default 0.836, 0.573 and 0.274 at 0.055, 0.06 and 0.065. The pooled cut points are 60 and 96. A second "need more data" is recorded as "hold by default: D3 not shown exceeded".
+
+`analysis.py` is untouched, and section 10's hash (`4ab45a3c…0202e7`) matches. `math_check.py` passes, identical to `math_check.out`. Mutants: 6, 0 problems.
