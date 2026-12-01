@@ -182,7 +182,7 @@
       "value": 100,
       "source": "literal:100",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:12182 (EXP-0015 on algo-6.0.0+f40a2b27677a, the detection measure of the 100-point fall)"
+      "note": "lab/experiments/EXP-0015/arena.py:48 (EXP-0015's report label: players falling 100 points)"
     },
     {
       "quote": "caught 0.523 of the time",
