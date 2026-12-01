@@ -49,6 +49,13 @@
         "R6 analysis.mixes lists every split once: the Gaussian binomial count, every i0, both units",
         "R7 the worst trip rate over splits and both models falls with k to 0; analysis finds it"
       ]
+    },
+    {
+      "id": "numbers-rate-quarter",
+      "why": "The numbers check reads k* at a 25% rate instead of the registered 20%, so its k* and rate no longer match results.json.",
+      "find": "kstar = next(k for k, w in enumerate(reg) if w <= Fraction(1, 5))",
+      "replace": "kstar = next(k for k, w in enumerate(reg) if w <= Fraction(1, 4))",
+      "must_fail": ["N decision: k*, tolerance, false-alarm rate, outcome"]
     }
   ]
 }

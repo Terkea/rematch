@@ -22,6 +22,7 @@ Standard library, numpy, sympy and rematch_lab only. About a minute of CPU.
 from __future__ import annotations
 
 import json
+import re
 import math
 import sys
 from fractions import Fraction
@@ -136,9 +137,20 @@ def source() -> None:
     rule = "(is - 0.8).abs() > (was - 0.8).abs() + t.coverage + 1e-9"
     band = f"coverage_min: {BAND[0]}," in rs and f"coverage_max: {BAND[1]}," in rs
     inclusive = "(t.coverage_min..=t.coverage_max).contains(&c)" in rs
+    # The decision (drop) took the rule out of results.rs. Until then it must be there; after,
+    # coverage must be out of GATED, and results.json must say drop.
+    gated = re.search(r"pub const GATED: \[&str; \d+\] = \[([^\]]*)\]", rs)
+    results = HERE / "results.json"
+    dropped = (
+        results.is_file()
+        and json.loads(results.read_text(encoding="utf-8"))["decision"]["outcome"] == "drop"
+        and gated is not None
+        and '"coverage"' not in gated.group(1)
+    )
     check(
         "R1 the rule and the band are the bench crate's (results.rs)",
-        rule in rs and band and inclusive,
+        (rule in rs or dropped) and band and inclusive,
+        "the rule is present" if rule in rs else "the rule was dropped by the decision",
     )
     base = json.loads((REPO / "bench/baseline.json").read_text(encoding="utf-8"))["metrics"]
     ok = (
@@ -431,6 +443,109 @@ def disclosed() -> None:
     )
 
 
+def own_rates_at(i0: int, b: Fraction) -> tuple[Fraction, Fraction]:
+    c0 = Fraction(i0, N)
+    return b, b * c0 / (1 - c0)
+
+
+def own_worst_best(i0: int, loss, gain, model: str) -> tuple[list[Fraction], list[Fraction]]:
+    """W and B of (E4) for one model at baseline i0, from this file's own law."""
+    worst = [Fraction(0)] * (N + 1)
+    best = [Fraction(1)] * (N + 1)
+    for s in own_splits(i0, "flaw" if model == "flaw" else "player"):
+        law = own_law(s, loss, gain, model)
+        for k in range(N + 1):
+            p = sum((v for x, v in law.items() if own_trips(x, i0, k)), Fraction(0))
+            worst[k], best[k] = max(worst[k], p), min(best[k], p)
+    return worst, best
+
+
+def numbers() -> None:
+    """math.md section 5: every quoted number, recomputed here and checked against results.json."""
+    r = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    six = lambda x: round(float(x), 6)  # noqa: E731
+    loss, gain = own_rates(I0, B, Fraction(0))
+    wb = {m: own_worst_best(I0, loss, gain, m) for m in ("player", "flaw", "interval")}
+    reg = [max(wb["player"][0][k], wb["flaw"][0][k]) for k in range(N + 1)]
+    kstar = next(k for k, w in enumerate(reg) if w <= Fraction(1, 5))
+    d = r["decision"]
+    ok = (d["k"], d["tolerance"], d["false_alarm_rate"]) == (
+        kstar,
+        round((kstar + 0.5) / N, 3),
+        six(reg[kstar]),
+    )
+    ok &= d["outcome"] == ("ship" if kstar < 9 else "drop")
+    check(
+        "N decision: k*, tolerance, false-alarm rate, outcome",
+        ok,
+        f"k* {kstar}, tolerance {round((kstar + 0.5) / N, 3)}, rate {six(reg[kstar])}, "
+        f"{d['outcome']}",
+    )
+    ok = all(r["primary"]["worst"][k] == six(reg[k]) for k in range(13))
+    each = {}
+    for m in ("player", "flaw", "interval"):
+        rows = r["primary"]["models"][m]["rows"]
+        km = next(k for k, w in enumerate(wb[m][0]) if w <= Fraction(1, 5))
+        each[m] = km
+        ok &= r["primary"]["models"][m]["k"] == km
+        ok &= all(rows[k]["worst"] == six(wb[m][0][k]) for k in range(13))
+        ok &= all(rows[k]["best"] == six(wb[m][1][k]) for k in range(13))
+    check(
+        "N each model's k* and its worst and best rows",
+        bool(ok),
+        f"player k* {each['player']} (tolerance {round((each['player'] + 0.5) / N, 3)}, worst "
+        f"{six(wb['player'][0][each['player']])}), flaw {each['flaw']}, interval "
+        f"{each['interval']}",
+    )
+    # Sensitivity: the registered k* and each model's at churn 0.05 and 0.20.
+    ok = True
+    ks = []
+    for s in r["sensitivity"]:
+        b = Fraction(s["churn"])
+        lg = own_rates(I0, b, Fraction(0))
+        w = {m: own_worst_best(I0, *lg, m)[0] for m in ("player", "flaw", "interval")}
+        km = {m: next(k for k, x in enumerate(w[m]) if x <= Fraction(1, 5)) for m in w}
+        regk = next(k for k in range(N + 1) if max(w["player"][k], w["flaw"][k]) <= Fraction(1, 5))
+        ok &= s["k_registered"] == regk and all(s["models"][m]["k"] == km[m] for m in km)
+        ks.append(
+            f"churn {float(b)}: registered {regk}, player {km['player']}, flaw "
+            f"{km['flaw']}, interval {km['interval']}"
+        )
+    check("N sensitivity to the churn", bool(ok), "; ".join(ks))
+    # Detection: a fall of 0.05, 0.10 and 0.15 at k 8 and 12, lowest and highest over models.
+    ok = True
+    parts = []
+    for delta in (Fraction(-1, 20), Fraction(-1, 10), Fraction(-3, 20)):
+        lg = own_rates(I0, B, delta)
+        for k in (8, 12):
+            lo, hi = 1.0, 0.0
+            for m in ("player", "flaw", "interval"):
+                w, bb = own_worst_best(I0, *lg, m)
+                row = next(
+                    x for x in r["detection"] if Fraction(x["change"]) == delta and x["model"] == m
+                )["rows"][k]
+                ok &= row["highest"] == six(w[k]) and row["lowest"] == six(bb[k])
+                lo, hi = min(lo, float(bb[k])), max(hi, float(w[k]))
+            parts.append(f"fall {float(-delta)} at k {k}: {lo:.3f} to {hi:.3f}")
+    check("N detection of a fall, over the three models", bool(ok), "; ".join(parts))
+    # The table for other baseline counts: k* under both registered models.
+    ok = True
+    for row in r["table"]:
+        i0 = row["baseline_hits"]
+        lg = own_rates_at(i0, B)
+        w = [own_worst_best(i0, *lg, m)[0] for m in ("player", "flaw")]
+        kk = next(k for k in range(N + 1) if max(w[0][k], w[1][k]) <= Fraction(1, 5))
+        ok &= row["k"] == kk and row["tolerance"] == round((kk + 0.5) / N, 3)
+    ks = [row["k"] for row in r["table"]]
+    check(
+        "N the table: k* at every other baseline count from 39 to 54",
+        bool(ok),
+        f"k* from {min(ks)} to {max(ks)}",
+    )
+    ok = r["compute"]["actual"] == r["compute"]["budget"] == {"laws": 2782}
+    check("N budget: laws spent and budgeted", ok, f"{r['compute']['actual']['laws']} of 2782")
+
+
 if __name__ == "__main__":
     evidence()
     disclosed()
@@ -440,6 +555,7 @@ if __name__ == "__main__":
     enumeration()
     simulation()
     agreement()
+    numbers()
     for result, theorem in LEAN.items():
         print(f"lean: {result} is {theorem} (lab/lean/)")
     print(

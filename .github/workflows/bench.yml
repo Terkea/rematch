@@ -8,8 +8,8 @@ name: Benchmark
 # `bench` is a required check (ADR 0121), so it triggers on every pull request and push to main,
 # and its first step (scripts/ci/paths-changed.mjs) decides whether the pipeline changed; when it
 # did not, every later step is skipped and the check passes in seconds. Its error rates are in
-# docs/ci/gates.json: recall is proven (EXP-0001 math.md Result 12); coverage and the three
-# underived tolerances are waived until EXP-0033 and EXP-0034 decide.
+# docs/ci/gates.json: recall is proven (EXP-0001 math.md Result 12); the three underived
+# tolerances are waived until EXP-0034 decides. Coverage is reported, not gated (EXP-0033).
 # A waived metric's regression is a warning, not a failure (`--waive`); once its experiment
 # decides, the waiver lapses and the metric fails the check again.
 on:

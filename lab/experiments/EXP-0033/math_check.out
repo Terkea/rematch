@@ -1,7 +1,7 @@
 PASS  E1 the arena records: one version pair moved coverage flags, clustered by flaw: of 7 pairs, players moved of 6 a flaw: hang 5, low_clock_blunder 3, opening_blunder 3, miss_mate 0, no_convert 0; 11 of 30 in all; 3 of them gained only part of their misses
 PASS  D1 the scratch run: k* under player flips, under flaw flips, and their worst rates: player k* 8 at 0.0988, flaw k* 12 at 0.0626
 PASS  D2 a fall of 0.05 caught at k 8 (player and interval flips) and at k 12 (registered): at k 8, 0.040 to 0.194; at k 12, 0.036 to 0.148
-PASS  R1 the rule and the band are the bench crate's (results.rs)
+PASS  R1 the rule and the band are the bench crate's (results.rs): the rule was dropped by the decision
 PASS  R0 the registered baseline is bench/baseline.json's
 PASS  R1 the float rule at round((k + 1/2)/n, 3) is the integer rule, every (I, i0, k): 0 differ
 PASS  R8 at 48 of 60 the band [0.65, 0.95] passes exactly the runs the rule passes at k = 9: []
@@ -23,4 +23,10 @@ PASS  R9 analysis.py's rates, law and rule equal this file's, fraction for fract
 PASS  R7 the worst trip rate over splits and both models falls with k to 0; analysis finds it
 PASS  R9 decide takes the smallest k at or under 0.20 and ships only below the band's 9
 PASS  R9 two runs give the same fractions
+PASS  N decision: k*, tolerance, false-alarm rate, outcome: k* 12, tolerance 0.208, rate 0.062602, drop
+PASS  N each model's k* and its worst and best rows: player k* 8 (tolerance 0.142, worst 0.098797), flaw 12, interval 3
+PASS  N sensitivity to the churn: churn 0.05: registered 12, player 5, flaw 12, interval 3; churn 0.2: registered 12, player 8, flaw 12, interval 4
+PASS  N detection of a fall, over the three models: fall 0.05 at k 8: 0.040 to 0.552; fall 0.05 at k 12: 0.002 to 0.148; fall 0.1 at k 8: 0.225 to 0.616; fall 0.1 at k 12: 0.029 to 0.254; fall 0.15 at k 8: 0.435 to 0.679; fall 0.15 at k 12: 0.163 to 0.369
+PASS  N the table: k* at every other baseline count from 39 to 54: k* from 6 to 11
+PASS  N budget: laws spent and budgeted: 2782 of 2782
 PASS: 0 failed

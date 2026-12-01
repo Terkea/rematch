@@ -416,8 +416,11 @@ pub(crate) mod tests {
 
     #[test]
     fn waive_takes_only_gated_metrics() {
-        let a = parse(&argv("bench run --waive coverage,top1_precision")).unwrap();
-        assert_eq!(a.waive, ["coverage", "top1_precision"]);
+        let a = parse(&argv("bench run --waive top2_agreement,top1_precision")).unwrap();
+        assert_eq!(a.waive, ["top2_agreement", "top1_precision"]);
+        // EXP-0033 took coverage out of the gate, so there is nothing to waive.
+        let e = parse(&argv("bench run --waive coverage")).unwrap_err();
+        assert!(e.contains("coverage is not a gated metric"), "{e}");
         assert!(parse(&argv("bench run --waive")).is_err());
         let e = parse(&argv("bench run --waive covrage")).unwrap_err();
         assert!(e.contains("covrage is not a gated metric"), "{e}");
@@ -430,14 +433,14 @@ pub(crate) mod tests {
             message: format!("{m} moved"),
         };
         let (waived, failing) = split_waived(
-            vec![r("coverage"), r("recall_at_2")],
-            &["coverage".to_owned()],
+            vec![r("top1_precision"), r("recall_at_2")],
+            &["top1_precision".to_owned()],
         );
-        assert_eq!(waived, [r("coverage")]);
+        assert_eq!(waived, [r("top1_precision")]);
         assert_eq!(failing, [r("recall_at_2")]);
-        let (waived, failing) = split_waived(vec![r("coverage")], &[]);
+        let (waived, failing) = split_waived(vec![r("top1_precision")], &[]);
         assert!(waived.is_empty());
-        assert_eq!(failing, [r("coverage")]);
+        assert_eq!(failing, [r("top1_precision")]);
     }
 
     #[test]

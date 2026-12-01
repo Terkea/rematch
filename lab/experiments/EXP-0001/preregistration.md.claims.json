@@ -84,21 +84,21 @@
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "backend/crates/bench/src/results.rs:705 (the CI rule's reference 0.8, |is − 0.8|)"
+      "note": "lab/experiments/EXP-0033/math_check.py@\"(is - 0.8).abs() > (was - 0.8).abs()\" (the rule as results.rs held it until EXP-0033 dropped it; the CI rule's reference 0.8, |is − 0.8|)"
     },
     {
       "quote": "`|is − 0.8| > |was − 0.8| + t`",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "backend/crates/bench/src/results.rs:705 (the CI rule's reference 0.8, |was − 0.8|)"
+      "note": "lab/experiments/EXP-0033/math_check.py@\"(is - 0.8).abs() > (was - 0.8).abs()\" (the rule as results.rs held it until EXP-0033 dropped it; the CI rule's reference 0.8, |was − 0.8|)"
     },
     {
       "quote": "becomes `|is − 0.8| > 0.05`",
       "value": 0.8,
       "source": "literal:0.8",
       "rounding": "exact",
-      "note": "backend/crates/bench/src/results.rs:705 (the CI rule's reference 0.8)"
+      "note": "lab/experiments/EXP-0033/math_check.py@\"(is - 0.8).abs() > (was - 0.8).abs()\" (the rule as results.rs held it until EXP-0033 dropped it; the CI rule's reference 0.8)"
     },
     {
       "quote": "becomes `|is − 0.8| > 0.05`",

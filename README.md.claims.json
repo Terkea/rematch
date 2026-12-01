@@ -180,7 +180,7 @@
       "value": 14,
       "source": "literal:14",
       "rounding": "exact",
-      "note": "lab/findings.md:11 (14 results; algorithm/MATH.md has 14 '## A<n>.' headings, the last A14 at :319)"
+      "note": "lab/findings.md:12 (14 results; algorithm/MATH.md has 14 '## A<n>.' headings, the last A14 at :319)"
     },
     {
       "quote": "in Lean 4 with mathlib",

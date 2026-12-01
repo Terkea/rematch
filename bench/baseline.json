@@ -20,7 +20,7 @@
     "coverage": 0.05,
     "top2_agreement": 0.25
   },
-  "tolerance_source": "EXP-0001 (lab/experiments/EXP-0001/decision.md): recall_at_2 and coverage; top1_precision, plan_hit_rate and top2_agreement are not derived",
+  "tolerance_source": "EXP-0001 (lab/experiments/EXP-0001/decision.md): recall_at_2 and coverage; top1_precision, plan_hit_rate and top2_agreement are not derived. The coverage tolerance is kept as EXP-0001 installed it but is no longer read: EXP-0033 took coverage out of the comparison (lab/experiments/EXP-0033/decision.md)",
   "known_gaps": [
     {
       "player": "bench-hang",

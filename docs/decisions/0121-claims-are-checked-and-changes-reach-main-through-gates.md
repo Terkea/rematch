@@ -162,3 +162,13 @@ The site check reads only a page's one `<main>`, so the docs sidebar and the foo
 ## What G9 to G11 cost
 
 On the maintainer's machine, G9 and G11 over all ten experiments take 2.7 s in the lab image, 2.3 s of which is EXP-0019's equivalence check. G10 takes about 1 s for the two tags. Next to the maths rule's minutes, that is noise.
+
+## The smoke coverage part leaves `bench` (2026-12-01, EXP-0033)
+
+G6 waived `bench`'s coverage until EXP-0033 decided. It decided drop (`lab/experiments/EXP-0033/decision.md`): under its registered churn model, no tolerance tighter than the scorecard's band [0.65, 0.95] holds a 20% false-alarm rate at the installed baseline (48 of 60). So, in the pull request that records the decision:
+
+- `coverage` leaves `bench::results::GATED` and `named_regressions`, with a test that no move of coverage, nor its loss, is a regression, and `--waive coverage` is now refused as not gated;
+- the `coverage` part leaves `bench` in `docs/ci/gates.json`, waiver and all, so `gate-liveness` has no expired waiver to fail on and the old 0.05 rule, whose false-alarm rate at this baseline EXP-0001's maths put at 0.19 to 0.70, never becomes blocking;
+- `bench/baseline.json` keeps EXP-0001's 0.05 in `tolerance`, unread, and says so in `tolerance_source`.
+
+Consequence: nothing in CI fails a pull request on smoke coverage. The scorecard reports it and its band, and the band stays report-only. ADR 0119's replacement, coverage gated by EXP-0002 in the arena, is not a gate while the arena's verdicts are waived in `lab`, and no date is set.

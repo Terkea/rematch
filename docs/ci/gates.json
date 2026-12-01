@@ -58,11 +58,6 @@
           "proof": "lab/experiments/EXP-0001/math.md#Result 12",
           "false_alarm_rate": 0.116
         },
-        "coverage": {
-          "kind": "waived",
-          "until": "EXP-0033",
-          "why": "The 0.05 tolerance was calibrated at the pilot's coverage, not at the installed baseline of 0.8, where its false-alarm rate is higher (EXP-0001 math.md, Finding 2)."
-        },
         "top1_precision": {
           "kind": "waived",
           "until": "EXP-0034",

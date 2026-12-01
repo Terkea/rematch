@@ -172,21 +172,21 @@
       "value": 0.19,
       "rounding": "exact",
       "source": "literal:0.19",
-      "note": "lab/findings.md:18 (EXP-0001 maths audit row: interval flips)"
+      "note": "lab/findings.md@\"EXP-0001 maths audit: the smoke suite's coverage rule\" (EXP-0001 maths audit row: interval flips)"
     },
     {
       "quote": "with interval-by-interval flips and 0.40",
       "value": 0.4,
       "rounding": "exact",
       "source": "literal:0.4",
-      "note": "lab/findings.md:18 (EXP-0001 maths audit row: player flips)"
+      "note": "lab/findings.md@\"EXP-0001 maths audit: the smoke suite's coverage rule\" (EXP-0001 maths audit row: player flips)"
     },
     {
       "quote": "interval-by-interval flips and 0.40 to 0.70",
       "value": 0.7,
       "rounding": "exact",
       "source": "literal:0.7",
-      "note": "lab/findings.md:18 (EXP-0001 maths audit row: player flips)"
+      "note": "lab/findings.md@\"EXP-0001 maths audit: the smoke suite's coverage rule\" (EXP-0001 maths audit row: player flips)"
     },
     {
       "quote": "Finding 2). And the committed 0.05",

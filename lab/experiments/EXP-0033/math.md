@@ -121,10 +121,31 @@ Result 5 is why the registered rule is calibrated at the worst split rather than
 
 *Proof.* (E1) to (E5) are finite sums of products of rationals, computed in exact arithmetic, and the maximum and minimum are over finite sets (Result 6). $\blacksquare$ Checked by `R9`: two runs of the rule's functions give identical fractions, and they equal `math_check.py`'s own implementation, written from this section and not imported.
 
+
 ## 5. Numbers
 
-Due with the decision.
+Every number `decision.md`, `summary.md`, `plain.md` and the findings line quote, recomputed by `math_check.py` `numbers` (rows `N ...`) from this file's own implementation and checked against `results.json` to the six decimals it stores.
+
+| Quoted as | Formula | Key | Value |
+|---|---|---|---|
+| $k^\* = 12$, tolerance 0.208, false-alarm rate 0.063, drop | (E4), (E5), Result 7 | `decision` | 12, 0.208, 0.062602, `drop` |
+| player flips alone: $k^\* = 8$, tolerance 0.142, rate 0.099 | (E4) for one model | `primary.models.player` | 8, 0.142, 0.098797 |
+| flaw flips alone: $k^\* = 12$; interval flips: $k^\* = 3$ | (E4) for one model | `primary.models.flaw.k`, `.interval.k` | 12, 3 |
+| the flaw model's worst rate stays at 0.49 from $k = 6$ to 11 | (E4) | `primary.models.flaw.rows[6..11].worst` | 0.4897 |
+| at churn 0.05 and 0.20 the registered $k^\*$ is 12; player alone 5 and 8, interval 3 and 4 | (E5) at another $b$ | `sensitivity` | as quoted |
+| a fall of 0.05 caught 0.002 to 0.148 at $k = 12$, 0.040 to 0.552 at $k = 8$ | (E6), over the three models | `detection` | as quoted |
+| a fall of 0.10 caught 0.029 to 0.254 at $k = 12$; of 0.15, 0.163 to 0.369 | (E6) | `detection` | as quoted |
+| the rule at $k = 12$ fails a run at coverage 35/60 = 0.583 or below | Result 1: $48 - I \ge 13$ | – | $I \le 35$ |
+| other baseline counts from 39 to 54: $k^\*$ from 6 to 11 | (E5) at another $i_0$ | `table` | as quoted |
+| 2,782 laws, as budgeted | count | `compute` | 2,782 of 2,782 |
+
+Result 1 gives the failing set at $k = 12$: $|I - 48| \ge 13$. Upwards no run can get there ($I \le 60$), so the rule would fail exactly the runs with $I \le 35$, coverage 0.583 or below.
 
 ## 6. Assumptions that can fail
 
-Due with the decision. To be covered then, at least: (M1)'s $n = 60$, which a change that drops some checkpoint estimates breaks (section 2); the churn $b$, which no experiment has measured; and the unit of dependence, between the player and the flaw, on which the outcome turns (pre-registration, section 7).
+- **The unit of dependence: Results 3, 5 and 7, and the decision.** The decision turns on it, and on nothing else among the registered inputs. Player flips alone give $k^\* = 8$, which would have shipped 0.142. Flaw flips give 12, a drop, at every churn reported. The plateau of the flaw model's worst rate at 0.49 from $k = 6$ to 11 comes from its lattice. The worst split, $(12, 12, 12, 12, 0)$, has one flaw with nothing covered, and that flaw gains all 12 intervals with probability $g = 0.4$. A jump of 12 clears every slack below 12. The evidence (pre-registration, section 7) shows moves clustered by flaw but not whole flaws, from one version pair. So the true unit lies somewhere between the two models, and the worse of the two is not proven to bound a model in between (section 9 of the pre-registration). No registered sensitivity covers a partial within-flaw dependence, and none covers a change that moves every flaw at once, the kind of change `algo-2.0.0` was.
+- **The churn $b = 0.10$: Results 2, 3, 7.** It was assumed by EXP-0001, never measured. Reported at 0.05 and 0.20: the registered $k^\*$ is 12 at both, so the decision does not depend on it within that range. The player model's $k^\*$ does move: 5, 8 and 8.
+- **The fixed $n = 60$: Result 1 and (M1).** A change that drops some checkpoint estimates compares $I/n'$ with $n' < 60$, off the lattice. After the decision the rule is gone from CI, so this only matters for the computation's meaning, not for any gate.
+- **The baseline count $i_0 = 48$.** The table gives $k^\*$ for 39 to 54. It ranges from 6 to 11, so a re-baseline could, under the registered model, have given a ship (any count from 39 to 41, or 52 to 54). The decision is for the installed baseline only.
+- **Independence over units (M2).** The units' flips are independent. A shared factor across flaws, such as a prior change applied to every key, would add correlation between units and widen the law. The worse-of-both rule does not bound that either.
+- **Exactness.** None. Every number above is a rational computed exactly and rounded only for display (Result 9), and an independent computation by the critic agreed to six decimals (`review.md`, part two).
