@@ -309,8 +309,35 @@ describe("the scorecard from the real leaderboard", () => {
     expect(c["chart-trajectory"]?.wide).toMatch(
       /told “falling” 0\.110 \[0\.09, 0\.13\] of 700; caught 0\.523 \[0\.49, 0\.55\] of 600/,
     );
-    // A version an experiment did not run on shows a dash, never a zero.
-    expect(c["chart-depth"]?.wide).toContain("not run on this version");
+    // A version an experiment did not run on shows a dash, never a zero: a version in the window
+    // without an EXP-0008 record, from the board, or from a copy without one when every version
+    // in the window has one.
+    const has = (b: typeof board, v: string) =>
+      b.records.some(
+        (r: { experiment: string; algorithm_id: string }) =>
+          r.experiment === "EXP-0008" && r.algorithm_id === v,
+      );
+    const window = arenaVersions(board);
+    let depthBoard = board;
+    let missing = window.find((v: string) => !has(board, v));
+    if (missing === undefined) {
+      missing = window[Math.floor(window.length / 2)] as string;
+      depthBoard = structuredClone(board);
+      depthBoard.records = depthBoard.records.filter(
+        (r: { experiment: string; algorithm_id: string }) =>
+          !(r.experiment === "EXP-0008" && r.algorithm_id === missing),
+      );
+    }
+    const depth = (
+      charts(buildScorecard(depthBoard, null, { champion: PINNED, changelog, baseline })) as Record<
+        string,
+        { wide: string }
+      >
+    )["chart-depth"]?.wide;
+    expect(depth).toContain(`<title>${shortVersion(missing)}: not run on this version</title>`);
+    for (const v of window.filter((x: string) => x !== missing)) {
+      expect(depth).not.toContain(`<title>${shortVersion(v)}: not run on this version</title>`);
+    }
     // The rules mark the shipped decisions.
     expect(c["chart-recall"]?.wide).toContain("6.0.0 shipped EXP-0030");
   });
@@ -492,9 +519,13 @@ describe("the claims markers (ADR 0121)", () => {
     );
   });
   it("marks the body of every table, never its hand-written header", () => {
+    // The recall table has a row for exactly the versions in the window, oldest first.
+    const window = arenaVersions(board).map(shortVersion);
     expect(page).toContain(
-      `<tbody ${LB}><tr><th scope="row">2.0.0</th><td>0.633 [0.51, 0.74]</td><td>19 of 30</td></tr>`,
+      `<tbody ${LB}><tr><th scope="row">${window[0]}</th><td>0.633 [0.51, 0.74]</td><td>19 of 30</td></tr>`,
     );
+    const recall = page.match(/<tbody [^>]*><tr><th scope="row">[\s\S]*?<\/tbody>/)?.[0] ?? "";
+    expect([...recall.matchAll(/<th scope="row">([^<]*)<\/th>/g)].map((x) => x[1])).toEqual(window);
     expect(page).toContain('<th scope="col">100-point fall caught</th>');
     expect(page).not.toMatch(/<(thead|table|details)[^>]*data-claims/);
   });
