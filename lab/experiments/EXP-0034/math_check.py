@@ -224,7 +224,18 @@ def source() -> None:
         < 1e-12
     ]
     ok_agree = fits == [(*PARTS["top2_agreement"][0], 0)]
-    ok_tol = all(float(PARTS[p][2]) == tol[p] for p in PARTS) and all(
+    # Before the decision bench/baseline.json holds the installed tolerances; after it, a part
+    # that ships holds the tolerance results.json decided (section 9).
+    results = HERE / "results.json"
+    decided = json.loads(results.read_text(encoding="utf-8"))["parts"] if results.is_file() else {}
+
+    def holds(p: str) -> bool:
+        d = decided.get(p, {}).get("decision", {})
+        return tol[p] == float(PARTS[p][2]) or (
+            d.get("outcome") == "ship" and tol[p] == d.get("tolerance")
+        )
+
+    ok_tol = all(holds(p) for p in PARTS) and all(
         analysis.PARTS[p]["counts"] == PARTS[p][0]
         and analysis.PARTS[p]["installed"] == PARTS[p][2]
         and analysis.PARTS[p]["clean_unit"] == PARTS[p][1]
@@ -455,6 +466,196 @@ def zero() -> None:
     )
 
 
+ZERO_FRESH = [Fraction(103, 112), Fraction(1, 112), Fraction(1, 112), Fraction(1, 16)]
+
+
+def own_trips(part: str, law: dict, ts: list[Fraction]) -> dict[Fraction, Fraction]:
+    """P(the fall is at least t) for each threshold, from this file's own metric."""
+    counts = PARTS[part][0]
+    was = own_value(part, counts)
+    out = dict.fromkeys(ts, Fraction(0))
+    for x, p in law.items():
+        v = own_value(part, x[: len(counts)]) if x[len(counts) :] == () else None
+        if part == "top2_agreement" and len(x) == 4:
+            v = sum(w * n for w, n in zip((*JACCARD, Fraction(0)), x)) / sum(x)
+        if v is None or v >= was:
+            continue
+        for t in ts:
+            if was - v >= t:
+                out[t] += p
+    return out
+
+
+def own_worst(part: str, unit: str, b: Fraction, zero: bool = False):
+    """(worst, best) over every split, at each threshold, by this file's own implementation."""
+    counts = PARTS[part][0]
+    ts = own_thresholds(part) if not zero else zero_thresholds()
+    if zero:
+        rho, fresh = own_rho(counts, B), ZERO_FRESH
+        every = {tuple((*c, 0) for c in s) for s in own_splits(part, unit)}
+    else:
+        rho = own_rho(counts, b)
+        if rho > 1:
+            return None
+        fresh = [Fraction(x, sum(counts)) for x in counts]
+        every = own_splits(part, unit)
+    worst = dict.fromkeys(ts, Fraction(0))
+    best = dict.fromkeys(ts, Fraction(1))
+    for s in every:
+        r = own_trips(part, own_law(s, rho, fresh), ts)
+        for t in ts:
+            worst[t] = max(worst[t], r[t])
+            best[t] = min(best[t], r[t])
+    return worst, best
+
+
+def zero_thresholds() -> list[Fraction]:
+    vals = {sum(w * n for w, n in zip((*JACCARD, Fraction(0)), x)) / 16 for x in own_vectors(16, 4)}
+    was = Fraction(89, 96)
+    return sorted({was - v for v in vals if v < was})
+
+
+def numbers() -> None:
+    """math.md section 5: every quoted number, recomputed here and checked against results.json."""
+    r = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    six = lambda x: round(float(x), 6)
+    alpha = Fraction(1, 5)
+    star, installed_rate, below, inst_t, player_at = {}, {}, {}, {}, {}
+    ok_dec, ok_rows, ok_mono = True, True, True
+    for part, (counts, _, installed) in PARTS.items():
+        res = r["parts"][part]
+        wb = {u: own_worst(part, u, B) for u in ("player", "flaw")}
+        ts = own_thresholds(part)
+        reg = {t: max(wb["player"][0][t], wb["flaw"][0][t]) for t in ts}
+        t_star = next(t for t in ts if reg[t] <= alpha)
+        t_inst = min(t for t in ts if t > Fraction(installed) + Fraction(1, 10**9))
+        ship = t_star <= t_inst
+        star[part] = (t_star, own_tolerance(part, t_star), six(reg[t_star]), ship)
+        installed_rate[part] = reg[t_inst]
+        below[part] = six(reg[ts[ts.index(t_star) - 1]])
+        inst_t[part] = t_inst
+        player_at[part] = six(wb["player"][0][t_star])
+        d = res["decision"]
+        ok_dec &= (
+            Fraction(d["threshold"]) == t_star
+            and d["tolerance"] == own_tolerance(part, t_star)
+            and d["false_alarm_rate"] == six(reg[t_star])
+            and d["outcome"] == ("ship" if ship else "drop")
+            and Fraction(res["installed"]["threshold"]) == t_inst
+            and res["installed"]["false_alarm_rate"] == six(reg[t_inst])
+        )
+        for u in ("player", "flaw"):
+            rows = res["models"][u]["rows"]
+            ok_rows &= all(
+                row["worst"] == six(wb[u][0][Fraction(row["threshold"])])
+                and row["best"] == six(wb[u][1][Fraction(row["threshold"])])
+                for row in rows
+            )
+            ok_rows &= res["installed"]["by_model"][u] == six(wb[u][0][t_inst])
+            # Result 6: each rate is non-increasing in the fall, and no model is above the
+            # registered worst.
+            seq = [wb[u][0][t] for t in ts]
+            ok_mono &= all(a >= b for a, b in itertools.pairwise(seq))
+            ok_mono &= all(wb[u][0][t] <= reg[t] for t in ts)
+    detail = "; ".join(
+        f"{p} t* {s[0]}, tolerance {s[1]}, rate {s[2]}, {'ship' if s[3] else 'drop'}"
+        for p, s in star.items()
+    )
+    check("N decision: t*, tolerance, false-alarm rate and outcome, every part", ok_dec, detail)
+    check(
+        "N installed rates and the step below t*",
+        ok_rows,
+        "installed: "
+        + ", ".join(f"{p} {six(v)}" for p, v in installed_rate.items())
+        + "; below t*: "
+        + ", ".join(f"{p} {v}" for p, v in below.items())
+        + "; installed thresholds: "
+        + ", ".join(f"{p} {t}" for p, t in inst_t.items())
+        + "; the player unit at t*: "
+        + ", ".join(f"{p} {v}" for p, v in player_at.items()),
+    )
+    check(
+        "R6 every worst rate falls with the fall, and the registered worst bounds both units",
+        ok_mono,
+    )
+    ub_i = sum(six(v) for v in installed_rate.values())
+    ub_d = sum(s[2] for s in star.values() if s[3])
+    check(
+        "N the union bound at the installed and the decided tolerances",
+        r["union_bound"]["at_installed"] == round(ub_i, 6)
+        and r["union_bound"]["at_decided"] == round(ub_d, 6),
+        f"{round(ub_i, 6)} to {round(ub_d, 6)}",
+    )
+    # The churn: 0.05 and 0.20, each part's registered t* and whether it would still ship.
+    ok, parts = True, []
+    for part, (counts, _, installed) in PARTS.items():
+        t_inst = min(
+            t for t in own_thresholds(part) if t > Fraction(installed) + Fraction(1, 10**9)
+        )
+        for s in r["parts"][part]["sensitivity"]:
+            b = Fraction(s["churn"])
+            w = {u: own_worst(part, u, b) for u in ("player", "flaw")}
+            if w["player"] is None:
+                ok &= s["feasible"] is False
+                parts.append(f"{part} at {float(b)}: no null")
+                continue
+            ts = own_thresholds(part)
+            t = next(t for t in ts if max(w["player"][0][t], w["flaw"][0][t]) <= alpha)
+            ok &= Fraction(s["threshold"]) == t
+            parts.append(f"{part} at {float(b)}: t* {t}, {'ship' if t <= t_inst else 'drop'}")
+    check("N sensitivity to the churn", ok, "; ".join(parts))
+    # The zero-overlap variant: its t*, and the shipped threshold 1/16 under it.
+    z = r["exploratory"]["top2_agreement_zero"]
+    wz = {u: own_worst("top2_agreement", u, B, zero=True) for u in ("player", "flaw")}
+    zt = zero_thresholds()
+    regz = {t: max(wz["player"][0][t], wz["flaw"][0][t]) for t in zt}
+    tz = next(t for t in zt if regz[t] <= alpha)
+    sixteenth = Fraction(1, 16)
+    ok = (
+        Fraction(z["threshold"]) == tz
+        and z["false_alarm_rate"] == six(regz[tz])
+        and z["installed"]["false_alarm_rate"] == six(regz[Fraction(25, 96)])
+        and all(
+            next(x for x in z["rows"][u] if x["threshold"] == "1/16")["worst"]
+            == six(wz[u][0][sixteenth])
+            for u in ("player", "flaw")
+        )
+    )
+    check(
+        "N the zero-overlap variant",
+        ok,
+        f"t* {tz}, tolerance {z['tolerance']}, rate {six(regz[tz])}; at 1/16 flaw "
+        f"{six(wz['flaw'][0][sixteenth])}, player {six(wz['player'][0][sixteenth])}; installed "
+        f"{six(regz[Fraction(25, 96)])}",
+    )
+    # What each written tolerance fails, in IEEE doubles as the Rust computes it.
+    base = baseline_json()["metrics"]
+    fails = {}
+    for part, (counts, _, _) in PARTS.items():
+        tol = star[part][1]
+        worst_pass = None
+        for x in own_vectors(sum(counts), len(counts)):
+            v = float_value(part, x, False)
+            if v is not None and not rust_fell(base[part], v, tol):
+                worst_pass = v if worst_pass is None else min(worst_pass, v)
+        fails[part] = worst_pass
+    check(
+        "N the lowest value each written tolerance passes",
+        abs(fails["plan_hit_rate"] - 6 / 15) < 1e-12
+        and abs(fails["top1_precision"] - 8 / 15) < 1e-12
+        and abs(fails["top2_agreement"] - 84 / 96) < 1e-12,
+        f"plan 6 of 15, precision 8/15 ({fails['top1_precision']:.4f}), agreement 84/96 "
+        f"({fails['top2_agreement']:.4f}); so they fail plan 5 of 15 or fewer, precision 1/2 or "
+        f"lower, agreement 83/96 ({83 / 96:.3f}) or lower; before, precision 3/7 or lower and "
+        f"agreement 64/96 ({64 / 96:.3f}) or lower",
+    )
+    check(
+        "N the compute spent",
+        r["compute"]["actual"]["laws"] == r["compute"]["budget"]["laws"] == 72,
+        "72 laws of 72",
+    )
+
+
 def main() -> int:
     source()
     lattice()
@@ -463,6 +664,8 @@ def main() -> int:
     simulation()
     agreement()
     zero()
+    if (HERE / "results.json").is_file():
+        numbers()
     print(f"\n{len(FAILURES)} failed" if FAILURES else "\nall passed")
     return 1 if FAILURES else 0
 

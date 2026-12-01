@@ -115,8 +115,32 @@ $t^\*$ need not exist: if even the largest fall trips more than $\alpha$ of null
 
 ## 5. Numbers
 
-Due with the decision.
+Every number `decision.md`, `summary.md`, `plain.md` and the findings line quote, recomputed by `math_check.py` `numbers` (rows `N ...`, and `R6`) from this file's own implementation and checked against `results.json` to the six decimals it stores.
+
+| Quoted as | Formula | Key | Value |
+|---|---|---|---|
+| plan: $t^* = 4/15$, tolerance 0.233, rate 0.044, ship | (E5), (E6), Result 6 | `parts.plan_hit_rate.decision` | 4/15, 0.233, 0.043998, `ship` |
+| prec: $t^* = 1/7$, tolerance 0.126, rate 0.198, ship | (E5), (E6) | `parts.top1_precision.decision` | 1/7, 0.126, 0.19835, `ship` |
+| agree: $t^* = 1/16$, tolerance 0.057, rate 0.194, ship | (E5), (E6) | `parts.top2_agreement.decision` | 1/16, 0.057, 0.193544, `ship` |
+| the installed tolerances' rates 0.044, 0.166 and 0.006 | (E5) at $t^	ext{inst}$ | `parts.*.installed.false_alarm_rate` | 0.043998, 0.165786, 0.005759 |
+| the lattice step below $t^*$ trips 0.203, 0.231 and 0.315 | (E5) | `parts.*.models.flaw.rows` | 0.20296, 0.230613, 0.315105 |
+| the flaw unit gives the registered worst at $t^*$; the player unit 0.004, 0.078 and 0.121 | (E5) for one unit | `parts.*.models.player.rows` | 0.003509, 0.077994, 0.120649 |
+| the union bound over the three parts, 0.216 to 0.436 | the sum of the parts' worst rates | `union_bound` | 0.215543, 0.435892 |
+| at churn 0.20 prec's $t^*$ is 19/84, above $t^	ext{inst} = 3/14 = 18/84$: drop; plan and agree unchanged or no null; at 0.05 all three ship | (E5) at another $b$ | `parts.*.sensitivity` | as quoted |
+| with overlap 0, $1/16$ trips 0.248 (flaw) and 0.148 (player); the variant's $t^* = 1/8$, tolerance 0.12, rate 0.112; the installed tolerance 0.025 | (E7) | `exploratory.top2_agreement_zero` | 0.247702, 0.147738, 1/8, 0.12, 0.112229, 0.025435 |
+| what the written tolerances fail: plan 5 of 15 hits or fewer; prec 1/2 or lower (8/15 passes); agree 83/96 or lower (84/96 passes) | Result 1, in IEEE doubles | – | as quoted |
+| 72 laws, as budgeted | count | `compute` | 72 of 72 |
+
+Before the decision, prec failed at $3/7$ or lower and agree at $64/96$ or lower (Result 7). So shipping moves prec's failing line from $3/7$ to $1/2$ and agree's from about 0.667 to about 0.865. Plan's line does not move: 0.233 and 0.2 have the same pass set (Result 1).
 
 ## 6. Assumptions that can fail
 
-Due with the decision. To be covered then, at least: the churn $b$, which no experiment has measured; the unit of dependence, between the player and the flaw, and dependence between flaws; the redraw's support, which for agree holds only the baseline's three overlaps (a change that gives some player an overlap of 0 is outside the model); the clean control held for prec; and the fixed number of players.
+- **The churn $b = 0.10$: Results 2, 4 and 6, and prec's outcome.** EXP-0001 assumed it; no experiment has measured it. Prec ships at 0.198 against 0.20, and at churn 0.20 its $t^*$ would be $19/84$, above the installed $18/84$, so it would drop. Plan and agree do not change outcome at 0.05 or 0.20 (agree has no null at 0.20). Of the three parts, prec's `proven` entry is the one a measured churn could overturn; #123 is where it would be measured.
+- **The unit of dependence: Results 3, 5 and 6.** The flaw unit gives the registered worst rate at every $t^*$; the player unit alone gives rates from 0.004 to 0.121 there. The evidence (pre-registration, section 7) shows moves clustered by flaw but not whole flaws. The worse of the two is not proven to bound a model in between, and a dependence between flaws (the one change on record moved three flaws of five) is in neither. A modest between-flaw dependence would push prec over 0.20.
+- **The redraw's support, for agree: Result 9.** The registered redraw draws only the baseline's overlaps, 1, a half and a third. A change that gives a player an overlap of 0 is outside it, so agree's rate is understated. The zero-overlap variant shows the direction: even at its lower churn (about 0.064, Result 9), the shipped threshold $1/16$ trips 0.248 of null changes at the worst split under the flaw unit, above 0.20. Its size under the registered churn is not known, since keeping churn 0.10 with overlap 0 needs a redraw rate above one. So agree's `proven` rate of 0.194 holds under the registered model only, and a model that admits overlap 0 is the follow-up.
+- **The clean control held for prec (M2).** A change that flags the clean control fails the exact `clean_false_alarms` part, so holding it changes no outcome of `bench`, but prec's own rate is computed without that state.
+- **The fixed number of players (M1).** A change that drops some players' perturbed runs changes agree's denominator, off the lattice of Result 1. Not modelled.
+- **The baseline's states.** The decision holds at the installed baseline (9 hits; 9, 5 and 1; 14, one and one). A re-baseline changes the states, and its tolerances need their own computation.
+- **Independence across parts.** Each part is held to 0.20 on its own. The union bound, 0.436 for the three, holds for any dependence between them, but it is a bound: plan and prec share the "flaw first" state, so their trips overlap and the true family rate is lower. With `recall_at_2`'s proven 0.116 added, the bound on `bench` failing a null change is above one half.
+- **Detection.** Not measured (pre-registration, section 4): what a tightened gate catches is unknown.
+- **Exactness.** None. Every number above is a rational computed exactly and rounded only for display (Result 8), and the critic's independent computation agreed (`review.md`, part two).
