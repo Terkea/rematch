@@ -156,7 +156,7 @@ It first checks that the two runs are fair to compare. A different suite, seeds,
 
 Then, for every KPI, it prints A, B, B minus A with an 80% bootstrap interval over the players (stratified by flaw type, paired by player when both runs drew the same suite), and a verdict read from the interval only: "higher", "lower" or "no clear difference". A column says which way is better. One interval is for one metric; reading several at once needs Holm.
 
-It exits 2 when a guarded KPI is clearly worse in B: `recall_at_2`, `plan_hit_rate`, `top2_jaccard`, `coverage`, `clean_false_weakness` or `deterministic`, the KPIs of the metrics the bench gates. Clearly worse means the whole interval lies on the worse side (for coverage, a clear move that leaves B further from 0.8 than A, the bench's own coverage rule), or `deterministic` went from yes to no. `--json` prints the same as `bench-compare-v2` (ADR 0119 Amendment 2).
+It exits 2 when a guarded KPI is clearly worse in B: `recall_at_2`, `plan_hit_rate`, `top2_jaccard`, `clean_false_weakness` or `deterministic`, the KPIs of the metrics the bench gates. Coverage, which the bench reports but does not gate (EXP-0033), is printed with its interval and verdict and never fails the compare. Clearly worse means the whole interval lies on the worse side, or `deterministic` went from yes to no. `--json` prints the same as `bench-compare-v2` (ADR 0119 Amendment 2).
 
 The suites:
 

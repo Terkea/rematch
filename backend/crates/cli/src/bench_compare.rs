@@ -34,12 +34,12 @@ pub const DEFAULT_HISTORY_REF: &str = "origin/bench-history";
 pub const COMPARE_USAGE: &str = "usage: cli bench compare A B [--json] [--force] [--history-ref REF]\n  A, B: a run-record.json, a bench-results.json, or a bench-history id (runs/<date>-<suite>-<algorithm_id>-<kind>.json)";
 
 /// The KPIs that stand for the bench's gated metrics (`bench::results::GATED`, ADR 0121): KPI
-/// name, gated name. `top1_precision` has no KPI, so the compare does not guard it.
-pub const GUARDED: [(&str, &str); 6] = [
+/// name, gated name. `top1_precision` has no KPI, so the compare does not guard it; coverage is not
+/// gated (EXP-0033), so it is reported only.
+pub const GUARDED: [(&str, &str); 5] = [
     ("recall_at_2", "recall_at_2"),
     ("plan_hit_rate", "plan_hit_rate"),
     ("top2_jaccard", "top2_agreement"),
-    ("coverage", "coverage"),
     ("clean_false_weakness", "clean_false_alarms"),
     ("deterministic", "deterministic"),
 ];
@@ -251,50 +251,14 @@ pub struct GuardedRegression {
     pub message: String,
 }
 
-/// Whether coverage moved further from 0.8 from A to B, read by the bench's own rule
-/// (`bench::results::named_regressions`, |B − 0.8| against |A − 0.8|) with no tolerance: the
-/// interval has already said the move is clear.
-pub fn coverage_further(a: f64, b: f64) -> bool {
-    use bench::results::{Baseline, Metrics, Tolerance, named_regressions};
-    let metrics = |coverage: f64| Metrics {
-        recall_at_2: 0.0,
-        recall_at_1: 0.0,
-        top1_precision: None,
-        clean_top1_false_alarms: 0,
-        clean_players: 0,
-        coverage: Some(coverage),
-        coverage_samples: 0,
-        plan_hit_rate: 0.0,
-        mean_games_to_detection: None,
-        deterministic: true,
-        top2_agreement: None,
-    };
-    let base = Baseline {
-        suite: String::new(),
-        metrics: metrics(a),
-        tolerance: Tolerance {
-            recall_at_2: 0.0,
-            top1_precision: 0.0,
-            plan_hit_rate: 0.0,
-            coverage: 0.0,
-            top2_agreement: 0.0,
-        },
-        known_gaps: Vec::new(),
-    };
-    named_regressions(&base, &metrics(b))
-        .iter()
-        .any(|r| r.metric == "coverage")
-}
-
-/// Whether the difference's interval lies wholly on the worse side, by `kpi::better`. For
-/// coverage (better closer to 0.8) a clear move is worse when B is further from 0.8 than A
-/// ([`coverage_further`]).
+/// Whether the difference's interval lies wholly on the worse side, by `kpi::better`. Coverage
+/// (better closer to 0.8) is reported, never a regression: EXP-0033 found no tolerance to gate
+/// it on, so `bench::results` no longer gates it.
 pub fn clearly_worse(d: &Difference) -> bool {
-    let clear = d.verdict == "higher" || d.verdict == "lower";
     match d.better.as_str() {
         "higher" => d.verdict == "lower",
         "lower" => d.verdict == "higher",
-        _ => clear && matches!((d.a, d.b), (Some(a), Some(b)) if coverage_further(a, b)),
+        _ => false,
     }
 }
 
@@ -822,7 +786,9 @@ mod tests {
     }
 
     #[test]
-    fn coverage_is_worse_moving_away_from_the_level() {
+    fn coverage_is_reported_but_never_a_regression() {
+        // EXP-0033: coverage left `GATED` and `named_regressions`, so the compare reports its
+        // difference and verdict and never fails on it.
         let d = |a: f64, b: f64, verdict: &str| Difference {
             name: "coverage".into(),
             a: Some(a),
@@ -834,14 +800,40 @@ mod tests {
             verdict: verdict.into(),
             better: kpi::better("coverage").into(),
         };
-        assert!(clearly_worse(&d(0.7, 0.6, "lower")));
-        assert!(!clearly_worse(&d(0.7, 0.8, "higher")));
-        assert!(clearly_worse(&d(0.9, 0.95, "higher")));
-        // Overshoot: from 0.05 under the level to 0.15 over it is further from 0.8, as the bench's
-        // `named_regressions` reads coverage.
-        assert!(clearly_worse(&d(0.75, 0.95, "higher")));
-        // Across the level but closer to it: better, not worse.
-        assert!(!clearly_worse(&d(0.65, 0.85, "higher")));
-        assert!(!clearly_worse(&d(0.9, 0.99, "no clear difference")));
+        for (a, b, verdict) in [
+            (0.7, 0.6, "lower"),
+            (0.9, 0.95, "higher"),
+            // Overshoot: further from 0.8, still only reported.
+            (0.75, 0.95, "higher"),
+            (0.65, 0.85, "higher"),
+        ] {
+            assert!(!clearly_worse(&d(a, b, verdict)), "{a} to {b}");
+        }
+        // Through a whole comparison: B's coverage falls clearly, the rest is the same.
+        let a = side("a.json", &record_with(12));
+        let mut bv = record_with(12);
+        for u in bv["units"].as_array_mut().unwrap() {
+            if !u["flaw"].is_null() {
+                u["covered"] = serde_json::json!([false, false, false, false]);
+            }
+        }
+        let r = compare(&a, &side("b.json", &bv), false);
+        let cov = r
+            .comparison
+            .as_ref()
+            .unwrap()
+            .metrics
+            .iter()
+            .find(|d| d.name == "coverage")
+            .unwrap();
+        assert_eq!(cov.verdict, "lower");
+        assert!(cov.interval.is_some());
+        assert!(r.regressions.is_empty(), "{:?}", r.regressions);
+        assert_eq!(r.exit_code(), 0);
+        assert!(
+            markdown(&r).contains("| coverage | 0.750 | 0.000 |"),
+            "{}",
+            markdown(&r)
+        );
     }
 }
