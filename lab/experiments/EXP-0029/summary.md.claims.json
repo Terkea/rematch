@@ -62,14 +62,14 @@
       "value": 3.45,
       "source": "literal:3.45",
       "rounding": "2dp",
-      "note": "lab/experiments/EXP-0029/summary.md:10 (front matter run_cpu_hours, from the run log .worktrees/exp29/.run/log.txt, not committed)"
+      "note": "lab/experiments/EXP-0029/run/log.txt:26 (pass a cpu_h_cumulative 3.45; also summary.md:10 run_cpu_hours)"
     },
     {
       "quote": "about 11.9 CPU-hours in all",
       "value": 11.9,
       "source": "expr:{json:lab/experiments/EXP-0029/power.json#/sizing/measured/streaming_cpu_hours} + 13 / 60 + 2.04 + 6.795",
       "rounding": "1dp",
-      "note": "streaming + deviation 1's 13 CPU-minutes + deviation 3's 2.04 + both passes' 6.795, the last three from the run log (not committed), as lab/experiments/EXP-0029/math_check.py:1247-1249 restates them"
+      "note": "streaming + deviation 1's 13 CPU-minutes + deviation 3's 2.04 + both passes' 6.795, deviation 3's from run/log-oom.txt:6 and both passes' from run/log.txt:50, as lab/experiments/EXP-0029/math_check.py:1247-1249 restates them"
     }
   ]
 }
