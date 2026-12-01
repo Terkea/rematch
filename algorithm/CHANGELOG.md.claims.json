@@ -268,7 +268,7 @@
       "value": 120,
       "source": "literal:120",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0015/arena.py:24 (EXP-0015's checkpoints; EXP-0030's are the same, lab/experiments/EXP-0030/arena.py:25)"
+      "note": "lab/experiments/EXP-0015/arena.py:24 (EXP-0015's checkpoints; EXP-0030's are the same, lab/experiments/EXP-0030/arena.py:26)"
     },
     {
       "quote": "\"falling\" 0.110 of the time at 120 games and EXP-0030 0.117, on both sides",
