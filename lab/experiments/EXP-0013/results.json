@@ -1,0 +1,1253 @@
+{
+  "algorithm_id": "algo-7.0.1+e90f85190426",
+  "compute": {
+    "actual": {
+      "profile_calls": 2322,
+      "rank_calls": 2322
+    },
+    "budget": {
+      "profile_calls": 2322,
+      "rank_calls": 2322
+    },
+    "cap": 1.5
+  },
+  "confirmatory": [
+    {
+      "clopper_pearson": [
+        0.311854,
+        0.389859
+      ],
+      "flagged": 271,
+      "games": 60,
+      "level": 0.975,
+      "players": 774,
+      "share": 0.350129,
+      "wilson95": [
+        0.317339,
+        0.3844
+      ]
+    },
+    {
+      "clopper_pearson": [
+        0.243425,
+        0.316862
+      ],
+      "flagged": 216,
+      "games": 120,
+      "level": 0.975,
+      "players": 774,
+      "share": 0.27907,
+      "wilson95": [
+        0.248621,
+        0.311701
+      ]
+    }
+  ],
+  "design": {
+    "bands": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "checkpoints": [
+      30,
+      60,
+      120
+    ],
+    "dispersions": [
+      "none",
+      "de1.5"
+    ],
+    "keys": [
+      "W1",
+      "W4.missed",
+      "W7.traps",
+      "W9b",
+      "W5"
+    ],
+    "level": 0.95,
+    "players_per_cell": 129,
+    "rho": 1.0,
+    "schedule": "spread",
+    "secondary_level": 0.975,
+    "seed_names": [
+      "players/B1/1.0/none",
+      "players/B1/1.0/de1.5",
+      "players/B2/1.0/none",
+      "players/B2/1.0/de1.5",
+      "players/B3/1.0/none",
+      "players/B3/1.0/de1.5"
+    ],
+    "seed_namespace": "EXP-0013",
+    "target": 0.05
+  },
+  "experiment": "EXP-0013",
+  "exploratory": {
+    "any_credible": [
+      {
+        "clopper_pearson": [
+          0.329102,
+          0.398044
+        ],
+        "flagged": 281,
+        "games": 30,
+        "level": 0.95,
+        "players": 774,
+        "share": 0.363049,
+        "wilson95": [
+          0.329925,
+          0.397526
+        ]
+      },
+      {
+        "clopper_pearson": [
+          0.317762,
+          0.386217
+        ],
+        "flagged": 272,
+        "games": 60,
+        "level": 0.95,
+        "players": 774,
+        "share": 0.351421,
+        "wilson95": [
+          0.318597,
+          0.385713
+        ]
+      },
+      {
+        "clopper_pearson": [
+          0.247716,
+          0.312117
+        ],
+        "flagged": 216,
+        "games": 120,
+        "level": 0.95,
+        "players": 774,
+        "share": 0.27907,
+        "wilson95": [
+          0.248621,
+          0.311701
+        ]
+      }
+    ],
+    "by_cell": [
+      {
+        "band": "B1",
+        "clopper_pearson": [
+          0.066562,
+          0.184525
+        ],
+        "disp": "de1.5",
+        "flagged": 15,
+        "games": 30,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.116279,
+        "wilson95": [
+          0.071746,
+          0.183005
+        ]
+      },
+      {
+        "band": "B1",
+        "clopper_pearson": [
+          0.295881,
+          0.469458
+        ],
+        "disp": "de1.5",
+        "flagged": 49,
+        "games": 60,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.379845,
+        "wilson95": [
+          0.300712,
+          0.465927
+        ]
+      },
+      {
+        "band": "B1",
+        "clopper_pearson": [
+          0.183091,
+          0.340086
+        ],
+        "disp": "de1.5",
+        "flagged": 33,
+        "games": 120,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.255814,
+        "wilson95": [
+          0.188343,
+          0.337407
+        ]
+      },
+      {
+        "band": "B1",
+        "clopper_pearson": [
+          0.097349,
+          0.22924
+        ],
+        "disp": "none",
+        "flagged": 20,
+        "games": 30,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.155039,
+        "wilson95": [
+          0.102662,
+          0.227366
+        ]
+      },
+      {
+        "band": "B1",
+        "clopper_pearson": [
+          0.267085,
+          0.437703
+        ],
+        "disp": "none",
+        "flagged": 45,
+        "games": 60,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.348837,
+        "wilson95": [
+          0.272044,
+          0.434373
+        ]
+      },
+      {
+        "band": "B1",
+        "clopper_pearson": [
+          0.210657,
+          0.373048
+        ],
+        "disp": "none",
+        "flagged": 37,
+        "games": 120,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.286822,
+        "wilson95": [
+          0.215829,
+          0.370144
+        ]
+      },
+      {
+        "band": "B2",
+        "clopper_pearson": [
+          0.136085,
+          0.281204
+        ],
+        "disp": "de1.5",
+        "flagged": 26,
+        "games": 30,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.20155,
+        "wilson95": [
+          0.141419,
+          0.278942
+        ]
+      },
+      {
+        "band": "B2",
+        "clopper_pearson": [
+          0.231626,
+          0.397482
+        ],
+        "disp": "de1.5",
+        "flagged": 40,
+        "games": 60,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.310078,
+        "wilson95": [
+          0.236725,
+          0.394414
+        ]
+      },
+      {
+        "band": "B2",
+        "clopper_pearson": [
+          0.259944,
+          0.429707
+        ],
+        "disp": "de1.5",
+        "flagged": 44,
+        "games": 120,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.341085,
+        "wilson95": [
+          0.264933,
+          0.426429
+        ]
+      },
+      {
+        "band": "B2",
+        "clopper_pearson": [
+          0.084843,
+          0.211534
+        ],
+        "disp": "none",
+        "flagged": 18,
+        "games": 30,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.139535,
+        "wilson95": [
+          0.09012,
+          0.209797
+        ]
+      },
+      {
+        "band": "B2",
+        "clopper_pearson": [
+          0.310414,
+          0.485202
+        ],
+        "disp": "none",
+        "flagged": 51,
+        "games": 60,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.395349,
+        "wilson95": [
+          0.315177,
+          0.481573
+        ]
+      },
+      {
+        "band": "B2",
+        "clopper_pearson": [
+          0.22461,
+          0.389363
+        ],
+        "disp": "none",
+        "flagged": 39,
+        "games": 120,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.302326,
+        "wilson95": [
+          0.229734,
+          0.38635
+        ]
+      },
+      {
+        "band": "B3",
+        "clopper_pearson": [
+          0.110073,
+          0.24674
+        ],
+        "disp": "de1.5",
+        "flagged": 22,
+        "games": 30,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.170543,
+        "wilson95": [
+          0.115406,
+          0.244733
+        ]
+      },
+      {
+        "band": "B3",
+        "clopper_pearson": [
+          0.238668,
+          0.405575
+        ],
+        "disp": "de1.5",
+        "flagged": 41,
+        "games": 60,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.317829,
+        "wilson95": [
+          0.243741,
+          0.402454
+        ]
+      },
+      {
+        "band": "B3",
+        "clopper_pearson": [
+          0.210657,
+          0.373048
+        ],
+        "disp": "de1.5",
+        "flagged": 37,
+        "games": 120,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.286822,
+        "wilson95": [
+          0.215829,
+          0.370144
+        ]
+      },
+      {
+        "band": "B3",
+        "clopper_pearson": [
+          0.091067,
+          0.220414
+        ],
+        "disp": "none",
+        "flagged": 19,
+        "games": 30,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.147287,
+        "wilson95": [
+          0.096364,
+          0.218608
+        ]
+      },
+      {
+        "band": "B3",
+        "clopper_pearson": [
+          0.267085,
+          0.437703
+        ],
+        "disp": "none",
+        "flagged": 45,
+        "games": 60,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.348837,
+        "wilson95": [
+          0.272044,
+          0.434373
+        ]
+      },
+      {
+        "band": "B3",
+        "clopper_pearson": [
+          0.136085,
+          0.281204
+        ],
+        "disp": "none",
+        "flagged": 26,
+        "games": 120,
+        "level": 0.95,
+        "players": 129,
+        "share": 0.20155,
+        "wilson95": [
+          0.141419,
+          0.278942
+        ]
+      }
+    ],
+    "by_key": [
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.040494,
+            0.074107
+          ],
+          "flagged": 43,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.055556,
+          "wilson95": [
+            0.041504,
+            0.073997
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 30,
+        "key": "W1",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.040494,
+            0.074107
+          ],
+          "flagged": 43,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.055556,
+          "wilson95": [
+            0.041504,
+            0.073997
+          ]
+        },
+        "reasons": {
+          "no_events": 4,
+          "ok": 770
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.048324,
+            0.084283
+          ],
+          "flagged": 50,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.064599,
+          "wilson95": [
+            0.049342,
+            0.084158
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 60,
+        "key": "W1",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.048324,
+            0.084283
+          ],
+          "flagged": 50,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.064599,
+          "wilson95": [
+            0.049342,
+            0.084158
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.040494,
+            0.074107
+          ],
+          "flagged": 43,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.055556,
+          "wilson95": [
+            0.041504,
+            0.073997
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 120,
+        "key": "W1",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.040494,
+            0.074107
+          ],
+          "flagged": 43,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.055556,
+          "wilson95": [
+            0.041504,
+            0.073997
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.072337,
+            0.114299
+          ],
+          "flagged": 71,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.091731,
+          "wilson95": [
+            0.073363,
+            0.114132
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.066561,
+            0.10721
+          ],
+          "flagged": 66,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.085271,
+          "wilson95": [
+            0.067586,
+            0.107053
+          ]
+        },
+        "games": 30,
+        "key": "W4.missed",
+        "min_evidence_met": 0.05168,
+        "ranked": {
+          "clopper_pearson": [
+            0.002101,
+            0.015011
+          ],
+          "flagged": 5,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.00646,
+          "wilson95": [
+            0.002762,
+            0.015032
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.086321,
+            0.131194
+          ],
+          "flagged": 83,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.107235,
+          "wilson95": [
+            0.087344,
+            0.131005
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 60,
+        "key": "W4.missed",
+        "min_evidence_met": 0.99354,
+        "ranked": {
+          "clopper_pearson": [
+            0.086321,
+            0.131194
+          ],
+          "flagged": 83,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.107235,
+          "wilson95": [
+            0.087344,
+            0.131005
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.04945,
+            0.085728
+          ],
+          "flagged": 51,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.065891,
+          "wilson95": [
+            0.050469,
+            0.085601
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 120,
+        "key": "W4.missed",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.04945,
+            0.085728
+          ],
+          "flagged": 51,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.065891,
+          "wilson95": [
+            0.050469,
+            0.085601
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.053977,
+            0.091492
+          ],
+          "flagged": 55,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.071059,
+          "wilson95": [
+            0.054999,
+            0.091357
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.053977,
+            0.091492
+          ],
+          "flagged": 55,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.071059,
+          "wilson95": [
+            0.054999,
+            0.091357
+          ]
+        },
+        "games": 30,
+        "key": "W7.traps",
+        "min_evidence_met": 0.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "reasons": {
+          "no_events": 38,
+          "ok": 736
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.044955,
+            0.079934
+          ],
+          "flagged": 47,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.060724,
+          "wilson95": [
+            0.04597,
+            0.079816
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 60,
+        "key": "W7.traps",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.044955,
+            0.079934
+          ],
+          "flagged": 47,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.060724,
+          "wilson95": [
+            0.04597,
+            0.079816
+          ]
+        },
+        "reasons": {
+          "no_events": 2,
+          "ok": 772
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.00533,
+            0.021958
+          ],
+          "flagged": 9,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.011628,
+          "wilson95": [
+            0.006129,
+            0.02195
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 120,
+        "key": "W7.traps",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.00533,
+            0.021958
+          ],
+          "flagged": 9,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.011628,
+          "wilson95": [
+            0.006129,
+            0.02195
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.047199,
+            0.082835
+          ],
+          "flagged": 49,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.063307,
+          "wilson95": [
+            0.048216,
+            0.082713
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 30,
+        "key": "W9b",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.047199,
+            0.082835
+          ],
+          "flagged": 49,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.063307,
+          "wilson95": [
+            0.048216,
+            0.082713
+          ]
+        },
+        "reasons": {
+          "no_events": 10,
+          "ok": 764
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.04945,
+            0.085728
+          ],
+          "flagged": 51,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.065891,
+          "wilson95": [
+            0.050469,
+            0.085601
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 60,
+        "key": "W9b",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.04945,
+            0.085728
+          ],
+          "flagged": 51,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.065891,
+          "wilson95": [
+            0.050469,
+            0.085601
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.037174,
+            0.069711
+          ],
+          "flagged": 40,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.05168,
+          "wilson95": [
+            0.038179,
+            0.069608
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 120,
+        "key": "W9b",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.037174,
+            0.069711
+          ],
+          "flagged": 40,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.05168,
+          "wilson95": [
+            0.038179,
+            0.069608
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.123056,
+            0.17424
+          ],
+          "flagged": 114,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.147287,
+          "wilson95": [
+            0.124063,
+            0.173995
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.091015,
+            0.136794
+          ],
+          "flagged": 87,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.112403,
+          "wilson95": [
+            0.092038,
+            0.136597
+          ]
+        },
+        "games": 30,
+        "key": "W5",
+        "min_evidence_met": 0.19509,
+        "ranked": {
+          "clopper_pearson": [
+            0.023112,
+            0.05035
+          ],
+          "flagged": 27,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.034884,
+          "wilson95": [
+            0.024083,
+            0.050278
+          ]
+        },
+        "reasons": {
+          "no_events": 126,
+          "ok": 648
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.099266,
+            0.146557
+          ],
+          "flagged": 94,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.121447,
+          "wilson95": [
+            0.100285,
+            0.146348
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            3.3e-05,
+            0.007177
+          ],
+          "flagged": 1,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.001292,
+          "wilson95": [
+            0.000228,
+            0.007282
+          ]
+        },
+        "games": 60,
+        "key": "W5",
+        "min_evidence_met": 0.996124,
+        "ranked": {
+          "clopper_pearson": [
+            0.098085,
+            0.145165
+          ],
+          "flagged": 93,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.120155,
+          "wilson95": [
+            0.099105,
+            0.144957
+          ]
+        },
+        "reasons": {
+          "no_events": 21,
+          "ok": 753
+        }
+      },
+      {
+        "credible": {
+          "clopper_pearson": [
+            0.099266,
+            0.146557
+          ],
+          "flagged": 94,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.121447,
+          "wilson95": [
+            0.100285,
+            0.146348
+          ]
+        },
+        "credible_below_min_evidence": {
+          "clopper_pearson": [
+            0.0,
+            0.004755
+          ],
+          "flagged": 0,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.004939
+          ]
+        },
+        "games": 120,
+        "key": "W5",
+        "min_evidence_met": 1.0,
+        "ranked": {
+          "clopper_pearson": [
+            0.099266,
+            0.146557
+          ],
+          "flagged": 94,
+          "level": 0.95,
+          "players": 774,
+          "share": 0.121447,
+          "wilson95": [
+            0.100285,
+            0.146348
+          ]
+        },
+        "reasons": {
+          "ok": 774
+        }
+      }
+    ],
+    "ever_flagged": {
+      "clopper_pearson": [
+        0.496436,
+        0.567916
+      ],
+      "flagged": 412,
+      "level": 0.95,
+      "players": 774,
+      "share": 0.5323,
+      "wilson95": [
+        0.497076,
+        0.567205
+      ]
+    },
+    "ranked_counts": {
+      "120": {
+        "0": 558,
+        "1": 196,
+        "2": 19,
+        "3": 1
+      },
+      "30": {
+        "0": 654,
+        "1": 116,
+        "2": 4
+      },
+      "60": {
+        "0": 503,
+        "1": 221,
+        "2": 47,
+        "3": 3
+      }
+    }
+  },
+  "primary": {
+    "clopper_pearson": [
+      0.130247,
+      0.182491
+    ],
+    "decision": "raise",
+    "decision_interval": [
+      0.130247,
+      0.182491
+    ],
+    "flagged": 120,
+    "games": 30,
+    "level": 0.95,
+    "players": 774,
+    "share": 0.155039,
+    "wilson95": [
+      0.13125,
+      0.182235
+    ]
+  }
+}
