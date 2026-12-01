@@ -209,7 +209,7 @@
       "value": 30,
       "source": "literal:30",
       "rounding": "exact",
-      "note": "lab/experiments/EXP-0030/preregistration.md:140 (the 30-game windows) and .github/settings/roadmap-issues.json:2556 (EXP-0032 at the product's 30-against-30 windows)"
+      "note": "lab/experiments/EXP-0030/preregistration.md:140 (the 30-game windows) and .github/settings/roadmap-issues.json@\"30-against-30 windows, the range stands\" (EXP-0032 at the product's 30-against-30 windows)"
     },
     {
       "quote": "(18% at 250 games from a new account)",

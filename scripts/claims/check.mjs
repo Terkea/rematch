@@ -14,7 +14,14 @@
 //     algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_200/value
 //   expr:<arithmetic over {json:...} refs: + - * / ( ) abs min max>     (parsed, never eval'd)
 //   math_check:<EXP-NNNN>:<check name>   a `PASS  <name>` line of a committed math_check.out
-//   literal:<number>                     only with a `note` naming the evidence as file:line
+//   literal:<number>                     only with a `note` naming the evidence, either
+//     <file>@"<anchor text>" at the start of the note: the one line of the file that contains the
+//     anchor text shows the number (no line or several lines fail). It survives edits elsewhere
+//     in the file, so prefer it; `\"` and `\\` in the anchor escape as in a JSON string, and
+//     prose may follow the closing quote: .github/settings/roadmap-issues.json@"Epic: what 1.0
+//     means" (the epic's title)
+//     <file>:<line> anywhere in the note: that line shows the number. It breaks when lines are
+//     added or removed above it.
 // and `rounding` is an absolute tolerance (0.001), "Ndp", "Nsf" or "exact".
 //
 // It fails when a quote is missing, a value does not match its source within the rounding, or a
@@ -258,6 +265,37 @@ function safePath(p) {
   return p;
 }
 
+/**
+ * The line a literal's note cites: `<file>@"<anchor>"` at the start of the note (the one line of
+ * the file that contains the anchor text; `\"` and `\\` escape as in a JSON string), else the
+ * first `<file>:<line>` in it.
+ */
+function literalEvidence(note, ctx) {
+  const an = /^([\w./-]+)@("(?:[^"\\]|\\.)*")/.exec(note);
+  if (an) {
+    const path = safePath(an[1]);
+    const anchor = JSON.parse(an[2]);
+    const where = `${path}@${an[2]}`;
+    if (anchor === "") throw new Error(`the literal's anchor in ${path} is empty`);
+    const raw = ctx.read(path);
+    if (raw === null) throw new Error(`the literal's evidence ${path} does not exist`);
+    const hits = raw.split(/\r?\n/).filter((l) => l.includes(anchor));
+    if (hits.length !== 1) {
+      throw new Error(`${where} matches ${hits.length} lines (it must match exactly one)`);
+    }
+    return { line: hits[0], where };
+  }
+  const ev = /([\w./-]+):(\d+)/.exec(note);
+  if (!ev) {
+    throw new Error(
+      'a literal source needs a note naming its evidence as file:line or file@"anchor text"',
+    );
+  }
+  const raw = ctx.read(safePath(ev[1]));
+  if (raw === null) throw new Error(`the literal's evidence ${ev[1]} does not exist`);
+  return { line: raw.split(/\r?\n/)[Number(ev[2]) - 1], where: `${ev[1]}:${ev[2]}` };
+}
+
 function jsonRef(ref, ctx) {
   const m = /^json:([^#]+)#(.*)$/.exec(ref);
   if (!m) throw new Error(`malformed json source ${JSON.stringify(ref)} (json:<path>#<pointer>)`);
@@ -419,14 +457,11 @@ export function resolveSource(claim, ctx) {
     const v = Number(s.slice(8));
     if (!Number.isFinite(v))
       throw new Error(`literal ${JSON.stringify(s.slice(8))} is not a number`);
-    const ev = /([\w./-]+):(\d+)/.exec(claim.note ?? "");
-    if (!ev) throw new Error("a literal source needs a note naming its evidence as file:line");
-    const raw = ctx.read(safePath(ev[1]));
-    if (raw === null) throw new Error(`the literal's evidence ${ev[1]} does not exist`);
+    const { line, where } = literalEvidence(claim.note ?? "", ctx);
     // An ISO timestamp's T joins the date to the hour; split it so a log line's hour is a number.
-    const line = raw.split(/\r?\n/)[Number(ev[2]) - 1]?.replace(/(\d)T(\d)/g, "$1 $2");
-    if (line === undefined || !chunks(line).some((c) => sameNumber(c, v, "exact"))) {
-      throw new Error(`${ev[1]}:${ev[2]} does not show ${s.slice(8)}`);
+    const shown = line?.replace(/(\d)T(\d)/g, "$1 $2");
+    if (shown === undefined || !chunks(shown).some((c) => sameNumber(c, v, "exact"))) {
+      throw new Error(`${where} does not show ${s.slice(8)}`);
     }
     return { kind: "literal", values: [v] };
   }

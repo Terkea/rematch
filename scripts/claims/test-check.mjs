@@ -215,6 +215,50 @@ test("sources: json pointers, expr, literal with evidence, math_check output", (
   assert.throws(() => resolveSource({ source: "web:foo" }, ctx), /unknown source/);
 });
 
+test("literal evidence by anchor: the one line holding the anchor text shows the number", () => {
+  const code =
+    'function changeReading(lo, hi) {\n  if (lo > 0) return "higher";\n  if (hi < 0) return "lower";\n}\n';
+  const ctx = ctxOf({
+    "site/k.mjs": code,
+    "docs/r.json":
+      '{\n  "title": "Epic: what 1.0 means",\n  "b": "about 22 CPU-seconds a game"\n}\n',
+    "docs/twice.md": "the limit is 3\nthe limit is 4\n",
+  });
+  const lit = (v, note) => resolveSource({ source: `literal:${v}`, note }, ctx);
+  assert.equal(lit(1, 'docs/r.json@"Epic: what 1.0 means" (the epic title)').kind, "literal");
+  assert.equal(lit(22, 'docs/r.json@"about 22 CPU-seconds"').kind, "literal");
+  // An anchor may hold a quote, escaped as in a JSON string.
+  assert.equal(
+    lit(0, 'site/k.mjs@"if (hi < 0) return \\"lower\\";" (below 0 reads lower)').kind,
+    "literal",
+  );
+  // The number must be on the anchored line.
+  assert.throws(
+    () => lit(2, 'docs/r.json@"Epic: what 1.0 means"'),
+    /docs\/r\.json@"Epic: what 1\.0 means" does not show 2/,
+  );
+  // Exactly one line must match: zero or several fail, naming the count.
+  assert.throws(() => lit(1, 'docs/r.json@"Epic: what 2.0 means"'), /matches 0 lines/);
+  assert.throws(() => lit(3, 'docs/twice.md@"the limit is"'), /matches 2 lines/);
+  assert.throws(() => lit(1, 'docs/none.md@"x"'), /does not exist/);
+  assert.throws(() => lit(1, '../secret.md@"Epic"'), /repository/);
+  assert.throws(() => lit(1, 'docs/r.json@""'), /empty/);
+  // It survives lines inserted above it, where file:line moves.
+  const moved = ctxOf({
+    "docs/r.json": `{\n  "x": 7,\n  "y": 8,\n${ctx.read("docs/r.json").slice(2)}`,
+  });
+  assert.equal(
+    resolveSource({ source: "literal:1", note: 'docs/r.json@"Epic: what 1.0 means"' }, moved).kind,
+    "literal",
+  );
+  assert.throws(
+    () => resolveSource({ source: "literal:1", note: "docs/r.json:2" }, moved),
+    /does not show/,
+  );
+  // file:line still works, and an @ later in the prose is not an anchor.
+  assert.equal(lit(1, 'docs/r.json:2 (see also x@"y")').kind, "literal");
+});
+
 const FINDINGS = "lab/findings.md";
 const text = "| 2026-11-28 | EXP-0001 | It hit 0.41 of 3,840 games. |\n";
 const good = sidecar([

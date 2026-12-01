@@ -480,7 +480,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "site/scripts/kpi-charts.mjs:1418 (an interval wholly below 0 reads lower: a real loss)"
+      "note": "site/scripts/kpi-charts.mjs@\"if (hi < 0) return \\\"lower\\\";\" (an interval wholly below 0 reads lower: a real loss)"
     },
     {
       "quote": "How many of the 15 motif tags",
