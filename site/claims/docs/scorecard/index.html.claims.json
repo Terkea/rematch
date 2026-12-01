@@ -1,0 +1,549 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Intervals are 80% unless the row says otherwise",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (every KPI at 80%)"
+    },
+    {
+      "quote": "Does the rank-1 weakness hit a player's top two sources of lost points in their next 40 games",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2)"
+    },
+    {
+      "quote": "Does the rank-1 weakness hit a player's top two sources of lost points in their next 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2)"
+    },
+    {
+      "quote": "Paired 80% interval of the lift clears 0 (about 400 players)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2's target)"
+    },
+    {
+      "quote": "Paired 80% interval of the lift clears 0 (about 400 players)",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2's target)"
+    },
+    {
+      "quote": "Paired 80% interval of the lift clears 0 (about 400 players)",
+      "value": 400,
+      "source": "literal:400",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (NS-2's target)"
+    },
+    {
+      "quote": "reach recall at 2 of 0.8?",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a)"
+    },
+    {
+      "quote": "reach recall at 2 of 0.8?",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a)"
+    },
+    {
+      "quote": "types clearly at or above 0.80",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a's threshold)"
+    },
+    {
+      "quote": "80 games each (EXP-0001)",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:43 (recall at 2 in the pilot, 80 games)"
+    },
+    {
+      "quote": "Every type at or above 0.80",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a's target)"
+    },
+    {
+      "quote": "The 80% intervals of blunders in the opening and misses mates lie wholly below 0.80.",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: the 80% Wilson lower end)"
+    },
+    {
+      "quote": "The 80% intervals of blunders in the opening and misses mates lie wholly below 0.80.",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: at or above 0.8)"
+    },
+    {
+      "quote": "D1b: recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (D1b)"
+    },
+    {
+      "quote": "At or above 0.80",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (D1b's target, at least 0.8)"
+    },
+    {
+      "quote": "Shown as pooled recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (D1b)"
+    },
+    {
+      "quote": "Of the 20 weakness × sample-size cells, how close is the worst coverage of the 80% range to 0.80?",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the 20 coverages)"
+    },
+    {
+      "quote": "Of the 20 weakness × sample-size cells, how close is the worst coverage of the 80% range to 0.80?",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "Of the 20 weakness × sample-size cells, how close is the worst coverage of the 80% range to 0.80?",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (a coverage whose true value is 0.80)"
+    },
+    {
+      "quote": "3,600 simulated players per cell",
+      "value": 3600,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "[0.75, 0.85]",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band)"
+    },
+    {
+      "quote": "[0.75, 0.85]",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band)"
+    },
+    {
+      "quote": "how many are shown a rank-1 weakness?",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:18 (the rank-1 weakness)"
+    },
+    {
+      "quote": "At or below 0.05, which needs 32 clean players",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3)"
+    },
+    {
+      "quote": "At or below 0.05, which needs 32 clean players",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3)"
+    },
+    {
+      "quote": "counts its two pilot controls flagged at any checkpoint up to 80 games",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:11 (the two clean_false_alarms)"
+    },
+    {
+      "quote": "neither of which can show the 0.05 target",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3)"
+    },
+    {
+      "quote": "at 32 clean players.",
+      "value": 32,
+      "source": "literal:32",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:23 (D3, EXP-0013)"
+    },
+    {
+      "quote": "told “falling” at 120 games, and how often is a 100-point fall caught?",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (the 120-game cell)"
+    },
+    {
+      "quote": "told “falling” at 120 games, and how often is a 100-point fall caught?",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 100-point fall)"
+    },
+    {
+      "quote": "100-point falls caught",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 100-point fall)"
+    },
+    {
+      "quote": "False alarms at or below 0.10",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:24 (D4)"
+    },
+    {
+      "quote": "At or below 45 games",
+      "value": 45,
+      "source": "literal:45",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:25 (D5)"
+    },
+    {
+      "quote": "At or above 0.85",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:26 (D6)"
+    },
+    {
+      "quote": "top-2 agreement",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:26 (top-2)"
+    },
+    {
+      "quote": "top-2 Jaccard",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:26 (top-2 Jaccard)"
+    },
+    {
+      "quote": "At or below 40 CPU-seconds a game",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:27 (D7, at most 40)"
+    },
+    {
+      "quote": "EXP-0008 measured 39.1 CPU-seconds a game at 1 million nodes",
+      "value": 39.1,
+      "source": "literal:39.1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (39.1 at 1 million)"
+    },
+    {
+      "quote": "EXP-0008 measured 39.1 CPU-seconds a game at 1 million nodes",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:28 (39.1 at 1 million)"
+    },
+    {
+      "quote": "how often does the 80% range hold the true rate?",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+    },
+    {
+      "quote": "Intervals are 80% where the scorecard computes them",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+    },
+    {
+      "quote": "(95%, or higher when the experiment corrects for several comparisons)",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:10 (an experiment's 95% interval)"
+    },
+    {
+      "quote": "Recall at 2",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (recall at 2)"
+    },
+    {
+      "quote": "Pooled recall at 2 at 80 games, from EXP-0001: the share of 30 simulated flawed players",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:43 (recall at 2)"
+    },
+    {
+      "quote": "Pooled recall at 2 at 80 games, from EXP-0001: the share of 30 simulated flawed players",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:43 (80 games)"
+    },
+    {
+      "quote": "Pooled recall at 2 at 80 games, from EXP-0001: the share of 30 simulated flawed players",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0001/decision.md:43 (19 of 30)"
+    },
+    {
+      "quote": "with its 80% Wilson interval",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+    },
+    {
+      "quote": "The dashed line is the target of 0.80.",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:21 (at least 0.8)"
+    },
+    {
+      "quote": "Recall at 2 [80%]",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+    },
+    {
+      "quote": "A filled dot means the type's 80% interval lies wholly at or above 0.80, a half-filled one no clear difference from 0.80",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: the 80% Wilson lower end)"
+    },
+    {
+      "quote": "A filled dot means the type's 80% interval lies wholly at or above 0.80, a half-filled one no clear difference from 0.80",
+      "value": 0.8,
+      "source": "literal:0.8",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:20 (D1a: at or above 0.8)"
+    },
+    {
+      "quote": "(its interval starts at 0.78)",
+      "value": 0.78,
+      "source": "literal:0.78",
+      "rounding": "exact",
+      "note": "site/test/kpi-charts.test.ts:72 (Wilson's 80% interval of 6 of 6)"
+    },
+    {
+      "quote": "How often the 80% range holds the true rate",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "the worst of the 20 weakness × sample-size cells",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the 20 coverages)"
+    },
+    {
+      "quote": "with Bonferroni 95% intervals",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/arena.py:88 (the record's level)"
+    },
+    {
+      "quote": "with 3,600 players a cell",
+      "value": 3600,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "The shaded band is 0.75 to 0.85.",
+      "value": 0.75,
+      "source": "literal:0.75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band)"
+    },
+    {
+      "quote": "The shaded band is 0.75 to 0.85.",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band)"
+    },
+    {
+      "quote": "was told \"falling\" at 120 games (across)",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (the 120-game cell)"
+    },
+    {
+      "quote": "with 80% Wilson intervals as crosses",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md:29 (at 80%)"
+    },
+    {
+      "quote": "False alarms at 120 games:",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (the 120-game cell)"
+    },
+    {
+      "quote": "Detection of a 100-point fall:",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 100-point fall)"
+    },
+    {
+      "quote": "Detection of a 200-point fall:",
+      "value": 200,
+      "source": "literal:200",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 200-point fall)"
+    },
+    {
+      "quote": "Told “falling”, 120 games",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (the 120-game cell)"
+    },
+    {
+      "quote": "100-point fall caught",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 100-point fall)"
+    },
+    {
+      "quote": "200-point fall caught",
+      "value": 200,
+      "source": "literal:200",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 200-point fall)"
+    },
+    {
+      "quote": "told “falling” at 120 games from",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (the 120-game cell)"
+    },
+    {
+      "quote": "It also catches a 100-point fall",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0015/preregistration.md:56 (a 100-point fall)"
+    },
+    {
+      "quote": "holds 0: no clear difference",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "site/scripts/kpi-charts.mjs:1413 (an interval above 0 reads higher; one holding 0, no clear difference)"
+    },
+    {
+      "quote": "How many of the 15 motif tags",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/decision.md:10 (15 tags)"
+    },
+    {
+      "quote": "from EXP-0008 on 160 real rated games",
+      "value": 160,
+      "source": "literal:160",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:15 (the 160 sampled games)"
+    },
+    {
+      "quote": "from 100,000 to 300,000 nodes (circles) and from 300,000 to 1 million (squares), with 95% intervals",
+      "value": 100000,
+      "source": "literal:100000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:15 (the candidates)"
+    },
+    {
+      "quote": "from 100,000 to 300,000 nodes (circles) and from 300,000 to 1 million (squares), with 95% intervals",
+      "value": 300000,
+      "source": "literal:300000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:15 (the candidates)"
+    },
+    {
+      "quote": "from 100,000 to 300,000 nodes (circles) and from 300,000 to 1 million (squares), with 95% intervals",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:15 (1 million nodes)"
+    },
+    {
+      "quote": "from 100,000 to 300,000 nodes (circles) and from 300,000 to 1 million (squares), with 95% intervals",
+      "value": 95,
+      "source": "literal:95",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/decision.md:10 (95% interval)"
+    },
+    {
+      "quote": "the tolerance of 0.01",
+      "value": 0.01,
+      "source": "literal:0.01",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:30 (the tolerance)"
+    },
+    {
+      "quote": "300,000 to 1 million:",
+      "value": 300000,
+      "source": "literal:300000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:15 (the candidates)"
+    },
+    {
+      "quote": "300,000 to 1 million:",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0008/preregistration.md:15 (1 million nodes)"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "up to about 2000. Above 2000 it hasn't been tested with real players yet; if you're 2000+,",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "README.md:11 (the README's audience line)"
+    },
+    {
+      "quote": "(MP4, 4 MB)",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "site/test/video.test.ts:24 (the committed film, measured: 4,102,183 bytes)"
+    },
+    {
+      "quote": "1:00, with sound",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "site/test/video.test.ts:28 (the committed film, measured: 60 s)"
+    },
+    {
+      "quote": "every move with Stockfish 19.",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "apps/worker/Dockerfile:2 (the pinned Stockfish release)"
+    },
+    {
+      "quote": "Every rate carries its count and an 80% range.",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "README.md:72 (an 80% range with every estimate; CONFIDENCE = 0.8 in apps/web/src/server/stats/constants.ts)"
+    },
+    {
+      "quote": "Ask why you lost after move 28",
+      "value": 28,
+      "source": "literal:28",
+      "rounding": "exact",
+      "note": "README.md:47 (the coach example, the styleguide's 28. Nd2)"
+    },
+    {
+      "quote": "returns after 1, 3, 7, 21 and then 60 days",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "returns after 1, 3, 7, 21 and then 60 days",
+      "value": 3,
+      "source": "literal:3",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "returns after 1, 3, 7, 21 and then 60 days",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "returns after 1, 3, 7, 21 and then 60 days",
+      "value": 21,
+      "source": "literal:21",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "returns after 1, 3, 7, 21 and then 60 days",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "apps/web/src/server/train/model.ts:176 (INTERVALS)"
+    },
+    {
+      "quote": "over your next 20 games",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:14 (DEFAULT_GAMES_N)"
+    },
+    {
+      "quote": "Pick 10 to 40 games",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "Pick 10 to 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:16 (GAMES_N_CHOICES)"
+    },
+    {
+      "quote": "Under 10 chances it says",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/focus/goal.ts:25 (MIN_VERDICT_CHANCES)"
+    },
+    {
+      "quote": "30 of each",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "apps/web/src/server/trajectory/model.ts:29 (TRAJECTORY_WINDOW)"
+    },
+    {
+      "quote": "when you have fewer than 60",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "README.md:65 (two windows of 30, TRAJECTORY_WINDOW in apps/web/src/server/trajectory/model.ts)"
+    },
+    {
+      "quote": "Based on 38 rapid games",
+      "value": 38,
+      "source": "literal:38",
+      "rounding": "exact",
+      "note": "apps/web/src/app/styleguide/sections/charts.tsx:150 (the KPI fixtures' 38 rapid games)"
+    },
+    {
+      "quote": "An 80% range, drawn and written out in words.",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "README.md:72 (an 80% range with every estimate)"
+    },
+    {
+      "quote": "Below 10 games there is no number",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "apps/web/src/server/stats/constants.ts:2 (KPI_MIN_GAMES)"
+    },
+    {
+      "quote": "Need 9 more games",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact",
+      "note": "README.md:72 (the example below the 10-game minimum)"
+    },
+    {
+      "quote": "my own account (824 rapid)",
+      "value": 824,
+      "source": "literal:824",
+      "rounding": "exact",
+      "note": "README.md:598 (the maintainer's rapid rating that week)"
+    },
+    {
+      "quote": "Tell us what a 1200 should practise",
+      "value": 1200,
+      "source": "literal:1200",
+      "rounding": "exact",
+      "note": "README.md:655 (the coaching-idea call)"
+    },
+    {
+      "quote": "Players rated 2000+ most of all: nobody at that level has tested it yet.",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "README.md:657 (the testers' call)"
+    },
+    {
+      "quote": "Version 1.0 is reserved for the first complete release.",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "README.md:647 (1.0 is reserved for the first complete release)"
+    },
+    {
+      "quote": "(decision 0040)",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "docs/decisions/0040-chesscom-first-defer-lichess-accounts.md:1 (the decision's number)"
+    },
+    {
+      "quote": "Accounts are for players aged 13 and over.",
+      "value": 13,
+      "source": "literal:13",
+      "rounding": "exact",
+      "note": "docs/decisions/ADR-WEB-6-age-gate.md:7 (not for children under 13)"
+    },
+    {
+      "quote": "Docker with about 12 GB of memory assigned (a 16 GB machine) and about 10 GB of free disk.",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "README.md:571 (the requirements)"
+    },
+    {
+      "quote": "Docker with about 12 GB of memory assigned (a 16 GB machine) and about 10 GB of free disk.",
+      "value": 16,
+      "source": "literal:16",
+      "rounding": "exact",
+      "note": "README.md:571 (the requirements)"
+    },
+    {
+      "quote": "Docker with about 12 GB of memory assigned (a 16 GB machine) and about 10 GB of free disk.",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "README.md:571 (the requirements)"
+    },
+    {
+      "quote": "Node 22 and pnpm 12",
+      "value": 22,
+      "source": "literal:22",
+      "rounding": "exact",
+      "note": ".nvmrc:1 (the Node version)"
+    },
+    {
+      "quote": "Node 22 and pnpm 12",
+      "value": 12,
+      "source": "literal:12",
+      "rounding": "exact",
+      "note": "CLAUDE.md:8 (pnpm 12; packageManager pnpm@12.21.0 in package.json)"
+    }
+  ]
+}

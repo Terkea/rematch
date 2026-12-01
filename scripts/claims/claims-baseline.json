@@ -4,8 +4,6 @@
   "files": [
     "lab/experiments/EXP-0019/plain.md",
     "lab/experiments/EXP-0019/preregistration.md",
-    "lab/experiments/EXP-0019/summary.md",
-    "site:docs/scorecard/index.html",
-    "site:index.html"
+    "lab/experiments/EXP-0019/summary.md"
   ]
 }
