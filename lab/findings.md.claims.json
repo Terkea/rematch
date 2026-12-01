@@ -694,49 +694,49 @@
       "value": 96.2,
       "source": "literal:96.2",
       "rounding": "1dp",
-      "note": "algorithm/MATH.md:518 (Finding 1: the prior strength is 96.2, not 300)"
+      "note": "algorithm/MATH.md:528 (Finding 1: the prior strength is 96.2, not 300)"
     },
     {
       "quote": "W1 is 96.2, not 300",
       "value": 300,
       "source": "literal:300",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:518 (Finding 1: the prior strength is 96.2, not 300)"
+      "note": "algorithm/MATH.md:528 (Finding 1: the prior strength is 96.2, not 300)"
     },
     {
       "quote": "at or below 0.002, or at or below 0.005",
       "value": 0.002,
       "source": "literal:0.002",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:519 (Finding 2: all at b ≤ 0.002 without a peer)"
+      "note": "algorithm/MATH.md:529 (Finding 2: all at b ≤ 0.002 without a peer)"
     },
     {
       "quote": "at or below 0.002, or at or below 0.005",
       "value": 0.005,
       "source": "literal:0.005",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:519 (Finding 2: with a peer median just under 0.9b, for b ≤ 0.005)"
+      "note": "algorithm/MATH.md:529 (Finding 2: with a peer median just under 0.9b, for b ≤ 0.005)"
     },
     {
       "quote": "and is 0 below 0.000667",
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:519 (Finding 2: the target is 0 below 0.000667)"
+      "note": "algorithm/MATH.md:529 (Finding 2: the target is 0 below 0.000667)"
     },
     {
       "quote": "and is 0 below 0.000667",
       "value": 0.000667,
       "source": "literal:0.000667",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:519 (Finding 2: the target is 0 below 0.000667)"
+      "note": "algorithm/MATH.md:529 (Finding 2: the target is 0 below 0.000667)"
     },
     {
       "quote": "W5's 0.15 benchmark",
       "value": 0.15,
       "source": "literal:0.15",
       "rounding": "2dp",
-      "note": "algorithm/MATH.md:521 (Finding 4: W5's benchmark 0.15)"
+      "note": "algorithm/MATH.md:531 (Finding 4: W5's benchmark 0.15)"
     },
     {
       "quote": "(`math.md`, 12 results, 44 checks). The luck bias",
