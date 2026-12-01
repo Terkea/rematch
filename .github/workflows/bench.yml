@@ -164,28 +164,32 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          # publish runs inside `if`, where `set -e` is off (a subshell that sets it again does not
-          # help), so every command checks its own status: a failed copy must fail the job.
-          publish() {
-            if git fetch --no-tags origin bench-history; then
-              git checkout -q -B bench-history FETCH_HEAD || return 1
-            else
-              git checkout -q --orphan bench-history || return 1
-              git rm -rqf --ignore-unmatch . || return 1
-            fi
-            mkdir -p runs || return 1
-            cp "$RECORD"/runs/*.json runs/ || return 1
-            git add runs || return 1
-            if git diff --cached --quiet; then
-              echo "The record is already on bench-history."
-              return 0
-            fi
-            git commit -q -m "bench: $(cd "$RECORD/runs" && ls -- *.json) from $GITHUB_SHA" || return 1
-            git push origin HEAD:refs/heads/bench-history || return 1
-          }
+          # The publish script runs in a child shell: `set -e` is off inside an `if`, even in a
+          # function or subshell that sets it again, but `bash -euo pipefail -c` is a new process
+          # where it holds, so any failed command fails the attempt. The script is quoted and reads
+          # RECORD and GITHUB_SHA from the environment; nothing is interpolated into it.
+          PUBLISH=$(cat <<'EOF'
+          if git fetch --no-tags origin bench-history; then
+            git checkout -q -B bench-history FETCH_HEAD
+          else
+            git checkout -q --orphan bench-history
+            git rm -rqf --ignore-unmatch .
+          fi
+          mkdir -p runs
+          cp "$RECORD"/runs/*.json runs/
+          git add runs
+          if git diff --cached --quiet; then
+            echo "The record is already on bench-history."
+            exit 0
+          fi
+          name=$(cd "$RECORD/runs" && ls -- *.json)
+          git commit -q -m "bench: $name from $GITHUB_SHA"
+          git push origin HEAD:refs/heads/bench-history
+          EOF
+          )
           # Another run may push between the fetch and the push: fetch again and retry.
           for attempt in 1 2 3; do
-            if publish; then exit 0; fi
+            if bash -euo pipefail -c "$PUBLISH"; then exit 0; fi
             echo "Push attempt $attempt failed; retrying."
             sleep 5
           done

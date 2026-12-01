@@ -635,18 +635,16 @@ function benchHistoryProblems({ bench, release, ruleset }) {
   if (/pull_request/.test(cond)) out.push("bench.yml:history: runs on a pull request");
   if (!/git push origin HEAD:refs\/heads\/bench-history/.test(h))
     out.push("bench.yml:history: pushes somewhere other than bench-history");
-  // A function called in an `if` runs with `set -e` off, even inside a subshell that sets it again,
-  // so a failed copy or checkout would return 0 and leave the job green: every command of
-  // publish() checks its own status.
-  const body = /publish\(\) \{\n([\s\S]*?)\n {10}\}/.exec(h)?.[1];
-  if (!body) out.push("bench.yml:history: no publish() function");
-  const unchecked = (body ?? "")
-    .split("\n")
-    .filter((l) => /^\s*(git|cp|mkdir)\b/.test(l) && !/\|\| return 1$/.test(l));
-  if (unchecked.length)
-    out.push(
-      `bench.yml:history: publish() ignores a failure of: ${unchecked.map((l) => l.trim()).join("; ")}`,
-    );
+  // `set -e` is off inside an `if`, `&&` or `||`, even in a function or subshell that sets it
+  // again, so a failed command there would leave the job green. The push runs in a child shell,
+  // `bash -e... -c`, where errexit holds, and the job defines no shell function to call instead.
+  if (!/\bif bash -e[^"\n]*-c "\$PUBLISH"/.test(h))
+    out.push('bench.yml:history: the push must run as `if bash -euo pipefail -c "$PUBLISH"`');
+  const script = /PUBLISH=\$\(cat <<'EOF'\n([\s\S]*?)\n\s*EOF\n/.exec(h)?.[1] ?? "";
+  if (!/git push origin HEAD:refs\/heads\/bench-history/.test(script))
+    out.push("bench.yml:history: the push is not in the $PUBLISH script");
+  if (/^\s*(function\s+)?[A-Za-z_][\w-]*\s*\(\)/m.test(h))
+    out.push("bench.yml:history: a shell function, whose set -e an if/&&/|| would switch off");
   if (!/--history-kind "\$HISTORY_KIND"/.test(bench))
     out.push(
       "bench.yml: the record's name does not say whether a weekly run or a release wrote it",
@@ -694,11 +692,10 @@ test("only bench.yml's history job writes, on main, weekly or on a release (#58)
   assert.match(benchHistoryProblems({ ...files, bench: tag }).join(), /not pinned/);
   const all = { ...files.ruleset, conditions: { ref_name: { include: ["~ALL"], exclude: [] } } };
   assert.match(benchHistoryProblems({ ...files, ruleset: all }).join(), /default branch only/);
-  const unchecked = files.bench.replace("runs/ || return 1", "runs/");
-  assert.match(
-    benchHistoryProblems({ ...files, bench: unchecked }).join(),
-    /ignores a failure of: cp/,
-  );
+  const inline = files.bench.replace('if bash -euo pipefail -c "$PUBLISH"', 'if eval "$PUBLISH"');
+  assert.match(benchHistoryProblems({ ...files, bench: inline }).join(), /bash -euo pipefail/);
+  const fn = files.bench.replace("for attempt in", "publish() { true; }\n          for attempt in");
+  assert.match(benchHistoryProblems({ ...files, bench: fn }).join(), /a shell function/);
   const noRelease = files.release.replace("history: true", "history: false");
   assert.match(benchHistoryProblems({ ...files, release: noRelease }).join(), /release\.yml/);
 });
