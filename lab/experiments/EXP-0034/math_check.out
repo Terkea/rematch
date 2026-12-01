@@ -1,0 +1,18 @@
+PASS  R1 the rule and the metrics are the bench crate's (results.rs)
+PASS  R0 the suite is 5 flaws of 3 players and one clean control (suite.rs)
+PASS  R0 the registered states and tolerances are bench/baseline.json's: precision True, plan True, agreement [(14, 1, 1, 0)], tolerances True
+PASS  R1 the float rule at each threshold's tolerance fails exactly the falls at or above it: 0 differ; smallest gap between thresholds 0.0048
+PASS  R1 analysis.py's thresholds and tolerances are this file's
+PASS  R7 the installed tolerance fails exactly the falls above it
+PASS  R2 the redraw keeps every state's expected count
+PASS  R2 a unit in the best state leaves it with probability b
+PASS  R3 at the player unit the binary redraw is EXP-0001's (M5)
+PASS  R3 the common redraw's second moment exceeds EXP-0033's flaw flips by 2bg h(S - h)
+PASS  R4 the convolution is the generating function's expansion (plan, a flaw split)
+PASS  R5 analysis.splits lists every split once, every part, both units: splits over both units: plan 7, precision 12, agreement 5
+PASS  R5 the compute budget is one law per split, part and feasible churn: 67 laws
+PASS  R4 the exact law matches a seeded simulation of the model, every part, both units: largest gap 3.34 SE
+PASS  R8 analysis.py's rates and laws equal this file's, fraction for fraction
+PASS  R2 churn 0.20 is infeasible for top2_agreement (rho > 1)
+
+all passed

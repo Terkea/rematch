@@ -1,0 +1,117 @@
+# EXP-0034: the maths
+
+EXP-0034 has no sampling error. Under the registered churn model, the null law of each of the bench's three underived comparisons is a finite convolution, and `analysis.py` computes it exactly in rational arithmetic. This file states the rules as the bench crate runs them, the model, and the exact law. It shows that the worst split of the baseline's states over the flaws bounds the false-alarm rate under that model, whatever the real split is. `math_check.py` checks each result symbolically, exhaustively on the lattice in IEEE doubles, against a seeded simulation, and against the Rust source. None of its checks prints a false-alarm rate. Sections 5 and 6 are due with the decision.
+
+## 1. Notation
+
+| Symbol | Meaning | Unit | Source |
+|---|---|---|---|
+| $f = 5$, $q = 3$ | flaws in the smoke suite, and players a flaw | flaws, players | `analysis.py` `FLAWS`, `PER_FLAW`; `bench::suite` |
+| $p = fq = 15$ | flawed players; the suite adds one clean control | players | `FLAWED` |
+| $\pi \in \{\text{plan}, \text{prec}, \text{agree}\}$ | the part: `plan_hit_rate`, `top1_precision`, `top2_agreement` | – | `PARTS` |
+| $S_\pi$ | the part's states, the best first: plan $\{\text{hit}, \text{miss}\}$; prec $\{A, B, C\}$ (the flaw ranked first, another weakness first, nothing ranked); agree $\{1, \tfrac12, \tfrac13\}$ (the Jaccard overlap of the top 2) | – | `PARTS[...]["states"]` |
+| $N_\pi$ | the part's units of state: $p$ for plan and prec, $p + 1$ for agree (the clean control is one) | players | `blocks` |
+| $\mathbf n^0$ | the baseline's count of each state: plan $(9, 6)$, prec $(9, 5, 1)$, agree $(14, 1, 1)$ | players | `PARTS[...]["counts"]`; derived from `bench/baseline.json` by `math_check.py` `R0` |
+| $\mathbf x$ | the state counts after the change | players | `law` |
+| $v_\pi(\mathbf x)$ | the metric: $x_\text{hit}/p$; $x_A/(x_A + x_B)$, undefined when both are 0; $(x_1 + \tfrac12 x_{1/2} + \tfrac13 x_{1/3})/(p + 1)$ | share | `metric` |
+| $v^0_\pi = v_\pi(\mathbf n^0)$ | the baseline's metric | share | `baseline` |
+| $D = v^0_\pi - v_\pi(\mathbf x)$ | the fall | share | – |
+| $\mathcal T_\pi$ | the positive falls the metric can make from $v^0_\pi$, over every $\mathbf x$, increasing: $t_1 < t_2 < \dots$ | share | `thresholds` |
+| $\tau(t_j)$ | the tolerance for threshold $t_j$: $\operatorname{round}((t_{j-1} + t_j)/2, 3)$, $t_0 = 0$ | share | `tolerance_at` |
+| $\tau^\text{inst}_\pi$, $t^\text{inst}_\pi$ | the installed tolerance (0.2, 0.2, 0.25) and the smallest fall it fails | share | `installed_threshold` |
+| $b$ | churn: the chance a unit in the best state leaves it | probability | `CHURN` |
+| $\varphi_s = n^0_s / N_\pi$ | the baseline's share of state $s$ | share | `fresh` in `over_splits` |
+| $\rho = b/(1 - \varphi_1)$ | the chance a unit is redrawn | probability | `redraw` |
+| $u \in \{\text{player}, \text{flaw}\}$ | the unit that is redrawn | – | `MODELS` |
+| $\mathbf c_j$ | unit $j$'s composition, its count of players in each state | players | `splits` |
+| $\mathcal H_{\pi,u}$ | every split of $\mathbf n^0$ over the units of model $u$, one per class | – | `splits` |
+| $T_t$ | the event that the rule fails the run at threshold $t$: $D \ge t$ | – | `trip_rates` |
+| $W^u_t$, $B^u_t$ | the largest and smallest $P(T_t)$ over $\mathcal H_{\pi,u}$ | probability | `over_splits` |
+| $W_t = \max(W^\text{player}_t, W^\text{flaw}_t)$ | the registered worst rate | probability | `registered_worst` |
+| $\alpha = 0.20$ | the registered false-alarm rate | probability | `ALPHA` |
+| $t^\*$ | the smallest $t \in \mathcal T_\pi$ with $W_t \le \alpha$, if any | share | `smallest_threshold` |
+
+The population is the smoke suite as CI runs it: fixed seeds and a deterministic pipeline, so two runs of one build give the same metrics. The randomness below is over algorithm changes, not over runs.
+
+## 2. Model
+
+**(M1) The rule.** `bench::results::named_regressions` (`backend/crates/bench/src/results.rs`, `fell`) fails a part when
+
+```math
+v_\pi(\mathbf x) < v^0_\pi - \tau - 10^{-9},
+```
+
+in IEEE doubles, with $v^0_\pi$ the literal in `bench/baseline.json` and $v_\pi(\mathbf x)$ computed by `score`: a count over a count for plan and prec, a mean of per-player Jaccard overlaps for agree. When the new precision is undefined (no player has a ranked weakness) the part is not compared. The model holds the number of players fixed: plan always has $p$, agree $p + 1$ (a change that drops some players' perturbed runs changes agree's denominator and is not modelled).
+
+**(M2) The redraw.** Each unit is redrawn independently with probability $\rho$. A redrawn unit's players all take one common state $s$, drawn with probability $\varphi_s$; a unit that is not redrawn keeps its composition. Two units are registered:
+- the *player* (each player is a unit of one): every player is redrawn on its own;
+- the *flaw* (5 units of $q$ players, and for agree the clean control as a unit of one): a flaw's players share one detector, one prior and one target key, so a change can move them together.
+
+The clean control is held in state $C$ for prec: a change that gives it a ranked weakness fails the exact `clean_false_alarms` part whatever precision does. For agree it is a unit of its own in both models. The null is $b = 0.10$; the redraw rate is $\rho = b/(1 - \varphi_1)$, defined when $\rho \le 1$.
+
+**(M3) The split is unknown.** `bench/baseline.json` stores the metrics, not each player's state. Which flaws hold which states is not stored, so any $\mathbf c \in \mathcal H_{\pi,u}$ is possible.
+
+## 3. Estimators
+
+Nothing is estimated: every quantity is computed exactly.
+
+- **(E1) The law of a unit** (`unit_law`): $\mathbf c_j$ with probability $1 - \rho$ (plus the term below when it coincides), and $|\mathbf c_j|\,\mathbf e_s$ with probability $\rho\varphi_s$ for each state $s$.
+- **(E2) The law of the suite** (`law`): the convolution of the units' laws, in `fractions.Fraction`.
+- **(E3) The thresholds** (`thresholds`): $\mathcal T_\pi = \{v^0_\pi - v_\pi(\mathbf x) > 0\}$ over every count vector $\mathbf x$ with $|\mathbf x| = N_\pi$.
+- **(E4) The trip rate** (`trip_rates`): $P(T_t \mid \mathbf c) = \sum_{\mathbf x} P(\mathbf x)\,\mathbf 1\{v_\pi(\mathbf x) \text{ defined},\ v^0_\pi - v_\pi(\mathbf x) \ge t\}$ for each $t \in \mathcal T_\pi$.
+- **(E5) Over splits and models** (`over_splits`, `registered_worst`): $W^u_t = \max_{\mathbf c} P(T_t \mid \mathbf c)$, $B^u_t = \min_{\mathbf c} P(T_t \mid \mathbf c)$, $W_t = \max_u W^u_t$.
+- **(E6) The decision** (`decide`): $t^\* = \min\{t \in \mathcal T_\pi : W_t \le \alpha\}$ if the set is non-empty; ship when $t^\*$ exists and $t^\* \le t^\text{inst}_\pi$, else drop.
+
+## 4. Derivations and proofs
+
+**Result 1 (the rule on the lattice).** For each part, each threshold $t_j \in \mathcal T_\pi$ and each count vector $\mathbf x$, the floating-point rule (M1) at $\tau(t_j)$ fails the run exactly when $D \ge t_j$. At the installed $\tau^\text{inst}_\pi$ it fails exactly when $D \ge t^\text{inst}_\pi$.
+
+*Proof.* The falls are differences of elements of a finite set, so between $t_{j-1}$ and $t_j$ no fall lies, and the rule in exact arithmetic, $D > \tau + 10^{-9}$, fails exactly $D \ge t_j$ when $t_{j-1} \le \tau + 10^{-9} < t_j$. The smallest gap between neighbouring thresholds, over the three parts, is at least $1/(14 \cdot 15)$ for prec (two distinct fractions with denominators at most 15 differ by at least the reciprocal of their product), $1/15$ for plan and $1/96$ for agree. Rounding the midpoint to three decimals moves it by at most $0.0005$, under a quarter of the smallest half-gap, so $\tau(t_j)$ stays strictly between $t_{j-1}$ and $t_j$ with a margin far above $10^{-9}$. In doubles, each metric and $v^0_\pi$ carry errors of a few units in the last place, below $10^{-15}$, against that margin, so they cannot change a comparison. The installed case is the same argument at $\tau^\text{inst}_\pi$, whose $t^\text{inst}_\pi$ is defined as the smallest fall it fails. $\blacksquare$ Checked by `math_check.py` `R1`, exhaustively over every part, every $\mathbf x$, every threshold and the installed tolerances, in IEEE doubles the way the Rust computes them (agree's mean summed in two orders).
+
+**Result 2 (the redraw keeps every expected count, and the best state is left at rate $b$).** Under (M2), for every model and split, $E[\mathbf x] = \mathbf n^0$, so $E[x_A]$ and $E[x_A + x_B]$ keep their baseline values; and a unit in the best state leaves it with probability $b$.
+
+*Proof.* Unit $j$'s expected count of state $s$ is $(1 - \rho)c_{js} + \rho|\mathbf c_j|\varphi_s$. Summing over units, $\sum_j c_{js} = n^0_s$ and $\sum_j |\mathbf c_j| = N_\pi$, so $E[x_s] = (1-\rho)n^0_s + \rho N_\pi\varphi_s = n^0_s$. A unit whose players are all in the best state leaves it when it is redrawn to another state, with probability $\rho(1 - \varphi_1) = b$. $\blacksquare$ Checked by `R2` (sympy, and the rate for every part).
+
+The metric itself is kept in expectation for plan and agree, which are linear in $\mathbf x$. Prec is a ratio, so only its numerator's and denominator's expectations are kept; that is the null for a ratio this model registers.
+
+**Result 3 (the redraw extends EXP-0001's and EXP-0033's models).** For a two-state part at the player unit, the redraw is EXP-0001's (M5): a hit is lost with probability $b$ and a miss gained with probability $bc/(1 - c)$, $c = \varphi_1$. At the flaw unit, for a flaw whose players agree it is EXP-0033's flaw flips; for a flaw of $S$ players with $h$ hits, its count's variance exceeds the flaw flips' by $2bg\,h(S - h) \ge 0$, $g = bc/(1-c)$.
+
+*Proof.* A redrawn miss becomes a hit with probability $\rho c = bc/(1-c)$, and a hit becomes a miss with probability $\rho(1-c) = b$. For a flaw of $S$ players and $h$ hits, the redraw gives $S$ with probability $g$, $0$ with probability $b$, else $h$; the flaw flips give $0$ w.p. $b(1-g)$, $S$ w.p. $g(1-b)$, $S - h$ w.p. $bg$, else $h$. Both have mean $h + g(S - h) - bh$. Their second moments about $h$ are $g(S-h)^2 + bh^2$ and $b(1-g)h^2 + g(1-b)(S-h)^2 + bg(S - 2h)^2$, which differ by $bg[h^2 + (S-h)^2 - (S-2h)^2] = 2bg\,h(S-h)$. At $h \in \{0, S\}$ the two laws are equal. $\blacksquare$ Checked by `R3` (sympy).
+
+So for plan, the registered pair of models is EXP-0033's pair with the flaw unit made at least as dispersed. For prec and agree, with three states, the redraw is the same model with one more state.
+
+**Result 4 (the exact law).** Under (M2), the generating function of $\mathbf x$ is
+
+```math
+G(\mathbf t) = \prod_{j} \Big((1 - \rho)\,\mathbf t^{\mathbf c_j} + \rho \sum_{s} \varphi_s\, t_s^{|\mathbf c_j|}\Big),
+```
+
+so (E2) is the law of $\mathbf x$ and (E4) is $P(T_t \mid \mathbf c)$ exactly.
+
+*Proof.* Each unit's law is (E1), whose generating function is the factor shown; the units are independent (M2), so the generating functions multiply, and the coefficient of $\mathbf t^{\mathbf x}$ is $P(\mathbf x)$, the convolution (E2). (E4) sums those coefficients over the set Result 1 shows to be $T_t$. Every rate is rational ($b = 1/10$; $\rho = 1/4$ for plan and prec and $4/5$ for agree), so the sums are exact in `Fraction`. $\blacksquare$ Checked by `R4`: the convolution against the sympy expansion for a plan flaw split, against a seeded simulation of every part under both units, and (`R8`) against `analysis.py`'s law.
+
+**Result 5 (the enumeration is complete).** `splits` returns every element of $\mathcal H_{\pi,u}$ once, for every part and both units.
+
+*Proof.* A split assigns each unit a composition, a vector of non-negative counts summing to the unit's size, so that the compositions sum to $\mathbf n^0$. Units of the same size have the same law given their composition (E1), so two splits that differ by a permutation of equal-sized units have the same law of $\mathbf x$; `splits` keeps one representative, with the compositions of each run of equal sizes in non-increasing order, and prunes only compositions that exceed what is left. Every assignment of states to players maps to exactly one such representative. $\blacksquare$ Checked by `R5` against a brute force over every assignment of states to players.
+
+**Result 6 (under (M2), the worst split and model bound the gate).** Assume (M2) at $b = 0.10$, with the players or the flaws as the unit. For each part, $P(T_t \mid \mathbf c)$ is non-increasing in $t$, so $W_t$ is. If $t^\*$ exists, then for the installed baseline, whatever its unknown split and whichever registered model holds, the rule at $\tau(t^\*)$ fails a null run with probability at most $W_{t^\*} \le \alpha$; so does the rule at any larger threshold. The bound is conditional on (M2) and its $b$. No experiment has measured the churn of a real version change; a dependence between flaws, and a model between the two registered ones, are not covered.
+
+*Proof.* $T_{t'} \subseteq T_t$ for $t' > t$, so each probability is non-increasing, and a maximum of non-increasing functions is non-increasing. Under either model the real split is some $\mathbf c \in \mathcal H_{\pi,u}$ (M3), all of which are enumerated (Result 5), so its rate is at most $W^u_t \le W_t$. By Result 1 the rule at $\tau(t^\*)$ fails exactly $T_{t^\*}$. $\blacksquare$ Its parts are checked before the run by `R1` and `R5`; with the decision, `numbers` will add `R6`, the monotonicity and the bound on `results.json`'s rows.
+
+$t^\*$ need not exist: if even the largest fall trips more than $\alpha$ of null runs at the worst split, no tolerance holds the rate, and the rule (E6) drops the part.
+
+**Result 7 (what the installed tolerances fail).** At the baseline, $t^\text{inst}_\text{plan} = 4/15$ (the rule fails 5 or fewer hits of 15), $t^\text{inst}_\text{prec} = 3/14$ (precision $3/7$ or lower; no precision of at most 15 players lies strictly between $3/7$ and $9/14 - 0.2$), and $t^\text{inst}_\text{agree} = 25/96$.
+
+*Proof.* Plan: $D = (9 - x)/15 > 0.2 + 10^{-9}$ iff $9 - x \ge 4$. Prec: the largest $R/W$ with $W \le 15$ below $9/14 - 0.2 = 31/70$ is $3/7$: $31/70 - 3/7 = 1/70$, and a fraction $R/W \ne 3/7$ with $W \le 15$ differs from $3/7$ by at least $1/(7W) \ge 1/105$, so one in $(3/7, 31/70)$ would need $1/(7W) < 1/70$, that is $W > 10$; for $W = 11, \dots, 15$ the fractions nearest the interval are $5/11$, $5/12$, $6/13$, $6/14 = 3/7$, $6/15$ and $7/15$, none inside it. So $t^\text{inst}_\text{prec} = 9/14 - 3/7 = 3/14$. Agree: $v = (6x_1 + 3x_{1/2} + 2x_{1/3})/96$ and $v^0 = 89/96$; $D > 24/96$ iff the numerator is at most 64, which $(8, 0, 8)$ attains, so $D \ge 25/96$. $\blacksquare$ Checked by `R7`, by brute force over the lattice.
+
+**Result 8 (the decision has no error but the model's).** $t^\*$, $\tau(t^\*)$, $W_{t^\*}$ and the outcome are deterministic functions of the registered constants. The rule has no Monte Carlo or sampling error, and there is no power to compute.
+
+*Proof.* (E1) to (E6) are finite sums of products of rationals, in exact arithmetic, with maxima and minima over finite sets (Result 5). $\blacksquare$ Checked by `R8`: `analysis.py`'s rates and laws equal `math_check.py`'s own, written from this section and not imported, fraction for fraction.
+
+## 5. Numbers
+
+Due with the decision.
+
+## 6. Assumptions that can fail
+
+Due with the decision. To be covered then, at least: the churn $b$, which no experiment has measured; the unit of dependence, between the player and the flaw, and dependence between flaws; the redraw's support, which for agree holds only the baseline's three overlaps (a change that gives some player an overlap of 0 is outside the model); the clean control held for prec; and the fixed number of players.

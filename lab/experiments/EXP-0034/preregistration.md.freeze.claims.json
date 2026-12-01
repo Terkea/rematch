@@ -1,0 +1,495 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "math.md#Result 6` and its worst",
+      "value": 6,
+      "rounding": "exact",
+      "source": "literal:6",
+      "note": "lab/experiments/EXP-0034/math.md:97 (math.md, Result 6)"
+    },
+    {
+      "quote": "impact 2 × uncertainty",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0034/preregistration.md:15 (the value score)"
+    },
+    {
+      "quote": "× uncertainty 2 ÷",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0034/preregistration.md:15 (the value score)"
+    },
+    {
+      "quote": "÷ cost 1 = 4",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0034/preregistration.md:15 (the value score)"
+    },
+    {
+      "quote": "- Why: impact 2,",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0034/preregistration.md:15 (the value score)"
+    },
+    {
+      "quote": "Uncertainty 2, because",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0034/preregistration.md:15 (the value score)"
+    },
+    {
+      "quote": "(its 1,280 games)",
+      "value": 1280,
+      "rounding": "exact",
+      "source": "literal:1280",
+      "note": "backend/crates/bench/src/suite.rs:76 (the smoke suite's games)"
+    },
+    {
+      "quote": "`rematch_lab.arena` exits 1 on",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/rematch_lab/arena.py:727 (the arena's exit status)"
+    },
+    {
+      "quote": "Compute budget: 67 `laws`",
+      "value": 67,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "cap 150%",
+      "value": 150,
+      "rounding": "exact",
+      "source": "literal:150",
+      "note": "lab/experiments/README.md:59 (the default cap)"
+    },
+    {
+      "quote": "has 15 flawed players",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "lab/experiments/EXP-0034/analysis.py:48 (flawed players)"
+    },
+    {
+      "quote": "flaw: 9 of 15 at",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0034/analysis.py:63 (plan hits)"
+    },
+    {
+      "quote": "9 of 15 at the baseline, tolerance",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "lab/experiments/EXP-0034/analysis.py:48 (flawed players)"
+    },
+    {
+      "quote": "baseline, tolerance 0.2, so",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "bench/baseline.json:19 (the installed tolerance)"
+    },
+    {
+      "quote": "fails 5 hits or fewer (`math.md`, Result 7)",
+      "value": 5,
+      "rounding": "exact",
+      "source": "literal:5",
+      "note": "lab/experiments/EXP-0034/math.md:103 (math.md, Result 7)"
+    },
+    {
+      "quote": "or fewer (`math.md`, Result 7);",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0034/math.md:103 (math.md, Result 7)"
+    },
+    {
+      "quote": "flaw: 9 of 14 at",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0034/analysis.py:69 (players with their flaw first)"
+    },
+    {
+      "quote": "9 of 14 at the baseline (the clean",
+      "value": 14,
+      "rounding": "exact",
+      "source": "literal:14",
+      "note": "lab/experiments/EXP-0034/analysis.py:12 (players with a ranked weakness)"
+    },
+    {
+      "quote": "has none), tolerance 0.2;",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "bench/baseline.json:18 (the installed tolerance)"
+    },
+    {
+      "quote": "mean over the 16 players",
+      "value": 16,
+      "rounding": "exact",
+      "source": "literal:16",
+      "note": "lab/experiments/EXP-0034/analysis.py:13 (the suite's players)"
+    },
+    {
+      "quote": "games: 14 players overlap fully",
+      "value": 14,
+      "rounding": "exact",
+      "source": "literal:14",
+      "note": "lab/experiments/EXP-0034/analysis.py:75 (players at full overlap)"
+    },
+    {
+      "quote": "third at the baseline, tolerance 0.25.",
+      "value": 0.25,
+      "rounding": "exact",
+      "source": "literal:0.25",
+      "note": "bench/baseline.json:21 (the installed tolerance)"
+    },
+    {
+      "quote": "fails it at most 20% of the time",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+    },
+    {
+      "quote": "rate at or under 20% at",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+    },
+    {
+      "quote": "trips more than 20% of null",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+    },
+    {
+      "quote": "(`math.md`, Result 3: for plan",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0034/math.md:77 (math.md, Result 3)"
+    },
+    {
+      "quote": "EXP-0001 assumed 0.10 and",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "never measured it; 0.05 and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
+    },
+    {
+      "quote": "0.05 and 0.20 are reported (0.20",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
+    },
+    {
+      "quote": "(0.20 has no null for",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns; math_check.py R2 shows it has no null for top2_agreement)"
+    },
+    {
+      "quote": "its expectation, `math.md`, Result 2);",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0034/math.md:71 (math.md, Result 2)"
+    },
+    {
+      "quote": "an overlap of 0 is outside",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/math.md:117 (math.md, section 6)"
+    },
+    {
+      "quote": "`math.md`, Result 1 shows",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0034/math.md:67 (math.md, Result 1)"
+    },
+    {
+      "quote": "rate is at most 20% at the worst split under both registered units",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+    },
+    {
+      "quote": "flaw), at churn 0.10; with",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "(`math.md`, Results 4 and 8)",
+      "value": 4,
+      "rounding": "exact",
+      "source": "literal:4",
+      "note": "lab/experiments/EXP-0034/math.md:83 (math.md, Result 4)"
+    },
+    {
+      "quote": "Results 4 and 8).",
+      "value": 8,
+      "rounding": "exact",
+      "source": "literal:8",
+      "note": "lab/experiments/EXP-0034/math.md:107 (math.md, Result 8)"
+    },
+    {
+      "quote": "churn 0.05 and 0.20, the",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
+    },
+    {
+      "quote": "and 0.20, the $t^",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
+    },
+    {
+      "quote": "precisions of at most 15 players",
+      "value": 15,
+      "rounding": "exact",
+      "source": "literal:15",
+      "note": "lab/experiments/EXP-0034/analysis.py:48 (flawed players)"
+    },
+    {
+      "quote": "error (`math.md`, Result 8).",
+      "value": 8,
+      "rounding": "exact",
+      "source": "literal:8",
+      "note": "lab/experiments/EXP-0034/math.md:107 (math.md, Result 8)"
+    },
+    {
+      "quote": "their total: 7, 12",
+      "value": 7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 analysis.splits lists every split once, every part, both units"
+    },
+    {
+      "quote": "total: 7, 12 and 5",
+      "value": 12,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 analysis.splits lists every split once, every part, both units"
+    },
+    {
+      "quote": "12 and 5 splits",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 analysis.splits lists every split once, every part, both units"
+    },
+    {
+      "quote": "at 0.20, 67 in all",
+      "value": 67,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "`top2_agreement` at 0.20, 67",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:53 (the sensitivity churns)"
+    },
+    {
+      "quote": "results.json`: exit 0, 67",
+      "value": 0,
+      "rounding": "exact",
+      "source": "literal:0",
+      "note": "lab/experiments/EXP-0034/preregistration.md:82 (the feasibility run's exit status, disclosed)"
+    },
+    {
+      "quote": "exit 0, 67 laws",
+      "value": 67,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "laws of 67. The",
+      "value": 67,
+      "rounding": "exact",
+      "source": "math_check:EXP-0034:R5 the compute budget is one law per split, part and feasible churn"
+    },
+    {
+      "quote": "every law at churn 0.10 to compare",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "The churn 0.10 and the",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "and the rate 0.20 are",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "literal:0.2",
+      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+    },
+    {
+      "quote": "`plan_hit_rate`, 9 hits and 6 misses",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0034/analysis.py:63 (plan hits)"
+    },
+    {
+      "quote": "9 hits and 6 misses",
+      "value": 6,
+      "rounding": "exact",
+      "source": "literal:6",
+      "note": "lab/experiments/EXP-0034/analysis.py:63 (plan misses)"
+    },
+    {
+      "quote": "`top1_precision`, 9 players with",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0034/analysis.py:69 (flaw first)"
+    },
+    {
+      "quote": "(`recall_at_1`), 5 with another",
+      "value": 5,
+      "rounding": "exact",
+      "source": "literal:5",
+      "note": "lab/experiments/EXP-0034/analysis.py:69 (another weakness first)"
+    },
+    {
+      "quote": "first and 1 with none ranked",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0034/analysis.py:69 (none ranked)"
+    },
+    {
+      "quote": "since 9 of 14 is",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0034/analysis.py:69 (flaw first)"
+    },
+    {
+      "quote": "9 of 14 is the precision",
+      "value": 14,
+      "rounding": "exact",
+      "source": "literal:14",
+      "note": "lab/experiments/EXP-0034/analysis.py:12 (players with a ranked weakness)"
+    },
+    {
+      "quote": "`top2_agreement`, 14 players at 1, one",
+      "value": 14,
+      "rounding": "exact",
+      "source": "literal:14",
+      "note": "lab/experiments/EXP-0034/analysis.py:75 (full overlap)"
+    },
+    {
+      "quote": "14 players at 1, one at a half",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0034/analysis.py:75 (the overlap value 1)"
+    },
+    {
+      "quote": "mean over 16 players is",
+      "value": 16,
+      "rounding": "exact",
+      "source": "literal:16",
+      "note": "lab/experiments/EXP-0034/analysis.py:13 (the suite's players)"
+    },
+    {
+      "quote": "leaves it with probability 0.10, EXP-0001's churn",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "(`math.md`, Result 2). The unit",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0034/math.md:71 (math.md, Result 2)"
+    },
+    {
+      "quote": "flaw flips (`math.md`, Result 3).",
+      "value": 3,
+      "rounding": "exact",
+      "source": "literal:3",
+      "note": "lab/experiments/EXP-0034/math.md:77 (math.md, Result 3)"
+    },
+    {
+      "quote": "`math.md`, Result 7). The",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0034/math.md:103 (math.md, Result 7)"
+    },
+    {
+      "quote": "(`math.md`, section 1) goes",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/experiments/EXP-0034/math.md:5 (math.md, section 1)"
+    },
+    {
+      "quote": "math.md#Result 6` and the worst",
+      "value": 6,
+      "rounding": "exact",
+      "source": "literal:6",
+      "note": "lab/experiments/EXP-0034/math.md:97 (math.md, Result 6)"
+    },
+    {
+      "quote": "model at churn 0.10, player or flaw",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "redraw model at churn 0.10, with",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "literal:0.1",
+      "note": "lab/experiments/EXP-0034/analysis.py:49 (EXP-0001's churn)"
+    },
+    {
+      "quote": "held to 20% on its own",
+      "value": 20,
+      "rounding": "exact",
+      "source": "literal:20",
+      "note": "lab/experiments/EXP-0034/analysis.py:82 (the registered rate)"
+    }
+  ]
+}

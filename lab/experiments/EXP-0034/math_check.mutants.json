@@ -1,0 +1,59 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "redraw-divides-by-best",
+      "why": "The redraw rate divides the churn by the best state's share instead of the rest, so a unit in the best state no longer leaves it with probability b.",
+      "find": "    return b / (1 - best)",
+      "replace": "    return b / best",
+      "must_fail": [
+        "R2 a unit in the best state leaves it with probability b",
+        "R8 analysis.py's rates and laws equal this file's, fraction for fraction"
+      ]
+    },
+    {
+      "id": "unit-kept-too-often",
+      "why": "A unit is kept with probability 1 - rho/2, so its law no longer sums to one and is not the generating function's.",
+      "find": "    out = {comp: 1 - rho}",
+      "replace": "    out = {comp: 1 - rho / 2}",
+      "must_fail": [
+        "R4 the convolution is the generating function's expansion (plan, a flaw split)",
+        "R4 the exact law matches a seeded simulation of the model, every part, both units",
+        "R8 analysis.py's rates and laws equal this file's, fraction for fraction"
+      ]
+    },
+    {
+      "id": "tolerance-on-the-threshold",
+      "why": "The tolerance is set at the threshold itself, not between it and the next lower one, so the strict comparison passes a fall exactly at the threshold.",
+      "find": "    return round(float((lower + t) / 2), 3)",
+      "replace": "    return round(float(t), 3)",
+      "must_fail": [
+        "R1 the float rule at each threshold's tolerance fails exactly the falls at or above it",
+        "R1 analysis.py's thresholds and tolerances are this file's"
+      ]
+    },
+    {
+      "id": "agreement-tolerance-misread",
+      "why": "The installed top2_agreement tolerance is read as 0.2, not bench/baseline.json's 0.25.",
+      "find": "    \"top2_agreement\": ((14, 1, 1), True, \"0.25\"),",
+      "replace": "    \"top2_agreement\": ((14, 1, 1), True, \"0.2\"),",
+      "must_fail": ["R0 the registered states and tolerances are bench/baseline.json's"]
+    },
+    {
+      "id": "splits-not-canonical",
+      "why": "The brute force keeps the order of interchangeable units, so it counts one split many times and no longer matches the enumeration.",
+      "find": "            canon.extend(sorted((c for _, c in run), reverse=True))",
+      "replace": "            canon.extend(c for _, c in run)",
+      "must_fail": ["R5 analysis.splits lists every split once, every part, both units"]
+    },
+    {
+      "id": "flaw-flip-swap-term",
+      "why": "The swap outcome of EXP-0033's flaw flips is given the wrong size, so the second-moment identity of Result 3 no longer holds.",
+      "find": "    flips = b * (1 - g) * h**2 + g * (1 - b) * (S - h) ** 2 + b * g * (S - 2 * h) ** 2",
+      "replace": "    flips = b * (1 - g) * h**2 + g * (1 - b) * (S - h) ** 2 + b * g * (S - h) ** 2",
+      "must_fail": [
+        "R3 the common redraw's second moment exceeds EXP-0033's flaw flips by 2bg h(S - h)"
+      ]
+    }
+  ]
+}
