@@ -1,0 +1,141 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "it is a fork about 98 times in 100",
+      "value": 98,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/estimate} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "it is a fork about 98 times in 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/plain.md:3 — the denominator of a share written as \"N in 100\"/\"N in 10\"/\"1 in 5\"; the share is claimed separately"
+    },
+    {
+      "quote": "on 54,987 Lichess puzzles",
+      "value": 54987,
+      "source": "json:lab/experiments/EXP-0007/results.json#/sample/puzzles",
+      "rounding": "exact"
+    },
+    {
+      "quote": "fork (right 98 times in 100",
+      "value": 98,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/estimate} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "fork (right 98 times in 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/plain.md:15 — the denominator of a share written as \"N in 100\"/\"N in 10\"/\"1 in 5\"; the share is claimed separately"
+    },
+    {
+      "quote": "finds about 7 in 10)",
+      "value": 7,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/estimate} * 10",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "finds about 7 in 10)",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/plain.md:15 — the denominator of a share written as \"N in 100\"/\"N in 10\"/\"1 in 5\"; the share is claimed separately"
+    },
+    {
+      "quote": "right only 56 times in 100",
+      "value": 56,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/estimate} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "right only 56 times in 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/plain.md:15 — the denominator of a share written as \"N in 100\"/\"N in 10\"/\"1 in 5\"; the share is claimed separately"
+    },
+    {
+      "quote": "Pin was right 40 times in 100",
+      "value": 40,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/estimate} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "Pin was right 40 times in 100",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/plain.md:15 — the denominator of a share written as \"N in 100\"/\"N in 10\"/\"1 in 5\"; the share is claimed separately"
+    },
+    {
+      "quote": "found only 1 in 5",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/estimate} * 5",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "found only 1 in 5",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/plain.md:15 — the denominator of a share written as \"N in 100\"/\"N in 10\"/\"1 in 5\"; the share is claimed separately"
+    },
+    {
+      "quote": "Skewer (0.81, not shown to clear 0.80)",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Skewer (0.81, not shown to clear 0.80)",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/precision",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "found 0.86 of the time below 1000, 0.54 above 2000",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/A1/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "found 0.86 of the time below 1000, 0.54 above 2000",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "found 0.86 of the time below 1000, 0.54 above 2000",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/S/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "found 0.86 of the time below 1000, 0.54 above 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "up to 2.1 to 2.3 times as large",
+      "value": 2.1,
+      "source": "expr:1 / (1 - {json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/estimate})",
+      "rounding": "1dp",
+      "note": "the false-positive share is at most the all-tagged share over 1 − precision (math.md Finding 1): sacrifice 2.12"
+    },
+    {
+      "quote": "up to 2.1 to 2.3 times as large",
+      "value": 2.3,
+      "source": "expr:1 / (1 - {json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/estimate})",
+      "rounding": "1dp",
+      "note": "hangingPiece 2.33 (deflection 2.28 lies between)"
+    }
+  ]
+}

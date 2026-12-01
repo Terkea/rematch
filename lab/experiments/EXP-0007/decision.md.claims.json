@@ -1,0 +1,1038 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "4 of the 10 motif tags are trusted",
+      "value": 4,
+      "source": "expr:10 - {json:lab/experiments/EXP-0007/results.json#/decisions/hidden pending a human audit/length} - {json:lab/experiments/EXP-0007/results.json#/decisions/hidden until fixed/length} - {json:lab/experiments/EXP-0007/results.json#/decisions/needs fixing/length}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "4 of the 10 motif tags are trusted",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:48 (a count of tags \"trusted\" counts the 10 motif tags only)"
+    },
+    {
+      "quote": "0 problems",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/decision.md:4 is the only record of the history check's output (no committed log); unverified"
+    },
+    {
+      "quote": "over the 1,580,025 audience puzzles",
+      "value": 1580025,
+      "source": "literal:1580025",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:98 (1,580,025 in the audience)"
+    },
+    {
+      "quote": "puzzle rating below 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "at least 1,000 plays",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:91 registers the population filter (at least 1,000 plays, popularity at least 50)"
+    },
+    {
+      "quote": "popularity at least 50",
+      "value": 50,
+      "source": "literal:50",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:91 registers the population filter (at least 1,000 plays, popularity at least 50)"
+    },
+    {
+      "quote": "54,987 lines tagged in 28 cli calls",
+      "value": 54987,
+      "source": "json:lab/experiments/EXP-0007/results.json#/compute/actual/lines",
+      "rounding": "exact"
+    },
+    {
+      "quote": "54,987 lines tagged in 28 cli calls",
+      "value": 28,
+      "source": "json:lab/experiments/EXP-0007/results.json#/compute/actual/cli_calls",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(cap 150%)",
+      "value": 150,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/compute/cap} * 100",
+      "rounding": "exact"
+    },
+    {
+      "quote": "about 60 seconds of wall time",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/decision.md:6 is the only record of the run's wall time (no committed log); unverified"
+    },
+    {
+      "quote": "reading the 1.2 GB snapshot",
+      "value": 1.2,
+      "source": "literal:1.2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/math.md:172 (the 1.2 GB snapshot; lab/experiments/EXP-0007/preregistration.md:98 gives 1,177,486,537 bytes)"
+    },
+    {
+      "quote": "the pilot about 30 seconds",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/decision.md:6 is the only record of the pilot's wall time (no committed log); unverified"
+    },
+    {
+      "quote": "precision against the floor of 0.80",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/precision",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "Bonferroni intervals over 30 (precision",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:106 registers Bonferroni over the 30 intervals (precision and recall of 15 tags)"
+    },
+    {
+      "quote": "recall of 15 tags, two-sided",
+      "value": 15,
+      "source": "literal:15",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:106 registers Bonferroni over the 30 intervals (precision and recall of 15 tags)"
+    },
+    {
+      "quote": "two-sided 1 − 0.05/30)",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:105 registers two-sided Bonferroni intervals at 1 − 0.05/30"
+    },
+    {
+      "quote": "two-sided 1 − 0.05/30)",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:105 registers two-sided Bonferroni intervals at 1 − 0.05/30"
+    },
+    {
+      "quote": "two-sided 1 − 0.05/30)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:105 registers two-sided Bonferroni intervals at 1 − 0.05/30"
+    },
+    {
+      "quote": "the confirmatory secondary, against 0.50",
+      "value": 0.5,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "| `fork` | 0.976 | [0.969, 0.982] | 0.725 | [0.709, 0.740] |",
+      "value": 0.976,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `fork` | 0.976 | [0.969, 0.982] | 0.725 | [0.709, 0.740] |",
+      "value": 0.969,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `fork` | 0.976 | [0.969, 0.982] | 0.725 | [0.709, 0.740] |",
+      "value": 0.982,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `fork` | 0.976 | [0.969, 0.982] | 0.725 | [0.709, 0.740] |",
+      "value": 0.725,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `fork` | 0.976 | [0.969, 0.982] | 0.725 | [0.709, 0.740] |",
+      "value": 0.709,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `fork` | 0.976 | [0.969, 0.982] | 0.725 | [0.709, 0.740] |",
+      "value": 0.74,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `discoveredAttack` | 0.992 | [0.985, 0.996] | 0.858 | [0.839, 0.875] |",
+      "value": 0.992,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `discoveredAttack` | 0.992 | [0.985, 0.996] | 0.858 | [0.839, 0.875] |",
+      "value": 0.985,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `discoveredAttack` | 0.992 | [0.985, 0.996] | 0.858 | [0.839, 0.875] |",
+      "value": 0.996,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `discoveredAttack` | 0.992 | [0.985, 0.996] | 0.858 | [0.839, 0.875] |",
+      "value": 0.858,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `discoveredAttack` | 0.992 | [0.985, 0.996] | 0.858 | [0.839, 0.875] |",
+      "value": 0.839,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `discoveredAttack` | 0.992 | [0.985, 0.996] | 0.858 | [0.839, 0.875] |",
+      "value": 0.875,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `promotion` | 0.998 | [0.987, 1.000] | 0.816 | [0.779, 0.848] |",
+      "value": 0.998,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `promotion` | 0.998 | [0.987, 1.000] | 0.816 | [0.779, 0.848] |",
+      "value": 0.987,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `promotion` | 0.998 | [0.987, 1.000] | 0.816 | [0.779, 0.848] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `promotion` | 0.998 | [0.987, 1.000] | 0.816 | [0.779, 0.848] |",
+      "value": 0.816,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `promotion` | 0.998 | [0.987, 1.000] | 0.816 | [0.779, 0.848] |",
+      "value": 0.779,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `promotion` | 0.998 | [0.987, 1.000] | 0.816 | [0.779, 0.848] |",
+      "value": 0.848,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `smotheredMate` | 1.000 | [0.953, 1.000] | 1.000 | [0.953, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `smotheredMate` | 1.000 | [0.953, 1.000] | 1.000 | [0.953, 1.000] |",
+      "value": 0.953,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `smotheredMate` | 1.000 | [0.953, 1.000] | 1.000 | [0.953, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `smotheredMate` | 1.000 | [0.953, 1.000] | 1.000 | [0.953, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `smotheredMate` | 1.000 | [0.953, 1.000] | 1.000 | [0.953, 1.000] |",
+      "value": 0.953,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `smotheredMate` | 1.000 | [0.953, 1.000] | 1.000 | [0.953, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `skewer` | 0.810 | [0.778, 0.838] | 0.897 | [0.867, 0.920] |",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `skewer` | 0.810 | [0.778, 0.838] | 0.897 | [0.867, 0.920] |",
+      "value": 0.778,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `skewer` | 0.810 | [0.778, 0.838] | 0.897 | [0.867, 0.920] |",
+      "value": 0.838,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `skewer` | 0.810 | [0.778, 0.838] | 0.897 | [0.867, 0.920] |",
+      "value": 0.897,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `skewer` | 0.810 | [0.778, 0.838] | 0.897 | [0.867, 0.920] |",
+      "value": 0.867,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `skewer` | 0.810 | [0.778, 0.838] | 0.897 | [0.867, 0.920] |",
+      "value": 0.92,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `backRankMate` | 0.606 | [0.575, 0.636] | 1.000 | [0.989, 1.000] |",
+      "value": 0.606,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `backRankMate` | 0.606 | [0.575, 0.636] | 1.000 | [0.989, 1.000] |",
+      "value": 0.575,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `backRankMate` | 0.606 | [0.575, 0.636] | 1.000 | [0.989, 1.000] |",
+      "value": 0.636,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `backRankMate` | 0.606 | [0.575, 0.636] | 1.000 | [0.989, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `backRankMate` | 0.606 | [0.575, 0.636] | 1.000 | [0.989, 1.000] |",
+      "value": 0.989,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `backRankMate` | 0.606 | [0.575, 0.636] | 1.000 | [0.989, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `hangingPiece` | 0.572 | [0.550, 0.593] | 0.999 | [0.992, 1.000] |",
+      "value": 0.572,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `hangingPiece` | 0.572 | [0.550, 0.593] | 0.999 | [0.992, 1.000] |",
+      "value": 0.55,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `hangingPiece` | 0.572 | [0.550, 0.593] | 0.999 | [0.992, 1.000] |",
+      "value": 0.593,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `hangingPiece` | 0.572 | [0.550, 0.593] | 0.999 | [0.992, 1.000] |",
+      "value": 0.999,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `hangingPiece` | 0.572 | [0.550, 0.593] | 0.999 | [0.992, 1.000] |",
+      "value": 0.992,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `hangingPiece` | 0.572 | [0.550, 0.593] | 0.999 | [0.992, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `deflection` | 0.562 | [0.527, 0.597] | 0.335 | [0.307, 0.363] |",
+      "value": 0.562,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `deflection` | 0.562 | [0.527, 0.597] | 0.335 | [0.307, 0.363] |",
+      "value": 0.527,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `deflection` | 0.562 | [0.527, 0.597] | 0.335 | [0.307, 0.363] |",
+      "value": 0.597,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `deflection` | 0.562 | [0.527, 0.597] | 0.335 | [0.307, 0.363] |",
+      "value": 0.335,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `deflection` | 0.562 | [0.527, 0.597] | 0.335 | [0.307, 0.363] |",
+      "value": 0.307,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `deflection` | 0.562 | [0.527, 0.597] | 0.335 | [0.307, 0.363] |",
+      "value": 0.363,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `sacrifice` | 0.528 | [0.513, 0.544] | 0.824 | [0.806, 0.840] |",
+      "value": 0.528,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `sacrifice` | 0.528 | [0.513, 0.544] | 0.824 | [0.806, 0.840] |",
+      "value": 0.513,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `sacrifice` | 0.528 | [0.513, 0.544] | 0.824 | [0.806, 0.840] |",
+      "value": 0.544,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `sacrifice` | 0.528 | [0.513, 0.544] | 0.824 | [0.806, 0.840] |",
+      "value": 0.824,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `sacrifice` | 0.528 | [0.513, 0.544] | 0.824 | [0.806, 0.840] |",
+      "value": 0.806,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `sacrifice` | 0.528 | [0.513, 0.544] | 0.824 | [0.806, 0.840] |",
+      "value": 0.84,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `pin` | 0.402 | [0.368, 0.436] | 0.201 | [0.181, 0.222] |",
+      "value": 0.402,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `pin` | 0.402 | [0.368, 0.436] | 0.201 | [0.181, 0.222] |",
+      "value": 0.368,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `pin` | 0.402 | [0.368, 0.436] | 0.201 | [0.181, 0.222] |",
+      "value": 0.436,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `pin` | 0.402 | [0.368, 0.436] | 0.201 | [0.181, 0.222] |",
+      "value": 0.201,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `pin` | 0.402 | [0.368, 0.436] | 0.201 | [0.181, 0.222] |",
+      "value": 0.181,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `pin` | 0.402 | [0.368, 0.436] | 0.201 | [0.181, 0.222] |",
+      "value": 0.222,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mate` | 1.000 | [0.999, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mate` | 1.000 | [0.999, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 0.999,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mate` | 1.000 | [0.999, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mate` | 1.000 | [0.999, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mate` | 1.000 | [0.999, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 0.999,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mate` | 1.000 | [0.999, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn1` | 1.000 | [0.997, 1.000] | 1.000 | [0.997, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn1` | 1.000 | [0.997, 1.000] | 1.000 | [0.997, 1.000] |",
+      "value": 0.997,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn1` | 1.000 | [0.997, 1.000] | 1.000 | [0.997, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn1` | 1.000 | [0.997, 1.000] | 1.000 | [0.997, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn1` | 1.000 | [0.997, 1.000] | 1.000 | [0.997, 1.000] |",
+      "value": 0.997,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn1` | 1.000 | [0.997, 1.000] | 1.000 | [0.997, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn2` | 0.999 | [0.997, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 0.999,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn2` | 0.999 | [0.997, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 0.997,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn2` | 0.999 | [0.997, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn2` | 0.999 | [0.997, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn2` | 0.999 | [0.997, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 0.999,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn2` | 0.999 | [0.997, 1.000] | 1.000 | [0.999, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn3` | 1.000 | [0.996, 1.000] | 1.000 | [0.996, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn3` | 1.000 | [0.996, 1.000] | 1.000 | [0.996, 1.000] |",
+      "value": 0.996,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn3` | 1.000 | [0.996, 1.000] | 1.000 | [0.996, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn3` | 1.000 | [0.996, 1.000] | 1.000 | [0.996, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn3` | 1.000 | [0.996, 1.000] | 1.000 | [0.996, 1.000] |",
+      "value": 0.996,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn3` | 1.000 | [0.996, 1.000] | 1.000 | [0.996, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn4Plus` | 1.000 | [0.978, 1.000] | 1.000 | [0.978, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/precision/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn4Plus` | 1.000 | [0.978, 1.000] | 1.000 | [0.978, 1.000] |",
+      "value": 0.978,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/precision/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn4Plus` | 1.000 | [0.978, 1.000] | 1.000 | [0.978, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/precision/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn4Plus` | 1.000 | [0.978, 1.000] | 1.000 | [0.978, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn4Plus` | 1.000 | [0.978, 1.000] | 1.000 | [0.978, 1.000] |",
+      "value": 0.978,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/recall/ci_decision/0",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "| `mateIn4Plus` | 1.000 | [0.978, 1.000] | 1.000 | [0.978, 1.000] |",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn4Plus/recall/ci_decision/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "it is on 19.7% of the audience puzzles",
+      "value": 19.7,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/unscored/matingNet/tagged_share} * 100",
+      "rounding": "1dp"
+    },
+    {
+      "quote": "`skewer` is not shown to clear 0.80",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/precision",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "its estimate, 0.81, is above the floor",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(recall 0.999 and 1.000)",
+      "value": 0.999,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(recall 0.999 and 1.000)",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/recall/estimate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "`defensiveMove`, 0.10",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/hangingPiece/themes/defensiveMove",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`intermezzo`, 0.04",
+      "value": 0.04,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/hangingPiece/themes/intermezzo",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "carry `attraction` (0.24)",
+      "value": 0.24,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/sacrifice/themes/attraction",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`discoveredAttack` (0.19)",
+      "value": 0.19,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/sacrifice/themes/discoveredAttack",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`deflection` (0.14)",
+      "value": 0.14,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/sacrifice/themes/deflection",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(0.36 below 1000, 0.66 above 2000)",
+      "value": 0.36,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/by_band/A1/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(0.36 below 1000, 0.66 above 2000)",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "(0.36 below 1000, 0.66 above 2000)",
+      "value": 0.66,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/by_band/S/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(0.36 below 1000, 0.66 above 2000)",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "its recall, 0.20, is far below 0.50",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "its recall, 0.20, is far below 0.50",
+      "value": 0.5,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/recall",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "24% of the puzzles we tag `pin`",
+      "value": 24,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/pin/themes/deflection} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "16% of Lichess's deflection puzzles",
+      "value": 16,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/confusion/by_theme/deflection/tags/pin} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "carry `attraction` (0.16)",
+      "value": 0.16,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/deflection/themes/attraction",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`fork` (0.13)",
+      "value": 0.13,
+      "source": "json:lab/experiments/EXP-0007/results.json#/confusion/by_tag/deflection/themes/fork",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "we tag 33% `deflection`",
+      "value": 33,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/confusion/by_theme/deflection/tags/deflection} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "36% `sacrifice`",
+      "value": 36,
+      "source": "expr:{json:lab/experiments/EXP-0007/results.json#/confusion/by_theme/deflection/tags/sacrifice} * 100",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "5 puzzles we tag `mateIn2`",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/math.md:211 says this unweighted count is not in results.json and is not checked; no committed source"
+    },
+    {
+      "quote": "`fork` from 0.86 (below 1000)",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/A1/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`fork` from 0.86 (below 1000)",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "to 0.61 (1700 to 1999)",
+      "value": 0.61,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/A4/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "to 0.61 (1700 to 1999)",
+      "value": 1700,
+      "source": "literal:1700",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "to 0.61 (1700 to 1999)",
+      "value": 1999,
+      "source": "literal:1999",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "and 0.54 above 2000",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/S/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "and 0.54 above 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "`discoveredAttack` 0.95 to 0.81 and 0.71",
+      "value": 0.95,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/by_band/A1/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`discoveredAttack` 0.95 to 0.81 and 0.71",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/by_band/A4/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`discoveredAttack` 0.95 to 0.81 and 0.71",
+      "value": 0.71,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/by_band/S/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`promotion` 0.83 to 0.77 and 0.70",
+      "value": 0.83,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/by_band/A1/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`promotion` 0.83 to 0.77 and 0.70",
+      "value": 0.77,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/by_band/A4/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "`promotion` 0.83 to 0.77 and 0.70",
+      "value": 0.7,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/by_band/S/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the 1000 to 1699 bands' weight",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "the 1000 to 1699 bands' weight",
+      "value": 1699,
+      "source": "literal:1699",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "(0.90 to 0.77 and 0.71, so",
+      "value": 0.9,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/by_band/A1/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(0.90 to 0.77 and 0.71, so",
+      "value": 0.77,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/by_band/A4/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "(0.90 to 0.77 and 0.71, so",
+      "value": 0.71,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/by_band/S/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "would clear 0.80 on their own",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/precision",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "has no estimate above 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "the pilot took all 24 puzzles of that cell",
+      "value": 24,
+      "source": "literal:24",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:86 (25 a cell, 24 in the one cell with fewer)"
+    },
+    {
+      "quote": "at 2000 and above some cells",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "precision 5,127 against 2,888 puzzles",
+      "value": 5127,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/n_eff",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "precision 5,127 against 2,888 puzzles",
+      "value": 2888,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/n",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(coverage 0.996 at a true precision of 0.90)",
+      "value": 0.996,
+      "source": "expr:min({json:lab/experiments/EXP-0007/power.json#/power/backRankMate/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/deflection/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/discoveredAttack/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/fork/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/hangingPiece/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/mate/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/mateIn1/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/mateIn2/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/mateIn3/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/mateIn4Plus/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/pin/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/promotion/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/sacrifice/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/skewer/linearised~1coverage_at_0.90/m=50,f=0.03}, {json:lab/experiments/EXP-0007/power.json#/power/smotheredMate/linearised~1coverage_at_0.90/m=50,f=0.03})",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(coverage 0.996 at a true precision of 0.90)",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0007/preregistration.md:85 (the coverage at 0.90, power.json's coverage_at_0.90)"
+    },
+    {
+      "quote": "Where an estimate is 1, as for `mateIn3`",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/estimate",
+      "rounding": "exact",
+      "note": "corrected 2026-12-01: the sentence said every mate tag's estimate is 1; mateIn3's is, mate, mateIn1 and mateIn2 are not"
+    },
+    {
+      "quote": "overall (0.9995, 0.9997 and 0.9992)",
+      "value": 0.9995,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mate/precision/estimate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "overall (0.9995, 0.9997 and 0.9992)",
+      "value": 0.9997,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn1/precision/estimate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "overall (0.9995, 0.9997 and 0.9992)",
+      "value": 0.9992,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn2/precision/estimate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "11 minutes after registration",
+      "value": 11,
+      "source": "literal:11",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/decision.md:49 is the only text record; git: 378a84fe 2026-11-24 01:34:28, fab55f92 01:45:53 (11.4 minutes)"
+    },
+    {
+      "quote": "(recall 0.20, the overlap",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "past ply 8",
+      "value": 8,
+      "source": "literal:8",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:44 (LINE_MAX_PLIES 8)"
+    },
+    {
+      "quote": "**Stockfish 19**'s best line",
+      "value": 19,
+      "source": "literal:19",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:35 (the follow-up tags **Stockfish 19**'s own best line)"
+    }
+  ]
+}

@@ -134,3 +134,7 @@ From the maths audit (2026-11-28, ADR 0118), recorded after the decision; sectio
 1. `decision.md` quotes theme shares over all tagged puzzles as shares of false positives. The false-positive-only shares can be up to about twice as large, and `hangingPiece`'s "largest" two themes are not its largest.
 2. Section 6's "linearised coverage at least 0.994 for f ≥ 0.005" is 0.9615 at f = 0.005 (`smotheredMate`); the claim holds from f ≥ 0.01.
 3. `decision.md` cites "fully sampled cells"; no audience cell is sampled in full (the largest fraction is 0.45).
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; no decision moves:
+
+4. `decision.md` said the mate tags fall back to Kish's effective size "because their estimates are 1". Only an estimate of exactly 1 falls back, such as `mateIn3`'s precision; `mate`, `mateIn1` and `mateIn2` overall use the linearised size. The sentence now says so.

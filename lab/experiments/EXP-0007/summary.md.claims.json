@@ -1,0 +1,152 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Measured on 54,987 Lichess puzzles",
+      "value": 54987,
+      "source": "json:lab/experiments/EXP-0007/results.json#/sample/puzzles",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Trusted, 4 of 10 motif tags",
+      "value": 4,
+      "source": "expr:10 - {json:lab/experiments/EXP-0007/results.json#/decisions/hidden pending a human audit/length} - {json:lab/experiments/EXP-0007/results.json#/decisions/hidden until fixed/length} - {json:lab/experiments/EXP-0007/results.json#/decisions/needs fixing/length}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Trusted, 4 of 10 motif tags",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:48 (a count of tags \"trusted\" counts the 10 motif tags only)"
+    },
+    {
+      "quote": "fork (precision 0.98, recall 0.72)",
+      "value": 0.98,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "fork (precision 0.98, recall 0.72)",
+      "value": 0.72,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "discovered attack (0.99, 0.86)",
+      "value": 0.99,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "discovered attack (0.99, 0.86)",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/discoveredAttack/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "promotion (1.00, 0.82)",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "promotion (1.00, 0.82)",
+      "value": 0.82,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/promotion/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "smothered mate (1.00, 1.00)",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "smothered mate (1.00, 1.00)",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/smotheredMate/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "deflection (0.56, 0.33)",
+      "value": 0.56,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "deflection (0.56, 0.33)",
+      "value": 0.33,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/deflection/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "skewer (0.81, not shown to clear 0.80)",
+      "value": 0.81,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/skewer/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "skewer (0.81, not shown to clear 0.80)",
+      "value": 0.8,
+      "source": "json:lab/experiments/EXP-0007/results.json#/floors/precision",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "back-rank mate (0.61)",
+      "value": 0.61,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/backRankMate/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "hanging piece (0.57)",
+      "value": 0.57,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/hangingPiece/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "sacrifice (0.53)",
+      "value": 0.53,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/sacrifice/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "pin (0.40, with recall 0.20",
+      "value": 0.4,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/precision/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "pin (0.40, with recall 0.20",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/pin/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "fork from 0.86 below 1000 to 0.54 above 2000",
+      "value": 0.86,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/A1/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "fork from 0.86 below 1000 to 0.54 above 2000",
+      "value": 1000,
+      "source": "literal:1000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    },
+    {
+      "quote": "fork from 0.86 below 1000 to 0.54 above 2000",
+      "value": 0.54,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/fork/by_band/S/recall/estimate",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "fork from 0.86 below 1000 to 0.54 above 2000",
+      "value": 2000,
+      "source": "literal:2000",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:92 registers the bands A1 (below 1000), A2 (1000 to 1399), A3 (1400 to 1699), A4 (1700 to 1999) and S (2000 to 2399)"
+    }
+  ]
+}
