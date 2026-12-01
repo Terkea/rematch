@@ -298,6 +298,8 @@ Section 6 of EXP-0030 covers what the model leaves out: Glicko's changing step, 
 \tau = \begin{cases} \operatorname{tenth}(\pi) & \text{if } \pi \le 0.9\,b \text{ and } \operatorname{tenth}(\pi) > \tau_{\text{rel}},\\ \tau_{\text{rel}} & \text{otherwise.}\end{cases}
 ```
 
+Since `focus-v2` (`algo-7.0.0`) a candidate counts only if it is still a step once shown. With $\operatorname{shown}(v)$ the card's percentage to one decimal (`pctText`, JavaScript's `toFixed(1)` of $100v$), a candidate $c$ is a step when $0 < c < b$ and $\operatorname{shown}(c) < \operatorname{shown}(b)$. $\tau$ is the higher of the candidates that are steps (the relative one on a tie), and there is no target when neither is.
+
 `focusProgress` reads $k$ events in $n$ chances from the focus's games. Below 10 chances (`MIN_VERDICT_CHANCES`) it is too early to tell. Otherwise the verdict is "on track" when $k/n \le \tau$ and "not yet" otherwise. When the $N$-th game exists, the focus closes as met, not met or inconclusive by the same rule. The range shown is the 80% Wilson interval.
 
 **Result A13.**
@@ -305,6 +307,8 @@ Section 6 of EXP-0030 covers what the model leaves out: Glicko's changing step, 
 (a) $\tau$ is the easier (higher) of the two candidates.
 
 (b) The target is strictly below $b$ for every $b > 0.005$, whatever the peer median. Below that the rounding can remove the step. Without a peer, the relative target is above $b$ for $b \in [0.000667, 0.001)$ and in a sliver just below 0.002 of width about $10^{-12}$, equals $b$ at $b = 0.001$ and $b = 0.002$, and is 0 below $b = 0.000667$. With a peer median just under $0.9\,b$, the peer target $\operatorname{tenth}(\pi)$ can round up to or past $b$ for baselines up to 0.005: for example $b = 0.0029$, $\pi = 0.0026$ gives $\tau = 0.003 > b$ (Finding 2).
+
+(d) Under `focus-v2`, every target shown is a step: $0 < \tau < b$ and $\operatorname{shown}(\tau) < \operatorname{shown}(b)$, by construction. A target is dropped only where (b) allows it: on the grid of $10^6$ baselines, with no peer and with the worst peer $0.9\,b$, 4,332 of the $2 \times 10^6$ pairs have no target, all with $b < 0.0035$.
 
 (c) The verdict uses the point estimate, not the range. If the true rate has not moved from $b$, then $P(\text{on track}) = P(\operatorname{Bin}(n, b) \le \lfloor\tau n\rfloor)$. At $b = 0.2$ ($\tau = 0.15$) that is 0.376 after 10 chances and 0.411 after 20.
 
@@ -336,6 +340,12 @@ So a non-overlap claim is a test at about 7% two-sided, stricter than its 80% ra
 # Part B: version by version
 
 Each section states what changed between versions as a map from inputs to outputs. "No output change" means the new map equals the old one on every input. The replay goldens' byte identity is the evidence for that, and each section says why it holds.
+
+## algo-7.0.0
+
+**What changed.** The weekly focus no longer sets a target that is no step (Finding 2). Before, $\tau$ was the higher candidate even when rounding put it at or above $b$, or at 0. After, a candidate counts only if $0 < c < b$ and it reads lower than $b$ on the card, and with no such candidate there is no target (`no_target`, A13 (d)). The focus rules are `focus-v2`. Nothing changes for $b \ge 0.0035$.
+
+**Decided by** no experiment: it removes outputs that break the rule's own promise, a step down. Which rounding the target should use is still EXP-0011's question. Checked by `test/focus/target.property.test.ts` (ADR 0121, G14: $2 \times 10^5$ seeded baselines, with and without a peer, against the card's own `pctText`) and by `numbers` (A13 focus-v2, over the $10^6$ grid).
 
 ## algo-6.0.0
 
@@ -516,7 +526,7 @@ The median is in checkpoint units: "45" means detected by the 45-game checkpoint
 Places where the shipped code and its documented maths disagree. No product code was changed here.
 
 1. **The README's posterior is the `algo-1.x` rule.** README, "A rate per chance is a Beta posterior", gives $\operatorname{Beta}(n_0\mu + k, n_0(1-\mu) + n - k)$ with $k, n$ the weighted counts and $n_0$ "the prior strength in chances" (W1 300 … W10 600). Since `algo-2.0.0`, production uses $\tilde k, \tilde n$ (the effective count over the dispersion) and $s_0 = \min(n_0, 2\tilde n/g)$ (A5). The difference is large. For `lab-hangs`' W1 (60 games), the prior strength is 96.2, not 300, and the data count is 2885 against a weighted 2152. The README's "ten chances can't move a W10 rate far from the peer rate ($n_0 = 600$)" is false under the shipped rule: with 10 chances over 30 games, $s_0 \le 2 \cdot 10/30 = 0.67$. The README's formula is right for the timeline's posterior (A9), but there the counts are unweighted.
-2. **The weekly focus can set a target that is no step at all.** ADR 0091 and `chooseTarget`'s comment promise "the current rate less a meaningful step". Rounding to a tenth of a percentage point can remove the step for baselines at or below 0.5%. Without a peer, the target exceeds the baseline for $b \in [0.000667, 0.001)$ and a sliver just below 0.002, equals it at 0.001 and 0.002, and is 0, an impossible goal, below 0.000667: 335 of a grid of $10^6$ baselines, all at $b \le 0.002$. With a peer median just under $0.9b$, the peer target can round up to or past the baseline for $b \le 0.005$ ($b = 0.0029$, $\pi = 0.0026$ gives 0.003): 1,115 baselines of the grid admit such a peer, from 0.000556 to 0.005 (A13(b)). Rates that low are possible for the per-move keys (W1, W10, W11), whose chances are every eligible move.
+2. **The weekly focus can set a target that is no step at all.** *Fixed in `algo-7.0.0` (`focus-v2`, A13 (d)); the numbers below are `focus-v1`'s.* ADR 0091 and `chooseTarget`'s comment promise "the current rate less a meaningful step". Rounding to a tenth of a percentage point can remove the step for baselines at or below 0.5%. Without a peer, the target exceeds the baseline for $b \in [0.000667, 0.001)$ and a sliver just below 0.002, equals it at 0.001 and 0.002, and is 0, an impossible goal, below 0.000667: 335 of a grid of $10^6$ baselines, all at $b \le 0.002$. With a peer median just under $0.9b$, the peer target can round up to or past the baseline for $b \le 0.005$ ($b = 0.0029$, $\pi = 0.0026$ gives 0.003): 1,115 baselines of the grid admit such a peer, from 0.000556 to 0.005 (A13(b)). Rates that low are possible for the per-move keys (W1, W10, W11), whose chances are every eligible move.
 3. **The trajectory module's comment is stale.** `backend/crates/profile/src/coaching/trajectory.rs`'s module comment says "then" is "the games around the peak, or the first games", and that the rating uses the web's bootstrap line for line. Under the production rule since `algo-6.0.0`, "then" is always the first $W$ games, and the rating's interval comes from `Memory` (A12). The `RatingRule` comment is correct.
 4. **W5's benchmark is an upper bound, described as a point.** The README says a winning episode is one the evaluation "expects … to lose 0.15 of a point". It expects at most 0.15, since $W \ge 85$ (A7(c)). The code is consistent with its constant, but the excess it reports is a lower bound on the excess over the evaluation's own prediction. W5 flags exactly as the stated 0.15 rule implies, and less often than a rule using the evaluation's actual prediction would.
 5. **A comment's example.** `goal.ts`'s `tenth` says the epsilon "keeps 92.55 from flooring to 92". `tenth` rounds a rate at its third decimal, and the epsilon only matters where floating point puts an exact half-thousandth just below the half: $0.5005 \times 1000 = 500.49999999999994$, which rounds to 0.500 without the epsilon and 0.501 with it. The arithmetic is right; the example is not.

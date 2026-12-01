@@ -58,7 +58,7 @@ fn the_manifest_names_the_engine_settings_and_the_new_versions() {
     );
     assert_eq!(c["recommendation"]["ranking_version"], "rank-v1");
     assert_eq!(c["recommendation"]["trainer_version"], "trainer-v1");
-    assert_eq!(c["recommendation"]["focus_version"], "focus-v1");
+    assert_eq!(c["recommendation"]["focus_version"], "focus-v2");
     assert_eq!(c["facts"]["maia"]["package"], "maia2==0.11.0");
     assert_eq!(c["facts"]["phase_metrics_version"], 3);
 }

@@ -8,6 +8,16 @@ One entry per algorithm version, newest first. The id is `algo-<version>+<hash>`
 
 Each entry says what changed, why, the ADR, and the benchmark delta (the scorecard before and after; `cli bench compare` once it exists).
 
+## algo-7.0.0+0339e880f3bd
+
+2026-12-01. The weekly focus no longer sets a target that is no step down (algorithm/MATH.md, Findings 2).
+
+- What changed: `chooseTarget` in `apps/web/src/server/focus/goal.ts` counts a candidate, the peer median or a quarter fewer, only if it is still a step once shown: above 0, below the baseline, and lower than the baseline on the card (`pctText`, one decimal of a percentage). It picks the higher of those, the relative one on a tie, as before. With neither, there is no target, and the focus page says so (`no_target`, the 422 it already had). The rules are `focus-v2`. Nothing changes for a baseline of 0.35% or more.
+- Why: rounding to a tenth of a percentage point let `focus-v1` set a target at or above the baseline, or at 0. Without a peer, that happened at 335 of 10^6 baselines, all at 0.2% or less. With a peer median just under 0.9 of the baseline, it happened at 1,115, up to 0.5%. A player was told to get a 0.08% rate "down to 0.1%", or to reach exactly what they already had. Rates that low happen on the per-move keys (W1, W10, W11). Which rounding the target should use is still EXP-0011's question.
+- ADRs: 0091 (the focus), 0121 (G14, a property test for every user-facing target), 0105 (the version policy), 0109 (the arena).
+- Benchmark: the replay goldens change only in their header: no replay fixture has a focus. The lab's focus golden responses change only in `focus_version`, since none of their six items has a baseline under 1%. `apps/web/test/focus/target.property.test.ts` checks 2 x 10^5 seeded baselines, with and without a peer, against the card's own `pctText`. `algorithm/math_check.py` `numbers` finds no bad target on the 10^6 grid.
+- Arena (per pull request, against `algo-6.0.0`): ARENA_PLACEHOLDER
+
 ## algo-6.0.0+f40a2b27677a
 
 2026-11-27. The trajectory's rating verdict comes back, from a rule that counts the rating's memory and compares your first games with your last, as EXP-0030 decided.
