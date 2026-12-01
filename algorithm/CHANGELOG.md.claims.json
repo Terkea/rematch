@@ -1050,14 +1050,14 @@
       "value": 39.1,
       "source": "literal:39.1",
       "rounding": "exact",
-      "note": "docs/benchmark.md:185 (EXP-0008's measured engine CPU a game at 1 million nodes)"
+      "note": "docs/benchmark.md@\"| 1 million (`sf19-n1m-v1`) |\" (EXP-0008's measured engine CPU a game at 1 million nodes)"
     },
     {
       "quote": "instead of 11.8:",
       "value": 11.8,
       "source": "literal:11.8",
       "rounding": "exact",
-      "note": "docs/benchmark.md:184 (EXP-0008's measured engine CPU a game at 300,000 nodes)"
+      "note": "docs/benchmark.md@\"| 300,000 (`sf19-n300k-v1`, before\" (EXP-0008's measured engine CPU a game at 300,000 nodes)"
     },
     {
       "quote": "a 300-game import is about 3.3 CPU-hours",
@@ -1758,7 +1758,7 @@
       "value": 300000,
       "source": "literal:300000",
       "rounding": "exact",
-      "note": "docs/benchmark.md:184 (the node count before algo-4.0.0)"
+      "note": "docs/benchmark.md@\"| 300,000 (`sf19-n300k-v1`, before\" (the node count before algo-4.0.0)"
     },
     {
       "quote": "one thread and 16 MB of hash, `ucinewgame`",
