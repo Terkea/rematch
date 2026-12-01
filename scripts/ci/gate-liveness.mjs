@@ -118,6 +118,11 @@ export function gatesProblems({ required, gates, exists, read, today }) {
     return { problems: [`${GATES}: schema is not "gates-v1"`], warnings };
   }
   const one = (name, g) => {
+    if (
+      g?.required_since !== undefined &&
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(g.required_since)
+    )
+      problems.push(`${GATES}: ${name}'s required_since must be an ISO time with its zone`);
     if (!g || !KINDS.includes(g.kind))
       return problems.push(`${GATES}: ${name} has no kind (${KINDS.join(", ")})`);
     if (g.kind === "exact") {
@@ -179,12 +184,19 @@ export function mainRedProblems({ openIssues, prLabels }) {
   );
 }
 
-/** The online rules over fetched data. mergedPrs: [{ number, head, checks: Map }]. */
-export function onlineProblems({ required, mergedPrs, scheduled, now }) {
+/**
+ * The online rules over fetched data. mergedPrs: [{ number, head, mergedAt, checks: Map }].
+ * requiredSince: { check: ISO time } from docs/ci/gates.json; a pull request merged before a
+ * check became required did not owe it (the ruleset gained lab, bench, lean, claims and
+ * gate-liveness in #140, and #85, #141 and #142, merged before, turned main red for a week).
+ */
+export function onlineProblems({ required, mergedPrs, scheduled, now, requiredSince = {} }) {
   const problems = [];
   const warnings = [];
   for (const pr of mergedPrs) {
     for (const r of required) {
+      const since = requiredSince[r];
+      if (since && pr.mergedAt && Date.parse(pr.mergedAt) < Date.parse(since)) continue;
       const c = pr.checks.get(r);
       if (c !== "success") {
         problems.push(
@@ -224,7 +236,7 @@ export function fetchOnline(repo, required, now, gh = ghApi) {
     for (const r of runs.sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at))) {
       checks.set(r.name, r.conclusion);
     }
-    mergedPrs.push({ number: p.number, head: p.head.sha, checks });
+    mergedPrs.push({ number: p.number, head: p.head.sha, mergedAt: p.merged_at, checks });
   }
   const scheduled = {};
   for (const file of SCHEDULED) {
@@ -292,7 +304,16 @@ function main() {
     problems.push(...mainRedProblems({ openIssues: issues, prLabels }));
   }
   if (args.includes("--online")) {
-    const r = onlineProblems(fetchOnline(repoName(), required, Date.now()));
+    const gates = JSON.parse(readFileSync(join(root, GATES), "utf8"));
+    const requiredSince = Object.fromEntries(
+      Object.entries(gates.checks ?? {})
+        .filter(([, g]) => g.required_since)
+        .map(([name, g]) => [name, g.required_since]),
+    );
+    const r = onlineProblems({
+      ...fetchOnline(repoName(), required, Date.now()),
+      requiredSince,
+    });
     problems.push(...r.problems);
     warnings.push(...r.warnings);
   }
