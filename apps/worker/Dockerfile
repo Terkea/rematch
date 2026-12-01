@@ -6,7 +6,7 @@ ARG STOCKFISH_SHA256=9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e0
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl \
  && rm -rf /var/lib/apt/lists/* \
- && curl -fsSL -o /tmp/sf.tar.gz \
+ && curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o /tmp/sf.tar.gz \
       "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/${STOCKFISH_ASSET}" \
  && echo "${STOCKFISH_SHA256}  /tmp/sf.tar.gz" | sha256sum -c - \
  && tar -xzf /tmp/sf.tar.gz -C /tmp \

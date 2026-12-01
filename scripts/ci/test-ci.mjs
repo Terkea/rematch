@@ -1,9 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Tests for the CI gates of ADR 0121, each with a fixture that must fail: gate liveness (G4),
 // the merge audit (G3), the main-red issue (G5), the error-rate registry (G6), the flake
 // quarantine (G7) and the always-reporting path filter. Plus the committed workflows, ruleset,
 // docs/ci/gates.json and docs/ci/flaky.json. Run: node scripts/ci/test-ci.mjs (no network).
-import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -576,6 +577,35 @@ test("bench's parts in docs/ci/gates.json are the metrics the bench gates", () =
   const wf = readFileSync(join(root, ".github/workflows/bench.yml"), "utf8");
   assert.match(wf, /gate-liveness\.mjs --waived bench/);
   assert.match(wf, /--waive "\$WAIVE"/);
+});
+
+/** Every `curl` download in a Dockerfile, as [file, line] without --retry-all-errors. */
+function curlWithoutRetry(files) {
+  const out = [];
+  for (const [file, text] of files) {
+    text.split(/\r?\n/).forEach((line, i) => {
+      if (/\bcurl\s+-\S*f/.test(line) && !line.includes("--retry-all-errors"))
+        out.push([file, i + 1]);
+    });
+  }
+  return out;
+}
+
+test("every Dockerfile download retries, so a CDN blip does not turn main red (#172)", () => {
+  assert.deepEqual(curlWithoutRetry([["D", "RUN curl -fsSL -o x https://e"]]), [["D", 1]]);
+  assert.deepEqual(
+    curlWithoutRetry([["D", "RUN curl -fsSL --retry 5 --retry-all-errors -o x https://e"]]),
+    [],
+  );
+  const dockerfiles = execFileSync("git", ["ls-files", "*Dockerfile"], {
+    cwd: root,
+    encoding: "utf8",
+  })
+    .split("\n")
+    .filter(Boolean)
+    .map((f) => [f, readFileSync(join(root, f), "utf8")]);
+  assert.ok(dockerfiles.length >= 5);
+  assert.deepEqual(curlWithoutRetry(dockerfiles), []);
 });
 
 console.log(`${passed} passed`);
