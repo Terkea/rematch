@@ -1,0 +1,59 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "coverage at least 0.994 for f ≥ 0.005",
+      "value": 0.994,
+      "source": "literal:0.994",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:85 (keeps the coverage at 0.994 or more)"
+    },
+    {
+      "quote": "coverage at least 0.994 for f ≥ 0.005",
+      "value": 0.005,
+      "source": "literal:0.005",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:85 (a fraction f of at least 0.005)"
+    },
+    {
+      "quote": "is 0.9615 at f = 0.005",
+      "value": 0.9615,
+      "source": "json:lab/experiments/EXP-0007/power.json#/power/smotheredMate/linearised~1coverage_at_0.90/m=50,f=0.005",
+      "rounding": "exact"
+    },
+    {
+      "quote": "is 0.9615 at f = 0.005",
+      "value": 0.005,
+      "source": "literal:0.005",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/preregistration.md:83 (the grid f ∈ {0, 0.005, 0.01, 0.02, 0.03, 0.05})"
+    },
+    {
+      "quote": "the claim holds from f ≥ 0.01",
+      "value": 0.01,
+      "source": "literal:0.01",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/math.md:207 (the claim holds from f = 0.01, minimum 0.994)"
+    },
+    {
+      "quote": "the largest fraction is 0.45",
+      "value": 0.45,
+      "source": "literal:0.45",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0007/math.md:209 (50 of 111, or 0.45, in mateIn4Plus/A1, from strata.csv)"
+    },
+    {
+      "quote": "\"because their estimates are 1\"",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/estimate",
+      "rounding": "exact",
+      "note": "the old sentence's number, true of mateIn3 only"
+    },
+    {
+      "quote": "Only an estimate of exactly 1 falls back",
+      "value": 1,
+      "source": "json:lab/experiments/EXP-0007/results.json#/tags/mateIn3/precision/estimate",
+      "rounding": "exact"
+    }
+  ]
+}
