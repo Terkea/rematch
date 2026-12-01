@@ -1,0 +1,206 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "the old rule told 44% to 78% of steady players",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "the old rule told 44% to 78% of steady players",
+      "value": 78,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "We made 700 players",
+      "value": 700,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/settled_players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "It told 44%, 62% and 78% of them",
+      "value": 44,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "It told 44%, 62% and 78% of them",
+      "value": 62,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "It told 44%, 62% and 78% of them",
+      "value": 78,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "falling at 60, 120 and 250 games, against the 15%",
+      "value": 60,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "falling at 60, 120 and 250 games, against the 15%",
+      "value": 120,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "falling at 60, 120 and 250 games, against the 15%",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "against the 15% we'd accept",
+      "value": 15,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/primary/bound}",
+      "rounding": "exact"
+    },
+    {
+      "quote": "correlate at 0.97",
+      "value": 0.97,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/settled_error_lag1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "treated 30 ratings in a row as 30 independent ones",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "treated 30 ratings in a row as 30 independent ones",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/halves",
+      "rounding": "exact"
+    },
+    {
+      "quote": "its range was about 4 points each side where an honest one is 26 to 47",
+      "value": 4,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/half_width_mean",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "its range was about 4 points each side where an honest one is 26 to 47",
+      "value": 26,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/60/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "its range was about 4 points each side where an honest one is 26 to 47",
+      "value": 47,
+      "source": "json:lab/experiments/EXP-0015/results.json#/diagnostics/interval/250/honest_half_width",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "It caught 74% to 100% of real falls",
+      "value": 74,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/detection/0/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "It caught 74% to 100% of real falls",
+      "value": 100,
+      "source": "expr:100 * {json:lab/experiments/EXP-0015/results.json#/detection/4/share}",
+      "rounding": "0dp"
+    },
+    {
+      "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
+      "value": 0.443,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
+      "value": 0.094,
+      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_60/value",
+      "rounding": "3dp",
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+    },
+    {
+      "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
+      "value": 0.621,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
+      "value": 0.11,
+      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_120/value",
+      "rounding": "3dp",
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+    },
+    {
+      "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
+      "value": 0.784,
+      "source": "json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "false \"falling\" dropped from 0.443 to 0.094, 0.621 to 0.110 and 0.784 to 0.081",
+      "value": 0.081,
+      "source": "json:lab/leaderboard.json#/records/32/metrics/false_alarm_250/value",
+      "rounding": "3dp",
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+    },
+    {
+      "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
+      "value": 100,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
+      "value": 0.523,
+      "source": "json:lab/leaderboard.json#/records/32/metrics/detection_100/value",
+      "rounding": "3dp",
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a); pooled over 60, 120 and 250 games, as the arena pools detection"
+    },
+    {
+      "quote": "a real 100-point fall is now caught 0.523 of the time instead of 0.887",
+      "value": 0.887,
+      "source": "expr:({json:lab/experiments/EXP-0015/results.json#/detection/0/k} + {json:lab/experiments/EXP-0015/results.json#/detection/1/k} + {json:lab/experiments/EXP-0015/results.json#/detection/2/k}) / ({json:lab/experiments/EXP-0015/results.json#/detection/0/n} + {json:lab/experiments/EXP-0015/results.json#/detection/1/n} + {json:lab/experiments/EXP-0015/results.json#/detection/2/n})",
+      "rounding": "3dp",
+      "note": "pooled over 60, 120 and 250 games, as the arena pools detection"
+    },
+    {
+      "quote": "a 200-point fall 0.848 instead of 0.978",
+      "value": 200,
+      "source": "json:lab/experiments/EXP-0015/results.json#/design/declines/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "a 200-point fall 0.848 instead of 0.978",
+      "value": 0.848,
+      "source": "json:lab/leaderboard.json#/records/32/metrics/detection_200/value",
+      "rounding": "3dp",
+      "note": "EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a); pooled over 60, 120 and 250 games, as the arena pools detection"
+    },
+    {
+      "quote": "a 200-point fall 0.848 instead of 0.978",
+      "value": 0.978,
+      "source": "expr:({json:lab/experiments/EXP-0015/results.json#/detection/3/k} + {json:lab/experiments/EXP-0015/results.json#/detection/4/k} + {json:lab/experiments/EXP-0015/results.json#/detection/5/k}) / ({json:lab/experiments/EXP-0015/results.json#/detection/3/n} + {json:lab/experiments/EXP-0015/results.json#/detection/4/n} + {json:lab/experiments/EXP-0015/results.json#/detection/5/n})",
+      "rounding": "3dp",
+      "note": "pooled over 60, 120 and 250 games, as the arena pools detection"
+    },
+    {
+      "quote": "it is about 0.27 before and 0.43 after",
+      "value": 0.27,
+      "source": "expr:({json:lab/experiments/EXP-0015/results.json#/detection/0/k} + {json:lab/experiments/EXP-0015/results.json#/detection/1/k} + {json:lab/experiments/EXP-0015/results.json#/detection/2/k}) / ({json:lab/experiments/EXP-0015/results.json#/detection/0/n} + {json:lab/experiments/EXP-0015/results.json#/detection/1/n} + {json:lab/experiments/EXP-0015/results.json#/detection/2/n}) - ({json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share} + {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share} + {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}) / 3",
+      "rounding": "2dp",
+      "note": "the pooled 100-point detection minus the mean false-alarm rate of the three lengths, as lab/findings.md:10 describes it"
+    },
+    {
+      "quote": "it is about 0.27 before and 0.43 after",
+      "value": 0.43,
+      "source": "expr:{json:lab/leaderboard.json#/records/32/metrics/detection_100/value} - ({json:lab/leaderboard.json#/records/32/metrics/false_alarm_60/value} + {json:lab/leaderboard.json#/records/32/metrics/false_alarm_120/value} + {json:lab/leaderboard.json#/records/32/metrics/false_alarm_250/value}) / 3",
+      "rounding": "2dp",
+      "note": "algo-6.0.0's pooled 100-point detection minus its mean false-alarm rate, as lab/findings.md:10 describes it; EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json records[32]: experiment EXP-0015, algorithm_id algo-6.0.0+f40a2b27677a)"
+    }
+  ]
+}

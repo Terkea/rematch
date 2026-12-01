@@ -1,6 +1,6 @@
 # EXP-0015: decision
 
-- Decision: hide the verdict until fixed (section 9, outcome 1). Every primary cell is above the hide line: the Bonferroni lower ends are 0.40, 0.58 and 0.75 against 0.20. Players whose strength never changed are told their rating is falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games. The filing covers `falling` and `rising`, the rating row's "Worse" and "Better", and the coach's `kind`; the accuracy and blunders rows keep their verdicts. The production change is its own lane, and the challenger is EXP-0030. Nothing in the algorithm changes here.
+- Decision: hide the verdict until fixed (section 9, outcome 1). Every primary cell is above the hide line: the Bonferroni lower ends are 0.40, 0.58 and 0.74 against 0.20. Players whose strength never changed are told their rating is falling 44%, 62% and 78% of the time at 60, 120 and 250 rated games. The filing covers `falling` and `rising`, the rating row's "Worse" and "Better", and the coach's `kind`; the accuracy and blunders rows keep their verdicts. The production change is its own lane, and the challenger is EXP-0030. Nothing in the algorithm changes here.
 - Algorithm: `algo-4.0.1+fcda2762eeeb`. Results: `results.json` (commit `0af39f23`), the figure in `figures/falling.png`; `analysis.py` sha256 `97f34774eee7211a68bd285318a9ba22754d0fc1318dd0d2734355c2fee59518`, as section 10 states; lab image `rematch-lab:labbridge` (`sha256:b75c7f2f2b43…`), whose cli is main's at `ef0789b9`.
 - Compute: 1,322,000 simulated games and 8,100 trajectories through `cli lab trajectory`, exactly the registered budget; 98 seconds a run on one core of the lab container (about 0.03 CPU-hours). Run twice: the two `results.json` and the two figures were byte-identical. No engine, no database, no AI tokens.
 
@@ -20,7 +20,7 @@ The hide line assumed a fifth of active players truly declining and 80% of them 
 
 ## Why
 
-The rule's 80% interval of the rating difference has a mean half-width of 3.7 points at every length. Across constant-strength players the difference has an SD of 21 points at 60 games, 34 at 120 and 37 at 250, so an interval that held 80% would be 26 to 47 points each side: the rule's is six to thirteen times too narrow. The world shows why: a settled rating moves about 5 points a game, its error around the true strength has an SD of 31 points and a game-to-game correlation of 0.97, and the mean error over 30 games still has an SD of 29: a window of 30 ratings holds about one independent game's worth of information, and the bootstrap counts 30. At 120 and 250 games the difference is also off-centre (a mean of −9 and −23 points), the peak's selection, so width and bias are two separate failures.
+The rule's 80% interval of the rating difference has a mean half-width of 3.7 points at every length. Across constant-strength players the difference has an SD of 21 points at 60 games, 34 at 120 and 37 at 250, so an interval that held 80% would be 26 to 47 points each side: the rule's is seven to thirteen times too narrow. The world shows why: a settled rating moves about 5 points a game, its error around the true strength has an SD of 31 points and a game-to-game correlation of 0.97, and the mean error over 30 games still has an SD of 29: a window of 30 ratings holds about one independent game's worth of information, and the bootstrap counts 30. At 120 and 250 games the difference is also off-centre (a mean of −9 and −23 points), the peak's selection, so width and bias are two separate failures.
 
 What carries it, approximately and from exploratory reads:
 
@@ -42,7 +42,7 @@ The split by basis is descriptive: the basis is chosen by the same ratings the v
 | 120 | 0.621 | 0.945 [0.904, 0.969] | 1.000 [0.981, 1.000] |
 | 250 | 0.784 | 0.980 [0.950, 0.992] | 1.000 [0.981, 1.000] |
 
-  The detection is inflated by the false alarms: a rule that says `falling` to most stable players says it to nearly every falling one. The likelihood ratios are 1.25 to 2.1, and if a fifth of players were truly declining, about three in four "falling" headlines would be false. The cells' declines are spread over different numbers of games, so "detection improves with games" is not a valid reading.
+  The detection is inflated by the false alarms: a rule that says `falling` to most stable players says it to nearly every falling one. The likelihood ratios are 1.25 to 2.1, and if a fifth of players were truly declining, two in three to three in four "falling" headlines would be false. The cells' declines are spread over different numbers of games, so "detection improves with games" is not a valid reading.
 
 ## Exploratory
 
