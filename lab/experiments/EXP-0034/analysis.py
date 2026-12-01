@@ -76,13 +76,29 @@ PARTS: dict[str, dict[str, Any]] = {
         "clean_unit": True,
         "installed": "0.25",
     },
+    # Exploratory, deciding nothing (section 4): top2_agreement with an overlap of 0 that the
+    # registered redraw cannot reach. A redrawn unit takes 0 with probability 1/16, taken from
+    # the full overlap, and the half and third overlaps give way so the expected mean stays the
+    # baseline's: 103/112 + 1/112 + 1/112 + 1/16 = 1, mean 89/96 (math.md, Result 9). The
+    # redraw rate is the registered one, 4/5, so a unit at full overlap leaves it with
+    # probability 4/5 x 9/112, about 0.064, not 0.10.
+    "top2_agreement_zero": {
+        "states": ("1", "1/2", "1/3", "0"),
+        "counts": (14, 1, 1, 0),
+        "clean_unit": True,
+        "installed": "0.25",
+        "fresh": (Fraction(103, 112), Fraction(1, 112), Fraction(1, 112), Fraction(1, 16)),
+        "rho": Fraction(4, 5),
+    },
 }
+DECIDED = ("plan_hit_rate", "top1_precision", "top2_agreement")
+EXPLORATORY = ("top2_agreement_zero",)
 
 # ---- the decision (section 9) ------------------------------------------------------------------
 ALPHA = Fraction(1, 5)  # 0.20: EXP-0001 section 8 and EXP-0033, a null change trips at most 20%
 
 # Counted units (section 0): one exact law is one convolution over a split's units.
-BUDGET = {"laws": 67}
+BUDGET = {"laws": 72}
 
 
 def metric(part: str, x: tuple[int, ...]) -> Fraction | None:
@@ -93,7 +109,7 @@ def metric(part: str, x: tuple[int, ...]) -> Fraction | None:
     if part == "top1_precision":
         ranked = x[0] + x[1]  # the clean control is held unranked
         return Fraction(x[0], ranked) if ranked else None
-    values = (Fraction(1), Fraction(1, 2), Fraction(1, 3))
+    values = (Fraction(1), Fraction(1, 2), Fraction(1, 3), Fraction(0))[: len(x)]
     return sum((v * n for v, n in zip(values, x, strict=True)), Fraction(0)) / sum(x)
 
 
@@ -229,12 +245,13 @@ def trip_rates(part: str, dist: dict) -> dict[Fraction, Fraction]:
 def over_splits(part: str, model: str, churn: Fraction, budget: Budget):
     """For each threshold, the largest and the smallest trip rate over every split, and a worst
     split. None when the churn is infeasible for the part."""
-    counts = PARTS[part]["counts"]
-    rho = redraw(counts, churn)
+    spec = PARTS[part]
+    counts = spec["counts"]
+    rho = spec["rho"] if "rho" in spec else redraw(counts, churn)
     if rho is None:
         return None
     n = sum(counts)
-    fresh = tuple(Fraction(c, n) for c in counts)
+    fresh = spec["fresh"] if "fresh" in spec else tuple(Fraction(c, n) for c in counts)
     ts = thresholds(part)
     worst = dict.fromkeys(ts, Fraction(0))
     best = dict.fromkeys(ts, Fraction(1))
@@ -266,17 +283,26 @@ def smallest_threshold(worst: dict[Fraction, Fraction]) -> Fraction | None:
     return next((t for t in sorted(worst) if worst[t] <= ALPHA), None)
 
 
-def decide(worst: dict[Fraction, Fraction], installed: Fraction) -> dict[str, Any]:
+def decide(part: str, worst: dict[Fraction, Fraction], installed: Fraction) -> dict[str, Any]:
     """Section 9, for one part: t* is the smallest fall whose worst null trip rate (over both
-    registered models and every split) is at most ALPHA. Ship its tolerance when it is no looser
-    than the installed one (t* <= the installed threshold); otherwise drop the part from the
-    gate, since no tolerance as tight as the one installed holds the registered rate."""
+    registered models and every split) is at most ALPHA. Since that rate is non-increasing in
+    the fall (math.md, Result 6), t* <= the installed threshold exactly when the installed
+    tolerance's worst rate is at most ALPHA. Then ship: write the tolerance for t*, or keep the
+    installed tolerance unchanged when t* is the installed threshold (the same pass set).
+    Otherwise drop the part from the gate."""
     t = smallest_threshold(worst)
-    outcome = "ship" if t is not None and t <= installed else "drop"
+    ship = t is not None and t <= installed
+    if not ship:
+        tolerance = None
+    elif t == installed:
+        tolerance = float(PARTS[part]["installed"])
+    else:
+        tolerance = tolerance_at(part, t)
     return {
         "threshold": None if t is None else _f(t),
         "false_alarm_rate": None if t is None else _r(worst[t]),
-        "outcome": outcome,
+        "outcome": "ship" if ship else "drop",
+        "tolerance": tolerance,
     }
 
 
@@ -306,9 +332,7 @@ def run_part(part: str, budget: Budget) -> dict[str, Any]:
     null = {m: over_splits(part, m, CHURN, budget) for m in MODELS}
     worst = registered_worst(null)
     installed = installed_threshold(part)
-    decision = decide(worst, installed)
-    if decision["threshold"] is not None:
-        decision["tolerance"] = tolerance_at(part, Fraction(decision["threshold"]))
+    decision = decide(part, worst, installed)
     sensitivity = []
     for churn in SENSITIVITY_CHURN:
         s = {m: over_splits(part, m, churn, budget) for m in MODELS}
@@ -351,21 +375,41 @@ def run_part(part: str, budget: Budget) -> dict[str, Any]:
 
 
 def run(budget: Budget) -> dict[str, Any]:
-    parts = {p: run_part(p, budget) for p in PARTS}
-    # Exploratory: the chance that at least one of the three parts trips is at most the sum.
-    shipped = [parts[p]["decision"]["false_alarm_rate"] for p in PARTS]
+    parts = {p: run_part(p, budget) for p in DECIDED}
+    # Exploratory: the overlap-0 variant of top2_agreement, at the registered redraw rate only.
+    exploratory = {}
+    for p in EXPLORATORY:
+        null = {m: over_splits(p, m, CHURN, budget) for m in MODELS}
+        worst = registered_worst(null)
+        t = smallest_threshold(worst)
+        inst = installed_threshold(p)
+        exploratory[p] = {
+            "rho": _f(null[MODELS[0]]["rho"]),
+            "fresh": [_f(x) for x in PARTS[p]["fresh"]],
+            "threshold": None if t is None else _f(t),
+            "tolerance": None if t is None else tolerance_at(p, t),
+            "false_alarm_rate": None if t is None else _r(worst[t]),
+            "installed": {"threshold": _f(inst), "false_alarm_rate": _r(worst[inst])},
+            "rows": {m: _rows(p, null[m]) for m in MODELS},
+        }
+    # Exploratory: the chance that at least one of the three parts trips is at most the sum,
+    # at the installed tolerances and at the gated parts' tolerances after the decision.
+    at_decided = [
+        parts[p]["decision"]["false_alarm_rate"]
+        for p in DECIDED
+        if parts[p]["decision"]["outcome"] == "ship"
+    ]
     return {
         "parts": parts,
+        "exploratory": exploratory,
         "union_bound": {
             "at_installed": _r(
                 sum(
-                    (Fraction(str(parts[p]["installed"]["false_alarm_rate"])) for p in PARTS),
-                    0,
+                    (Fraction(str(parts[p]["installed"]["false_alarm_rate"])) for p in DECIDED),
+                    Fraction(0),
                 )
             ),
-            "at_decided": None
-            if any(x is None for x in shipped)
-            else _r(sum((Fraction(str(x)) for x in shipped), Fraction(0))),
+            "at_decided": _r(sum((Fraction(str(x)) for x in at_decided), Fraction(0))),
         },
     }
 
@@ -376,8 +420,8 @@ def figure(out_dir: Path, body: dict[str, Any]) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(1, len(PARTS), figsize=(10, 3.2), sharey=True)
-    for ax, part in zip(axes, PARTS, strict=True):
+    fig, axes = plt.subplots(1, len(DECIDED), figsize=(10, 3.2), sharey=True)
+    for ax, part in zip(axes, DECIDED, strict=True):
         res = body["parts"][part]
         for m in MODELS:
             rows = res["models"][m]["rows"]

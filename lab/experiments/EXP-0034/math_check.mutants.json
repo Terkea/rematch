@@ -54,6 +54,13 @@
       "must_fail": [
         "R3 the common redraw's second moment exceeds EXP-0033's flaw flips by 2bg h(S - h)"
       ]
+    },
+    {
+      "id": "zero-share-doubled",
+      "why": "The overlap-0 variant gives 0 a share of 1/8 instead of 1/16, so its fresh distribution no longer sums to one or keeps the baseline mean.",
+      "find": "    fresh += [Fraction(1, 112), Fraction(1, 16)]",
+      "replace": "    fresh += [Fraction(1, 112), Fraction(1, 8)]",
+      "must_fail": ["R9 the overlap-0 variant keeps the expected mean, and its law is this file's"]
     }
   ]
 }
