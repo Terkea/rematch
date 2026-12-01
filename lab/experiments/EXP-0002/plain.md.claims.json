@@ -1,0 +1,147 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "Rematch's 80% ranges were not 80% ranges",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "for missing a mate at 30 games",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/worst/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "held the true rate about 1 time in 10",
+      "value": 1,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/primary/cells/4/coverage} * 10",
+      "rounding": "1sf"
+    },
+    {
+      "quote": "held the true rate about 1 time in 10",
+      "value": 10,
+      "source": "expr:1 / {json:lab/experiments/EXP-0002/results.json#/primary/cells/4/coverage}",
+      "rounding": "1sf"
+    },
+    {
+      "quote": "comes with an 80% range",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "inside that range 8 times in 10",
+      "value": 8,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/calibration_primary/levels/7} * 10",
+      "rounding": "exact"
+    },
+    {
+      "quote": "inside that range 8 times in 10",
+      "value": 10,
+      "source": "literal:10",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/plain.md:7 (8 times in 10 restates the nominal 80%; a denominator, not a measurement)"
+    },
+    {
+      "quote": "We made 6,000 players",
+      "value": 6000,
+      "source": "expr:{json:lab/experiments/EXP-0002/results.json#/design/players_per_cell} * 3 * 5 * 2",
+      "rounding": "exact"
+    },
+    {
+      "quote": "30 to 250 games each",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "30 to 250 games each",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "12 of the 20 weakness and game-count cells fell outside 75% to 85%",
+      "value": 12,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/outside",
+      "rounding": "exact"
+    },
+    {
+      "quote": "12 of the 20 weakness and game-count cells fell outside 75% to 85%",
+      "value": 20,
+      "source": "literal:20",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the set of 20 weakness × checkpoint coverages)"
+    },
+    {
+      "quote": "12 of the 20 weakness and game-count cells fell outside 75% to 85%",
+      "value": 75,
+      "source": "literal:75",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/plain.md:15 (the band [0.75, 0.85] of lab/experiments/EXP-0002/preregistration.md:19, in percent)"
+    },
+    {
+      "quote": "12 of the 20 weakness and game-count cells fell outside 75% to 85%",
+      "value": 85,
+      "source": "literal:85",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/plain.md:15 (the band [0.75, 0.85] of lab/experiments/EXP-0002/preregistration.md:19, in percent)"
+    },
+    {
+      "quote": "Missing a mate at 30 games held the truth 0.10 of the time",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/games",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Missing a mate at 30 games held the truth 0.10 of the time",
+      "value": 0.1,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/4/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "early blunders 0.20",
+      "value": 0.2,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/8/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "leaving pieces hanging 0.64",
+      "value": 0.64,
+      "source": "json:lab/experiments/EXP-0002/results.json#/primary/cells/0/coverage",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "as much as a player's first 40 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:35 (prior n0: W4.missed 40, W7.traps 40, W9b 40)"
+    },
+    {
+      "quote": "reads \"80%\" the way we mean it",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:39 (the production 80% interval)"
+    },
+    {
+      "quote": "(0.84, not above 0.9, at the worst case)",
+      "value": 0.84,
+      "source": "literal:0.838",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0002/math.md:175 (Finding 1: P(outside) = 0.838)"
+    },
+    {
+      "quote": "(0.84, not above 0.9, at the worst case)",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (lands \"outside\" with probability above 0.9)"
+    }
+  ]
+}

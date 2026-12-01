@@ -1,0 +1,127 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "A coverage of 0.72 lands outside the band with probability above 0.9 only for a player variance below about 0.175; at the worst case (0.2016) it is 0.838.",
+      "value": 0.72,
+      "source": "literal:0.72",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (one at 0.72 or 0.88 or further out)"
+    },
+    {
+      "quote": "A coverage of 0.72 lands outside the band with probability above 0.9 only for a player variance below about 0.175; at the worst case (0.2016) it is 0.838.",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (lands \"outside\" with probability above 0.9)"
+    },
+    {
+      "quote": "A coverage of 0.72 lands outside the band with probability above 0.9 only for a player variance below about 0.175; at the worst case (0.2016) it is 0.838.",
+      "value": 0.175,
+      "source": "literal:0.175",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:175 (Finding 1: player variance below about 0.175)"
+    },
+    {
+      "quote": "A coverage of 0.72 lands outside the band with probability above 0.9 only for a player variance below about 0.175; at the worst case (0.2016) it is 0.838.",
+      "value": 0.2016,
+      "source": "literal:0.2016",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:175 (Finding 1: worst-case variance 0.72 × 0.28 = 0.2016)"
+    },
+    {
+      "quote": "A coverage of 0.72 lands outside the band with probability above 0.9 only for a player variance below about 0.175; at the worst case (0.2016) it is 0.838.",
+      "value": 0.838,
+      "source": "literal:0.838",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:175 (Finding 1: P(outside) = 0.838)"
+    },
+    {
+      "quote": "A true 0.78 passes with 100 players a cell 0.56 of the time",
+      "value": 0.78,
+      "source": "literal:0.78",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:55 (a true 0.78 would then pass)"
+    },
+    {
+      "quote": "A true 0.78 passes with 100 players a cell 0.56 of the time",
+      "value": 100,
+      "source": "literal:100",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:55 (100 players per cell)"
+    },
+    {
+      "quote": "A true 0.78 passes with 100 players a cell 0.56 of the time",
+      "value": 0.56,
+      "source": "literal:0.563",
+      "rounding": "2dp",
+      "note": "lab/experiments/EXP-0002/math.md:177 (Finding 2: passes with probability 0.563)"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 250,
+      "source": "json:lab/experiments/EXP-0002/results.json#/design/checkpoints/3",
+      "rounding": "exact"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 0.8047,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/513/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/521/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/529/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/537/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/545/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/553/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/593/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/601/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/609/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/617/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/625/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/633/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/673/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/681/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/689/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/697/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/705/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/713/coverage}) / 18",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 0.81,
+      "source": "literal:0.81",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:212 (the schedule contrast as decision.md quoted it until 2026-12-01: W5 250 0.90 to 0.81)"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 3.038,
+      "source": "literal:3.0381",
+      "rounding": "3dp",
+      "note": "lab/experiments/EXP-0002/math.md:35 (z_21 = 3.0381)"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 3.03,
+      "source": "literal:3.03",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (Bonferroni level for 21 (z = 3.03))"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 0.0552,
+      "source": "literal:0.0552",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/math.md:226 (Wilson about 0.056: 0.0552)"
+    },
+    {
+      "quote": "W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted \"about 0.056\")",
+      "value": 0.056,
+      "source": "literal:0.056",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:54 (a Wilson 95% half-width of about 0.056)"
+    },
+    {
+      "quote": "W5 compressed at 250 games as 0.80, the rounding of 0.8047",
+      "value": 250,
+      "source": "literal:250",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0002/preregistration.md:105 (W5 compressed at 250 games)"
+    },
+    {
+      "quote": "W5 compressed at 250 games as 0.80, the rounding of 0.8047",
+      "value": 0.8,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/513/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/521/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/529/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/537/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/545/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/553/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/593/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/601/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/609/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/617/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/625/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/633/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/673/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/681/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/689/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/697/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/705/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/713/coverage}) / 18",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "W5 compressed at 250 games as 0.80, the rounding of 0.8047",
+      "value": 0.8047,
+      "source": "expr:({json:lab/experiments/EXP-0002/results.json#/cells/513/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/521/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/529/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/537/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/545/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/553/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/593/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/601/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/609/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/617/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/625/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/633/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/673/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/681/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/689/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/697/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/705/coverage} + {json:lab/experiments/EXP-0002/results.json#/cells/713/coverage}) / 18",
+      "rounding": "4dp"
+    }
+  ]
+}

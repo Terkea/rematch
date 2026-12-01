@@ -103,3 +103,7 @@ None during the run. From the maths audit (2026-11-28, ADR 0118), recorded after
 
 1. Section 6's power statements were loose. A coverage of 0.72 lands outside the band with probability above 0.9 only for a player variance below about 0.175; at the worst case (0.2016) it is 0.838. A true 0.78 passes with 100 players a cell 0.56 of the time, not "two times in three". (corrected 2026-11-28 after an independent recheck)
 2. Rounding: W5 compressed at 250 games is 0.8047 (quoted 0.81 in `decision.md` and `review.md`); z₂₁ = 3.038 (quoted 3.03); the Wilson half-width is 0.0552 (quoted "about 0.056").
+
+From the claims backfill (2026-12-01, ADR 0121), recorded after the decision; the decision stands:
+
+- `decision.md` now gives W5 compressed at 250 games as 0.80, the rounding of 0.8047 that the item on rounding above records.
