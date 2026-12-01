@@ -567,9 +567,9 @@
     {
       "quote": "the same 9 of 15 tags trusted), 2.8",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-4.0.0+51733d23895f]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:7817 (EXP-0007 on algo-4.0.0+51733d23895f, trusted_tags) at: 9 of 15"
+      "note": "EXP-0007 on algo-4.0.0+51733d23895f: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "the same 9 of 15 tags trusted), 2.8",
@@ -829,9 +829,9 @@
     {
       "quote": "the same 9 of 15 tags trusted and every",
       "value": 9,
-      "source": "literal:9",
+      "source": "expr:15 * {json:lab/leaderboard.json#/records/[experiment=EXP-0007,algorithm_id=algo-3.0.0+554036a3b27c]/metrics/trusted_tags/value}",
       "rounding": "exact",
-      "note": "lab/leaderboard.json:6964 (EXP-0007 on algo-3.0.0+554036a3b27c, trusted_tags) at: 9 of 15"
+      "note": "EXP-0007 on algo-3.0.0+554036a3b27c: trusted_tags (a share) times the 15 scored tags of lab/experiments/EXP-0007/arena.py:67"
     },
     {
       "quote": "the same 9 of 15 tags trusted and every",
