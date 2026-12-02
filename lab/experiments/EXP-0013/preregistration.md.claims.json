@@ -1,0 +1,12 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "so the floor stays at 0.02 (`lab/experiments/EXP-0038/decision.md`)",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged by EXP-0038)"
+    }
+  ]
+}

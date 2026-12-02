@@ -145,3 +145,5 @@ The trade-offs this rule accepts, recorded now:
 ## 11. Deviations
 
 None.
+
+- 2026-12-02, a later correction, not a deviation: EXP-0038 tried one floor for every key and found none that meets D3 without hiding missed mates and early traps, so the floor stays at 0.02 (`lab/experiments/EXP-0038/decision.md`). Where `decision.md` leaves the floor's new value to EXP-0038 and `plain.md` says a new experiment will raise the bar, read that the bar was not raised, and that a floor for W1 and W9b alone is EXP-0039's.

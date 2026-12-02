@@ -565,6 +565,13 @@
       "source": "literal:0.8",
       "rounding": "exact",
       "note": "backend/crates/bench/src/kpi.rs:30 (RECALL_TARGET, D1a's threshold)"
+    },
+    {
+      "quote": "so the floor stays at 0.02; EXP-0039 tries",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged by EXP-0038)"
     }
   ]
 }
