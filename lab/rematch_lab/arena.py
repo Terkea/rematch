@@ -24,6 +24,12 @@ the working tree's manifest or a built `cli`. For each live experiment in the sc
    differ between the champion and the challenger, except for a file whose exact content
    `lab/source-reviews.json` lists for that experiment with an ADR that found its measured path
    unchanged (ADR 0109 Amendment 1).
+6. Each run is its own child process (`experiments.run_measured`), so its peak memory is measured
+   (G17, in the JSON's `runs` and the summary) and one run's crash, OOM kill or timeout fails that
+   experiment ("run failed", a problem) while the others still run. `--jobs N` runs up to N at
+   once; with `--mem-budget-mb` a run starts only when its declared peak (`run_peak_mem_mb`
+   times PEAK_SLACK) fits beside the runs in progress, and one without a declared peak, or past
+   the whole budget, runs alone. The records, the verdicts and the report are the same for any N.
 
     python -m rematch_lab.arena --scope per-pr --dry-run           # the plan and what is cached
     python -m rematch_lab.arena --scope release --write            # run, then record
@@ -43,9 +49,12 @@ import importlib.util
 import json
 import os
 import re
+import signal
 import subprocess
-import sys
 import tempfile
+import time
+from collections.abc import Callable
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
@@ -73,6 +82,7 @@ OVERRIDDEN = "overridden"
 GATING = ("primary", "guard")
 NOT_RUN = "not run"
 NOT_RUN_EXTERNAL = "not run: external input missing"
+RUN_FAILED = "run failed"
 # The fields that identify a record's content; a re-run must reproduce them exactly.
 CONTENT = (
     "experiment",
@@ -93,6 +103,8 @@ class Live:
     rerun: str
     cpu_hours: float
     minutes: float
+    # The declared peak memory of one run in MB (`run_peak_mem_mb`, G17), when the summary has it.
+    peak_mem_mb: float | None = None
     # The registered seed namespace: the experiment id, or the one its `namespace.txt` names
     # when it was drawn after a freeze (EXP-0030, from a public beacon).
     namespace: str = ""
@@ -125,6 +137,11 @@ def live_experiments(scope: str, only: list[str] | None = None) -> list[Live]:
                 rerun=meta["rerun"],
                 cpu_hours=float(meta["run_cpu_hours"]),
                 minutes=float(meta["run_minutes"]),
+                peak_mem_mb=(
+                    float(meta["run_peak_mem_mb"])
+                    if ex._positive(meta.get("run_peak_mem_mb"))
+                    else None
+                ),
             )
         )
     return out
@@ -353,43 +370,115 @@ def reviewed(reviews: list[dict[str, Any]], exp_id: str, path: str) -> dict[str,
     return None
 
 
-def run_side(live: Live, algorithm_id: str, cli: str | None) -> dict[str, Any]:
-    """One run of the frozen analysis on the registered seeds, with that version's cli."""
-    env = {
-        **os.environ,
-        "PYTHONPATH": str(LAB_ROOT),
-        "PYTHONHASHSEED": "0",
-        "MPLBACKEND": "Agg",
-    }
-    if cli:
-        env["REMATCH_CLI"] = cli
+def budget_peak(live: Live) -> float | None:
+    """The memory one run of the experiment may take: its declared peak times PEAK_SLACK (the
+    most G17 lets a run use), or None when it declares none."""
+    return live.peak_mem_mb * ex.PEAK_SLACK if live.peak_mem_mb is not None else None
+
+
+class RunFailed(RuntimeError):
+    """A run that crashed, was killed or ran out of time: its experiment fails, the rest run."""
+
+
+def describe_failure(live: Live, algorithm_id: str, e: subprocess.CalledProcessError) -> str:
+    where = f"{live.id} on {algorithm_id}"
+    if e.returncode < 0:
+        try:
+            name = signal.Signals(-e.returncode).name
+        except ValueError:
+            name = f"signal {-e.returncode}"
+        if name == "SIGKILL":
+            declared = (
+                f"its summary declares {live.peak_mem_mb:g} MB"
+                if live.peak_mem_mb is not None
+                else "its summary declares no peak (run_peak_mem_mb)"
+            )
+            return (
+                f"{where}: the run was killed by SIGKILL, most likely out of memory (the "
+                f"container's limit or the kernel's OOM killer); {declared}"
+            )
+        return f"{where}: the run was killed by {name}"
+    said = [line.strip() for line in (e.stderr or "").splitlines() if line.strip()]
+    last = f": {said[-1]}" if said else ""
+    return f"{where}: the run exited with status {e.returncode}{last}"
+
+
+def run_side(
+    live: Live, algorithm_id: str, cli: str | None, jobs: int = 1
+) -> tuple[dict[str, Any], float | None]:
+    """One run of the frozen analysis on the registered seeds, with that version's cli, in its
+    own process: the record and the run's measured peak memory in MB (or None). A crash, an OOM
+    kill or a run past its time raises RunFailed. The time limit is 150% of the measured
+    `run_minutes`, times `$ARENA_SLOWDOWN` and times `jobs`, the runs sharing the machine."""
+    env = {"REMATCH_CLI": cli} if cli else {}
     slowdown = float(os.environ.get("ARENA_SLOWDOWN", "1"))
-    timeout = live.minutes * 60 * RUN_CAP * slowdown
+    share = max(1, jobs)
+    timeout = live.minutes * 60 * RUN_CAP * slowdown * share
     # An analysis frozen before the arena (EXP-0007) takes no --algorithm; it records the cli's
     # algorithm_id, which is checked below either way.
     takes_flag = getattr(load_rule(live.exp), "ALGORITHM_FLAG", True)
     flag = ["--algorithm", algorithm_id] if takes_flag else []
     with tempfile.TemporaryDirectory() as out:
         try:
-            subprocess.run(
-                [sys.executable, "-P", str(live.exp / "analysis.py"), "--out", out, *flag],
-                cwd=live.exp,
-                check=True,
-                env=env,
-                timeout=timeout,
-            )
+            raw, peak = ex.run_measured(live.exp, Path(out), flag, env, timeout)
         except subprocess.TimeoutExpired as e:
-            raise ex.BudgetExceeded(
+            raise RunFailed(
                 f"{live.id} on {algorithm_id}: stopped at {timeout / 60:.0f} minutes, 150% of its "
-                f"measured {live.minutes:g} (ARENA_SLOWDOWN {slowdown:g})"
+                f"measured {live.minutes:g} (ARENA_SLOWDOWN {slowdown:g}, --jobs {share})"
             ) from e
-        raw = (Path(out) / "results.json").read_bytes()
+        except subprocess.CalledProcessError as e:
+            raise RunFailed(describe_failure(live, algorithm_id, e)) from e
+        except FileNotFoundError as e:
+            raise RunFailed(f"{live.id} on {algorithm_id}: the run wrote no results.json") from e
     record = make_record(live, raw)
     if record["seed_namespace"] != live.namespace:
         raise SystemExit(f"{live.id}: the run did not use the registered seeds")
     if record["algorithm_id"] != algorithm_id:
         raise SystemExit(f"{live.id}: the run was on {record['algorithm_id']}, not {algorithm_id}")
-    return record
+    return record, peak
+
+
+def run_plan(
+    items: list[Any],
+    runner: Callable[[Any], Any],
+    *,
+    jobs: int = 1,
+    budget_mb: float | None = None,
+    peak: Callable[[Any], float | None] = lambda _: None,
+) -> list[Any]:
+    """`runner` on each item, up to `jobs` at once, started in plan order; the results in plan
+    order. With `budget_mb`, an item starts only when its `peak` fits beside the items in
+    progress; an item with no peak, or one past the whole budget, runs alone. An exception
+    from `runner` is raised once the items in progress have finished."""
+    jobs = max(1, jobs)
+    results: list[Any] = [None] * len(items)
+    if jobs == 1:
+        return [runner(item) for item in items]
+    running: dict[Future[Any], tuple[int, float | None]] = {}
+
+    def fits(i: int) -> bool:
+        if len(running) >= jobs:
+            return False
+        if budget_mb is None or not running:
+            return True
+        need = peak(items[i])
+        if need is None or need > budget_mb:
+            return False  # alone
+        if any(p is None or p > budget_mb for _, p in running.values()):
+            return False
+        return sum(p or 0.0 for _, p in running.values()) + need <= budget_mb
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        nxt = 0
+        while nxt < len(items) or running:
+            while nxt < len(items) and fits(nxt):
+                running[pool.submit(runner, items[nxt])] = (nxt, peak(items[nxt]))
+                nxt += 1
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for f in done:
+                i, _ = running.pop(f)
+                results[i] = f
+    return [f.result() for f in results]
 
 
 def experiment_verdict(
@@ -475,6 +564,14 @@ def render(report: dict[str, Any]) -> str:
             "data directory (`$REMATCH_DATA_DIR`), and the arena is run where it is "
             "(docs/evaluation.md)."
         )
+    for r in report.get("runs", []):
+        peak = "not recorded" if r["peak_mem_mb"] is None else f"{r['peak_mem_mb']:.0f} MB"
+        declared = r["declared_peak_mem_mb"]
+        of = f" (declared {declared:g})" if declared is not None else ""
+        lines.append(
+            f"- Peak memory: {r['experiment']} on {r['algorithm_id']}: {peak}{of}, "
+            f"{r['seconds']:g} s, {r['status']}"
+        )
     for e in report["experiments"]:
         lines += ["", f"### {e['experiment']}: {e['verdict']}", ""]
         if not e["comparison"]:
@@ -525,6 +622,14 @@ def main(argv: list[str] | None = None) -> int:
         help="an experiment not run for want of its external input is a problem",
     )
     ap.add_argument("--max-cpu-hours", type=float)
+    ap.add_argument(
+        "--jobs", type=int, default=1, help="runs at once, each its own process (default 1)"
+    )
+    ap.add_argument(
+        "--mem-budget-mb",
+        type=float,
+        help="with --jobs: start a run only when its declared peak fits beside the others",
+    )
     ap.add_argument("--date", default=dt.datetime.now(dt.UTC).date().isoformat())
     ap.add_argument("--json", type=Path, help="write the report as JSON")
     ap.add_argument("--summary", type=Path, help="append the Markdown report (a job summary)")
@@ -595,6 +700,8 @@ def main(argv: list[str] | None = None) -> int:
     problems: list[str] = []
     notes: list[str] = []
     not_run: dict[str, str] = {}
+    failed: set[str] = set()
+    runs: list[dict[str, Any]] = []
     same_engine = True
     if args.champion_ref and champion != challenger:
         here = (REPO_ROOT / "algorithm" / "manifest.json").read_text(encoding="utf-8")
@@ -664,10 +771,64 @@ def main(argv: list[str] | None = None) -> int:
             )
     if not args.dry_run and not report["refused"]:
         by_id = {live.id: live for live in lives}
-        for p in plan:
+
+        def execute(p: dict[str, Any]) -> dict[str, Any]:
             live = by_id[p["experiment"]]
             cli = clis.get(p["algorithm_id"]) or os.environ.get("REMATCH_CLI")
-            record = run_side(live, p["algorithm_id"], cli)
+            start = time.monotonic()
+            try:
+                record, peak = run_side(live, p["algorithm_id"], cli, args.jobs)
+                error = None
+            except RunFailed as e:
+                record, peak, error = None, None, str(e)
+            return {
+                "record": record,
+                "peak": peak,
+                "error": error,
+                "seconds": round(time.monotonic() - start, 1),
+            }
+
+        outcomes = run_plan(
+            plan,
+            execute,
+            jobs=args.jobs,
+            budget_mb=args.mem_budget_mb,
+            peak=lambda p: budget_peak(by_id[p["experiment"]]),
+        )
+        # In plan order, whatever finished first: the records and the problems are the same
+        # for any --jobs.
+        for p, done in zip(plan, outcomes, strict=True):
+            live = by_id[p["experiment"]]
+            declared = live.peak_mem_mb
+            runs.append(
+                {
+                    "experiment": live.id,
+                    "algorithm_id": p["algorithm_id"],
+                    "status": "failed" if done["error"] else "ok",
+                    "peak_mem_mb": None if done["peak"] is None else round(done["peak"], 1),
+                    "declared_peak_mem_mb": declared,
+                    "seconds": done["seconds"],
+                }
+            )
+            if done["error"]:
+                problems.append(done["error"])
+                failed.add(live.id)
+                continue
+            if declared is not None and done["peak"] is not None:
+                if done["peak"] > declared * ex.PEAK_SLACK:
+                    notes.append(
+                        f"{live.id} on {p['algorithm_id']}: peaked at {done['peak']:.0f} MB, past "
+                        f"the {declared:g} MB its summary declares (G17; `experiments check` "
+                        "gates it)"
+                    )
+            if done["seconds"] > live.minutes * 60:
+                notes.append(
+                    f"{live.id} on {p['algorithm_id']}: the run took "
+                    f"{done['seconds'] / 60:.1f} minutes, past its declared run_minutes "
+                    f"{live.minutes:g} (--jobs {args.jobs}); measure it alone and update "
+                    "run_minutes"
+                )
+            record = done["record"]
             records[(live.id, p["algorithm_id"])] = record
             if p["algorithm_id"] == challenger and args.verify:
                 stored = find_record(board, live, challenger)
@@ -683,9 +844,12 @@ def main(argv: list[str] | None = None) -> int:
             "experiment": live.id,
             "rerun": live.rerun,
             "metric_specs": rule.METRICS,
-            "verdict": not_run.get(live.id, NOT_RUN),
+            "verdict": RUN_FAILED if live.id in failed else not_run.get(live.id, NOT_RUN),
             "comparison": None,
         }
+        if live.id in failed:
+            # One side failed: no comparison, and the side that ran is not recorded alone.
+            a = b = None
         if a is not None and b is not None and live.id not in not_run:
             comparison = rule.compare(a["measures"], b["measures"])
             entry["comparison"] = comparison
@@ -709,6 +873,8 @@ def main(argv: list[str] | None = None) -> int:
                 )
         report["experiments"].append(entry)
 
+    if runs:
+        report["runs"] = runs
     if args.write and not args.dry_run and not report["refused"]:
         target = args.write_to or args.leaderboard
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -9,6 +9,7 @@ live: true
 rerun: release
 run_cpu_hours: 1.5
 run_minutes: 48
+run_peak_mem_mb: 5400
 ---
 
 - Need more data, and the teaching order stays as it is: we have no data-driven teaching order yet. Among 16,204 anonymised Lichess rapid players followed from July to October 2026, no weakness whose rate fell from August to September came before a rise in October's rating.

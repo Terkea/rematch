@@ -124,32 +124,8 @@
   ],
   "peak_memory": [
     {
-      "experiment": "EXP-0001",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
-    },
-    {
-      "experiment": "EXP-0002",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
-    },
-    {
-      "experiment": "EXP-0007",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
-    },
-    {
       "experiment": "EXP-0008",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
-    },
-    {
-      "experiment": "EXP-0009",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
-    },
-    {
-      "experiment": "EXP-0015",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
-    },
-    {
-      "experiment": "EXP-0030",
-      "reason": "decided before G17 (2026-12-01); its runs were never measured, and a re-run to measure it costs its run_cpu_hours"
+      "reason": "measured at 8576.4 MB for its whole process tree (3480.5 MB for Python alone; the arena's verify run on algo-7.0.1, 2026-12-02); its declared run_peak_mem_mb (9500) waits for a records PR, because a new front-matter line moves the summary.md:14 and :16 lines that 7 claims cite as their source"
     }
   ]
 }

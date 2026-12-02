@@ -9,6 +9,7 @@ live: true
 rerun: release
 run_cpu_hours: 0.24
 run_minutes: 14.3
+run_peak_mem_mb: 1200
 ---
 
 - Ship `memory-halves` as `algo-6.0.0`. On 2,000 fresh simulated players whose strength never changed, it told 10.3%, 11.7% and 10.5% their rating was falling at 60, 120 and 250 rated games, and 8.9%, 8.4% and 9.5% that it was rising, every cell within the bound of 15%. The rule it replaces told 46% to 79% "falling" on the same players.

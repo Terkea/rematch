@@ -9,6 +9,7 @@ live: true
 rerun: per-pr
 run_cpu_hours: 0.03
 run_minutes: 2
+run_peak_mem_mb: 540
 ---
 
 - Hide the verdict until fixed. Of 700 simulated players whose strength never changed, rated by Glicko-2 as on Lichess, the production trajectory told 44%, 62% and 78% that their rating was falling at 60, 120 and 250 rated games (95% 41 to 48, 58 to 66, 75 to 81), against an acceptable 15%; it told 44% and 30% that it was rising at 60 and 120 games.
