@@ -180,7 +180,8 @@ async fn a_forced_shutdown_waits_for_the_metering_write_it_left_in_flight(
         async move {
             sqlx::query_scalar::<_, bool>(
                 "SELECT EXISTS (SELECT 1 FROM pg_stat_activity \
-                 WHERE wait_event_type = 'Lock' AND query LIKE 'INSERT INTO ai_usage%')",
+                 WHERE datname = current_database() \
+                 AND wait_event_type = 'Lock' AND query LIKE 'INSERT INTO ai_usage%')",
             )
             .fetch_one(&pool)
             .await

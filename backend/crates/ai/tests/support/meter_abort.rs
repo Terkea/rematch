@@ -25,7 +25,8 @@ async fn usage_write_blocked(pool: &PgPool) {
         loop {
             let waiting: bool = sqlx::query_scalar(
                 "SELECT EXISTS (SELECT 1 FROM pg_stat_activity \
-                 WHERE wait_event_type = 'Lock' AND query LIKE 'INSERT INTO ai_usage%')",
+                 WHERE datname = current_database() \
+                 AND wait_event_type = 'Lock' AND query LIKE 'INSERT INTO ai_usage%')",
             )
             .fetch_one(pool)
             .await
