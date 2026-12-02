@@ -15616,7 +15616,7 @@
         }
       },
       "results_sha256": "d59c2c80a06cea12f5e52497e54d6bd3de77440c55c65f0a00e03baeec6e5f74",
-      "rule_sha256": "fe103a59e2bcc5ace27f92861e8261f354811d78312587de6954113d7444fa64",
+      "rule_sha256": "ecc939cddddfb1fefbfbb09f0542327a87b6c98c057afa14a3cb90b1a65ed6db",
       "seed_namespace": "EXP-0013",
       "verdict": "no clear difference"
     },

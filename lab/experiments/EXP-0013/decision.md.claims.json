@@ -594,6 +594,38 @@
       "value": 97.5,
       "rounding": "exact",
       "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "is about ±0.041 at 30 games",
+      "value": 0.041,
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0013,algorithm_id=algo-7.0.1+e90f85190426]/comparison/clean_flagged_30/interval/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and ±0.054 at 60, as the champion",
+      "value": 0.054,
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0013,algorithm_id=algo-7.0.1+e90f85190426]/comparison/clean_flagged_60/interval/1",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the unpaired MOVER interval at 97.5% is about",
+      "value": 97.5,
+      "source": "expr:{json:lab/leaderboard.json#/records/[experiment=EXP-0013,algorithm_id=algo-7.0.1+e90f85190426]/comparison/clean_flagged_30/level}*100",
+      "rounding": "exact"
+    },
+    {
+      "quote": "is about ±0.041 at 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0013/arena.py@\"CHECKPOINTS = {\\\"30\\\": \\\"primary\\\"\" (the arena checkpoints)"
+    },
+    {
+      "quote": "and ±0.054 at 60, as the champion",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0013/arena.py@\"CHECKPOINTS = {\\\"30\\\": \\\"primary\\\", \\\"60\\\"\" (the arena checkpoints)"
     }
   ]
 }

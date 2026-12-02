@@ -16,6 +16,11 @@ results.json keeps the counts, not each player's flag, so the intervals are unpa
 correlation of two versions on the same seeds is ignored, which errs towards "no clear
 difference", never towards a verdict. A ranking experiment that needs more power than this
 registers its own paired rule.
+
+How small a change it can see: on the champion's own record (774 players a side) the interval of
+a difference of zero is about plus or minus 0.041 at 30 games and 0.054 at 60, so a challenger
+that moves either share by less than that reads "no clear difference". EXP-0010 and EXP-0026 may
+therefore need their own paired rule.
 """
 
 from __future__ import annotations
