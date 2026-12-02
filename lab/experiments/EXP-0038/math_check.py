@@ -44,6 +44,9 @@ FAILURES: list[str] = []
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
+    if "|" in name:  # a fixed name, then the figures it found (mutants match the name)
+        name, found = name.split("|", 1)
+        detail = found + (f"; {detail}" if detail else "")
     print(f"{'PASS' if ok else 'FAIL'}  {name}{': ' + detail if detail else ''}")
     if not ok:
         FAILURES.append(name)
@@ -467,6 +470,146 @@ def r8_cost() -> None:
     )
 
 
+# ---- after the run: the numbers of math.md, section 5, and Result 9 --------------------------
+
+
+def cp(x: int, n: int) -> tuple[float, float]:
+    """Clopper-Pearson 95% from the binomial law, written out again (EXP-0013, Result 2)."""
+    from scipy import optimize
+
+    lo = (
+        0.0
+        if x == 0
+        else optimize.brentq(lambda p: stats.binom.sf(x - 1, n, p) - 0.025, 1e-12, 1 - 1e-12)
+    )
+    hi = (
+        1.0
+        if x == n
+        else optimize.brentq(lambda p: stats.binom.cdf(x, n, p) - 0.025, 1e-12, 1 - 1e-12)
+    )
+    return lo, hi
+
+
+def numbers() -> None:
+    res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    rows = {r["floor"]: r for r in res["per_floor"]}
+    check(
+        f"N1 the decision|{res['decision']} at {res['floor']}, on {res['algorithm_id'][:11]}",
+        res["decision"] == "the floor costs detection"
+        and res["floor"] == 0.075
+        and res["algorithm_id"] == "algo-7.1.0+655b988093e6"
+        and res["design"]["seed_namespace"] == "EXP-0038/registered",
+    )
+    held = [f for f in GRID if rows[f]["clean"]["30"]["flagged"] <= hold_cut(N)]
+    x, x70, x0 = (rows[f]["clean"]["30"]["flagged"] for f in (0.075, 0.07, 0.02))
+    lo, hi = cp(x, N)
+    check(
+        f"N2 the candidate|at 0.075 {x} of {N}, {x / N:.3f} [{lo:.3f}, {hi:.3f}]; at 0.070 {x70}, upper end "
+        f"{cp(x70, N)[1]:.3f}; the first held floor is {held[0]}",
+        held[0] == 0.075 and hi <= T < cp(x70, N)[1],
+    )
+    lo0, hi0 = cp(x0, N)
+    check(
+        f"N3 the reference floor|at 0.02 {x0} of {N}, {x0 / N:.3f} [{lo0:.3f}, {hi0:.3f}]",
+        abs(rows[0.02]["clean"]["30"]["clopper_pearson"][1] - hi0) < 1e-5,
+    )
+    fails = []
+    for name, v in sorted(rows[0.075]["guard"].items()):
+        t = tuple(v["table"])
+        lo, hi = newcombe(*t, 0.90)
+        n = sum(t)
+        d = (t[1] - t[2]) / n
+        ok = abs(lo - v["newcombe90"][0]) < 1e-5 and abs(hi - v["newcombe90"][1]) < 1e-5
+        holds = lo > -0.10
+        if not holds:
+            fails.append(name)
+        check(
+            f"N4 {name}|{(t[0] + t[2]) / n:.3f} to {(t[0] + t[1]) / n:.3f}, {d:.3f} "
+            f"[{lo:.3f}, {hi:.3f}], {'holds' if holds else 'fails'}",
+            ok and holds == res["guard_at_floor"][name]["holds"],
+        )
+    check(
+        "N4 three tests fail, all at 80 games, each with its upper end below zero",
+        fails == ["W4.missed@80", "W5@80", "W7.traps@80"]
+        and all(rows[0.075]["guard"][f]["newcombe90"][1] < 0 for f in fails),
+    )
+    k0, k75 = rows[0.02]["clean_by_key"], rows[0.075]["clean_by_key"]
+    w5 = [rows[f]["clean_by_key"]["W5"] for f in GRID]
+    check(
+        f"N5 the ranked keys|at 30 games, 0.02 to 0.075: W1 {k0['W1']} to {k75['W1']}, W9b {k0['W9b']} "
+        f"to {k75['W9b']}, W5 {k0['W5']} to {k75['W5']}, W4.missed {k0['W4.missed']} to "
+        f"{k75['W4.missed']}, W7.traps {k0['W7.traps']}; W5's {w5[0]} unchanged up to 0.070",
+        len(set(w5[: GRID.index(0.07) + 1])) == 1 and w5[GRID.index(0.075)] < w5[0],
+    )
+    y0, y75 = rows[0.02]["clean"]["60"]["flagged"], rows[0.075]["clean"]["60"]["flagged"]
+    check(
+        f"N6 the secondaries|at 60 games {y0} of {N} ({y0 / N:.3f}) at 0.02 and {y75} of {N} ({y75 / N:.3f}) at "
+        f"0.075; macro recall at 80 games {rows[0.02]['guard_macro_80']:.3f} and "
+        f"{rows[0.075]['guard_macro_80']:.3f}",
+        y75 < y0,
+    )
+    ident = res["identity"]
+    check(
+        f"N7 the identity and the budget|{ident['boundary_estimates']} boundary estimates, largest relative "
+        f"error {ident['max_relative_excess_error']:.1e}; {res['compute']['actual']['profile_calls']} "
+        "profile and rank calls",
+        ident["boundary_estimates"] == 0
+        and res["compute"]["actual"] == res["compute"]["budget"] == analysis.BUDGET,
+    )
+    run = (HERE / "run.out").read_text(encoding="utf-8")
+    peak = float(re.search(r"^run_peak_mem_mb ([0-9.]+)$", run, re.M).group(1))
+    secs = float(re.search(r"^wall_seconds ([0-9.]+)$", run, re.M).group(1))
+    check(
+        f"N8 the registered run|{peak} MB, {secs} seconds, {secs / 60:.1f} minutes, "
+        f"{secs / 3600:.3f} CPU-hours",
+        "exit 0" in run,
+    )
+
+
+def r9_follow_up() -> None:
+    res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    k0 = res["per_floor"][0]["clean_by_key"]
+    lo, hi = k0["W5"], k0["W5"] + k0["W4.missed"] + k0["W7.traps"]
+    powers = [round(float(stats.binom.cdf(hold_cut(N), N, p)), 4) for p in (lo / N, hi / N, 0.03)]
+    from scipy import optimize
+
+    edge = optimize.brentq(lambda p: stats.binom.cdf(hold_cut(N), N, p) - 0.80, 0.01, 0.05)
+
+    def stable(p: float) -> int:
+        sizes = range(N, 6000, 6)
+        ok = [stats.binom.cdf(hold_cut(n), n, p) >= 0.80 for n in sizes]
+        return next(n for i, n in enumerate(sizes) if all(ok[i : i + 50]))
+
+    check(
+        f"R9 (a) the flags a W1 and W9b floor cannot move|{lo} to {hi} of {N}, {lo / N:.3f} to {hi / N:.3f}; "
+        f"hold {powers[0]}, {powers[1]} and {powers[2]} at 0.03; below 0.80 past {edge:.4f}, "
+        f"{(edge - lo / N) * N:.1f} flags beyond W5's; 0.80 at 0.03 from {stable(0.03)} players "
+        f"and at 0.035 from {stable(0.035)}",
+        powers == [0.9931, 0.9248, 0.7607],
+    )
+    gen = analysis.load_generator()
+    th = {}
+    for key, q in (("W1", 53.0), ("W9b", 31.8 / 3)):
+        mu = gen.peer_rate(key, "B2")
+        th[key] = [
+            (round(mu + e / (q * 0.3), 5), round(odds(mu + e / (q * 0.3)) / odds(mu), 3))
+            for e in (0.03, 0.05, 0.08)
+        ]
+    check(
+        f"R9 (b) a guard that can fail|W1 at 0.03, 0.05, 0.08: {th['W1']}; W9b: {th['W9b']}",
+        th["W1"][1] == (0.00714, 1.792) and th["W9b"][1] == (0.03572, 1.815),
+    )
+    pri = {"a": 0.010, "b": 0.012}
+    scales = {"a": 1.0, "b": 0.5}  # per-key scales: a's floor kept, b's doubled
+    order = sorted(pri, key=lambda k: -pri[k])
+    scaled = sorted(pri, key=lambda k: -pri[k] * scales[k])
+    check("R9 (c) per-key scales can swap two credited keys' order", order != scaled)
+
+
+def odds(p: float) -> float:
+    return p / (1 - p)
+
+
 def main() -> int:
     r0_design()
     r1_identity()
@@ -478,6 +621,8 @@ def main() -> int:
     r7_guard()
     r8_total()
     r8_cost()
+    numbers()
+    r9_follow_up()
     print(f"{len(FAILURES)} failed" if FAILURES else "all passed")
     return 1 if FAILURES else 0
 

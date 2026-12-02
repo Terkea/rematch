@@ -1,0 +1,23 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "a weakness after 30 games. How",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "We tried 17 heights of",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the grid is"
+    },
+    {
+      "quote": "their warning after 80 games. The",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    }
+  ]
+}

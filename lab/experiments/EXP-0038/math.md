@@ -142,8 +142,41 @@ and all ten holding implies the one with $\Delta_{k,g}(f) \le -\delta$ holds (th
 
 ## 5. Numbers
 
-Due with the decision.
+From the registered run (`results.json`, `algo-7.1.0+655b988093e6`, namespace `EXP-0038/registered`), recomputed by `math_check.py` `numbers` (N1 to N8): the Clopper-Pearson ends from the binomial law and the Newcombe ends from the formula of section 3, both written out again in `math_check.py`, from the committed counts and paired tables.
+
+| Quoted as | Formula | Key | Value |
+|---|---|---|---|
+| the floor costs detection, at 0.075 | section 3, `decide` | `decision`, `floor` | 0.075 is the first floor with $X(f) \le c^\* = 26$ |
+| 21 of 774, 0.027 [0.017, 0.041] at 0.075 | section 3 | `per_floor[11].clean.30` | $U(21) = 0.0412 \le t$ |
+| 36 of 774 at 0.070, upper end 0.064 | section 3 | `per_floor[10].clean.30` | $36 > c^\*$ |
+| 114 of 774, 0.147 [0.123, 0.174] at 0.02 | section 3 | `per_floor[0].clean.30` | EXP-0013 measured 0.155 [0.130, 0.182] |
+| W4.missed at 80: 0.950 to 0.142, $-0.808$ [$-0.857$, $-0.737$] | section 3 | `guard_at_floor`, table (17, 0, 97, 6) | fails |
+| W7.traps at 80: 0.983 to 0.192, $-0.792$ [$-0.844$, $-0.720$] | section 3 | table (23, 0, 95, 2) | fails |
+| W5 at 80: 1.000 to 0.925, $-0.075$ [$-0.125$, $-0.037$] | section 3 | table (111, 0, 9, 0) | fails |
+| W4.missed at 30: 0.067 to 0.050, $-0.017$ [$-0.047$, 0.007] | section 3 | table (6, 0, 2, 112) | holds |
+| the other six tests: no discordant player, $\pm 0.022$ at most | section 3 | `guard_at_floor` | hold |
+| ranked weaknesses at 30 games, 0.02 to 0.075: W1 44 to 7, W9b 56 to 5, W5 16 to 10, W4.missed 4 to 1, W7.traps 0 | exploratory | `per_floor[].clean_by_key` | – |
+| W5's 16 unchanged up to 0.070 | exploratory | `per_floor[0..10].clean_by_key.W5` | 16 |
+| 60 games: 274 of 774 (0.354) at 0.02, 12 of 774 (0.016) at 0.075 | exploratory | `per_floor[].clean.60` | – |
+| macro recall at 80 games: 0.987 at 0.02, 0.652 at 0.075 | exploratory | `per_floor[].guard_macro_80` | – |
+| identity: 0 boundary estimates, largest relative error 3.0e-16 | Result 1 | `identity` | – |
+| 46,716 profile and rank calls; 378.1 MB; 745.6 seconds | Result 8 | `compute`, `run.out` | – |
+
+**Result 9 (after the run: what a per-key floor for W1 and W9b needs to be run and powered).** A follow-up that raises the floor for W1 and W9b only, keeping 0.02 for the other keys, can be run and powered under three conditions.
+
+- (a) *The flags it cannot move.* At 30 games and today's floor, W5 ranked 16 clean players and W4.missed 4 (`per_floor[0].clean_by_key`), and W5's 16 did not move up to 0.070. A W1 and W9b floor leaves them all, so its 30-game count is at least 16 of 774, 0.021, and those two keys alone can flag up to 20, 0.026. EXP-0013's rule at 774 players holds with probability $B(26; 774, p)$: 0.9931 at $p = 16/774$, 0.9248 at $20/774$ and 0.7607 at 0.03, and below 0.80 once $p > 0.0292$. So at 774 players the follow-up is powered only if its floor leaves W1 and W9b fewer than about 7 of 774 expected flags beyond W5's 16. At a true share of 0.03 the smallest stable size with power 0.80 is 852 players, and at 0.035 it is 1,536. These are this run's realised counts, one sample; the follow-up registers its own power.
+- (b) *A guard that can fail.* The suite's W1 and W9b flaws cost 0.59 to 0.90 points a game (Result 5), so no floor below 0.59 can hide them: on those flaws alone a W1 and W9b floor's guard cannot fail. The follow-up's guard needs smaller W1 and W9b flaws whose true excess spans its grid. In band B2, by Result 5's formula, a true excess of 0.03, 0.05 and 0.08 points a game is a W1 rate of 0.00589, 0.00714 and 0.00903 (odds over the peers 1.474, 1.792 and 2.269) and a W9b rate of 0.02943, 0.03572 and 0.04516 (odds 1.486, 1.815 and 2.317).
+- (c) *Emulation.* Scaling only W1's and W9b's rows by $c_k = F / f_k$ credits each key exactly as a per-key floor would (Result 1, key by key), so a clean player's flag, which depends only on whether some key is credited, is emulated exactly. The top two are not: the scaled priorities $c_k \pi_k$ can order two keys differently from the product's $\pi_k$ when $c_k$ differs between them. So the guard must run on a product candidate branch, a cli whose `priority.rs` holds the per-key floor, or the follow-up must prove that the order cannot change the top two for its flaws.
+
+*Proof.* (a) A W5 or W4.missed estimate's credit depends on its own excess and the floor for its own key (M1), which the follow-up holds at 0.02; and a player with one credited, claimable key is flagged (Result 2). W5 has one estimate a player, so its 16 ranked estimates are 16 players. The binomial figures and the sizes are Result 4's arithmetic, at $c^\*$ for each $N$ (EXP-0013, Result 2). (b) Result 5's formula solved for $\theta$: $\theta = \mu + E / (\bar q e)$ with $\mu = 0.004$, $\bar q = 53$ for W1 and $\mu = 0.02$, $\bar q = 10.6$ for W9b, $e = 0.3$. (c) The first part is Result 1 for each key; for the second, two credited keys with $\pi_i > \pi_j$ swap under scales with $c_i \pi_i < c_j \pi_j$, which happens whenever $c_i / c_j < \pi_j / \pi_i$. $\blacksquare$ Checked by `math_check.py` `R9`.
 
 ## 6. Assumptions that can fail
 
-Due with the decision.
+- **The floor identity (Result 1).** It held on every estimate of the run: no excess fell within $10^{-9}$ of a floor, and the largest relative error of the scaled excess was $3.0 \times 10^{-16}$. The part-two review reproduced `results.json` byte for byte. It is an identity of the lab path's code. A future change that reads `epl_per_event` anywhere but the excess would break it, and the `Identity` check would stop the run.
+- **Monotone flags (Result 2) and no correction across the grid (Result 3).** The run checked Result 2(a) on every clean player, and the counts fall along the grid from 114 to 11. Result 3 needs nothing else.
+- **Independence of the arms (Result 6).** It holds by construction: disjoint seed names, constant peer rows.
+- **Newcombe's interval is approximate (Result 7).** The three failing tests fail by far more than any approximation could move: their upper ends are $-0.737$, $-0.720$ and $-0.037$, all below zero, so the losses are shown, not only not ruled out. For W5 a loss as large as the margin is not shown.
+- **The guard's flaws.** Only W4.missed and W7.traps can bind (Result 5), and only at 80 games: at 30 games W7.traps ranked for no one at either floor and W4.missed was in the top two for 8 of 120 at today's floor. The verdict is about the suite's flaw sizes. Smaller real flaws in other keys were not in the guard; a floor of 0.075 hides by design any flaw that costs less.
+- **The lab path for production.** EXP-0013's bounds carry over: exact peer rows and five keys push the clean share down against real profiles, and the missing exemplar rule pushes it up. Not measured.
+- **The generator.** Its chances a game, peer rates and dispersion are EXP-0002's assumptions, and Result 5's true excesses rest on them.
+- **Result 9's planning figures.** W5's 16 and W4.missed's 4 are one sample's counts. A fresh draw will differ, and the follow-up must register its power from its own design, not from these numbers.
