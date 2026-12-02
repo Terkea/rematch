@@ -29,6 +29,9 @@ from typing import Any
 
 from rematch_lab import stats
 
+# analysis.py was frozen before this rule and takes only --out (preregistration.md, section 10), so
+# the arena passes it no --algorithm; it records the cli's algorithm_id, which the arena checks.
+ALGORITHM_FLAG = False
 CHECKPOINTS = {"30": "primary", "60": "guard"}
 LEVEL = 1 - 0.05 / 2
 
