@@ -9,6 +9,7 @@ live: true
 rerun: release
 run_cpu_hours: 0.02
 run_minutes: 1
+run_peak_mem_mb: 5800
 ---
 
 - The question: how often is a position Rematch calls a fork really a fork, and how many forks does it miss? Measured on 54,987 Lichess puzzles (CC0), against Lichess's generated themes, with each puzzle's solution standing in for the engine's best line.

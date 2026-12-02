@@ -9,6 +9,7 @@ live: true
 rerun: per-pr
 run_cpu_hours: 0.44
 run_minutes: 27
+run_peak_mem_mb: 450
 ---
 
 - The question: whether the 80% range Rematch shows for a weakness rate holds the player's true rate about 80% of the time (#13).

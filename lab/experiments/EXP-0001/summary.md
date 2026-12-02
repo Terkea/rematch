@@ -9,6 +9,7 @@ live: true
 rerun: release
 run_cpu_hours: 2.44
 run_minutes: 25
+run_peak_mem_mb: 200
 ---
 
 - The question: how many synthetic players per flaw, and games per player, the Tier 1 benchmark needs to detect a change of 0.1 in recall at 2 between two algorithm versions at least 80% of the time.
