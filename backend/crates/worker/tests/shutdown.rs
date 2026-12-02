@@ -116,6 +116,7 @@ async fn stops_and_drains_the_runners_then_closes_the_engines_and_the_db_and_exi
         })],
         engines: Box::new(FakeClose::new("engines", &log)),
         db: Box::new(FakeClose::new("db", &log)),
+        meter_writes: Default::default(),
     };
     assert_eq!(shutdown(handles, opts(Duration::from_secs(25))).await, 0);
     assert_eq!(entries(&log), ["stop", "wait_idle", "engines", "db"]);
@@ -148,6 +149,7 @@ async fn a_second_signal_does_not_close_anything_twice() {
         runners: vec![Box::new(Shared(runner.clone()))],
         engines: Box::new(engines),
         db: Box::new(FakeClose::new("db", &log)),
+        meter_writes: Default::default(),
     };
     let (signals, rx) = mpsc::unbounded_channel();
     let (exit_tx, exit_rx) = oneshot::channel();
@@ -187,6 +189,7 @@ async fn exits_non_zero_when_a_close_fails_and_still_closes_the_rest() {
         })],
         engines: Box::new(engines),
         db: Box::new(FakeClose::new("db", &log)),
+        meter_writes: Default::default(),
     };
     assert_eq!(shutdown(handles, opts(Duration::from_secs(25))).await, 1);
     assert_eq!(entries(&log), ["stop", "wait_idle", "engines", "db"]);
@@ -203,6 +206,7 @@ async fn does_not_wait_past_the_grace_for_a_stuck_runner() {
         })],
         engines: Box::new(FakeClose::new("engines", &log)),
         db: Box::new(FakeClose::new("db", &log)),
+        meter_writes: Default::default(),
     };
     let started = Instant::now();
     let code = shutdown(handles, opts(Duration::from_millis(300))).await;
@@ -408,6 +412,7 @@ async fn sigterm_on_final_attempt_then_fresh_worker_completes(
         runners: vec![Box::new(runner)],
         engines: Box::new(CloseSlow(slow)),
         db: Box::new(Noop),
+        meter_writes: Default::default(),
     };
     assert_eq!(
         shutdown(handles, ShutdownOptions::with_grace(Duration::from_secs(2))).await,
@@ -562,6 +567,7 @@ async fn the_force_step_releases_a_job_whose_handler_ignores_cancellation(pool: 
         runners: vec![Box::new(runner)],
         engines: Box::new(Noop),
         db: Box::new(Noop),
+        meter_writes: Default::default(),
     };
     let code = shutdown(handles, ShutdownOptions::with_grace(Duration::from_secs(1))).await;
     assert_eq!(code, 0);
@@ -684,6 +690,7 @@ async fn a_forced_shutdown_puts_the_aborted_game_back_to_pending(pool: PgPool) {
         runners: vec![Box::new(runner)],
         engines: Box::new(Noop),
         db: Box::new(Noop),
+        meter_writes: Default::default(),
     };
     assert_eq!(
         shutdown(handles, ShutdownOptions::with_grace(Duration::from_secs(1))).await,

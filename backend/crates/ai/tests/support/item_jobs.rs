@@ -46,6 +46,7 @@ pub fn deps(pool: &PgPool, ai: Option<Arc<FakeAiClient>>) -> AiItemDeps {
         budgets: BudgetConfig::default(),
         pricing: Arc::new(PricingTable::seed()),
         now: Arc::new(OffsetDateTime::now_utc),
+        meter_writes: Default::default(),
     }
 }
 

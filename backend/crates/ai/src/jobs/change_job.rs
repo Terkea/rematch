@@ -36,7 +36,7 @@ use crate::events::{EmitError, JOB_FAILED, JobFailed, NoteReady, WEAKNESS_NOTE_R
 use crate::generate::change::{ChangeOutcome, explain_weakness_change};
 use crate::generate::section::{SectionError, SectionStatus};
 use crate::input::types::CoachingInput;
-use crate::jobs::budget::budget_guard;
+use crate::jobs::budget::{CallMeter, budget_guard};
 use crate::jobs::kinds::{ExplainChangePayload, KIND_EXPLAIN_CHANGE, enqueue_change};
 use crate::jobs::retry::retry_delay;
 use crate::output::change::{WeaknessChangeInput, change_key};
@@ -243,7 +243,20 @@ impl ExplainChangeHandler {
         let guard = budget_guard(d.pool.clone(), scope, plan, d.budgets, now);
         // The one safe point that matters: the generation (the only paid part) stops at a
         // cancel; the short state transactions that follow always run to the end.
-        let rec = RecordingClient::new(ai);
+        let key = format!("wchange:{id}:{}", job.lease_token);
+        let rec = RecordingClient::new(
+            ai,
+            CallMeter {
+                pool: d.pool.clone(),
+                pricing: d.pricing.clone(),
+                account_id,
+                feature: AiFeature::WeaknessChange,
+                ref_id: id.to_string(),
+                requested_model: Models::EXPLAIN,
+                writes: d.meter_writes.clone(),
+            },
+            key.clone(),
+        );
         let result = tokio::select! {
             biased;
             () = ctx.cancel.cancelled() => None,
@@ -255,7 +268,7 @@ impl ExplainChangeHandler {
             feature: AiFeature::WeaknessChange,
             ref_id: id.to_string(),
             model: Models::EXPLAIN,
-            key: format!("wchange:{id}:{}", job.lease_token),
+            key,
             calls: &calls,
         };
         let Some(result) = result else {

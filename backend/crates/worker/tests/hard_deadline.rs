@@ -41,6 +41,7 @@ fn wedged() -> ShutdownHandles {
         runners: vec![Box::new(Wedged), Box::new(Wedged)],
         engines: Box::new(Hangs),
         db: Box::new(Hangs),
+        meter_writes: Default::default(),
     }
 }
 

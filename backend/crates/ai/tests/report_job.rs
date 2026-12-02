@@ -2,6 +2,8 @@
 //! metering and idempotent retries. Fake client only (no network, no key); a fixture provider
 //! serves the b2-rapid input; the clock is injected.
 
+#[path = "support/meter_abort.rs"]
+mod meter_abort;
 #[path = "support/generate.rs"]
 mod support;
 
@@ -257,6 +259,7 @@ fn deps(pool: &PgPool, ai: Option<Arc<dyn AiClient>>, now: OffsetDateTime) -> Re
         pricing: Arc::new(PricingTable::seed()),
         now: Arc::new(move || now),
         heartbeat_every: HEARTBEAT_EVERY,
+        meter_writes: Default::default(),
     }
 }
 
@@ -1624,6 +1627,90 @@ async fn a_cancel_meters_the_calls_already_paid(pool: PgPool) {
     assert_eq!(run_row(&pool, run).await.status, RunStatus::Done);
     assert_eq!(marked_rows(&pool, a).await, 1);
     assert_eq!(usage_rows(&pool, a).await.len(), 6);
+}
+
+/// A forced shutdown aborts the handler after a paid call returned and before the run settled
+/// it: the call is already in `ai_usage`, once (ADR 0061 Amendment 1). The settle is held up by
+/// a lock on `ai_usage` past the runner's handler grace, so the abort lands inside it whatever
+/// the host's speed; before the fix the call lived only in the aborted handler's ledger.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_forced_abort_after_a_paid_call_loses_none_of_its_cost(pool: PgPool) {
+    let a = account(&pool).await;
+    // Overview's attempt 1 (call 0) is paid; its repair (call 1) never returns.
+    let started = Arc::new(tokio::sync::Notify::new());
+    let s = started.clone();
+    let ai = Hooked {
+        inner: Arc::new(overview_repair(|| Ok(out(valid(SectionKey::Overview))))),
+        n: AtomicUsize::new(0),
+        before: Box::new(move |n| {
+            let s = s.clone();
+            Box::pin(async move {
+                if n == 1 {
+                    s.notify_one();
+                    futures::future::pending::<()>().await;
+                }
+            })
+        }),
+        after: nothing(),
+    };
+    let d = deps(&pool, Some(Arc::new(ai)), now_micros());
+    let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
+    let runner = queue::runner::Runner::spawn(
+        Queue::new(pool.clone()),
+        Arc::new(GenerateReportHandler(d)),
+        queue::runner::RunnerConfig::fast_for_tests(),
+    );
+    tokio::time::timeout(Duration::from_secs(20), started.notified())
+        .await
+        .expect("the repair started");
+
+    // Hold every write to `ai_usage` until the handler has been aborted.
+    let mut lock = pool.begin().await.unwrap();
+    sqlx::query("LOCK TABLE ai_usage IN SHARE MODE")
+        .execute(&mut *lock)
+        .await
+        .unwrap();
+    runner.force_within(Duration::from_secs(4)).await;
+    lock.rollback().await.unwrap();
+
+    let job: (String, i32) =
+        sqlx::query_as("SELECT state::text, attempts FROM jobs WHERE kind = $1")
+            .bind(KIND_GENERATE_REPORT)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!(job, ("queued".to_owned(), 0), "the job was released");
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Queued);
+    assert_eq!(marked_rows(&pool, a).await, 1, "attempt 1 was paid");
+
+    // The next delivery finishes the run; attempt 1 stays metered once.
+    let d2 = deps(
+        &pool,
+        Some(Arc::new(valid_fake(some_usage()))),
+        now_micros(),
+    );
+    handle(&d2, run).await.unwrap();
+    assert_eq!(run_row(&pool, run).await.status, RunStatus::Done);
+    assert_eq!(marked_rows(&pool, a).await, 1);
+    assert_eq!(usage_rows(&pool, a).await.len(), 6);
+}
+
+/// The metering write outlives its handler: aborted while the write is still in flight (held
+/// on a lock), the handler is gone, yet the paid call lands once when the lock goes. A write
+/// awaited inside the handler would be dropped with it.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_handler_aborted_mid_write_still_meters_its_paid_call(pool: PgPool) {
+    let a = account(&pool).await;
+    let ai = overview_repair(|| Ok(out(valid(SectionKey::Overview))));
+    let d = deps(&pool, Some(Arc::new(ai)), now_micros());
+    let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
+    let lock = meter_abort::lock_usage(&pool).await;
+    let handler = tokio::spawn(async move {
+        let h = GenerateReportHandler(d);
+        h.handle(job(run), ctx()).await
+    });
+    meter_abort::abort_mid_write(&pool, lock, handler).await;
+    meter_abort::settles_at(1, || marked_rows(&pool, a)).await;
 }
 
 #[sqlx::test(migrator = "db::MIGRATOR")]

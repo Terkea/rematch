@@ -33,6 +33,10 @@
 //!    failed section (`ReportError::unmetered`) is metered in the same transaction as the state
 //!    change, so a paid call is metered exactly once, also on failure.
 //!
+//! Every paid call is also metered the moment its response arrives, in a write that outlives an
+//! aborted handler (ADR 0061 Amendment 1); the settles above use the same keys, so they add
+//! nothing for it and only catch a call whose early write failed.
+//!
 //! The heartbeat runs every `heartbeat_every` while the run is claimed and stops with the
 //! handler or `ctx.cancel`. A cancelled handler hands the run back (`queued`) and releases the
 //! job, so the next delivery resumes at once.
@@ -52,7 +56,9 @@ use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
-use super::budget::{BudgetConfig, PricingTable, budget_guard, meter_keyed};
+use super::budget::{
+    BudgetConfig, CallMeter, MeterWrites, PricingTable, budget_guard, meter_keyed,
+};
 use super::kinds::{self, GenerateReportPayload, KIND_GENERATE_REPORT};
 use super::providers::CoachingInputProvider;
 use super::retry::retry_delay;
@@ -115,6 +121,8 @@ pub struct ReportDeps {
     pub pricing: Arc<PricingTable>,
     pub now: Arc<dyn Fn() -> OffsetDateTime + Send + Sync>,
     pub heartbeat_every: Duration,
+    /// The worker's in-flight metering writes (ADR 0061 Amendment 1).
+    pub meter_writes: MeterWrites,
 }
 
 /// R1's `Handler` for [`KIND_GENERATE_REPORT`].
@@ -287,7 +295,9 @@ fn usage_key(claim: &RunClaim, what: &str) -> String {
 }
 
 /// Every paid call of one claim, by section, in call order, recorded the moment the client
-/// returns it (review I2). The job meters it on every terminal path (done, degraded, retry,
+/// returns it (review I2), and each call is metered as it is recorded ([`LedgerClient`], ADR
+/// 0061 Amendment 1), so a handler aborted outright (a forced shutdown) loses no paid call. The
+/// job still meters the ledger on every terminal path (done, degraded, retry,
 /// failed, lost, cancelled) under the same keys `on_section` uses, so a call already metered
 /// with its section is a no-op (`ON CONFLICT`) and a call no `on_section` committed is metered
 /// exactly once: attempt 1 of a section whose repair failed, an outcome whose store rolled
@@ -323,13 +333,20 @@ impl Ledger {
         self.tasks.iter().find(|(_, t)| t == task).map(|(k, _)| *k)
     }
 
-    fn record(&self, req: &StructuredRequest, r: &StructuredResult) {
+    /// Records the call; returns its section, the index of its first record in that section's
+    /// list (its metering key position) and its records.
+    fn record(
+        &self,
+        req: &StructuredRequest,
+        r: &StructuredResult,
+    ) -> (Option<SectionKey>, usize, Vec<CallRecord>) {
         let section = self.section_of(req);
+        let records = CallRecord::from_result(r, false);
         let mut calls = self.calls.lock().unwrap_or_else(|e| e.into_inner());
-        calls
-            .entry(section)
-            .or_default()
-            .extend(CallRecord::from_result(r, false));
+        let list = calls.entry(section).or_default();
+        let first = list.len();
+        list.extend(records.iter().cloned());
+        (section, first, records)
     }
 
     /// The recorded calls, grouped by key prefix.
@@ -356,10 +373,12 @@ impl Ledger {
 }
 
 /// The run's client: the claim's [`AiClient`], with every structured result recorded in the
-/// [`Ledger`] before it is handed back.
+/// [`Ledger`] and metered (ADR 0061 Amendment 1) before it is handed back.
 struct LedgerClient {
     inner: Arc<dyn AiClient>,
     ledger: Arc<Ledger>,
+    meter: CallMeter,
+    claim: RunClaim,
 }
 
 impl AiClient for LedgerClient {
@@ -370,7 +389,12 @@ impl AiClient for LedgerClient {
         Box::pin(async move {
             let r = self.inner.structured(req).await;
             if let Ok(res) = &r {
-                self.ledger.record(req, res);
+                // No await point between the response and the spawned write (see `meter_now`).
+                let (section, first, records) = self.ledger.record(req, res);
+                let what = section.map_or("unknown", SectionKey::as_str);
+                self.meter
+                    .meter_now(&usage_key(&self.claim, what), first, records)
+                    .await;
             }
             r
         })
@@ -548,7 +572,8 @@ impl Run<'_> {
     }
 
     /// Meters the ledger in its own transaction, bounded by `grace` (a cancelled or failed
-    /// attempt, before it hands the run back). A failure is logged: the calls are then lost.
+    /// attempt, before it hands the run back). Normally a no-op: each call was metered when it
+    /// returned; this catches a call whose write failed then. A failure is logged.
     async fn meter_unsettled(&self, grace: Duration) {
         let Some(ledger) = self.ledger() else { return };
         let work = async {
@@ -926,7 +951,20 @@ impl Run<'_> {
             let sink = sink.clone();
             Box::pin(async move { sink.store(o).await })
         };
-        let ai = LedgerClient { inner, ledger };
+        let ai = LedgerClient {
+            inner,
+            ledger,
+            meter: CallMeter {
+                pool: d.pool.clone(),
+                pricing: d.pricing.clone(),
+                account_id,
+                feature: AiFeature::Report,
+                ref_id: self.claim.id.to_string(),
+                requested_model: Models::REPORT,
+                writes: d.meter_writes.clone(),
+            },
+            claim: self.claim,
+        };
         let res = generate_report(
             &ai,
             &guard,
@@ -1135,8 +1173,11 @@ impl Handler for GenerateReportHandler {
     /// runner gives handlers 1 s, less than [`CANCEL_GRACE`]): hand it back here, so the next
     /// delivery resumes at once instead of waiting for the run to look stale. Fenced like the
     /// analyse reset: the job is locked while still `queued` (`FOR UPDATE SKIP LOCKED`, like the
-    /// claims), so a run whose job was claimed again is left to its new worker. Paid calls the
-    /// aborted handler had not metered yet are lost with its ledger.
+    /// claims), so a run whose job was claimed again is left to its new worker. Metering is not
+    /// its job: each paid call's write was spawned when the response arrived and outlives the
+    /// abort, and the worker's shutdown waits for it before closing the pool (ADR 0061
+    /// Amendment 1). The one call that cannot be metered is a request still in flight when the
+    /// force lands: it was sent, may be billed, and reported no usage.
     fn on_released<'a>(&'a self, job: &'a Job) -> BoxFuture<'a, ()> {
         Box::pin(async move {
             if let Err(e) = self.hand_back_released(job).await {

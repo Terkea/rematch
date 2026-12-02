@@ -111,3 +111,19 @@ The computed report always ships. A section that cannot be generated is shown as
 - **Claims are fenced.** The claim's `started_at` is a token. Every write locks the run row and checks the token, so a zombie worker can never overwrite a run that was reclaimed (a redelivered job takes over a `running` run whose heartbeat is older than 60 s) or reset by `ai-reconcile`. The heartbeat is written every 15 s.
 - **The free plan's interval.** A free account gets one report per 30 days, apart from the onboarding report. A request inside the interval fails with `plan_interval`. The check is repeated under the report-versioning lock, in the transaction that creates the report, so two concurrent free runs cannot both pass it.
 - **A dead job never fails a live run.** `on_dead` fails the run only when no worker holds it with a fresh heartbeat.
+
+## Amendment 1 (2026-12-02): a paid call is metered when it returns
+
+**Problem.** The report job held each paid call in its in-memory ledger until a settle wrote it: `on_section`, a terminal path, or the cancel path's `meter_unsettled` (up to `CANCEL_GRACE`, 5 s). A forced shutdown gives handlers only `FORCE_GRACE` (1 s) and then aborts the task (#208). An abort that landed after a call returned but before a settle committed dropped the ledger with the task, so a call Anthropic had already billed never reached `ai_usage`. The budget then under-counted spend. The weekly-review and change-note jobs had the same gap in their `RecordingClient`.
+
+**Decision.**
+
+- Every job's recording client meters each paid call the moment its response arrives (`jobs::budget::CallMeter::meter_now`), before handing the result back. The write runs in a task of its own, spawned with no await point after the response is received, and the client then waits for it. Aborting the handler drops only that wait, never the write.
+- The rows use the same idempotency keys the settles use (`report:<run>:<claim>:<section>:<i>`, `weekly:<row>:<lease>:<i>`, `wchange:<row>:<lease>:<i>`), so a settle adds nothing for a call already metered and still meters one whose early write failed. The existing settles stay as that fallback.
+- A detached write can still be cut off by the exit: the shutdown closes the pool and the process exits. So every write is tracked in the worker's `MeterWrites`, and the shutdown waits for them after forcing the runners and before closing the pool, for the rest of the grace and at least `METER_WRITES_BOUND` (1 s, inside the 3 s hard deadline). A write still pending then is logged by its key and the exit code is 1.
+
+**Why not settle in `on_released`.** `on_released` runs after the abort, but the ledger lives in the aborted task's memory and is gone by then. Keeping it would mean persisting the ledger anyway, and an abort could still land between the response and that write.
+
+**What can still be lost.** A request still in flight when the force lands: it was sent, Anthropic may bill it, and the aborted handler never receives its usage, so nothing can meter it. The same holds when the process is killed outright (SIGKILL, a crash) or the database is unreachable at exit: then a pending write fails, and the shutdown names it in its log.
+
+**Consequences.** Spend is visible to `budget_guard` a little sooner, once the call returns instead of once its section is stored. A call costs one short extra transaction. Tests: `a_forced_shutdown_waits_for_the_metering_write_it_left_in_flight` (worker, a real shutdown with the write held on a lock of `ai_usage`, the worker's runtime dropped at exit); `a_handler_aborted_mid_write_still_meters_its_paid_call`, `a_review_aborted_mid_write_still_meters_its_paid_call` and `a_note_aborted_mid_write_still_meters_its_paid_call` (the handler aborted while its write is in flight); `a_forced_abort_after_a_paid_call_loses_none_of_its_cost` and `an_aborted_review_has_already_metered_its_paid_call` (aborted after the write).

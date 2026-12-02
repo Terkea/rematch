@@ -1,6 +1,8 @@
 //! Task 19: the `explain-weakness-change` job. One note per change the R2 timeline detected,
 //! written on the lighter model by Task 15's generator, against the T12 fake client only.
 
+#[path = "support/meter_abort.rs"]
+mod meter_abort;
 #[path = "support/item_jobs.rs"]
 mod support;
 
@@ -329,6 +331,21 @@ async fn a_cancelled_note_is_released_pending_and_meters_the_paid_call(pool: PgP
     assert_eq!(r.retry_count, 0);
     assert_eq!(usage_rows(&pool, a).await.len(), 1, "the paid first call");
     assert!(events(&pool, a).await.is_empty());
+}
+
+/// A handler aborted while its paid call's metering write is still in flight (held on a lock)
+/// still meters the call, once (ADR 0061 Amendment 1).
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_note_aborted_mid_write_still_meters_its_paid_call(pool: PgPool) {
+    let a = account(&pool, "ch10").await;
+    enqueue(&pool, a).await;
+    let id = row(&pool, a, TACTICS).await.id;
+    let h = ExplainChangeHandler(deps(&pool, Some(fake(|_| Ok(json!({ "nope": true }))))));
+    let lock = meter_abort::lock_usage(&pool).await;
+    let handler = tokio::spawn(async move { h.handle(note_job(id), ctx()).await });
+    meter_abort::abort_mid_write(&pool, lock, handler).await;
+    meter_abort::settles_at(1, || async { usage_rows(&pool, a).await.len() }).await;
+    assert_eq!(row(&pool, a, TACTICS).await.status, "pending");
 }
 
 /// Odd calls are paid but unusable; even calls (the repairs) are unavailable.

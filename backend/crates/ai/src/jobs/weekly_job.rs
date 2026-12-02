@@ -60,7 +60,7 @@ use crate::events::{EmitError, JOB_FAILED, JobFailed, WEEKLY_REVIEW_READY, Weekl
 use crate::generate::section::{CallRecord, SectionError};
 use crate::generate::weekly::{WeeklyOutcome, generate_weekly_review};
 use crate::input::types::TimeClass;
-use crate::jobs::budget::{BudgetConfig, budget_guard, meter_keyed};
+use crate::jobs::budget::{BudgetConfig, CallMeter, MeterWrites, budget_guard, meter_keyed};
 use crate::jobs::kinds::{KIND_WEEKLY_REVIEW, WeeklyReviewPayload, enqueue_weekly};
 use crate::jobs::report_job::CANCEL_GRACE;
 use crate::jobs::retry::retry_delay;
@@ -79,6 +79,8 @@ pub struct AiItemDeps {
     pub budgets: BudgetConfig,
     pub pricing: Arc<PricingTable>,
     pub now: Arc<dyn Fn() -> OffsetDateTime + Send + Sync>,
+    /// The worker's in-flight metering writes (ADR 0061 Amendment 1).
+    pub meter_writes: MeterWrites,
 }
 
 /// The `job.failed` reasons of weekly reviews and change notes.
@@ -185,19 +187,24 @@ impl Metering<'_> {
     }
 }
 
-/// The item's client: every structured result is recorded the moment the client returns it, so
-/// a handler cancelled mid-generation still meters the calls already paid (a request in flight
-/// at the cancel reports no usage, as in the report job).
+/// The item's client: every structured result is recorded and metered (under the delivery's
+/// key, ADR 0061 Amendment 1) the moment the client returns it, so a handler cancelled or
+/// aborted mid-generation loses no paid call (a request in flight at the cancel reports no
+/// usage, as in the report job). The later [`Metering`] settles use the same keys.
 pub(crate) struct RecordingClient {
     inner: Arc<dyn AiClient>,
     calls: Mutex<Vec<CallRecord>>,
+    meter: CallMeter,
+    key: String,
 }
 
 impl RecordingClient {
-    pub(crate) fn new(inner: Arc<dyn AiClient>) -> RecordingClient {
+    pub(crate) fn new(inner: Arc<dyn AiClient>, meter: CallMeter, key: String) -> RecordingClient {
         RecordingClient {
             inner,
             calls: Mutex::default(),
+            meter,
+            key,
         }
     }
 
@@ -214,10 +221,15 @@ impl AiClient for RecordingClient {
         Box::pin(async move {
             let r = self.inner.structured(req).await;
             if let Ok(res) = &r {
-                self.calls
-                    .lock()
-                    .unwrap_or_else(|e| e.into_inner())
-                    .extend(CallRecord::from_result(res, false));
+                // No await point between the response and the spawned write (see `meter_now`).
+                let records = CallRecord::from_result(res, false);
+                let first = {
+                    let mut calls = self.calls.lock().unwrap_or_else(|e| e.into_inner());
+                    let first = calls.len();
+                    calls.extend(records.iter().cloned());
+                    first
+                };
+                self.meter.meter_now(&self.key, first, records).await;
             }
             r
         })
@@ -459,7 +471,20 @@ impl WeeklyReviewHandler {
         let guard = budget_guard(d.pool.clone(), scope, plan, d.budgets, now);
         // The one safe point that matters: the generation (the only paid part) stops at a
         // cancel; the short state transactions that follow always run to the end.
-        let rec = RecordingClient::new(ai);
+        let key = format!("weekly:{id}:{}", job.lease_token);
+        let rec = RecordingClient::new(
+            ai,
+            CallMeter {
+                pool: d.pool.clone(),
+                pricing: d.pricing.clone(),
+                account_id,
+                feature: AiFeature::WeeklyReview,
+                ref_id: id.to_string(),
+                requested_model: Models::WEEKLY,
+                writes: d.meter_writes.clone(),
+            },
+            key.clone(),
+        );
         let result = tokio::select! {
             biased;
             () = ctx.cancel.cancelled() => None,
@@ -471,7 +496,7 @@ impl WeeklyReviewHandler {
             feature: AiFeature::WeeklyReview,
             ref_id: id.to_string(),
             model: Models::WEEKLY,
-            key: format!("weekly:{id}:{}", job.lease_token),
+            key,
             calls: &calls,
         };
         let Some(result) = result else {

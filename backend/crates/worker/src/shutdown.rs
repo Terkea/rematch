@@ -11,7 +11,10 @@
 //!    aborted handler could not (an analysis puts its game back to `pending`). The window
 //!    bounds the wait for the handlers, not the release: the release runs to completion (or to
 //!    the hard deadline), since a release cut short leaves its jobs leased for a whole lease;
-//! 4. the engines (if not closed yet) and the database pool are closed.
+//! 4. the paid-call metering writes still in flight (spawned by the AI jobs, they outlive an
+//!    aborted handler; ADR 0061 Amendment 1) get up to [`METER_WRITES_BOUND`] to commit, and any
+//!    that do not are logged by name;
+//! 5. the engines (if not closed yet) and the database pool are closed.
 //!
 //! Every step is bounded by the remaining budget (at least [`MIN_STEP`]); failures and timeouts
 //! are logged and make the exit code 1. Because of that floor the steps can overrun the grace a
@@ -22,6 +25,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use ai::jobs::budget::MeterWrites;
 use engine::pool::EnginePool;
 use futures::FutureExt;
 use futures::future::{BoxFuture, join_all};
@@ -37,6 +41,9 @@ pub const DEFAULT_GRACE: Duration = Duration::from_secs(25);
 pub const DEFAULT_HARD_AFTER: Duration = Duration::from_secs(3);
 /// The smallest budget any one step gets, even past the grace.
 pub const MIN_STEP: Duration = Duration::from_millis(100);
+/// The least time the metering writes get before the pool closes, even past the grace. A write
+/// is one short transaction; 1 s fits inside [`DEFAULT_HARD_AFTER`].
+pub const METER_WRITES_BOUND: Duration = Duration::from_secs(1);
 
 /// A job runner that can be drained.
 pub trait Drainable: Send + Sync {
@@ -92,6 +99,8 @@ pub struct ShutdownHandles {
     pub runners: Vec<Box<dyn Drainable>>,
     pub engines: Box<dyn Closable>,
     pub db: Box<dyn Closable>,
+    /// The AI jobs' paid-call metering writes, awaited before `db` closes.
+    pub meter_writes: MeterWrites,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -179,6 +188,18 @@ async fn steps(handles: ShutdownHandles, grace: Duration, started: Instant) -> i
         }
     }
     drop(draining);
+    // A forced handler's metering write runs on after the abort; it needs the pool.
+    let unmetered = handles
+        .meter_writes
+        .wait(budget(1.0).max(METER_WRITES_BOUND))
+        .await;
+    if !unmetered.is_empty() {
+        tracing::error!(
+            calls = ?unmetered,
+            "paid AI calls not metered before the exit; their cost is missing from ai_usage"
+        );
+        failed = true;
+    }
     if !engines_closed {
         failed |= !close("engines", handles.engines.as_ref(), budget(1.0)).await;
     }

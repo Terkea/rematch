@@ -1,6 +1,8 @@
 //! Task 19: the `weekly-review` job. One review per (account, time class, week), written on the
 //! lighter model by Task 15's generator, against the T12 fake client only (no network, no key).
 
+#[path = "support/meter_abort.rs"]
+mod meter_abort;
 #[path = "support/item_jobs.rs"]
 mod support;
 
@@ -428,6 +430,43 @@ async fn a_cancelled_review_is_released_pending_and_meters_the_paid_call(pool: P
     assert_eq!(r.retry_count, 0, "a cancel is not an AI retry");
     assert_eq!(usage_rows(&pool, a).await.len(), 1, "the paid first call");
     assert!(events(&pool, a).await.is_empty());
+}
+
+/// A handler aborted outright (a forced shutdown) after a paid call returned has already
+/// metered it, once (ADR 0061 Amendment 1); the next delivery's settles add nothing for it.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn an_aborted_review_has_already_metered_its_paid_call(pool: PgPool) {
+    let a = account(&pool, "wk14").await;
+    let id = request(&pool, a).await.unwrap();
+    let inner = fake(|_| Ok(json!({ "nope": true })));
+    let hang = support::Hang::new(inner, 2);
+    let h = WeeklyReviewHandler(support::deps_with(&pool, hang.clone()));
+    let task = tokio::spawn(async move { h.handle(weekly_job(id), ctx()).await });
+    // Call 2 (the repair) is in flight, so call 1 has returned through the handler's client.
+    tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        while hang.n.load(std::sync::atomic::Ordering::SeqCst) < 2 {
+            tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+        }
+    })
+    .await
+    .expect("the repair started");
+    task.abort();
+    assert!(task.await.unwrap_err().is_cancelled());
+    assert_eq!(usage_rows(&pool, a).await.len(), 1, "the paid first call");
+    assert_eq!(row(&pool, id).await.status, "pending");
+}
+
+/// As above, but aborted while the metering write is still in flight (held on a lock).
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_review_aborted_mid_write_still_meters_its_paid_call(pool: PgPool) {
+    let a = account(&pool, "wk15").await;
+    let id = request(&pool, a).await.unwrap();
+    let h = WeeklyReviewHandler(deps(&pool, Some(fake(|_| Ok(json!({ "nope": true }))))));
+    let lock = meter_abort::lock_usage(&pool).await;
+    let handler = tokio::spawn(async move { h.handle(weekly_job(id), ctx()).await });
+    meter_abort::abort_mid_write(&pool, lock, handler).await;
+    meter_abort::settles_at(1, || async { usage_rows(&pool, a).await.len() }).await;
+    assert_eq!(row(&pool, id).await.status, "pending");
 }
 
 #[sqlx::test(migrator = "db::MIGRATOR")]
