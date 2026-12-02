@@ -1,0 +1,1069 @@
+{
+  "schema": "recheck-v1",
+  "hash": "f5371a284a762c5ffdfbe8e312913b54be51b9f421758c667535693064876b61",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "section 9): **raise.** At 30 games, the",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "which anything can rank, 120 of 774 clean",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "can rank, 120 of 774 clean players were",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "shown a ranked weakness: 0.155, two-sided 95%",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "ranked weakness: 0.155, two-sided 95% Clopper-Pearson interval",
+      "value": 95,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "95% Clopper-Pearson interval [0.130, 0.182]. The",
+      "value": 0.13,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "95% Clopper-Pearson interval [0.130, 0.182]. The interval",
+      "value": 0.182,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "lies wholly above D3's 0.05, so `decide`",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "eligible build, by about 3.1 times the target.",
+      "value": 3.1,
+      "source": "math_check:EXP-0013:N9 the target is exceeded about",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "ADR 0101's rule: the 80% range above",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "at least `RANK_MIN_EXCESS_PER_GAME = 0.02` points a",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "- At 30 games, W1",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "minimum evidence. They carry 92 of the 124",
+      "value": 92,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "carry 92 of the 124 ranked weaknesses,",
+      "value": 124,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "on its own: W1 0.056 and W9b 0.063",
+      "value": 0.056,
+      "source": "math_check:EXP-0013:N5 W1 and W9b alone flag",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "W1 0.056 and W9b 0.063 of clean players.",
+      "value": 0.063,
+      "source": "math_check:EXP-0013:N5 W1 and W9b alone flag",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "still leave at least 0.114 flagged (`math.md#Result 9`",
+      "value": 0.114,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.114 flagged (`math.md#Result 9`). So",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "only postpone flags to 60 games, where",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "where the share is 0.350.",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "job and stay. At 30 games they held",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "games they held back 208 credible estimates (W5",
+      "value": 208,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "credible estimates (W5 87, W4.missed 66",
+      "value": 87,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "(W5 87, W4.missed 66, W7.traps 55",
+      "value": 66,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "87, W4.missed 66, W7.traps 55); with",
+      "value": 55,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "share would be about 0.363.",
+      "value": 0.363,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "or W9b flag at 30 games\" applies: the",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "- **What 0.155 is.** It is",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "interval's lower end is 0.130.",
+      "value": 0.13,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "secondaries decide nothing.** At 60 games the share",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "builds. The rise to 60 games and the",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "games the share is 0.350 [0.312, 0.390]",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "share is 0.350 [0.312, 0.390],",
+      "value": 0.312,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "share is 0.350 [0.312, 0.390], at",
+      "value": 0.39,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.350 [0.312, 0.390], at 120 games 0.279 [0.243",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "and the fall to 120 fit keys clearing",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.390], at 120 games 0.279 [0.243, 0.317]",
+      "value": 0.279,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "120 games 0.279 [0.243, 0.317] (97.5%",
+      "value": 0.243,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "120 games 0.279 [0.243, 0.317] (97.5% intervals",
+      "value": 0.317,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.279 [0.243, 0.317] (97.5% intervals).",
+      "value": 97.5,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "of the three builds, 0.532, is exploratory",
+      "value": 0.532,
+      "source": "math_check:EXP-0013:N3 ever flagged over the three checkpoints",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "margins against the measured 0.155 at 30 games",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "the measured 0.155 at 30 games and,",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "games and, for EXP-0026, 0.350 at 60 games",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "for EXP-0026, 0.350 at 60 games, not",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "rank more often; at 60 games they already",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "60 games, not against 0.05. EXP-0026 aims",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "games they already flag 0.107 and 0.061 of",
+      "value": 0.107,
+      "source": "math_check:EXP-0013:N7 at 60 games each key alone flags from",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "already flag 0.107 and 0.061 of clean players",
+      "value": 0.061,
+      "source": "math_check:EXP-0013:N7 at 60 games each key alone flags from",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "- Compute: 2,322 profile calls and",
+      "value": 2322,
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "2,322 profile calls and 2,322 rank calls of",
+      "value": 2322,
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "of a budget of 2,322 each (cap 150%",
+      "value": 2322,
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "2,322 each (cap 150%). 51.8",
+      "value": 150,
+      "source": "literal:150",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "each (cap 150%). 51.8 seconds of one",
+      "value": 51.8,
+      "source": "literal:51.8",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "of one core, peak 287.0 MB (`run.out`).",
+      "value": 287,
+      "source": "literal:287",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "Flagged of 774",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "120",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.155",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.130, 0.182],",
+      "value": 0.13,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.130, 0.182], 95%",
+      "value": 0.182,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.130, 0.182], 95%",
+      "value": 95,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "60 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "271",
+      "value": 271,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.350",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.312, 0.390],",
+      "value": 0.312,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.312, 0.390], 97.5%",
+      "value": 0.39,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.312, 0.390], 97.5%",
+      "value": 97.5,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "120 games",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "216",
+      "value": 216,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "0.279",
+      "value": 0.279,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.243, 0.317],",
+      "value": 0.243,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.243, 0.317], 97.5%",
+      "value": 0.317,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "[0.243, 0.317], 97.5%",
+      "value": 97.5,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "At 30 games, the",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "and dispersion) run from 0.116 to 0.202,",
+      "value": 0.116,
+      "source": "math_check:EXP-0013:N8 the six cells at 30 games run from",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "run from 0.116 to 0.202, all above",
+      "value": 0.202,
+      "source": "math_check:EXP-0013:N8 the six cells at 30 games run from",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "and 6, with Result 9.",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "justified, that brings the 30-game clean share",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "30-game clean share to 0.05 or below,",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "it stands (`math.md#Result 9`).",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "its D3 guard against 0.155 at 30 games",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "guard against 0.155 at 30 games and 0.350",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "at 30 games and 0.350 at 60 games",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "games and 0.350 at 60 games, since",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "this design (`math.md#Result 5`).",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "guard against 0.155 at 30 games and 0.350",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "targets cannot rank at 30 (`math.md#Result 7`)",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "at 30 (`math.md#Result 7`),",
+      "value": 7,
+      "source": "literal:7",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "inside its cap of 1 (ADR 0121,",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "One run costs about 0.015 CPU-hours, so",
+      "value": 0.015,
+      "source": "literal:0.015",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "the per-pull-request arena, at 0.47 CPU-hours before it",
+      "value": 0.47,
+      "source": "literal:0.47",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "the difference at the 97.5% level,",
+      "value": 97.5,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "is about ±0.041 at 30 games",
+      "value": 0.041,
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0013,algorithm_id=algo-7.0.1+e90f85190426]/comparison/clean_flagged_30/interval/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "and ±0.054 at 60, as the champion",
+      "value": 0.054,
+      "source": "json:lab/leaderboard.json#/records/[experiment=EXP-0013,algorithm_id=algo-7.0.1+e90f85190426]/comparison/clean_flagged_60/interval/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "the unpaired MOVER interval at 97.5% is about",
+      "value": 97.5,
+      "source": "expr:{json:lab/leaderboard.json#/records/[experiment=EXP-0013,algorithm_id=algo-7.0.1+e90f85190426]/comparison/clean_flagged_30/level}*100",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "is about ±0.041 at 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/decision.md",
+      "quote": "and ±0.054 at 60, as the champion",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/plain.md",
+      "quote": "to speak of. After 30 games, the",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/plain.md",
+      "quote": "We made 774 such players from",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/plain.md",
+      "quote": "Rematch's own ranking. At 30 games, 120",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/plain.md",
+      "quote": "ranking. At 30 games, 120 of them were",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/plain.md",
+      "quote": "not fix it: at 60 games more than",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "- Raise: at 30 games 120 of",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "Raise: at 30 games 120 of 774 clean",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "30 games 120 of 774 clean players were",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "shown a ranked weakness, 0.155 [0.130, 0.182]",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "ranked weakness, 0.155 [0.130, 0.182],",
+      "value": 0.13,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "ranked weakness, 0.155 [0.130, 0.182], about",
+      "value": 0.182,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "0.155 [0.130, 0.182], about 3.1 times D3's target",
+      "value": 3.1,
+      "source": "math_check:EXP-0013:N9 the target is exceeded about",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "times D3's target of 0.05. The champion",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "past their minimums, carry 92 of the 124",
+      "value": 92,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "carry 92 of the 124 flags, and",
+      "value": 124,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "could stop at least 0.114 stay flagged. The",
+      "value": 0.114,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "The minimums held back 208 credible estimates and",
+      "value": 208,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "- 0.155 is the lab",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "- At 60 and 120 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "- At 60 and 120 games the share",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "games the share is 0.350 and 0.279;",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "share is 0.350 and 0.279; they decide",
+      "value": 0.279,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "- What it cost: 2,322 profile builds and",
+      "value": 2322,
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "and as many rankings, 51.8 seconds of one",
+      "value": 51.8,
+      "source": "literal:51.8",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "their D3 guards against 0.155 and 0.350.",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "guards against 0.155 and 0.350.",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "EXP-0013 built 774 synthetic players at",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "30 games 120 of 774 were shown a",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`cli lab rank`. At 30 games 120 of",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "rank`. At 30 games 120 of 774 were",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "estimates. At 60 and 120 games the share",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "shown a ranked weakness: 0.155 [0.130, 0.182]",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D3 guards against EXP-0013's 0.155 and 0.350.",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "ranked weakness: 0.155 [0.130, 0.182] (95%",
+      "value": 0.13,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "ranked weakness: 0.155 [0.130, 0.182] (95% Clopper-Pearson",
+      "value": 0.182,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.155 [0.130, 0.182] (95% Clopper-Pearson)",
+      "value": 95,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(95% Clopper-Pearson), about 3.1 times D3's 0.05.",
+      "value": 3.1,
+      "source": "math_check:EXP-0013:N9 the target is exceeded about",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 3.1 times D3's 0.05. W1 and",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "past their minimums, carry 92 of the 124",
+      "value": 92,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "carry 92 of the 124 flags; without",
+      "value": 124,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "keys' flags at least 0.114 stay flagged. The",
+      "value": 0.114,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The minimums held back 208 credible estimates. At",
+      "value": 208,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "208 credible estimates. At 60 and 120 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "games the share is 0.350 and 0.279 (secondaries",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "against EXP-0013's 0.155 and 0.350.",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share is 0.350 and 0.279 (secondaries, deciding",
+      "value": 0.279,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "how many are shown a ranked weakness at their first report, 30 games?",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "clean players flagged at 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "simulated clean players at 30 games, five weakness types",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "ranked as the lab runs it (EXP-0013); at 60 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "At or below 0.05",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "The 80% interval lies wholly above 0.05.",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "The 80% interval lies wholly above 0.05.",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    }
+  ],
+  "files": [
+    {
+      "path": "lab/experiments/EXP-0013/preregistration.md",
+      "text_sha256": "adf5877195f9b0a9d3fc00cfaa6ca3812a34184edbd87337f86f288bdc93efe1"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "- Raise: at 30 games 120 of",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "Raise: at 30 games 120 of 774 clean",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "30 games 120 of 774 clean players were",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "shown a ranked weakness, 0.155 [0.130, 0.182]",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "ranked weakness, 0.155 [0.130, 0.182],",
+      "value": 0.13,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "ranked weakness, 0.155 [0.130, 0.182], about",
+      "value": 0.182,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "0.155 [0.130, 0.182], about 3.1 times D3's target",
+      "value": 3.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N9 the target is exceeded about"
+    },
+    {
+      "quote": "times D3's target of 0.05. The champion",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "past their minimums, carry 92 of the 124",
+      "value": 92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums"
+    },
+    {
+      "quote": "carry 92 of the 124 flags, and",
+      "value": 124,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums"
+    },
+    {
+      "quote": "could stop at least 0.114 stay flagged. The",
+      "value": 0.114,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "The minimums held back 208 credible estimates and",
+      "value": 208,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "- 0.155 is the lab",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "- At 60 and 120 games",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "- At 60 and 120 games the share",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "games the share is 0.350 and 0.279;",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "share is 0.350 and 0.279; they decide",
+      "value": 0.279,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "- What it cost: 2,322 profile builds and",
+      "value": 2322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,"
+    },
+    {
+      "quote": "and as many rankings, 51.8 seconds of one",
+      "value": 51.8,
+      "rounding": "exact",
+      "source": "literal:51.8",
+      "note": "lab/experiments/EXP-0013/run.out@\"wall_seconds 51.8\" (the registered run)"
+    },
+    {
+      "quote": "their D3 guards against 0.155 and 0.350.",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "guards against 0.155 and 0.350.",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    }
+  ]
+}

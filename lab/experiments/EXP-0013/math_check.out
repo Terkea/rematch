@@ -1,0 +1,36 @@
+PASS  R0 774 players in 6 cells of 129
+PASS  R0 the budget is one profile and one ranking a player and checkpoint, 2,322 of each
+PASS  R0 the checkpoints are 30, 60 and 120
+PASS  R0 the target is 0.05, the decision level 95% and the secondaries' 97.5%
+PASS  R0 MIN_GAMES is 30 in priority.rs
+PASS  R0 min_evidence is 1,000 for W1, 15 for W5 and n0 = 40 for W4.missed, W7.traps, W9b
+PASS  R1 the variance gap is the sum of squared deviations
+PASS  R2 B(x; n, p) = 1 - I_p(x + 1, n - x): largest gap 5.6e-17
+PASS  R2 analysis.py's bounds invert the binomial tests at every count: 1.9e-14
+PASS  R2 c* = 26 and r* = 52 at N = 774: 26, 52
+PASS  R2 decide holds exactly at x <= c* and raises exactly at x >= r*
+PASS  R3 the boundary errors are 0.0178 and 0.0208: 0.0178, 0.0208
+PASS  R3 hold at p >= t and raise at p <= t each at most 0.025
+PASS  R4 Hoeffding's two inequalities on 40 random Poisson-binomial laws: 0 violations
+PASS  R4 the four conditions hold at N = 774: [True, True, True, True]
+PASS  R4 simulation of six unequal cells against the binomial bounds: hold@0.05 0.0172 at most 0.0178; raise@0.05 0.0205 at most 0.0208; hold@0.025 0.9411 at least 0.9446; raise@0.075 0.8107 at least 0.8133
+PASS  R5 the power at 774 is 0.9446 to hold and 0.8133 to raise: 0.9446, 0.8133
+PASS  R5 the smallest N is 744, stably 774; 1,158 for 0.02 and 552 for 0.03: {0.02: (1080, 1158), 0.025: (744, 774), 0.03: (522, 552)}
+PASS  R5 power.json agrees with the binomial law
+PASS  R6 each secondary errs at most 0.0125 a side, the two at most 0.025: 0.0111
+PASS  R7 at 30 games: W4.missed 0.0463, W5 0.1754, W1 and W9b short below 1e-4, W7.traps never: 0.0463, 0.1754, 3.1e-57, 7.7e-05
+PASS  R7 at 60 games every key reaches its minimum with probability above 0.99: 0.9950
+PASS  R7 the chances are EXP-0002's generator's
+PASS  R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the minimums by default: 0.0331, 0.0339, 0.5728
+PASS  R8 two looks: hold by default at 0.055, 0.06 and 0.065 is: 0.836, 0.573, 0.274
+PASS  N1 the primary is: 120 of 774, 0.155 [0.130, 0.182], raise
+PASS  N2 at 60 games the share is: 271 of 774, 0.350 [0.312, 0.390]
+PASS  N2 at 120 games the share is: 216 of 774, 0.279 [0.243, 0.317]
+PASS  N3 ever flagged over the three checkpoints: 412 of 774, 0.532
+PASS  N4 at 30 games, ranked weaknesses and the keys past their minimums: 124 ranked weaknesses on 120 players; W1 43, W9b 49, together 92; W5 27, W4.missed 5, W7.traps 0
+PASS  N5 W1 and W9b alone flag: 0.056 and 0.063 of clean players at 30 games
+PASS  N6 Result 9: without the held-back keys' flags the share is at least: 0.114 (88 of 774); the minimums held back 208 credible estimates (W5 87, W4.missed 66, W7.traps 55); any credible estimate 0.363
+PASS  N7 at 60 games each key alone flags from: 0.061 to 0.120 (W7.traps 0.061, W1 0.065, W9b 0.066, W4.missed 0.107, W5 0.120)
+PASS  N8 the six cells at 30 games run from: 0.116 to 0.202
+PASS  N9 the target is exceeded about: 3.1 times at 30 games
+PASS: 0 failed

@@ -193,14 +193,14 @@
       "value": 0.27,
       "source": "expr:({json:lab/experiments/EXP-0015/results.json#/detection/0/k} + {json:lab/experiments/EXP-0015/results.json#/detection/1/k} + {json:lab/experiments/EXP-0015/results.json#/detection/2/k}) / ({json:lab/experiments/EXP-0015/results.json#/detection/0/n} + {json:lab/experiments/EXP-0015/results.json#/detection/1/n} + {json:lab/experiments/EXP-0015/results.json#/detection/2/n}) - ({json:lab/experiments/EXP-0015/results.json#/primary/cells/0/share} + {json:lab/experiments/EXP-0015/results.json#/primary/cells/1/share} + {json:lab/experiments/EXP-0015/results.json#/primary/cells/2/share}) / 3",
       "rounding": "2dp",
-      "note": "the pooled 100-point detection minus the mean false-alarm rate of the three lengths, as lab/findings.md:12 describes it"
+      "note": "the pooled 100-point detection minus the mean false-alarm rate of the three lengths, as the findings row \"EXP-0015 re-run on algo-6.0.0: the cost of fewer false alarms\" describes it"
     },
     {
       "quote": "it is about 0.27 before and 0.43 after",
       "value": 0.43,
       "source": "expr:{json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/detection_100/value} - ({json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_60/value} + {json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_120/value} + {json:lab/leaderboard.json#/records/[experiment=EXP-0015,algorithm_id=algo-6.0.0+f40a2b27677a]/metrics/false_alarm_250/value}) / 3",
       "rounding": "2dp",
-      "note": "algo-6.0.0's pooled 100-point detection minus its mean false-alarm rate, as lab/findings.md:12 describes it; EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a)"
+      "note": "algo-6.0.0's pooled 100-point detection minus its mean false-alarm rate, as the findings row \"EXP-0015 re-run on algo-6.0.0: the cost of fewer false alarms\" describes it; EXP-0015's arena re-run on algo-6.0.0 (lab/leaderboard.json, the record of EXP-0015 on algo-6.0.0+f40a2b27677a)"
     }
   ]
 }

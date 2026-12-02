@@ -155,46 +155,53 @@
       "note": "lab/experiments/EXP-0002/preregistration.md:19 (the band)"
     },
     {
-      "quote": "how many are shown a rank-1 weakness?",
-      "value": 1,
-      "source": "literal:1",
+      "quote": "how many are shown a ranked weakness at their first report, 30 games?",
+      "value": 30,
+      "source": "literal:30",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"ayers (ADR 0114), the sha\" (the rank-1 weakness)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (the first eligible build)"
     },
     {
-      "quote": "At or below 0.05, which needs 32 clean players",
+      "quote": "clean players flagged at 30 games",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (the first eligible build)"
+    },
+    {
+      "quote": "simulated clean players at 30 games, five weakness types",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (the first eligible build)"
+    },
+    {
+      "quote": "ranked as the lab runs it (EXP-0013); at 60 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (EXP-0013 checkpoints)"
+    },
+    {
+      "quote": "At or below 0.05",
       "value": 0.05,
       "source": "literal:0.05",
       "rounding": "exact",
       "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"rs: at most 0.05, which need\" (D3)"
     },
     {
-      "quote": "At or below 0.05, which needs 32 clean players",
-      "value": 32,
-      "source": "literal:32",
-      "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"which needs 32 clean contr\" (D3)"
-    },
-    {
-      "quote": "counts its two pilot controls flagged at any checkpoint up to 80 games",
+      "quote": "The 80% interval lies wholly above 0.05.",
       "value": 80,
       "source": "literal:80",
       "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"point up to 80 games: both\" (the two clean_false_alarms)"
+      "note": "site/scripts/kpi-charts.mjs@\"Every interval the scorecard computes itself is an 80% one\" (ADR-WEB-19)"
     },
     {
-      "quote": "neither of which can show the 0.05 target",
+      "quote": "The 80% interval lies wholly above 0.05.",
       "value": 0.05,
       "source": "literal:0.05",
       "rounding": "exact",
       "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"rs: at most 0.05, which need\" (D3)"
-    },
-    {
-      "quote": "at 32 clean players.",
-      "value": 32,
-      "source": "literal:32",
-      "rounding": "exact",
-      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"which needs 32 clean contr\" (D3, EXP-0013)"
     },
     {
       "quote": "told “falling” at 120 games, and how often is a 100-point fall caught?",

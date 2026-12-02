@@ -1,0 +1,38 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "to speak of. After 30 games, the",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "We made 774 such players from",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "Rematch's own ranking. At 30 games, 120",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "ranking. At 30 games, 120 of them were",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "not fix it: at 60 games more than",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    }
+  ]
+}

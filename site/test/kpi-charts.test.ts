@@ -560,3 +560,37 @@ describe("the claims markers (ADR 0121)", () => {
     expect(fx).toContain('data-claims="generated:site/test/fixtures/bench-history.json"');
   });
 });
+
+describe("D3 from EXP-0013's clean players (the current champion)", () => {
+  // The pinned tests above stand at algo-6.0.0, before EXP-0013; D3 is measured from the champion's
+  // own record, so this reads the current manifest's champion and pins the row to that record.
+  const m = buildScorecard(board, null, { champion, changelog, baseline });
+  const rec = board.records
+    .filter(
+      (r: { experiment: string; algorithm_id: string }) =>
+        r.experiment === "EXP-0013" && r.algorithm_id === champion,
+    )
+    .at(-1);
+  const LB = 'data-claims="generated:lab/leaderboard.json"';
+  it("reads the 30-game share and its 80% interval from the record, and shows 60 games", () => {
+    expect(rec).toBeTruthy();
+    const [k, n] = rec.measures["30"];
+    const [k60, n60] = rec.measures["60"];
+    const d3 = row(m, "d3");
+    expect(d3.tier).toBe("synthetic");
+    expect(d3.value).toBeCloseTo(k / n, 9);
+    expect(d3.interval).toEqual(wilson(k, n));
+    expect(d3.status).toBe(
+      statusFor(wilson(k, n) as [number, number] | null, { kind: "max", value: 0.05 }),
+    );
+    const page = scorecardPage(m);
+    expect(page).toContain(`<span class="sc-num" ${LB}>${fmt(k / n)}</span>`);
+    expect(page).toContain(`<span ${LB}>${k} of ${n}</span> simulated clean players at 30 games`);
+    expect(page).toContain(
+      `at 60 games <span ${LB}>${fmt(k60 / n60)} ${fmtInterval(wilson(k60, n60))}</span>`,
+    );
+    expect(m.rows.filter((r: Row) => r.tier === "unmeasured").map((r: Row) => r.id)).not.toContain(
+      "d3",
+    );
+  });
+});

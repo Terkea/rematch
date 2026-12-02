@@ -1,0 +1,68 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "upper-bound-one-player-too-many",
+      "why": "The upper bound inverts the binomial test of one player too many, so this file's interval no longer matches the Clopper-Pearson bound analysis.py computes.",
+      "find": "lambda p: stats.binom.cdf(x, n, p) - a / 2",
+      "replace": "lambda p: stats.binom.cdf(x, n + 1, p) - a / 2",
+      "must_fail": ["R2 analysis.py's bounds invert the binomial tests at every count"]
+    },
+    {
+      "id": "variance-gap-not-squared",
+      "why": "The deviations are summed without squaring, which is zero, so the variance gap of Result 1 no longer equals it.",
+      "find": "    rhs = sum((p - pbar) ** 2 for p in ps)",
+      "replace": "    rhs = sum((p - pbar) for p in ps)",
+      "must_fail": ["R1 the variance gap is the sum of squared deviations"]
+    },
+    {
+      "id": "poisson-binomial-swaps-outcomes",
+      "why": "Each Bernoulli puts its chance on 0 instead of 1, so the law is of the count of players not flagged and breaks Hoeffding's lower-tail inequality.",
+      "find": "        law = np.convolve(law, [1 - p, p])",
+      "replace": "        law = np.convolve(law, [p, 1 - p])",
+      "must_fail": ["R4 Hoeffding's two inequalities on 40 random Poisson-binomial laws"]
+    },
+    {
+      "id": "hold-at-one-sided-alpha",
+      "why": "The hold test spends the whole 5% on one side instead of 2.5%, so the largest count the rule holds at moves and the sample size no longer matches power.json.",
+      "find": "    holds = xs[cdf <= a / 2]",
+      "replace": "    holds = xs[cdf <= a]",
+      "must_fail": [
+        "R2 c* = 26 and r* = 52 at N = 774",
+        "R5 power.json agrees with the binomial law"
+      ]
+    },
+    {
+      "id": "w5-minimum-off-by-one",
+      "why": "W5's minimum evidence is read as 16 chances, not 15, so its chance of reaching it at 30 games is no longer the quoted one.",
+      "find": "    w5 = stats.binom.sf(14, 30, 0.4)",
+      "replace": "    w5 = stats.binom.sf(15, 30, 0.4)",
+      "must_fail": [
+        "R7 at 30 games: W4.missed 0.0463, W5 0.1754, W1 and W9b short below 1e-4, W7.traps never"
+      ]
+    },
+    {
+      "id": "pooled-rule-wrong-size",
+      "why": "The pooled rule cuts at the one-run counts, as if the follow-up added no players, so the two-look errors move.",
+      "find": "    c2, r2 = cut_points(2 * N, ALPHA)",
+      "replace": "    c2, r2 = cut_points(N, ALPHA)",
+      "must_fail": [
+        "R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the minimums by default"
+      ]
+    },
+    {
+      "id": "primary-at-the-secondary-level",
+      "why": "The primary interval is recomputed at the secondaries' 97.5% level, so it no longer matches the committed 95% bounds.",
+      "find": "    lo, hi = lower(x, n, ALPHA), upper(x, n, ALPHA)",
+      "replace": "    lo, hi = lower(x, n, ALPHA2), upper(x, n, ALPHA2)",
+      "must_fail": ["N1 the primary is"]
+    },
+    {
+      "id": "floor-share-adds-the-held-back-flags",
+      "why": "Result 9 adds the past-minimum keys' flags to the held-back ones instead of taking them away, so the floor-only bound falls below the target.",
+      "find": "    others = flags - past",
+      "replace": "    others = flags + past",
+      "must_fail": ["N6 Result 9: without the held-back keys' flags the share is at least"]
+    }
+  ]
+}
