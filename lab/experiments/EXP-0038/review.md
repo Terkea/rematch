@@ -106,3 +106,56 @@ Accepted for freeze. These checks all hold:
 - **The checks pass.** `math_check.py` passes, identical to `math_check.out`. Mutants: 5, 0 problems.
 - **No run since the review.** There is no `results.json` or `figures/` in the folder or in any branch's history.
 - **The text changes are as required.** The ship text renames `rank-v1` to `rank-v2` under a major bump. The nearly vacuous 30-game guard tests are named in sections 0, 4 and 9.
+
+## Part two: the result
+
+The same critic read `results.json`, `figures/floor-grid.png` and `run.out`, as committed in `e1852029`, against the registration frozen at `exp-0038-freeze` (`5cc41484`).
+
+What it checked and found right:
+
+- **The frozen code.** Between the tag and the results commit, only `results.json`, `figures/` and `run.out` are added. `analysis.py`'s sha256 is still `ea7f3584…454f134`, the hash in section 10.
+- **Reproduction.** I ran it once in `rematch-lab:cl` under `--memory=1g --cpus=1`. The image's cli reports `algo-7.1.0+655b988093e6`. The run exits 0, and its `results.json` is byte-identical to the committed one. The compute is 46,716 profile calls and 46,716 rank calls of a 46,716 budget each. The identity held on every estimate: no estimate fell within 1e-9 of a floor, and the largest relative error of the scaled excess was 3.0e-16. The monotonicity check did not stop the run.
+- **The image is not a deviation.** `algo-7.1.0+655b988093e6` is exactly the reference registered in section 3. The feasibility run's `:st` (`algo-7.0.1`) was the off-version one, and it is retired with its seeds.
+- **The clean arm, recomputed** with my own Clopper-Pearson code (binomial bisection, not scipy): 21 of 774 is 0.0271, interval [0.0169, 0.0412]. The counts fall monotonically along the grid, as Result 2(a) requires. 0.070 flags 36 players (upper end 0.0638), above EXP-0013's $c^\* = 26$. 0.075 flags 21. So **0.075 is the smallest grid floor that meets the clean criterion**, and it is the candidate.
+- **The reference floor replicates EXP-0013 on fresh seeds.** At 0.02, 114 of 774 is 0.147 [0.123, 0.174], against EXP-0013's 0.155 [0.130, 0.182].
+- **The guard, recomputed** with my own Newcombe method-10 code from the committed paired tables at 0.075:
+
+| Test | Table $(n_{11}, n_{10}, n_{01}, n_{00})$ | Recall, reference → 0.075 | Difference | 90% interval | Holds |
+|---|---|---|---|---|---|
+| W4.missed at 80 | (17, 0, 97, 6) | 0.950 → 0.142 | −0.808 | [−0.857, −0.737] | no |
+| W7.traps at 80 | (23, 0, 95, 2) | 0.983 → 0.192 | −0.792 | [−0.844, −0.720] | no |
+| W5 at 80 | (111, 0, 9, 0) | 1.000 → 0.925 | −0.075 | [−0.125, −0.037] | no |
+| W4.missed at 30 | (6, 0, 2, 112) | 0.067 → 0.050 | −0.017 | [−0.047, 0.007] | yes |
+| W1, W9b (30, 80), W5 at 30, W7.traps at 30 | no discordant player | unchanged | 0 | about ±0.02 | yes |
+
+  All agree with `results.json` to six decimals. Three tests fail, so `decide` says **"the floor costs detection"** at 0.075.
+- **Deviations.** None. One run, on the registered namespace and the registered version, within budget, with no early look.
+
+### What the decision record must say plainly
+
+1. **The floor stays at 0.02, and D3 stays failed.** Nothing ships. The record gives the candidate, 0.075, and the cost of each type with its interval:
+   - W4.missed and W7.traps lose about four in five of their detections at 80 games, and that loss is shown, far beyond the 0.10 margin;
+   - W5's loss of 0.075 is shown (its upper end is below 0), but a loss as large as the margin is not shown, only not ruled out.
+2. **No single global floor fixes D3 without hiding missed mates and early traps.** The false flags and the real detections pull in opposite directions on this grid.
+   - The clean flags that 0.075 removes are mostly W1's and W9b's: 44 to 7 and 56 to 5.
+   - The guard flaws it hides are W4.missed's and W7.traps', whose true excess is 0.052 to 0.068 (Result 5), below the candidate.
+   - W1 and W9b flaws (true excess 0.59 to 0.90) were never at risk, and their tests were unchanged.
+
+   The record must say this follows from where the suite's flaws sit, and that it is bounded by the guard's two small flaws. Smaller real flaws in the other keys were not in the guard.
+3. **The 30-game tests of W7.traps and W4.missed carried no information,** as registered. All the detection evidence is at 80 games.
+4. **A per-key floor, as a follow-up.** The data support it as the next question, with two cautions the record must carry, and G11 needs a `math.md` result before `decision.md` can name it.
+   - **The clean arm can be computed exactly; the guard cannot.** A clean player's flag depends only on which keys are credited, so scaling one key's rows emulates a per-key floor exactly for the clean arm (Result 1, for each key on its own). The guard's recall at 2 depends on the order across keys, and section 3 already says it cannot be emulated that way. So the follow-up needs a product candidate branch for the guard, or a proof that the cross-key order cannot change the top two for the suite's flaws.
+   - **W1 and W9b alone may not be enough.** At 30 games, at today's floor for the other keys, W5 still flags 16 clean players and W4.missed 4, whatever W1's and W9b's floor (`clean_by_key`). W5's 16 do not move at all until 0.070. Even if W1 and W9b flagged no one, the share would be at least 16 of 774, 0.021, and could reach 20 of 774. At a true share of 0.025 to 0.03 the rule holds only 0.94 to 0.76 of the time (Result 4). So the follow-up's `math.md` result must bound its clean share from these committed counts and give its power. It should consider W5 as well, whose own guard lost 0.075 at 0.075.
+   - **A W1 and W9b floor cannot fail this guard.** Raising it to any value below 0.59 costs the suite's W1 and W9b flaws nothing, so the guard cannot fail. A rule that cannot fail is what step 3 rejects. The follow-up must add smaller W1 and W9b flaws to its guard (rates whose true excess spans its grid), or its guard proves nothing.
+5. **EXP-0010 and EXP-0026.** The champion's D3 is replicated on fresh seeds: 0.147 at 30 games. Both experiments set their D3 margins against the measured value, not 0.05, as EXP-0013's review required.
+   - For EXP-0026, this run shows that W4.missed's and W7.traps' real flaws sit at 0.05 to 0.07 points a game. Any floor or ranking change that lifts their effective threshold to there removes most of their detections. Its guard must read 80 games, since at 30 those keys barely rank.
+   - EXP-0010 changes the ranking's quantity. If it ranks by frequency, the floor's unit, points a game, no longer orders keys, so the floor's meaning must be restated in its registration.
+6. **What is not measured,** carried from part one and EXP-0013: real peer rows, more keys, production's exemplar rule, and flaws smaller than the suite's.
+
+### Verdict, part two
+
+**The result stands: "the floor costs detection" at 0.075.** It is reproduced byte for byte on the registered version and namespace, the share and the ten intervals are recomputed independently, and there is no deviation. The decision must state points 1 to 6:
+- the floor stays and D3 stays failed;
+- a global floor trades the false flags of W1 and W9b against the detection of missed mates and traps;
+- a per-key follow-up needs its own G11 result, which must cover W5's floor-insensitive flags and a guard that can fail;
+- what this means for EXP-0010 and EXP-0026.
