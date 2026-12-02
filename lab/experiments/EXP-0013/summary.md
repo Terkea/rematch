@@ -9,7 +9,7 @@ live: true
 rerun: per-pr
 run_cpu_hours: 0.015
 run_minutes: 1
-run_peak_mem_mb: 287
+run_peak_mem_mb: 340
 ---
 
 - Raise: at 30 games 120 of 774 clean players were shown a ranked weakness, 0.155 [0.130, 0.182], about 3.1 times D3's target of 0.05. The champion fails D3.
