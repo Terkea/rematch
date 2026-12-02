@@ -47,6 +47,9 @@ from rematch_lab.models import PlayerFacts, ProfileRequest, RankRequest
 from rematch_lab.stats import newcombe_paired, wilson
 
 EXP = "EXP-0038"
+# The registered run's seed namespace (review.md, part one, concern 1): the feasibility run drew
+# the namespace "EXP-0038", which is retired; this one was never drawn before the freeze.
+SEED_NS = "EXP-0038/registered"
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parent
 
@@ -108,7 +111,7 @@ EXP13 = load("exp0013", EXPERIMENTS / "EXP-0013" / "analysis.py")
 def load_generator() -> ModuleType:
     """EXP-0002's frozen generator, through EXP-0013's loader, on this experiment's namespace."""
     gen = EXP13.load_generator(CLEAN_PER_CELL)
-    gen.SEED_NS = EXP
+    gen.SEED_NS = SEED_NS
     return gen
 
 
@@ -131,8 +134,8 @@ def simulate_guard(gen: ModuleType, band: str, disp: str) -> dict[str, np.ndarra
     """One guard cell: per key, (players, games) chances and events, players in blocks of
     GUARD_PER_CELL by flaw type in key order; a block's own key at its flaw's odds, every other
     key at the peers' rate. EXP-0002's `chances` and `events`, from
-    `seed(EXP, "guard/<band>/<disp>")`."""
-    rng = np.random.default_rng(seed(EXP, f"guard/{band}/{disp}"))
+    `seed(SEED_NS, "guard/<band>/<disp>")`."""
+    rng = np.random.default_rng(seed(SEED_NS, f"guard/{band}/{disp}"))
     types = list(gen.KEYS)
     players = GUARD_PER_CELL * len(types)
     out = {}
@@ -408,7 +411,14 @@ def summarise(gen: ModuleType, cli_floor: float, clean: dict, guard: dict) -> di
         "decision": rule["decision"],
         "floor": rule["floor"],
         "guard_at_floor": {
-            k: {"holds": v["holds"], "interval": [r6(x) for x in v["interval"]]}
+            k: {
+                "holds": v["holds"],
+                "interval": [r6(x) for x in v["interval"]],
+                "recall": per_floor[GRID.index(rule["floor"])]["guard"][k]["recall"],
+                "recall_reference": per_floor[GRID.index(rule["floor"])]["guard"][k][
+                    "recall_reference"
+                ],
+            }
             for k, v in rule["guard"].items()
         },
         "per_floor": per_floor,
@@ -435,7 +445,7 @@ def main() -> int:
         "guard_per_cell": GUARD_PER_CELL,
         "guard_games": list(GUARD_GAMES),
         "guard_rho": {k: r6(guard_rho(gen, k)) for k in gen.KEYS},
-        "seed_namespace": EXP,
+        "seed_namespace": SEED_NS,
         "seed_names": seed_names(gen),
         "target": TARGET,
         "margin": MARGIN,
