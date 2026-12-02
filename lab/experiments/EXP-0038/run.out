@@ -1,0 +1,5 @@
+# The registered run of analysis.py (frozen at exp-0038-freeze, 5cc41484), in rematch-lab:cl (cli algo-7.1.0+655b988093e6),
+# docker --memory=1g --cpus=1, one run through rematch_lab.experiments.run_measured. run_peak_mem_mb for summary.md (G17) is this peak.
+exit 0
+run_peak_mem_mb 378.1
+wall_seconds 745.6
