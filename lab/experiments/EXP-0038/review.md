@@ -95,3 +95,14 @@ These go in one commit before the run, listed under this part. Only point 1 touc
 4. **Reference recalls (concern 3).** `analysis.py`'s `guard_at_floor` now reports each test's recall at the chosen floor and at the reference beside its interval. They were already reported at every floor. Section 4 says the decision reads a pass against the reference recall, because the margin is absolute. This is reporting only: `decide` is unchanged.
 
 The freeze claims were regenerated for the edited sentences. `math_check.py` with its mutants, `node scripts/claims/check.mjs --prereg EXP-0038`, the full claims check and `experiments check` were rerun. `analysis.py` was not run.
+
+### Second round: `49fc7e13`
+
+Accepted for freeze. These checks all hold:
+
+- **The only logic change is the seed namespace.** `git diff a094e65d 49fc7e13 -- analysis.py` shows only that change: `SEED_NS = "EXP-0038/registered"` for both arms, plus its record in `design`.
+- **The reporting addition cannot touch `decide`.** It adds `recall` and `recall_reference` to `guard_at_floor`, read from `per_floor` after `decide` has returned. Their keys are the same `tables` names, and the comprehension is empty when there is no candidate.
+- **Section 10's hash matches.** It is `ea7f3584…454f134`.
+- **The checks pass.** `math_check.py` passes, identical to `math_check.out`. Mutants: 5, 0 problems.
+- **No run since the review.** There is no `results.json` or `figures/` in the folder or in any branch's history.
+- **The text changes are as required.** The ship text renames `rank-v1` to `rank-v2` under a major bump. The nearly vacuous 30-game guard tests are named in sections 0, 4 and 9.
