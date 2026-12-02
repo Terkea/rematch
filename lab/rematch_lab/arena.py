@@ -404,14 +404,16 @@ def describe_failure(live: Live, algorithm_id: str, e: subprocess.CalledProcessE
 
 
 def run_side(
-    live: Live, algorithm_id: str, cli: str | None
+    live: Live, algorithm_id: str, cli: str | None, jobs: int = 1
 ) -> tuple[dict[str, Any], float | None]:
     """One run of the frozen analysis on the registered seeds, with that version's cli, in its
     own process: the record and the run's measured peak memory in MB (or None). A crash, an OOM
-    kill or a run past its time raises RunFailed."""
+    kill or a run past its time raises RunFailed. The time limit is 150% of the measured
+    `run_minutes`, times `$ARENA_SLOWDOWN` and times `jobs`, the runs sharing the machine."""
     env = {"REMATCH_CLI": cli} if cli else {}
     slowdown = float(os.environ.get("ARENA_SLOWDOWN", "1"))
-    timeout = live.minutes * 60 * RUN_CAP * slowdown
+    share = max(1, jobs)
+    timeout = live.minutes * 60 * RUN_CAP * slowdown * share
     # An analysis frozen before the arena (EXP-0007) takes no --algorithm; it records the cli's
     # algorithm_id, which is checked below either way.
     takes_flag = getattr(load_rule(live.exp), "ALGORITHM_FLAG", True)
@@ -422,7 +424,7 @@ def run_side(
         except subprocess.TimeoutExpired as e:
             raise RunFailed(
                 f"{live.id} on {algorithm_id}: stopped at {timeout / 60:.0f} minutes, 150% of its "
-                f"measured {live.minutes:g} (ARENA_SLOWDOWN {slowdown:g})"
+                f"measured {live.minutes:g} (ARENA_SLOWDOWN {slowdown:g}, --jobs {share})"
             ) from e
         except subprocess.CalledProcessError as e:
             raise RunFailed(describe_failure(live, algorithm_id, e)) from e
@@ -775,7 +777,7 @@ def main(argv: list[str] | None = None) -> int:
             cli = clis.get(p["algorithm_id"]) or os.environ.get("REMATCH_CLI")
             start = time.monotonic()
             try:
-                record, peak = run_side(live, p["algorithm_id"], cli)
+                record, peak = run_side(live, p["algorithm_id"], cli, args.jobs)
                 error = None
             except RunFailed as e:
                 record, peak, error = None, None, str(e)
@@ -819,6 +821,13 @@ def main(argv: list[str] | None = None) -> int:
                         f"the {declared:g} MB its summary declares (G17; `experiments check` "
                         "gates it)"
                     )
+            if done["seconds"] > live.minutes * 60:
+                notes.append(
+                    f"{live.id} on {p['algorithm_id']}: the run took "
+                    f"{done['seconds'] / 60:.1f} minutes, past its declared run_minutes "
+                    f"{live.minutes:g} (--jobs {args.jobs}); measure it alone and update "
+                    "run_minutes"
+                )
             record = done["record"]
             records[(live.id, p["algorithm_id"])] = record
             if p["algorithm_id"] == challenger and args.verify:

@@ -7,6 +7,7 @@ before runs were isolated: `fixtures/arena-golden/`)."""
 from __future__ import annotations
 
 import json
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -317,3 +318,98 @@ def test_the_budget_counts_the_declared_peak_with_its_slack(lab_dirs: Path) -> N
     assert live.exp == exp
     assert live.peak_mem_mb == 500
     assert arena.budget_peak(live) == pytest.approx(500 * experiments.PEAK_SLACK)
+
+
+# ---- the whole process tree -------------------------------------------------------------------
+
+TREE_ANALYSIS = """\
+import argparse, json, subprocess, sys, time
+from pathlib import Path
+p = argparse.ArgumentParser(); p.add_argument("--out", required=True)
+p.add_argument("--pid-file"); p.add_argument("--hang", action="store_true")
+a = p.parse_args()
+# A child that holds {child_mb} MB for a second (as `cli` or Stockfish would), then exits.
+code = "import os, sys, time; b = bytearray({child_mb} * 1024 * 1024); "
+code += "open(sys.argv[1], 'w').write(str(os.getpid())) if len(sys.argv) > 1 else None; "
+code += "time.sleep(30 if len(sys.argv) > 1 else 1.0)"
+child = subprocess.Popen([sys.executable, "-c", code] + ([a.pid_file] if a.pid_file else []))
+if a.hang:
+    time.sleep(60)
+child.wait()
+Path(a.out, "results.json").write_text(json.dumps({{"ok": True}}))
+"""
+
+
+def tree_exp(root: Path, child_mb: int = 120) -> Path:
+    exp = root / "EXP-9200"
+    exp.mkdir(parents=True)
+    (exp / "analysis.py").write_text(TREE_ANALYSIS.format(child_mb=child_mb), encoding="utf-8")
+    return exp
+
+
+def test_the_peak_counts_the_runs_children(tmp_path: Path) -> None:
+    """`cli` and Stockfish run as children of the analysis; their memory is the run's too."""
+    exp = tree_exp(tmp_path, child_mb=120)
+    out = tmp_path / "out"
+    out.mkdir()
+    _, peak = experiments.run_measured(exp, out)
+    assert peak is not None and peak >= 120
+
+
+def gone(pid: int) -> bool:
+    """No such process, or a zombie (PID 1 in a container may never reap it)."""
+    try:
+        status = Path(f"/proc/{pid}/status").read_text(encoding="ascii")
+    except OSError:
+        return True
+    return any(line.split()[1] == "Z" for line in status.splitlines() if line.startswith("State:"))
+
+
+def test_a_timeout_kills_the_whole_process_tree(tmp_path: Path) -> None:
+    exp = tree_exp(tmp_path, child_mb=1)
+    out = tmp_path / "out"
+    out.mkdir()
+    pid_file = tmp_path / "child.pid"
+    start = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        experiments.run_measured(exp, out, ["--pid-file", str(pid_file), "--hang"], timeout=3)
+    # Waiting for the child's stderr would hang for its 30 s if it were left alive.
+    assert time.monotonic() - start < 15
+    child = int(pid_file.read_text(encoding="ascii"))
+    deadline = time.monotonic() + 5
+    while not gone(child) and time.monotonic() < deadline:
+        time.sleep(0.1)
+    assert gone(child)
+
+
+# ---- the time limit ---------------------------------------------------------------------------
+
+
+def test_the_time_limit_scales_with_the_runs_sharing_the_machine(
+    lab_dirs: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake(lab_dirs / "experiments", "EXP-9101", HITS["EXP-9101"], minutes=2)
+    seen: list[float] = []
+    real = experiments.run_measured
+
+    def spy(exp, out, args=None, env=None, timeout=None):
+        seen.append(timeout)
+        return real(exp, out, args, env, timeout)
+
+    monkeypatch.setattr(experiments, "run_measured", spy)
+    monkeypatch.setenv("ARENA_SLOWDOWN", "1")
+    run(lab_dirs, "--jobs", "1", name="one")
+    run(lab_dirs, "--jobs", "3", name="three")
+    assert seen[:2] == [2 * 60 * arena.RUN_CAP] * 2
+    assert seen[2:] == [3 * 2 * 60 * arena.RUN_CAP] * 2
+
+
+def test_a_run_slower_than_its_declared_minutes_is_noted(
+    lab_dirs: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 0.001 minutes is 0.06 s, which no Python start-up meets; the slowdown keeps it running.
+    fake(lab_dirs / "experiments", "EXP-9101", HITS["EXP-9101"], minutes=0.001)
+    monkeypatch.setenv("ARENA_SLOWDOWN", "200")
+    code, report, _ = run(lab_dirs)
+    assert code == 0
+    assert any("EXP-9101" in n and "run_minutes" in n and "0.001" in n for n in report["notes"])

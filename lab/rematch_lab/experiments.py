@@ -63,6 +63,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -320,6 +321,92 @@ def run_once(exp: Path, out: Path) -> bytes:
     return run_measured(exp, out)[0]
 
 
+# How often a run's process tree is sampled for its memory, in seconds.
+TREE_SAMPLE_SECONDS = 0.2
+
+
+def _vm_hwm_kib(pid: int) -> int | None:
+    """A process's VmHWM (the high-water mark of its resident memory) in KiB, or None."""
+    try:
+        with open(f"/proc/{pid}/status", encoding="ascii", errors="replace") as f:
+            for line in f:
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1])
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+def _session_pids(sid: int) -> list[int]:
+    """The processes of session `sid`: a run started in its own session, with every descendant
+    that did not start one of its own (Linux /proc; empty elsewhere)."""
+    pids = []
+    try:
+        names = os.listdir("/proc")
+    except OSError:
+        return []
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            with open(f"/proc/{name}/stat", encoding="ascii", errors="replace") as f:
+                stat = f.read()
+        except OSError:
+            continue
+        # The fields after the command name, which is in parentheses and may hold spaces.
+        fields = stat[stat.rfind(")") + 2 :].split()
+        if len(fields) > 3 and fields[3] == str(sid):
+            pids.append(int(name))
+    return pids
+
+
+class TreePeak:
+    """The peak memory of a run's whole process tree: each process's VmHWM sampled while the
+    run lasts, its maximum kept per pid, and their sum. The sum of per-process high-water marks
+    is an upper bound on the tree's peak (they need not coincide), which a budget wants; it
+    counts `cli` and Stockfish, which the analysis's own VmHWM does not."""
+
+    def __init__(self, sid: int) -> None:
+        self.sid = sid
+        self.peaks: dict[int, int] = {}
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+
+    def sample(self) -> None:
+        for pid in _session_pids(self.sid):
+            kib = _vm_hwm_kib(pid)
+            if kib is not None and kib > self.peaks.get(pid, 0):
+                self.peaks[pid] = kib
+
+    def _run(self) -> None:
+        while not self._stop.is_set():
+            self.sample()
+            self._stop.wait(TREE_SAMPLE_SECONDS)
+
+    def start(self) -> None:
+        self._thread.start()
+
+    def stop(self) -> None:
+        self._stop.set()
+        self._thread.join()
+
+    def total_kib(self, root_final: int | None) -> int | None:
+        """The sum, with the root's own at-exit VmHWM (sitecustomize) when it is higher than
+        its last sample."""
+        peaks = dict(self.peaks)
+        if root_final is not None:
+            peaks[self.sid] = max(peaks.get(self.sid, 0), root_final)
+        return sum(peaks.values()) if peaks else None
+
+
+def _kill_tree(proc: subprocess.Popen[str]) -> None:
+    """SIGKILL the run's whole process group (it was started in its own session)."""
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError, AttributeError):
+        proc.kill()
+
+
 def run_measured(
     exp: Path,
     out: Path,
@@ -327,12 +414,13 @@ def run_measured(
     env: dict[str, str] | None = None,
     timeout: float | None = None,
 ) -> tuple[bytes, float | None]:
-    """One run of analysis.py in its own process: its results.json and the run's peak resident
-    memory in MB, or None when it was not recorded. The analysis's own process writes its VmHWM
-    at exit (the lab's `sitecustomize.py`); a child's `ru_maxrss` would carry this process's
-    high-water mark. `args` go after `--out` and `env` over the environment. A failed run raises
-    CalledProcessError (a negative returncode is the signal that killed it), and a run past
-    `timeout` seconds TimeoutExpired."""
+    """One run of analysis.py in its own process and session: its results.json and the run's
+    peak memory in MB, or None when it was not recorded. The peak is the whole process tree's
+    (TreePeak: the analysis and its `cli` and Stockfish children), with the analysis's own VmHWM
+    at exit (the lab's `sitecustomize.py`) as its floor; a child's `ru_maxrss` would carry this
+    process's high-water mark. `args` go after `--out` and `env` over the environment. A failed
+    run raises CalledProcessError (a negative returncode is the signal that killed it), and a
+    run past `timeout` seconds has its whole process group killed and raises TimeoutExpired."""
     with tempfile.TemporaryDirectory() as tmp:
         peak_file = Path(tmp) / "peak_kib"
         full_env = {
@@ -347,8 +435,16 @@ def run_measured(
         # stderr is passed through as it comes and its last lines kept, so a failure can say why.
         tail: collections.deque[str] = collections.deque(maxlen=STDERR_TAIL)
         with subprocess.Popen(
-            cmd, cwd=exp, env=full_env, stderr=subprocess.PIPE, text=True, errors="replace"
+            cmd,
+            cwd=exp,
+            env=full_env,
+            stderr=subprocess.PIPE,
+            text=True,
+            errors="replace",
+            start_new_session=True,
         ) as proc:
+            tree = TreePeak(proc.pid)
+            tree.start()
 
             def pump() -> None:
                 assert proc.stderr is not None
@@ -361,14 +457,22 @@ def run_measured(
             try:
                 proc.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
-                proc.kill()
+                _kill_tree(proc)
                 proc.wait()
+                tree.stop()
                 reader.join()
                 raise
+            # The analysis is done; whatever it left behind in its group goes with it.
+            _kill_tree(proc)
+            tree.stop()
             reader.join()
         if proc.returncode:
             raise subprocess.CalledProcessError(proc.returncode, cmd, stderr="".join(tail))
-        peak = int(peak_file.read_text(encoding="ascii")) / 1024 if peak_file.is_file() else None
+        # The file is the last Python process's to exit; with Python children that may not be
+        # the analysis, so it only ever raises the root's figure (an upper bound either way).
+        root = int(peak_file.read_text(encoding="ascii")) if peak_file.is_file() else None
+        total = tree.total_kib(root)
+        peak = total / 1024 if total is not None else None
     return (out / "results.json").read_bytes(), peak
 
 
