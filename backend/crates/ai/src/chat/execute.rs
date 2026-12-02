@@ -825,6 +825,7 @@ async fn get_weakness(deps: &ToolDeps<'_>, s: &ToolSession, input: &Value) -> Ou
         ev.add_numbers_from(&v);
         let (nums, dates) = index_paths(ev, &format!("tools.{k}"), &json!({ "weakness": &v }));
         ev.mark_weakness_rates(&format!("tools.{k}.weakness"));
+        ev.put_path_subject(&format!("tools.{k}.weakness"), &w.id);
         let exemplars: Vec<Value> = w.exemplars.iter().map(|e| exemplar_refs(ev, e)).collect();
         json!({
             "found": true,

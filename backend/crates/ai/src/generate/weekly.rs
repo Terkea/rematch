@@ -37,6 +37,7 @@ use crate::validator::language::{
     banned_phrases, engine_claims, folded_words, likelihood, likelihood_phrase, no_causal_phrases,
     no_change_words, no_marketing, no_quantity_words, outcome_direction,
 };
+use crate::validator::recommendation::{focus_subject, leads_with_focus};
 use crate::validator::text::{TextCtx, TextRule, TextRules, validate_text};
 use crate::validator::tokens::TokenBody;
 
@@ -237,7 +238,9 @@ fn states_not_enough_practice() -> TextRule {
 ///   word and [`NOT_ENOUGH_PRACTICE`] instead;
 /// - every other item: `likelihood(None)`, `no_change_words` and no number under
 ///   `metricDeltas`, `changes` or `focusUpdates`, since outcome claims belong in the outcomes;
-/// - an exemplar item: a citation (tied to the week's exemplars by [`validate_weekly`]).
+/// - an exemplar item: a citation (tied to the week's exemplars by [`validate_weekly`]);
+/// - next week's advice, when the plan has a running focus: the first weakness or trainer source
+///   its tokens name, if any, is that focus ([`leads_with_focus`], ADR 0123).
 pub fn weekly_text_rules(input: &WeeklyReviewInput, kind: WeeklyItemKind<'_>) -> TextRules {
     let mut rules = TextRules {
         extra: vec![
@@ -261,6 +264,11 @@ pub fn weekly_text_rules(input: &WeeklyReviewInput, kind: WeeklyItemKind<'_>) ->
     rules.extra.push(likelihood(None));
     rules.extra.push(no_change_words());
     rules.extra.push(no_outcome_numbers(kind.name()));
+    if kind == WeeklyItemKind::NextWeek
+        && let Some(focus) = input.plan.as_ref().and_then(focus_subject)
+    {
+        rules.extra.push(leads_with_focus(focus));
+    }
     rules
 }
 

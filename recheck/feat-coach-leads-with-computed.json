@@ -1,0 +1,28 @@
+{
+  "schema": "recheck-v1",
+  "hash": "3d584a1676bfe64e7757bb009b67d6a155cadd1acca31adfcf3e6fb2a90b3f41",
+  "claims": [
+    {
+      "path": "README.md",
+      "quote": "only on a rate in [0, 1]",
+      "value": 0,
+      "source": "literal:0",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "on a rate in [0, 1]",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "\"likely\" only from 0.85",
+      "value": 0.85,
+      "source": "literal:0.85",
+      "rounding": "exact"
+    }
+  ],
+  "files": []
+}

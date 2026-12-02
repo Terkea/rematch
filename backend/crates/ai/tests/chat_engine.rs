@@ -13,8 +13,8 @@ use ai::chat::data_source::{
 };
 use ai::chat::engine::{
     ANSWER_NOW_TEXT, ChatChunkOut, ChatHistory, ChatOutcomeKind, ChatTurnArgs, ChatTurnOutcome,
-    OFFTOPIC_LINE, OFFTOPIC_MARKER, OnChunk, build_chat_request_messages, chat_system_blocks,
-    resume_next_turn, run_chat_turn,
+    OFFTOPIC_LINE, OFFTOPIC_MARKER, OnChunk, PlanRecommendation, build_chat_request_messages,
+    chat_system_blocks, resume_next_turn, run_chat_turn,
 };
 use ai::chat::execute::{ENGINE_WAIT_INLINE as EXEC_WAIT_INLINE, OwnedToolDeps};
 use ai::chat::limits::{
@@ -44,7 +44,7 @@ use ai::prompts::{
     CHAT_PROMPT_SET, REPORT_PROMPT_SET, load_prompt, prompt_set_hash, render_template,
 };
 use ai::segments::Segment;
-use ai::testing::input;
+use ai::testing::{input, plan_fixture};
 use ai::validator::evidence::{EngineEvidence, EngineLine, Evidence, build_evidence};
 use ai::validator::language::{banned_phrases, no_marketing};
 use ai::validator::normalize::normalize_text;
@@ -350,6 +350,7 @@ fn args(messages: Vec<Message>) -> ChatTurnArgs<'static> {
         resume: false,
         previous_session_usage: None,
         first_call_index: 0,
+        plan: PlanRecommendation::default(),
     }
 }
 
@@ -1214,6 +1215,7 @@ fn move_anchor_args(world: &World, question: &str) -> ChatTurnArgs<'static> {
         resume: false,
         previous_session_usage: None,
         first_call_index: 0,
+        plan: PlanRecommendation::default(),
     }
 }
 
@@ -2112,4 +2114,38 @@ fn chat_system_v2_teaches_the_move_filter_and_honest_empty_searches() {
             .text
             .contains("searched")
     );
+}
+
+/// ADR 0123: with a plan, a suggestion that names another weakness is repaired, and dropped
+/// (and counted) when the repair keeps it.
+#[tokio::test]
+async fn a_suggestion_off_the_plan_is_repaired_then_dropped() {
+    const OFF: &str = "Work on loose pieces next: {{num:weaknesses.W1.posteriorRate|pct0}} of                        your chances.";
+    let world = World::new(FakeEngine::default());
+    let f = fake(vec![answer(&[OK1, OFF]), answer(&[OK1, OFF])]);
+    let plan = plan_fixture();
+    let mut a = args(messages("What should I practise?"));
+    ai::plan::add_plan_evidence(&mut a.evidence, &plan);
+    a.plan = PlanRecommendation::of(Some(&plan));
+    let (out, _) = run(&f, &world, a).await;
+    let reqs = turn_requests(&f);
+    let last = reqs[1]["messages"]
+        .as_array()
+        .unwrap()
+        .last()
+        .unwrap()
+        .to_string();
+    assert!(
+        last.contains("- chat.1: recommendation_mismatch:"),
+        "{last}"
+    );
+    assert_eq!(out.outcome, ChatOutcomeKind::Answered);
+    assert_eq!(out.dropped, 1);
+    assert!(out.text.starts_with(OK1));
+
+    // Without a plan the same answer stands.
+    let f = fake(vec![answer(&[OK1, OFF])]);
+    let (out, _) = run(&f, &world, args(messages("What should I practise?"))).await;
+    assert_eq!(out.dropped, 0);
+    assert_eq!(turn_requests(&f).len(), 1);
 }

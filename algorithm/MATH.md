@@ -341,6 +341,14 @@ So a non-overlap claim is a test at about 7% two-sided, stricter than its 80% ra
 
 Each section states what changed between versions as a map from inputs to outputs. "No output change" means the new map equals the old one on every input. The replay goldens' byte identity is the evidence for that, and each section says why it holds.
 
+## algo-7.1.0
+
+**What changed.** Nothing in the analysis, the profile or the recommendation. The language layer's acceptance map gains one rule: a validated text is kept only if it leads with the computed lead $\ell$. In the report's weaknesses section, $\ell$ is the weakness of smallest rank among those with an exemplar; in the climb plan, the first computed focus; in the weekly review's advice, the running focus. A chat paragraph is kept only if, after each suggestion cue, the first subject a token names in that sentence lies in the plan's set: the running focus and the trainer sources not working yet (ADR 0123).
+
+**Justified by** this lemma: the rule reads only the ranked list, the computed focuses, the plan and the text's tokens, so it is a deterministic function of what the earlier layers already output, and it changes no number they compute. Evidence: byte-identical replay goldens; only `language.validator_digest` moved.
+
+**Decided by** no experiment: it enforces that the text says what was computed (issue #55).
+
 ## algo-7.0.1
 
 **What changed.** Nothing in the output, and the maths is unchanged. The only change is to what a forced shutdown writes: the game of an aborted analysis goes back to `pending`, which is the status the handler itself writes when it stops in time.

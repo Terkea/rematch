@@ -1061,6 +1061,7 @@ impl CoachChatHandler {
                 resume,
                 previous_session_usage: previous_usage.as_deref(),
                 first_call_index,
+                plan: crate::chat::engine::PlanRecommendation::of(plan),
             },
             &on_chunk,
             sink,

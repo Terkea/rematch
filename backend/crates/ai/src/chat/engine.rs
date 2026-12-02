@@ -69,6 +69,9 @@ use crate::prompts::{CHAT_PROMPT_SET, CHAT_SUMMARY_PROMPT_SET, load_prompt, rend
 use crate::segments::Segment;
 use crate::validator::evidence::Evidence;
 use crate::validator::language::{banned_phrases, engine_claims, no_marketing, no_quantity_words};
+use crate::validator::recommendation::{
+    focus_subject, names_plan_recommendation, plan_recommendations,
+};
 use crate::validator::text::{TextRules, validate_text};
 
 /// The registered prompt `id` at its version in `CHAT_PROMPT_SET` or `CHAT_SUMMARY_PROMPT_SET`
@@ -276,6 +279,8 @@ pub struct ChatTurnArgs<'a> {
     /// a new conversation. Call indexes are unique across the conversation, so a `tools.<k>`
     /// token of an earlier turn never resolves to a different result.
     pub first_call_index: u32,
+    /// What the asking player's plan recommends; every suggestion is checked against it.
+    pub plan: PlanRecommendation,
 }
 
 /// Whether the next turn resumes the SDK session: only when the previous answer is in sync
@@ -395,17 +400,45 @@ impl ToolHandler for TurnTools {
 
 // --- Paragraph streaming ---
 
-fn chat_rules() -> TextRules {
+/// The chat's paragraph rules. With a plan that recommends something (`plan`, from
+/// [`PlanRecommendation::of`]), a suggestion that names a weakness by a token names one of its
+/// (ADR 0123).
+fn chat_rules(plan: &PlanRecommendation) -> TextRules {
+    let mut extra = vec![
+        banned_phrases(),
+        no_marketing(),
+        engine_claims(),
+        no_quantity_words(),
+    ];
+    if !plan.allowed.is_empty() {
+        extra.push(names_plan_recommendation(
+            plan.allowed.clone(),
+            plan.focus.clone(),
+        ));
+    }
     TextRules {
         require_citation: false,
         line_keys: None,
         implicit_citations: true,
-        extra: vec![
-            banned_phrases(),
-            no_marketing(),
-            engine_claims(),
-            no_quantity_words(),
-        ],
+        extra,
+    }
+}
+
+/// What the asking player's plan recommends (ADR 0094, ADR 0123): the running focus's subject
+/// and every subject a chat suggestion may name ([`plan_recommendations`]). Default: no plan,
+/// nothing to check.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PlanRecommendation {
+    pub focus: Option<String>,
+    pub allowed: Vec<String>,
+}
+
+impl PlanRecommendation {
+    pub fn of(plan: Option<&PlanContext>) -> Self {
+        plan.map_or_else(Self::default, |p| PlanRecommendation {
+            focus: focus_subject(p),
+            allowed: plan_recommendations(p),
+        })
     }
 }
 
@@ -441,6 +474,7 @@ struct Streamer<'a> {
 impl<'a> Streamer<'a> {
     fn new(
         session: &'a ToolSession,
+        plan: &PlanRecommendation,
         on_chunk: OnChunk<'a>,
         publish: bool,
         seq: u32,
@@ -448,7 +482,7 @@ impl<'a> Streamer<'a> {
     ) -> Self {
         Streamer {
             session,
-            rules: chat_rules(),
+            rules: chat_rules(plan),
             on_chunk,
             publish,
             seq,
@@ -942,6 +976,7 @@ async fn turn(
         resume,
         previous_session_usage,
         first_call_index,
+        plan,
     } = args;
     let question = match messages.last() {
         Some(m) if m.role == Role::User => m.clone(),
@@ -981,7 +1016,7 @@ async fn turn(
     };
 
     before_call().await?;
-    let mut s = Streamer::new(&session, on_chunk, true, 0, closed.clone());
+    let mut s = Streamer::new(&session, &plan, on_chunk, true, 0, closed.clone());
     let main = s
         .drive(ai.stream_turn(&req, Some(handler)), &mut rx)
         .await?;
@@ -1002,7 +1037,7 @@ async fn turn(
         // The follow-up never saw the main turn's text, so its answer stands alone: the main
         // turn's paragraphs are dropped (and the stream replaced) rather than said twice
         // (review m3).
-        let mut f = Streamer::new(&session, on_chunk, true, s.seq, closed.clone());
+        let mut f = Streamer::new(&session, &plan, on_chunk, true, s.seq, closed.clone());
         let r = f
             .drive(ai.stream_turn(&follow, None), &mut closed_channel())
             .await?;
@@ -1034,7 +1069,7 @@ async fn turn(
                 repair_messages(&messages, tools, &s.answer_text(), &s.errors()),
             );
             before_call().await?;
-            let mut r = Streamer::new(&session, on_chunk, false, s.seq, closed.clone());
+            let mut r = Streamer::new(&session, &plan, on_chunk, false, s.seq, closed.clone());
             let done = r
                 .drive(ai.stream_turn(&fix, None), &mut closed_channel())
                 .await?;
