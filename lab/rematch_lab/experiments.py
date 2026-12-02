@@ -58,6 +58,7 @@ nothing else. `check` enforces what CI needs:
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import os
@@ -65,6 +66,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -310,6 +312,8 @@ def current_algorithm_id() -> str:
 
 # The peak memory a run may use above what its summary declares (ADR 0121, G17).
 PEAK_SLACK = 1.10
+# The lines of a run's stderr kept for its failure message.
+STDERR_TAIL = 20
 
 
 def run_once(exp: Path, out: Path) -> bytes:
@@ -339,13 +343,31 @@ def run_measured(
             "MPLBACKEND": "Agg",
             "REMATCH_PEAK_FILE": str(peak_file),
         }
-        subprocess.run(
-            [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out), *(args or [])],
-            cwd=exp,
-            check=True,
-            env=full_env,
-            timeout=timeout,
-        )
+        cmd = [sys.executable, "-P", str(exp / "analysis.py"), "--out", str(out), *(args or [])]
+        # stderr is passed through as it comes and its last lines kept, so a failure can say why.
+        tail: collections.deque[str] = collections.deque(maxlen=STDERR_TAIL)
+        with subprocess.Popen(
+            cmd, cwd=exp, env=full_env, stderr=subprocess.PIPE, text=True, errors="replace"
+        ) as proc:
+
+            def pump() -> None:
+                assert proc.stderr is not None
+                for line in proc.stderr:
+                    sys.stderr.write(line)
+                    tail.append(line)
+
+            reader = threading.Thread(target=pump, daemon=True)
+            reader.start()
+            try:
+                proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+                reader.join()
+                raise
+            reader.join()
+        if proc.returncode:
+            raise subprocess.CalledProcessError(proc.returncode, cmd, stderr="".join(tail))
         peak = int(peak_file.read_text(encoding="ascii")) / 1024 if peak_file.is_file() else None
     return (out / "results.json").read_bytes(), peak
 

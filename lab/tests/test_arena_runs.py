@@ -204,6 +204,10 @@ def test_a_failed_run_fails_its_experiment_only(lab_dirs: Path, behave: str, say
     assert all(says in p for p in failed)
     if behave == "oom":
         assert all("out of memory" in p for p in failed)
+    else:
+        # The analysis's own last words, so the cause is in the report (a missing
+        # DATABASE_URL was only "exited with status 1" before).
+        assert all(p.endswith("analysis: a deliberate crash") for p in failed)
     # The experiment that ran is recorded; the one that failed is not.
     assert {r["experiment"] for r in json.loads(board)["records"]} == {"EXP-9101"}
     statuses = {(r["experiment"], r["status"]) for r in report["runs"]}

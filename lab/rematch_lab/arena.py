@@ -398,7 +398,9 @@ def describe_failure(live: Live, algorithm_id: str, e: subprocess.CalledProcessE
                 f"container's limit or the kernel's OOM killer); {declared}"
             )
         return f"{where}: the run was killed by {name}"
-    return f"{where}: the run exited with status {e.returncode}"
+    said = [line.strip() for line in (e.stderr or "").splitlines() if line.strip()]
+    last = f": {said[-1]}" if said else ""
+    return f"{where}: the run exited with status {e.returncode}{last}"
 
 
 def run_side(
