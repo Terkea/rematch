@@ -645,13 +645,14 @@ export const coachingInputs = pgTable(
     input: jsonb().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).defaultNow().notNull(),
     algorithmId: text("algorithm_id"),
+    seq: bigserial({ mode: "bigint" }).notNull(),
   },
   (table) => [
     index("coaching_inputs_latest_idx").using(
       "btree",
       table.accountId.asc().nullsLast(),
       table.timeClass.asc().nullsLast(),
-      table.createdAt.desc().nullsFirst(),
+      table.seq.desc().nullsFirst(),
     ),
     foreignKey({
       columns: [table.accountId],
@@ -663,6 +664,7 @@ export const coachingInputs = pgTable(
       foreignColumns: [algorithmVersions.id],
       name: "coaching_inputs_algorithm_id_fkey",
     }),
+    unique("coaching_inputs_seq_key").on(table.seq),
   ],
 );
 
@@ -1720,13 +1722,14 @@ export const reportRuns = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).defaultNow().notNull(),
     reconcileCount: smallint("reconcile_count").default(0).notNull(),
     algorithmId: text("algorithm_id"),
+    seq: bigserial({ mode: "bigint" }).notNull(),
   },
   (table) => [
     index("report_runs_account_idx").using(
       "btree",
       table.accountId.asc().nullsLast(),
       table.timeClass.asc().nullsLast(),
-      table.createdAt.desc().nullsFirst(),
+      table.seq.desc().nullsFirst(),
     ),
     index("report_runs_live_idx")
       .using("btree", table.createdAt.asc().nullsLast())
@@ -1748,6 +1751,7 @@ export const reportRuns = pgTable(
       foreignColumns: [algorithmVersions.id],
       name: "report_runs_algorithm_id_fkey",
     }),
+    unique("report_runs_seq_key").on(table.seq),
   ],
 );
 

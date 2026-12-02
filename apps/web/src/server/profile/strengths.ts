@@ -1052,7 +1052,7 @@ export async function loadStrengths(
           isNotNull(reportRuns.input),
         ),
       )
-      .orderBy(desc(reportRuns.createdAt), desc(reportRuns.id))
+      .orderBy(desc(reportRuns.seq))
       .limit(1);
 
     const option = scope.options.find(

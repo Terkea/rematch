@@ -1066,3 +1066,46 @@ async fn the_find_examples_tool_filters_the_players_moves(pool: PgPool) {
         Some("3")
     );
 }
+
+/// The wall clock can step backwards (an NTP correction, a VM resuming), so a later row's
+/// `created_at` can be earlier than an older row's. "Newest" is the insertion order (`seq`), never
+/// `created_at`: the coach reads the snapshot and the report input stored last.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn the_newest_input_is_the_last_stored_even_when_the_clock_stepped_back(pool: PgPool) {
+    let a = account(&pool, "alice").await;
+    let raw = v2_raw(a, "2026-11-22T09:00:00.000Z", 12);
+    let first_run = store_report_input(&pool, a, &raw).await;
+    let second_run = store_report_input(&pool, a, &raw).await;
+    sqlx::query("UPDATE report_runs SET created_at = now() - interval '2 seconds' WHERE id = $1")
+        .bind(second_run)
+        .execute(&pool)
+        .await
+        .unwrap();
+    let got = latest_coaching_input(&pool, a, TimeClass::Rapid)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        got.source,
+        InputSource::ReportRun(second_run),
+        "{first_run}"
+    );
+
+    let first = store_snapshot(&pool, a, &raw).await;
+    let second = store_snapshot(&pool, a, &raw).await;
+    sqlx::query(
+        "UPDATE coaching_inputs SET created_at = \
+         (SELECT created_at FROM coaching_inputs WHERE id = $2) - interval '2 seconds' \
+         WHERE id = $1",
+    )
+    .bind(second)
+    .bind(first)
+    .execute(&pool)
+    .await
+    .unwrap();
+    let got = latest_coaching_input(&pool, a, TimeClass::Rapid)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(got.source, InputSource::Snapshot(second));
+}

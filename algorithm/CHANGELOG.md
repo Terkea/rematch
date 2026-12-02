@@ -8,6 +8,16 @@ One entry per algorithm version, newest first. The id is `algo-<version>+<hash>`
 
 Each entry says what changed, why, the ADR, and the benchmark delta (the scorecard before and after; `cli bench compare` once it exists).
 
+## algo-7.1.1+1a3f62c8ec48
+
+2026-12-02. The newest coaching-input snapshot and report input are the ones stored last, not the ones with the latest clock time, with no output change.
+
+- What changed: `coaching_inputs` and `report_runs` gain `seq`, an identity column that grows with every insert; a migration numbers the existing rows in their old order. Pruning (`prune_coaching_snapshots`) keeps the newest snapshots by `seq`, and the coach's `latest_coaching_input` reads the newest snapshot and report input by `seq`. The web reads the newest report run by `seq`, the newest report by `version` and the newest KPI row by `id`, as the worker already did. `created_at` stays for display. Only `profile.source_digest` moved.
+- Why: `created_at` is the database clock, and a clock can step backwards (an NTP correction, a virtual machine resuming; one was seen in Docker during a test run). A snapshot stored after such a step looked older than the one before it, so the coach could read the older input and pruning could delete the newer one.
+- ADRs: 0086 (the snapshots), 0105 (the version policy).
+- Benchmark: no change. While the clock only moves forward, `seq` orders the rows as `created_at` did, so every computed output is the same. The replay goldens and the lab's golden responses are byte-identical, and no component other than a source digest moved, so the Tier 1 scorecard of 7.0.0 stands.
+- Prose: unchanged, because the change is to which stored row counts as newest, which no section of the README describes.
+
 ## algo-7.1.0+655b988093e6
 
 2026-12-01. The coach's text must lead with the recommendation the algorithm computed (#55).

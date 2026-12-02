@@ -172,7 +172,7 @@ def constants() -> dict:
 
     m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     comp = m["components"]
-    check("constants: manifest version", m["version"] == "7.1.0", m["id"])
+    check("constants: manifest version", m["version"] == "7.1.1", m["id"])
     check(
         "constants: ranking floor (manifest = priority.rs)",
         comp["recommendation"]["rank_min_excess_per_game"] == C["RANK_MIN_EXCESS"] == 0.02

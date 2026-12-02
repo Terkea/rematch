@@ -73,13 +73,15 @@ export async function getReport(
       .select()
       .from(reportRuns)
       .where(inScope(reportRuns))
-      .orderBy(desc(reportRuns.createdAt), desc(reportRuns.id))
+      // Newest by insertion order (`seq`), never `created_at`: the wall clock can step backwards.
+      .orderBy(desc(reportRuns.seq))
       .limit(1);
     const [report] = await tx
       .select()
       .from(reports)
       .where(inScope(reports))
-      .orderBy(desc(reports.createdAt), desc(reports.version))
+      // `version` is max + 1 per account and time class, so it orders reports without the clock.
+      .orderBy(desc(reports.version))
       .limit(1);
 
     const sections = report

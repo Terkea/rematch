@@ -847,7 +847,9 @@ fn checked(raw: &Value, account_id: Uuid, what: &'static str) -> Option<Coaching
 /// The most current coaching input of (account, time class) (ADR 0086): of the newest
 /// build-profile snapshot and the newest report run's input, the one of the newer contract
 /// version (`inputVersion`), then the later `generatedAt`. Every build-profile writes a snapshot,
-/// so the coach is as current as the profile, while reports are throttled. `None` when neither
+/// so the coach is as current as the profile, while reports are throttled. The newest row of each
+/// table is the one stored last (`seq`), never the latest `created_at`: the wall clock can step
+/// backwards. `None` when neither
 /// exists (or validates).
 pub async fn latest_coaching_input(
     pool: &PgPool,
@@ -855,14 +857,14 @@ pub async fn latest_coaching_input(
     tc: TimeClass,
 ) -> anyhow::Result<Option<StoredInput>> {
     let snapshot: Option<(Uuid, Value)> = sqlx::query_as(
-        "SELECT id, input FROM coaching_inputs WHERE account_id = $1          AND time_class = $2::time_class ORDER BY created_at DESC, id DESC LIMIT 1",
+        "SELECT id, input FROM coaching_inputs WHERE account_id = $1          AND time_class = $2::time_class ORDER BY seq DESC LIMIT 1",
     )
     .bind(account_id)
     .bind(tc.as_str())
     .fetch_optional(pool)
     .await?;
     let report: Option<(Uuid, Value)> = sqlx::query_as(
-        "SELECT id, input FROM report_runs WHERE account_id = $1 AND time_class = $2::time_class          AND input IS NOT NULL ORDER BY created_at DESC, id DESC LIMIT 1",
+        "SELECT id, input FROM report_runs WHERE account_id = $1 AND time_class = $2::time_class          AND input IS NOT NULL ORDER BY seq DESC LIMIT 1",
     )
     .bind(account_id)
     .bind(tc.as_str())
