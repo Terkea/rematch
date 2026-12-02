@@ -125,7 +125,7 @@
   "peak_memory": [
     {
       "experiment": "EXP-0008",
-      "reason": "measured at 3480.5 MB (the arena's verify run on algo-7.0.1, 2026-12-02); its declared run_peak_mem_mb (3900) waits for a records PR, because a new front-matter line moves the summary.md:14 and :16 lines that 7 claims cite as their source"
+      "reason": "measured at 8576.4 MB for its whole process tree (3480.5 MB for Python alone; the arena's verify run on algo-7.0.1, 2026-12-02); its declared run_peak_mem_mb (9500) waits for a records PR, because a new front-matter line moves the summary.md:14 and :16 lines that 7 claims cite as their source"
     }
   ]
 }
