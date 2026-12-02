@@ -356,6 +356,30 @@ def test_the_peak_counts_the_runs_children(tmp_path: Path) -> None:
     assert peak is not None and peak >= 120
 
 
+SEQUENTIAL_ANALYSIS = """import argparse, json, subprocess, sys
+from pathlib import Path
+p = argparse.ArgumentParser(); p.add_argument("--out", required=True)
+a = p.parse_args()
+# Three children one after another (as EXP-0009's threads call `cli` again and again).
+code = "import time; b = bytearray(150 * 1024 * 1024); time.sleep(0.8)"
+for _ in range(3):
+    subprocess.run([sys.executable, "-c", code], check=True)
+Path(a.out, "results.json").write_text(json.dumps({"ok": True}))
+"""
+
+
+def test_children_that_never_coexist_are_not_added_up(tmp_path: Path) -> None:
+    """The peak is the most the tree held at once, not the sum of every process it ever ran:
+    an 8 GB container ran EXP-0009, whose per-process sum came to 25 GB."""
+    exp = tmp_path / "EXP-9201"
+    exp.mkdir()
+    (exp / "analysis.py").write_text(SEQUENTIAL_ANALYSIS, encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    _, peak = experiments.run_measured(exp, out)
+    assert peak is not None and 150 <= peak < 300
+
+
 def gone(pid: int) -> bool:
     """No such process, or a zombie (PID 1 in a container may never reap it)."""
     try:

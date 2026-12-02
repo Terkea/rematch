@@ -361,22 +361,24 @@ def _session_pids(sid: int) -> list[int]:
 
 
 class TreePeak:
-    """The peak memory of a run's whole process tree: each process's VmHWM sampled while the
-    run lasts, its maximum kept per pid, and their sum. The sum of per-process high-water marks
-    is an upper bound on the tree's peak (they need not coincide), which a budget wants; it
-    counts `cli` and Stockfish, which the analysis's own VmHWM does not."""
+    """The peak memory of a run's whole process tree: at each sample, the sum of the VmHWM of
+    every process alive in the run's session, and the largest such sum. It counts `cli` and
+    Stockfish, which the analysis's own VmHWM does not, and never adds up processes that did
+    not coexist (EXP-0009 runs `cli` thousands of times). Each process's high-water mark may
+    predate the sample, so the sum is an upper bound on what those processes held at once,
+    which a budget wants; a child that lives less than a sample interval can be missed."""
 
     def __init__(self, sid: int) -> None:
         self.sid = sid
-        self.peaks: dict[int, int] = {}
+        self.max_total = 0
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
     def sample(self) -> None:
+        total = 0
         for pid in _session_pids(self.sid):
-            kib = _vm_hwm_kib(pid)
-            if kib is not None and kib > self.peaks.get(pid, 0):
-                self.peaks[pid] = kib
+            total += _vm_hwm_kib(pid) or 0
+        self.max_total = max(self.max_total, total)
 
     def _run(self) -> None:
         while not self._stop.is_set():
@@ -391,12 +393,10 @@ class TreePeak:
         self._thread.join()
 
     def total_kib(self, root_final: int | None) -> int | None:
-        """The sum, with the root's own at-exit VmHWM (sitecustomize) when it is higher than
-        its last sample."""
-        peaks = dict(self.peaks)
-        if root_final is not None:
-            peaks[self.sid] = max(peaks.get(self.sid, 0), root_final)
-        return sum(peaks.values()) if peaks else None
+        """The largest sum, or the analysis's own at-exit VmHWM (sitecustomize) when that is
+        higher; None when neither was recorded."""
+        best = max(self.max_total, root_final or 0)
+        return best or None
 
 
 def _kill_tree(proc: subprocess.Popen[str]) -> None:
