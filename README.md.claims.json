@@ -1201,7 +1201,7 @@
       "value": 1000,
       "source": "literal:1000",
       "rounding": "exact",
-      "note": "backend/crates/worker/src/start.rs:472 (TABLEBASE_NODES)"
+      "note": "backend/crates/worker/src/start.rs@\"pub const TABLEBASE_NODES: u64 = 1000;\" (TABLEBASE_NODES)"
     },
     {
       "quote": "`cp 20000 − plies`",
