@@ -610,7 +610,8 @@ async fn a_release_slower_than_the_force_budget_still_lands(pool: PgPool) {
             async move {
                 let waiting: bool = sqlx::query_scalar(
                     "SELECT EXISTS (SELECT 1 FROM pg_stat_activity
-                 WHERE wait_event_type = 'Lock' AND query LIKE '%released: shutdown%')",
+                 WHERE wait_event_type = 'Lock' AND datname = current_database()
+                   AND query LIKE '%released: shutdown%')",
                 )
                 .fetch_one(&pool)
                 .await
@@ -798,19 +799,24 @@ async fn on_released_never_resets_a_game_whose_job_was_claimed_meanwhile(pool: P
         let pool = pool.clone();
         async move { analyse_handler(&pool).on_released(&job).await }
     });
-    wait_until("the reset to wait on the game row", Duration::from_secs(10), || {
-        let pool = pool.clone();
-        async move {
-            let waiting: bool = sqlx::query_scalar(
-                "SELECT EXISTS (SELECT 1 FROM pg_stat_activity
-                 WHERE wait_event_type = 'Lock' AND query LIKE '%UPDATE games SET analysis_status = ''pending''%')",
-            )
-            .fetch_one(&pool)
-            .await
-            .unwrap();
-            waiting.then_some(())
-        }
-    })
+    wait_until(
+        "the reset to wait on the game row",
+        Duration::from_secs(10),
+        || {
+            let pool = pool.clone();
+            async move {
+                let waiting: bool = sqlx::query_scalar(
+                    "SELECT EXISTS (SELECT 1 FROM pg_stat_activity
+                 WHERE wait_event_type = 'Lock' AND datname = current_database()
+                   AND query LIKE '%UPDATE games SET analysis_status = ''pending''%')",
+                )
+                .fetch_one(&pool)
+                .await
+                .unwrap();
+                waiting.then_some(())
+            }
+        },
+    )
     .await;
     let claimed = Queue::new(pool.clone())
         .dequeue(

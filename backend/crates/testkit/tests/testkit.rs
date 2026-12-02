@@ -78,3 +78,71 @@ async fn seeds_an_account_and_a_game(pool: PgPool) {
         ("lichess", "blitz", "pending", true)
     );
 }
+
+/// The lock-wait probes in other crates' tests scope `pg_stat_activity` to
+/// `datname = current_database()`, because `#[sqlx::test]` runs tests concurrently, one database
+/// each, in one cluster. A query blocked on a lock in another database must not satisfy them.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn lock_probe_ignores_a_blocked_query_in_another_database(pool: PgPool) {
+    use sqlx::{ConnectOptions, Connection, Executor};
+
+    const PROBE: &str = "SELECT count(*) FROM pg_stat_activity \
+         WHERE wait_event_type = 'Lock' AND query LIKE '%probe_other_t%'";
+    let other = format!("probe_other_{}", uuid::Uuid::new_v4().simple());
+    pool.execute(sqlx::AssertSqlSafe(format!("CREATE DATABASE {other}")))
+        .await
+        .unwrap();
+    let opts = pool.connect_options().as_ref().clone().database(&other);
+    let mut holder = opts.connect().await.unwrap();
+    holder
+        .execute("CREATE TABLE probe_other_t (id int PRIMARY KEY)")
+        .await
+        .unwrap();
+    holder
+        .execute("INSERT INTO probe_other_t VALUES (1)")
+        .await
+        .unwrap();
+    let mut tx = holder.begin().await.unwrap();
+    tx.execute("LOCK TABLE probe_other_t IN ACCESS EXCLUSIVE MODE")
+        .await
+        .unwrap();
+    let mut blocked = opts.connect().await.unwrap();
+    let waiter = tokio::spawn(async move {
+        let _ = blocked.execute("SELECT * FROM probe_other_t").await;
+    });
+
+    let unscoped = format!("{PROBE} AND datname <> current_database()");
+    testkit::wait_for(
+        "the other database's query to block",
+        Duration::from_secs(10),
+        Duration::from_millis(20),
+        || async {
+            let n: i64 = sqlx::query_scalar(sqlx::AssertSqlSafe(unscoped.clone()))
+                .fetch_one(&pool)
+                .await
+                .unwrap();
+            (n > 0).then_some(())
+        },
+    )
+    .await;
+    // Unscoped, the probe would be satisfied by the other database's waiter.
+    let unscoped_all: i64 = sqlx::query_scalar(PROBE).fetch_one(&pool).await.unwrap();
+    assert_eq!(unscoped_all, 1);
+    // Scoped to this test's database, it is not.
+    let scoped: i64 = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "{PROBE} AND datname = current_database()"
+    )))
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!(scoped, 0);
+
+    tx.rollback().await.unwrap();
+    waiter.await.unwrap();
+    holder.close().await.unwrap();
+    pool.execute(sqlx::AssertSqlSafe(format!(
+        "DROP DATABASE {other} WITH (FORCE)"
+    )))
+    .await
+    .unwrap();
+}
