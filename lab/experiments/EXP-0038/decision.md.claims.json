@@ -355,6 +355,30 @@
       "note": "lab/experiments/EXP-0038/math.md@\"**Result 5 (\" (math.md, Result 5)"
     },
     {
+      "quote": "true excess is 0.14, also",
+      "value": 0.14,
+      "rounding": "2dp",
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:"
+    },
+    {
+      "quote": "0.14, also lost 9 of its",
+      "value": 9,
+      "rounding": "exact",
+      "source": "json:lab/experiments/EXP-0038/results.json#/per_floor/11/guard/W5@80/table/2"
+    },
+    {
+      "quote": "9 of its 120 players at",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "120 players at 80 games (above).",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
       "quote": "W9b flaws cost 0.59 to 0.90",
       "value": 0.59,
       "rounding": "2dp",
