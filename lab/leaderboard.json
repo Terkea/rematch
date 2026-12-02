@@ -17458,6 +17458,68 @@
       "verdict": "no clear difference"
     },
     {
+      "against": "algo-7.0.1+e90f85190426",
+      "algorithm_id": "algo-7.1.0+655b988093e6",
+      "analysis_sha256": "4ab45a3c228ae1d68302487dfc772e421f5f4402026b707a1906e54c280202e7",
+      "comparison": {
+        "clean_flagged_30": {
+          "effect": 0.0,
+          "interval": [
+            -0.041345,
+            0.041345
+          ],
+          "level": 0.975,
+          "verdict": "no clear difference"
+        },
+        "clean_flagged_60": {
+          "effect": 0.0,
+          "interval": [
+            -0.054208,
+            0.054208
+          ],
+          "level": 0.975,
+          "verdict": "no clear difference"
+        }
+      },
+      "date": "2026-12-02",
+      "experiment": "EXP-0013",
+      "inputs_sha256": "0359833ab2fd7ff4a56069e3d12980b8b536b4d4302d50c37f418cfbec364365",
+      "measures": {
+        "30": [
+          120,
+          774
+        ],
+        "60": [
+          271,
+          774
+        ]
+      },
+      "metrics": {
+        "clean_flagged_30": {
+          "interval": [
+            0.128113,
+            0.186414
+          ],
+          "level": 0.975,
+          "n": 774,
+          "value": 0.155039
+        },
+        "clean_flagged_60": {
+          "interval": [
+            0.312777,
+            0.389414
+          ],
+          "level": 0.975,
+          "n": 774,
+          "value": 0.350129
+        }
+      },
+      "results_sha256": "d565b68c92777f55212fda5bc038fc4af3ff03a00385a0da135989441878e25e",
+      "rule_sha256": "e732a7f2c6c2b58de79e74b6bcb5ed7e3f3128992220a9e514e25ff94557977d",
+      "seed_namespace": "EXP-0013",
+      "verdict": "no clear difference"
+    },
+    {
       "against": "algo-4.0.1+fcda2762eeeb",
       "algorithm_id": "algo-4.0.1+fcda2762eeeb",
       "analysis_sha256": "97f34774eee7211a68bd285318a9ba22754d0fc1318dd0d2734355c2fee59518",
