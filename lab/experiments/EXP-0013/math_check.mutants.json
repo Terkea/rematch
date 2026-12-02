@@ -49,6 +49,20 @@
       "must_fail": [
         "R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the minimums by default"
       ]
+    },
+    {
+      "id": "primary-at-the-secondary-level",
+      "why": "The primary interval is recomputed at the secondaries' 97.5% level, so it no longer matches the committed 95% bounds.",
+      "find": "    lo, hi = lower(x, n, ALPHA), upper(x, n, ALPHA)",
+      "replace": "    lo, hi = lower(x, n, ALPHA2), upper(x, n, ALPHA2)",
+      "must_fail": ["N1 the primary is"]
+    },
+    {
+      "id": "floor-share-adds-the-held-back-flags",
+      "why": "Result 9 adds the past-minimum keys' flags to the held-back ones instead of taking them away, so the floor-only bound falls below the target.",
+      "find": "    others = flags - past",
+      "replace": "    others = flags + past",
+      "must_fail": ["N6 Result 9: without the held-back keys' flags the share is at least"]
     }
   ]
 }

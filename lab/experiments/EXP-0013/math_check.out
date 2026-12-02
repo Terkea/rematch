@@ -23,4 +23,14 @@ PASS  R7 at 60 games every key reaches its minimum with probability above 0.99: 
 PASS  R7 the chances are EXP-0002's generator's
 PASS  R8 two looks: at 0.05 the procedure holds 0.033 and raises 0.034, and at 0.06 keeps the minimums by default: 0.0331, 0.0339, 0.5728
 PASS  R8 two looks: hold by default at 0.055, 0.06 and 0.065 is: 0.836, 0.573, 0.274
+PASS  N1 the primary is: 120 of 774, 0.155 [0.130, 0.182], raise
+PASS  N2 at 60 games the share is: 271 of 774, 0.350 [0.312, 0.390]
+PASS  N2 at 120 games the share is: 216 of 774, 0.279 [0.243, 0.317]
+PASS  N3 ever flagged over the three checkpoints: 412 of 774, 0.532
+PASS  N4 at 30 games, ranked weaknesses and the keys past their minimums: 124 ranked weaknesses on 120 players; W1 43, W9b 49, together 92; W5 27, W4.missed 5, W7.traps 0
+PASS  N5 W1 and W9b alone flag: 0.056 and 0.063 of clean players at 30 games
+PASS  N6 Result 9: without the held-back keys' flags the share is at least: 0.114 (88 of 774); the minimums held back 208 credible estimates (W5 87, W4.missed 66, W7.traps 55); any credible estimate 0.363
+PASS  N7 at 60 games each key alone flags from: 0.061 to 0.120 (W7.traps 0.061, W1 0.065, W9b 0.066, W4.missed 0.107, W5 0.120)
+PASS  N8 the six cells at 30 games run from: 0.116 to 0.202
+PASS  N9 the target is exceeded about: 3.1 times at 30 games
 PASS: 0 failed

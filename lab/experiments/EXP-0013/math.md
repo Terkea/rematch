@@ -126,8 +126,32 @@ where $b$ is the binomial probability, $c_2 = 60$ and $r_2 = 96$, and hold by de
 
 ## 5. Numbers
 
-Due with the decision.
+From the registered run (`results.json`, `algo-7.0.1+e90f85190426`), recomputed by `math_check.py` `numbers` (N1 to N9).
+
+| Quoted as | Formula | Key | Value |
+|---|---|---|---|
+| 120 of 774, 0.155 [0.130, 0.182], raise | section 3, Result 2 | `primary` | $X_{30} = 120 \ge r^\* = 52$, $L = 0.130 > t$ |
+| 60 games: 0.350 [0.312, 0.390] | section 3 at $\alpha'$ | `confirmatory[0]` | 271 of 774 |
+| 120 games: 0.279 [0.243, 0.317] | section 3 at $\alpha'$ | `confirmatory[1]` | 216 of 774 |
+| ever flagged 0.532 | exploratory | `exploratory.ever_flagged` | 412 of 774 |
+| 124 ranked weaknesses, W1 43, W9b 49 (together 92) | exploratory | `exploratory.by_key`, `ranked_counts` | – |
+| W1 0.056 and W9b 0.063 of clean players alone | exploratory | `exploratory.by_key` | 43 and 49 of 774 |
+| at least 0.114 without the held-back keys | Result 9 | – | 88 of 774 |
+| 208 credible estimates held back; any credible 0.363 | exploratory | `exploratory.by_key`, `any_credible` | 87 + 66 + 55; 281 of 774 |
+| each key alone at 60 games, 0.061 to 0.120 | exploratory | `exploratory.by_key` | 47 to 93 of 774 |
+| cells at 30 games, 0.116 to 0.202 | exploratory | `exploratory.by_cell` | – |
+| about 3.1 times the target | $\hat p_{30} / t$ | – | 0.155 / 0.05 |
+
+**Result 9 (after the run: the floor, not the minimums, carries the 30-game flags).** At 30 games, removing every flag from the keys the minimum evidence holds back (W5, W4.missed, W7.traps) leaves at least $(X_{30} - 32)/N = 88/774 = 0.114$ of clean players flagged, and W9b alone flags $49/774 = 0.063$. Both exceed $t$. So no change to those keys' minimums can bring the 30-game share to 0.05 or below. The flags that remain come from W1 and W9b, which are past their minimums at 30 games (Result 7), and the only part of the gate that stops them is the ranking floor (ADR 0101). A follow-up that changes the floor can be run and powered with this design unchanged: by Result 5, 774 clean players hold with probability 0.9446 when a candidate's true share is 0.025, and raise with 0.8133 at 0.075, at about a minute of one core a candidate.
+
+*Proof.* The held-back keys rank 27 + 5 + 0 = 32 weaknesses at 30 games, so removing them unflags at most 32 of the 120 flagged players. W9b's 49 flags are 49 distinct players, since a player has one W9b estimate. Results 5 and 7 are proved above, and their figures are the registered design's. $\blacksquare$ Checked by `math_check.py` N4 to N6.
 
 ## 6. Assumptions that can fail
 
-Due with the decision.
+- **Independence between players (M1): Results 1 to 6 and 8.** It holds by construction: each player is drawn from a seeded stream, and the peer rows are constants, not the other players. The six cells run from 0.116 to 0.202 at 30 games, and Result 4 shows unequal cells can only help the rule.
+- **The lab path for the production gate.** `cli lab rank` applies `claimable_weakness` but not the report builder's rule that drops a weakness with no exemplar to cite. So 0.155 can be above what production would show. By how much is not measured. With the interval's lower end at 0.130, a large filter would be needed to bring production under 0.05.
+- **Exact peer rows and five keys.** Real rows are estimates, and a real profile has more keys. Both push real false flags above this figure. Low-sample real rows push them below. None of the three is measured. 0.155 is the lab path's share on five keys with perfect benchmarks, not a rate for real players.
+- **The generator.** EXP-0002's chances a game and peer rates are assumptions, not measurements (EXP-0002, section 7). Result 7's minimum-evidence probabilities, and so the split between the floor and the minimums, rest on them.
+- **Result 9's bound.** It is a bound from per-key counts, not a measured share with the minimums removed: the run did not store which key flagged each player. "About 0.36 without the minimums" is the share with any credible estimate, 0.363. That counts estimates `claimable_weakness` would pass only if its other conditions hold too, so it is approximate.
+- **The secondaries and exploratory figures.** The 60- and 120-game shares decide nothing (Result 6). The rise to 60 games and fall to 120, and the share ever flagged, are exploratory. Reading them as keys clearing their minimums and then the floor binding as intervals narrow is plausible, but it is not tested.
+- **Exactness.** Every number above is a count of the registered run, recomputed with its interval. The critic's rerun gave a byte-identical `results.json` (`review.md`, part two).

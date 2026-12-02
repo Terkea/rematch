@@ -216,7 +216,7 @@
       "value": 20,
       "source": "literal:20",
       "rounding": "exact",
-      "note": "lab/findings.md:10 (the record itself; unverified: no committed source shows the figure as a number; docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md line 7 says about twenty wrong, overstated or mis-attributed statements)"
+      "note": "lab/findings.md:11 (the record itself; unverified: no committed source shows the figure as a number; docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md line 7 says about twenty wrong, overstated or mis-attributed statements)"
     },
     {
       "quote": "the 200-point guard passed easily",
@@ -680,14 +680,14 @@
       "value": 14,
       "source": "literal:14",
       "rounding": "exact",
-      "note": "lab/findings.md:13 (the record itself; counted: algorithm/MATH.md:324 is the last of the algorithm's results A1 to A14, K1 to K5 are the KPIs'; no line states the count as a number)"
+      "note": "lab/findings.md:14 (the record itself; counted: algorithm/MATH.md:324 is the last of the algorithm's results A1 to A14, K1 to K5 are the KPIs'; no line states the count as a number)"
     },
     {
       "quote": "94 checks against the committed manifest",
       "value": 94,
       "source": "literal:94",
       "rounding": "exact",
-      "note": "lab/findings.md:13 (the record itself; computed: algorithm/MATH.md:528 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
+      "note": "lab/findings.md:14 (the record itself; computed: algorithm/MATH.md:528 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
     },
     {
       "quote": "W1 is 96.2, not 300",
@@ -750,7 +750,7 @@
       "value": 44,
       "source": "literal:44",
       "rounding": "exact",
-      "note": "lab/findings.md:14 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0009, run in the rematch-lab:main image on 2026-12-01, prints 44 PASS lines and no FAIL ; no line of math.md states the count)"
+      "note": "lab/findings.md:15 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0009, run in the rematch-lab:main image on 2026-12-01, prints 44 PASS lines and no FAIL ; no line of math.md states the count)"
     },
     {
       "quote": "the adjusted +3.0 can itself be biased",
@@ -784,7 +784,7 @@
       "value": 43,
       "source": "literal:43",
       "rounding": "exact",
-      "note": "lab/findings.md:15 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0005, run in the rematch-lab:main image on 2026-12-01, prints 43 PASS lines and no FAIL ; no line of math.md states the count)"
+      "note": "lab/findings.md:16 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0005, run in the rematch-lab:main image on 2026-12-01, prints 43 PASS lines and no FAIL ; no line of math.md states the count)"
     },
     {
       "quote": "upper end of about 0.022, about 112 hits",
@@ -840,7 +840,7 @@
       "value": 130,
       "source": "literal:130",
       "rounding": "exact",
-      "note": "lab/findings.md:16 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0006, run in the rematch-lab:main image on 2026-12-01, prints 130 PASS lines and no FAIL ; no line of math.md states the count)"
+      "note": "lab/findings.md:17 (the record itself; counted: `python math_check.py` in lab/experiments/EXP-0006, run in the rematch-lab:main image on 2026-12-01, prints 130 PASS lines and no FAIL ; no line of math.md states the count)"
     },
     {
       "quote": "replayed to 1e-6",
@@ -993,7 +993,7 @@
       "value": 19,
       "source": "literal:19",
       "rounding": "exact",
-      "note": "lab/findings.md:19 (the record itself; counted: math.md has 19 numbered results, 1 to 18 (lab/experiments/EXP-0030/math.md:227) and 16b (lab/experiments/EXP-0030/math.md:219); no line states the count as a number)"
+      "note": "lab/findings.md:20 (the record itself; counted: math.md has 19 numbered results, 1 to 18 (lab/experiments/EXP-0030/math.md:227) and 16b (lab/experiments/EXP-0030/math.md:219); no line states the count as a number)"
     },
     {
       "quote": "(`math.md`, 19 results, 95 checks)",
@@ -1649,14 +1649,14 @@
       "value": 4,
       "source": "literal:4",
       "rounding": "exact",
-      "note": "lab/findings.md:23 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
+      "note": "lab/findings.md:24 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
     },
     {
       "quote": "4 of 8 keys below the minimum",
       "value": 8,
       "source": "literal:8",
       "rounding": "exact",
-      "note": "lab/findings.md:23 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
+      "note": "lab/findings.md:24 (the record itself; counted: results.json primary reads \"below the minimum effect\" for W4.allowed, W6, W7.traps and W9a among the eight keys, the ninth member being accuracy; decision.md line 3 says four of the eight in words)"
     },
     {
       "quote": "accuracy, −0.12 [−1.09, 0.84] (+3.0",
@@ -2597,7 +2597,7 @@
       "value": 130,
       "source": "literal:130",
       "rounding": "exact",
-      "note": "lab/findings.md:20 (the record itself; counted: 130 lines starting `PASS  ` (math_check.py:48's format) from lab/experiments/EXP-0001/math_check.py in the lab image on 2026-12-01; the summary line `PASS: 0 failed` is not a check)"
+      "note": "lab/findings.md:21 (the record itself; counted: 130 lines starting `PASS  ` (math_check.py:48's format) from lab/experiments/EXP-0001/math_check.py in the lab image on 2026-12-01; the summary line `PASS: 0 failed` is not a check)"
     },
     {
       "quote": "null law under EXP-0001's churn of 0.10",
@@ -2834,6 +2834,130 @@
       "value": 0.2,
       "source": "json:lab/experiments/EXP-0034/results.json#/parts/plan_hit_rate/installed/tolerance",
       "rounding": "exact"
+    },
+    {
+      "quote": "EXP-0013 built 774 synthetic players at",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "30 games 120 of 774 were shown a",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "`cli lab rank`. At 30 games 120 of",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "rank`. At 30 games 120 of 774 were",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "estimates. At 60 and 120 games the share",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "shown a ranked weakness: 0.155 [0.130, 0.182]",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "D3 guards against EXP-0013's 0.155 and 0.350.",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "ranked weakness: 0.155 [0.130, 0.182] (95%",
+      "value": 0.13,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "ranked weakness: 0.155 [0.130, 0.182] (95% Clopper-Pearson",
+      "value": 0.182,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "0.155 [0.130, 0.182] (95% Clopper-Pearson)",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "(95% Clopper-Pearson), about 3.1 times D3's 0.05.",
+      "value": 3.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N9 the target is exceeded about"
+    },
+    {
+      "quote": "about 3.1 times D3's 0.05. W1 and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "past their minimums, carry 92 of the 124",
+      "value": 92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums"
+    },
+    {
+      "quote": "carry 92 of the 124 flags; without",
+      "value": 124,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums"
+    },
+    {
+      "quote": "keys' flags at least 0.114 stay flagged. The",
+      "value": 0.114,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "The minimums held back 208 credible estimates. At",
+      "value": 208,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "208 credible estimates. At 60 and 120 games",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "games the share is 0.350 and 0.279 (secondaries",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "against EXP-0013's 0.155 and 0.350.",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "share is 0.350 and 0.279 (secondaries, deciding",
+      "value": 0.279,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
     }
   ]
 }

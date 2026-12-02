@@ -1,0 +1,586 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "section 9): **raise.** At 30 games, the",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "which anything can rank, 120 of 774 clean",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "can rank, 120 of 774 clean players were",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "shown a ranked weakness: 0.155, two-sided 95%",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "ranked weakness: 0.155, two-sided 95% Clopper-Pearson interval",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "95% Clopper-Pearson interval [0.130, 0.182]. The",
+      "value": 0.13,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "95% Clopper-Pearson interval [0.130, 0.182]. The interval",
+      "value": 0.182,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "lies wholly above D3's 0.05, so `decide`",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "eligible build, by about 3.1 times the target.",
+      "value": 3.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N9 the target is exceeded about"
+    },
+    {
+      "quote": "ADR 0101's rule: the 80% range above",
+      "value": 80,
+      "rounding": "exact",
+      "source": "literal:80",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"`credible` (ADR 0101): its 80% interval\" (the ranking floor)"
+    },
+    {
+      "quote": "at least `RANK_MIN_EXCESS_PER_GAME = 0.02` points a",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the excess floor)"
+    },
+    {
+      "quote": "- At 30 games, W1",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "minimum evidence. They carry 92 of the 124",
+      "value": 92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums"
+    },
+    {
+      "quote": "carry 92 of the 124 ranked weaknesses,",
+      "value": 124,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums"
+    },
+    {
+      "quote": "on its own: W1 0.056 and W9b 0.063",
+      "value": 0.056,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N5 W1 and W9b alone flag"
+    },
+    {
+      "quote": "W1 0.056 and W9b 0.063 of clean players.",
+      "value": 0.063,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N5 W1 and W9b alone flag"
+    },
+    {
+      "quote": "still leave at least 0.114 flagged (`math.md#Result 9`",
+      "value": 0.114,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "0.114 flagged (`math.md#Result 9`). So",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 9 (\" (math.md, Result 9)"
+    },
+    {
+      "quote": "only postpone flags to 60 games, where",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "where the share is 0.350.",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "job and stay. At 30 games they held",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "games they held back 208 credible estimates (W5",
+      "value": 208,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "credible estimates (W5 87, W4.missed 66",
+      "value": 87,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "(W5 87, W4.missed 66, W7.traps 55",
+      "value": 66,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "87, W4.missed 66, W7.traps 55); with",
+      "value": 55,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "share would be about 0.363.",
+      "value": 0.363,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least"
+    },
+    {
+      "quote": "or W9b flag at 30 games\" applies: the",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "- **What 0.155 is.** It is",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "interval's lower end is 0.130.",
+      "value": 0.13,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "secondaries decide nothing.** At 60 games the share",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "builds. The rise to 60 games and the",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "games the share is 0.350 [0.312, 0.390]",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "share is 0.350 [0.312, 0.390],",
+      "value": 0.312,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "share is 0.350 [0.312, 0.390], at",
+      "value": 0.39,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "0.350 [0.312, 0.390], at 120 games 0.279 [0.243",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "and the fall to 120 fit keys clearing",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "0.390], at 120 games 0.279 [0.243, 0.317]",
+      "value": 0.279,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "120 games 0.279 [0.243, 0.317] (97.5%",
+      "value": 0.243,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "120 games 0.279 [0.243, 0.317] (97.5% intervals",
+      "value": 0.317,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "0.279 [0.243, 0.317] (97.5% intervals).",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "of the three builds, 0.532, is exploratory",
+      "value": 0.532,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N3 ever flagged over the three checkpoints"
+    },
+    {
+      "quote": "margins against the measured 0.155 at 30 games",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "the measured 0.155 at 30 games and,",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "games and, for EXP-0026, 0.350 at 60 games",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "for EXP-0026, 0.350 at 60 games, not",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "rank more often; at 60 games they already",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "60 games, not against 0.05. EXP-0026 aims",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "games they already flag 0.107 and 0.061 of",
+      "value": 0.107,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N7 at 60 games each key alone flags from"
+    },
+    {
+      "quote": "already flag 0.107 and 0.061 of clean players",
+      "value": 0.061,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N7 at 60 games each key alone flags from"
+    },
+    {
+      "quote": "0 describes (the 30- and 60-game",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "(the 30- and 60-game shares,",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "- Compute: 2,322 profile calls and",
+      "value": 2322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,"
+    },
+    {
+      "quote": "2,322 profile calls and 2,322 rank calls of",
+      "value": 2322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,"
+    },
+    {
+      "quote": "of a budget of 2,322 each (cap 150%",
+      "value": 2322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the budget is one profile and one ranking a player and checkpoint,"
+    },
+    {
+      "quote": "2,322 each (cap 150%). 51.8",
+      "value": 150,
+      "rounding": "exact",
+      "source": "literal:150",
+      "note": "lab/experiments/README.md@\"it stops the run at the cap (150% unless\" (the default cap)"
+    },
+    {
+      "quote": "each (cap 150%). 51.8 seconds of one",
+      "value": 51.8,
+      "rounding": "exact",
+      "source": "literal:51.8",
+      "note": "lab/experiments/EXP-0013/run.out@\"wall_seconds 51.8\" (the registered run)"
+    },
+    {
+      "quote": "of one core, peak 287.0 MB (`run.out`).",
+      "value": 287,
+      "rounding": "exact",
+      "source": "literal:287",
+      "note": "lab/experiments/EXP-0013/run.out@\"run_peak_mem_mb 287.0\" (the registered run)"
+    },
+    {
+      "quote": "Flagged of 774",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "120",
+      "value": 120,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "0.155",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "[0.130, 0.182],",
+      "value": 0.13,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "[0.130, 0.182], 95%",
+      "value": 0.182,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "[0.130, 0.182], 95%",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "60 games",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "271",
+      "value": 271,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "0.350",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "[0.312, 0.390],",
+      "value": 0.312,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "[0.312, 0.390], 97.5%",
+      "value": 0.39,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "[0.312, 0.390], 97.5%",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "120 games",
+      "value": 120,
+      "rounding": "exact",
+      "source": "literal:120",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "216",
+      "value": 216,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "0.279",
+      "value": 0.279,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "[0.243, 0.317],",
+      "value": 0.243,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "[0.243, 0.317], 97.5%",
+      "value": 0.317,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at 120"
+    },
+    {
+      "quote": "[0.243, 0.317], 97.5%",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
+    },
+    {
+      "quote": "At 30 games, the",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "and dispersion) run from 0.116 to 0.202,",
+      "value": 0.116,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N8 the six cells at 30 games run from"
+    },
+    {
+      "quote": "run from 0.116 to 0.202, all above",
+      "value": 0.202,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N8 the six cells at 30 games run from"
+    },
+    {
+      "quote": "and 6, with Result 9.",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 9 (\" (math.md, Result 9)"
+    },
+    {
+      "quote": "justified, that brings the 30-game clean share",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "30-game clean share to 0.05 or below,",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "literal:0.05",
+      "note": "docs/decisions/0119-what-success-means-for-the-engine.md@\"D3 false weakness on clean players: at most 0.05\" (ADR 0119, D3)"
+    },
+    {
+      "quote": "it stands (`math.md#Result 9`).",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 9 (\" (math.md, Result 9)"
+    },
+    {
+      "quote": "its D3 guard against 0.155 at 30 games",
+      "value": 0.155,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N1 the primary is"
+    },
+    {
+      "quote": "guard against 0.155 at 30 games and 0.350",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "at 30 games and 0.350 at 60 games",
+      "value": 0.35,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:N2 at"
+    },
+    {
+      "quote": "games and 0.350 at 60 games, since",
+      "value": 60,
+      "rounding": "exact",
+      "source": "literal:60",
+      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
+    },
+    {
+      "quote": "this design (`math.md#Result 5`).",
+      "value": 5,
+      "rounding": "exact",
+      "source": "literal:5",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 5 (\" (math.md, Result 5)"
+    },
+    {
+      "quote": "guard against 0.155 at 30 games and 0.350",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "targets cannot rank at 30 (`math.md#Result 7`)",
+      "value": 30,
+      "rounding": "exact",
+      "source": "literal:30",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
+    },
+    {
+      "quote": "at 30 (`math.md#Result 7`),",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (math.md, Result 7)"
+    }
+  ]
+}

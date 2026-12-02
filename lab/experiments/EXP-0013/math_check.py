@@ -341,6 +341,96 @@ def r8_two_looks() -> None:
     )
 
 
+# ---- the numbers (math.md, section 5), from the committed results.json ----------------------
+
+
+def numbers() -> None:
+    path = HERE / "results.json"
+    if not path.is_file():
+        print("numbers: no results.json yet")
+        return
+    res = json.loads(path.read_text(encoding="utf-8"))
+    p = res["primary"]
+    x, n = p["flagged"], p["players"]
+    lo, hi = lower(x, n, ALPHA), upper(x, n, ALPHA)
+    want = "raise" if lo > T else "hold" if hi <= T else "need more data"
+    check(
+        "N1 the primary is",
+        n == N
+        and abs(p["share"] - x / n) < 1e-6
+        and abs(p["clopper_pearson"][0] - lo) < 1e-6
+        and abs(p["clopper_pearson"][1] - hi) < 1e-6
+        and p["decision"] == want == "raise"
+        and x >= cut_points(N, ALPHA)[1],
+        f"{x} of {n}, {x / n:.3f} [{lo:.3f}, {hi:.3f}], {want}",
+    )
+    for row in res["confirmatory"]:
+        xs = row["flagged"]
+        a, b = lower(xs, n, ALPHA2), upper(xs, n, ALPHA2)
+        ok = abs(row["clopper_pearson"][0] - a) < 1e-6 and abs(row["clopper_pearson"][1] - b) < 1e-6
+        check(
+            f"N2 at {row['games']} games the share is",
+            ok,
+            f"{xs} of {n}, {xs / n:.3f} [{a:.3f}, {b:.3f}]",
+        )
+    ever = res["exploratory"]["ever_flagged"]["flagged"]
+    check(
+        "N3 ever flagged over the three checkpoints",
+        ever >= max(x, *(r["flagged"] for r in res["confirmatory"])),
+        f"{ever} of {n}, {ever / n:.3f}",
+    )
+    at = {
+        g: {k["key"]: k for k in res["exploratory"]["by_key"] if k["games"] == g} for g in (30, 60)
+    }
+    ranked30 = {k: v["ranked"]["flagged"] for k, v in at[30].items()}
+    held = {k: v["credible_below_min_evidence"]["flagged"] for k, v in at[30].items()}
+    flags = sum(ranked30.values())
+    past = ranked30["W1"] + ranked30["W9b"]
+    held_back = sum(held.values())
+    by_count = res["exploratory"]["ranked_counts"]["30"]
+    check(
+        "N4 at 30 games, ranked weaknesses and the keys past their minimums",
+        flags == sum(int(c) * v for c, v in by_count.items()) and held["W1"] == held["W9b"] == 0,
+        f"{flags} ranked weaknesses on {x} players; W1 {ranked30['W1']}, W9b {ranked30['W9b']}, "
+        f"together {past}; W5 {ranked30['W5']}, W4.missed {ranked30['W4.missed']}, "
+        f"W7.traps {ranked30['W7.traps']}",
+    )
+    check(
+        "N5 W1 and W9b alone flag",
+        ranked30["W1"] / n > T and ranked30["W9b"] / n > T,
+        f"{ranked30['W1'] / n:.3f} and {ranked30['W9b'] / n:.3f} of clean players at 30 games",
+    )
+    others = flags - past
+    floor_only = (x - others) / n
+    anycred = next(a for a in res["exploratory"]["any_credible"] if a["games"] == 30)["flagged"]
+    check(
+        "N6 Result 9: without the held-back keys' flags the share is at least",
+        floor_only > T and ranked30["W9b"] / n > T,
+        f"{floor_only:.3f} ({x - others} of {n}); the minimums held back {held_back} credible "
+        f"estimates (W5 {held['W5']}, W4.missed {held['W4.missed']}, W7.traps "
+        f"{held['W7.traps']}); any credible estimate {anycred / n:.3f}",
+    )
+    r60 = {k: v["ranked"]["flagged"] / n for k, v in at[60].items()}
+    check(
+        "N7 at 60 games each key alone flags from",
+        min(r60.values()) > T,
+        f"{min(r60.values()):.3f} to {max(r60.values()):.3f} (W7.traps {r60['W7.traps']:.3f}, "
+        f"W1 {r60['W1']:.3f}, W9b {r60['W9b']:.3f}, W4.missed {r60['W4.missed']:.3f}, "
+        f"W5 {r60['W5']:.3f})",
+    )
+    cells = [c["share"] for c in res["exploratory"]["by_cell"] if c["games"] == 30]
+    check(
+        "N8 the six cells at 30 games run from",
+        min(cells) > T,
+        f"{min(cells):.3f} to {max(cells):.3f}",
+    )
+    check(
+        "N9 the target is exceeded about",
+        3 <= x / n / T < 3.2,
+        f"{x / n / T:.1f} times at 30 games",
+    )
+
+
 if __name__ == "__main__":
     r0_design()
     r1_symbolic()
@@ -351,6 +441,7 @@ if __name__ == "__main__":
     r6_secondaries()
     r7_minimums()
     r8_two_looks()
+    numbers()
     print(
         f"{'FAIL' if FAILURES else 'PASS'}: {len(FAILURES)} failed {', '.join(FAILURES)}".rstrip()
     )
