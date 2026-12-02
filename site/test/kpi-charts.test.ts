@@ -580,7 +580,9 @@ describe("D3 from EXP-0013's clean players (the current champion)", () => {
     expect(d3.tier).toBe("synthetic");
     expect(d3.value).toBeCloseTo(k / n, 9);
     expect(d3.interval).toEqual(wilson(k, n));
-    expect(d3.status).toBe(statusFor(wilson(k, n), { kind: "max", value: 0.05 }));
+    expect(d3.status).toBe(
+      statusFor(wilson(k, n) as [number, number] | null, { kind: "max", value: 0.05 }),
+    );
     const page = scorecardPage(m);
     expect(page).toContain(`<span class="sc-num" ${LB}>${fmt(k / n)}</span>`);
     expect(page).toContain(`<span ${LB}>${k} of ${n}</span> simulated clean players at 30 games`);
