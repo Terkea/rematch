@@ -86,3 +86,12 @@ See above. Result 2(a) depends only on (M1) and (M2), both read from the code, a
 4. reference recalls reported beside the guard's differences.
 
 These go in one commit before the run, listed under this part. Only point 1 touches `analysis.py`.
+
+### Edits made in answer, before any run
+
+1. **Fresh seeds (concern 1).** `analysis.py` gains `SEED_NS = "EXP-0038/registered"`: the clean arm's generator and the guard's `seed(...)` calls draw from it, and `results.json` records it as `seed_namespace`. The seed names are unchanged. Nothing else in `analysis.py` changed for this, and section 10's hash is recomputed. Section 6 keeps the disclosure of the feasibility run and adds that its namespace, `EXP-0038`, is retired and why. Any further run of `analysis.py` before the freeze prints only its exit status, budget and memory, and draws from a scratch namespace. Section 7 names the registered namespace. `power.py` and `math_check.py` keep drawing from `EXP-0038`; they call no algorithm.
+2. **The version.** Section 9's ship now renames `RANKING_VERSION` from `rank-v1` to `rank-v2` in the same commit as the floor, regenerates the manifest (`cli algo manifest --write`), takes the major bump of `algo::VERSION` with its changelog entry, and regenerates the replay goldens.
+3. **The near-vacuous 30-game tests (concern 3).** Sections 0, 4 and 9 say that at 30 games W7.traps cannot rank and W4.missed seldom does, so those two tests pass whatever the floor does, and the small flaws are protected by their 80-game tests only. W1, W9b and W5 cost more than any floor on the grid. The decision rule is unchanged.
+4. **Reference recalls (concern 3).** `analysis.py`'s `guard_at_floor` now reports each test's recall at the chosen floor and at the reference beside its interval. They were already reported at every floor. Section 4 says the decision reads a pass against the reference recall, because the margin is absolute. This is reporting only: `decide` is unchanged.
+
+The freeze claims were regenerated for the edited sentences. `math_check.py` with its mutants, `node scripts/claims/check.mjs --prereg EXP-0038`, the full claims check and `experiments check` were rerun. `analysis.py` was not run.

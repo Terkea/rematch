@@ -86,7 +86,19 @@
       "source": "math_check:EXP-0038:R0 the target"
     },
     {
-      "quote": "lab path at 30 games. If",
+      "quote": "lab path at 30 games. The",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "and W7.traps, at 80 games only:",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "games only: their 30-game tests",
       "value": 30,
       "rounding": "exact",
       "source": "math_check:EXP-0038:R0 the arms:"
@@ -628,6 +640,38 @@
       "value": 80,
       "rounding": "exact",
       "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "ten things. At 30 games W7.traps",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "(EXP-0013, `math.md`, Result 7): their",
+      "value": 7,
+      "rounding": "exact",
+      "source": "literal:7",
+      "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (EXP-0013, math.md, Result 7)"
+    },
+    {
+      "quote": "Result 7): their 30-game tables",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "protected by their 80-game tests.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "grid (`math.md`, Result 5), so",
+      "value": 5,
+      "rounding": "exact",
+      "source": "literal:5",
+      "note": "lab/experiments/EXP-0038/math.md@\"**Result 5 (\" (math.md, Result 5)"
     },
     {
       "quote": "rate (`bench::suite::FLAWS`: hang 0.05 on W1,",
@@ -1855,6 +1899,18 @@
       "value": 0.068,
       "rounding": "exact",
       "source": "math_check:EXP-0038:R5 each flaw's true excess by band:"
+    },
+    {
+      "quote": "and only their 80-game tests",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "can bind: at 30 games W7.traps",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
     },
     {
       "quote": "their players at 30 or 80",
