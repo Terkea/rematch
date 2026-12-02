@@ -93,6 +93,7 @@ use crate::ai_jobs::{
 };
 use crate::config::WorkerEnv;
 use crate::shutdown::{Closable, Drainable, ShutdownHandles};
+use ai::jobs::budget::MeterWrites;
 use ai::jobs::providers::CoachingInputProvider;
 
 /// Imports at once (each holds an account-lock connection).
@@ -619,6 +620,8 @@ pub struct RunningWorkers {
     monitor: AbortHandle,
     /// Keeps this worker's `ai_status` row fresh while it has AI runners ([`crate::ai_status`]).
     ai_heartbeat: Option<AbortHandle>,
+    /// The AI runners' paid-call metering writes in flight (ADR 0061 Amendment 1).
+    pub meter_writes: MeterWrites,
 }
 
 impl RunningWorkers {
@@ -643,6 +646,7 @@ impl RunningWorkers {
                 monitor: self.monitor,
                 ai_heartbeat: self.ai_heartbeat,
             }),
+            meter_writes: self.meter_writes,
         }
     }
 }
@@ -901,6 +905,7 @@ pub async fn start_workers(env: &WorkerEnv, opts: StartOptions) -> anyhow::Resul
         Arc::new(ReferenceDifficultySweepHandler(reference)),
         sweep_runner_config(&base),
     );
+    let meter_writes = MeterWrites::default();
     if let (Some(client), Some(pricing)) = (ai_client, pricing) {
         let inputs = opts.inputs.clone().unwrap_or_else(|| {
             Arc::new(ProfileInputProvider { pool: pool.clone() }) as Arc<dyn CoachingInputProvider>
@@ -915,6 +920,7 @@ pub async fn start_workers(env: &WorkerEnv, opts: StartOptions) -> anyhow::Resul
             pricing,
             entitlements: ai_entitlements.clone(),
             weekly: Arc::new(crate::coach_triggers::ProfileWeeklyProvider { pool: pool.clone() }),
+            meter_writes: meter_writes.clone(),
         };
         for (handler, cfg) in ai_runners(&deps, &base) {
             s.spawn(&queue, handler, cfg);
@@ -1039,6 +1045,7 @@ pub async fn start_workers(env: &WorkerEnv, opts: StartOptions) -> anyhow::Resul
         ai_enabled,
         monitor,
         ai_heartbeat,
+        meter_writes,
     })
 }
 

@@ -1,6 +1,8 @@
 //! Task 19: the `weekly-review` job. One review per (account, time class, week), written on the
 //! lighter model by Task 15's generator, against the T12 fake client only (no network, no key).
 
+#[path = "support/meter_abort.rs"]
+mod meter_abort;
 #[path = "support/item_jobs.rs"]
 mod support;
 
@@ -451,6 +453,19 @@ async fn an_aborted_review_has_already_metered_its_paid_call(pool: PgPool) {
     task.abort();
     assert!(task.await.unwrap_err().is_cancelled());
     assert_eq!(usage_rows(&pool, a).await.len(), 1, "the paid first call");
+    assert_eq!(row(&pool, id).await.status, "pending");
+}
+
+/// As above, but aborted while the metering write is still in flight (held on a lock).
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_review_aborted_mid_write_still_meters_its_paid_call(pool: PgPool) {
+    let a = account(&pool, "wk15").await;
+    let id = request(&pool, a).await.unwrap();
+    let h = WeeklyReviewHandler(deps(&pool, Some(fake(|_| Ok(json!({ "nope": true }))))));
+    let lock = meter_abort::lock_usage(&pool).await;
+    let handler = tokio::spawn(async move { h.handle(weekly_job(id), ctx()).await });
+    meter_abort::abort_mid_write(&pool, lock, handler).await;
+    meter_abort::settles_at(1, || async { usage_rows(&pool, a).await.len() }).await;
     assert_eq!(row(&pool, id).await.status, "pending");
 }
 

@@ -253,6 +253,7 @@ impl ExplainChangeHandler {
                 feature: AiFeature::WeaknessChange,
                 ref_id: id.to_string(),
                 requested_model: Models::EXPLAIN,
+                writes: d.meter_writes.clone(),
             },
             key.clone(),
         );

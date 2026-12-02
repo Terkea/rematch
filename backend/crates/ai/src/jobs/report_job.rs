@@ -56,7 +56,9 @@ use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
-use super::budget::{BudgetConfig, CallMeter, PricingTable, budget_guard, meter_keyed};
+use super::budget::{
+    BudgetConfig, CallMeter, MeterWrites, PricingTable, budget_guard, meter_keyed,
+};
 use super::kinds::{self, GenerateReportPayload, KIND_GENERATE_REPORT};
 use super::providers::CoachingInputProvider;
 use super::retry::retry_delay;
@@ -119,6 +121,8 @@ pub struct ReportDeps {
     pub pricing: Arc<PricingTable>,
     pub now: Arc<dyn Fn() -> OffsetDateTime + Send + Sync>,
     pub heartbeat_every: Duration,
+    /// The worker's in-flight metering writes (ADR 0061 Amendment 1).
+    pub meter_writes: MeterWrites,
 }
 
 /// R1's `Handler` for [`KIND_GENERATE_REPORT`].
@@ -957,6 +961,7 @@ impl Run<'_> {
                 feature: AiFeature::Report,
                 ref_id: self.claim.id.to_string(),
                 requested_model: Models::REPORT,
+                writes: d.meter_writes.clone(),
             },
             claim: self.claim,
         };
@@ -1168,8 +1173,11 @@ impl Handler for GenerateReportHandler {
     /// runner gives handlers 1 s, less than [`CANCEL_GRACE`]): hand it back here, so the next
     /// delivery resumes at once instead of waiting for the run to look stale. Fenced like the
     /// analyse reset: the job is locked while still `queued` (`FOR UPDATE SKIP LOCKED`, like the
-    /// claims), so a run whose job was claimed again is left to its new worker. Nothing is left
-    /// to meter: each paid call was metered when it returned (ADR 0061 Amendment 1).
+    /// claims), so a run whose job was claimed again is left to its new worker. Metering is not
+    /// its job: each paid call's write was spawned when the response arrived and outlives the
+    /// abort, and the worker's shutdown waits for it before closing the pool (ADR 0061
+    /// Amendment 1). The one call that cannot be metered is a request still in flight when the
+    /// force lands: it was sent, may be billed, and reported no usage.
     fn on_released<'a>(&'a self, job: &'a Job) -> BoxFuture<'a, ()> {
         Box::pin(async move {
             if let Err(e) = self.hand_back_released(job).await {

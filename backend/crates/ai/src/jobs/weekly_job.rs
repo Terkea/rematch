@@ -60,7 +60,7 @@ use crate::events::{EmitError, JOB_FAILED, JobFailed, WEEKLY_REVIEW_READY, Weekl
 use crate::generate::section::{CallRecord, SectionError};
 use crate::generate::weekly::{WeeklyOutcome, generate_weekly_review};
 use crate::input::types::TimeClass;
-use crate::jobs::budget::{BudgetConfig, CallMeter, budget_guard, meter_keyed};
+use crate::jobs::budget::{BudgetConfig, CallMeter, MeterWrites, budget_guard, meter_keyed};
 use crate::jobs::kinds::{KIND_WEEKLY_REVIEW, WeeklyReviewPayload, enqueue_weekly};
 use crate::jobs::report_job::CANCEL_GRACE;
 use crate::jobs::retry::retry_delay;
@@ -79,6 +79,8 @@ pub struct AiItemDeps {
     pub budgets: BudgetConfig,
     pub pricing: Arc<PricingTable>,
     pub now: Arc<dyn Fn() -> OffsetDateTime + Send + Sync>,
+    /// The worker's in-flight metering writes (ADR 0061 Amendment 1).
+    pub meter_writes: MeterWrites,
 }
 
 /// The `job.failed` reasons of weekly reviews and change notes.
@@ -479,6 +481,7 @@ impl WeeklyReviewHandler {
                 feature: AiFeature::WeeklyReview,
                 ref_id: id.to_string(),
                 requested_model: Models::WEEKLY,
+                writes: d.meter_writes.clone(),
             },
             key.clone(),
         );

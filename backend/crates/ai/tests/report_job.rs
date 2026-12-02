@@ -2,6 +2,8 @@
 //! metering and idempotent retries. Fake client only (no network, no key); a fixture provider
 //! serves the b2-rapid input; the clock is injected.
 
+#[path = "support/meter_abort.rs"]
+mod meter_abort;
 #[path = "support/generate.rs"]
 mod support;
 
@@ -257,6 +259,7 @@ fn deps(pool: &PgPool, ai: Option<Arc<dyn AiClient>>, now: OffsetDateTime) -> Re
         pricing: Arc::new(PricingTable::seed()),
         now: Arc::new(move || now),
         heartbeat_every: HEARTBEAT_EVERY,
+        meter_writes: Default::default(),
     }
 }
 
@@ -1690,6 +1693,24 @@ async fn a_forced_abort_after_a_paid_call_loses_none_of_its_cost(pool: PgPool) {
     assert_eq!(run_row(&pool, run).await.status, RunStatus::Done);
     assert_eq!(marked_rows(&pool, a).await, 1);
     assert_eq!(usage_rows(&pool, a).await.len(), 6);
+}
+
+/// The metering write outlives its handler: aborted while the write is still in flight (held
+/// on a lock), the handler is gone, yet the paid call lands once when the lock goes. A write
+/// awaited inside the handler would be dropped with it.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_handler_aborted_mid_write_still_meters_its_paid_call(pool: PgPool) {
+    let a = account(&pool).await;
+    let ai = overview_repair(|| Ok(out(valid(SectionKey::Overview))));
+    let d = deps(&pool, Some(Arc::new(ai)), now_micros());
+    let run = request(&pool, a, ReportTrigger::Onboarding, Plan::Pro).await;
+    let lock = meter_abort::lock_usage(&pool).await;
+    let handler = tokio::spawn(async move {
+        let h = GenerateReportHandler(d);
+        h.handle(job(run), ctx()).await
+    });
+    meter_abort::abort_mid_write(&pool, lock, handler).await;
+    meter_abort::settles_at(1, || marked_rows(&pool, a)).await;
 }
 
 #[sqlx::test(migrator = "db::MIGRATOR")]

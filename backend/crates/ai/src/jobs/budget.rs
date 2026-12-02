@@ -12,11 +12,15 @@
 //! The report job and the coach-chat job (Task 25) share these, with the names of T25's
 //! stand-ins; `ChatDeps.pricing` is the same [`PricingTable`] (re-exported here).
 
-use std::sync::Arc;
+use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 use futures::future::BoxFuture;
 use sqlx::{PgConnection, PgPool};
 use time::OffsetDateTime;
+use tokio::sync::Notify;
 use uuid::Uuid;
 
 pub use crate::client::cost::PricingTable;
@@ -261,6 +265,92 @@ pub async fn meter_keyed(
     Ok(())
 }
 
+/// The metering writes [`CallMeter::meter_now`] has spawned and not yet finished, owned by the
+/// worker. Its shutdown waits for them ([`MeterWrites::wait`]) before closing the database pool,
+/// so a write that outlived its aborted handler is not cut off by the exit (ADR 0061
+/// Amendment 1).
+#[derive(Clone, Default)]
+pub struct MeterWrites(Arc<WritesInner>);
+
+#[derive(Default)]
+struct WritesInner {
+    /// Each pending write's label (its first key and record count), by id.
+    pending: Mutex<BTreeMap<u64, String>>,
+    next: AtomicU64,
+    changed: Notify,
+    waiters: AtomicUsize,
+}
+
+/// Removes its write from [`MeterWrites`] when the write's task ends (or is dropped).
+struct Tracked {
+    writes: MeterWrites,
+    id: u64,
+}
+
+impl Drop for Tracked {
+    fn drop(&mut self) {
+        self.writes
+            .0
+            .pending
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(&self.id);
+        self.writes.0.changed.notify_waiters();
+    }
+}
+
+impl MeterWrites {
+    fn track(&self, label: String) -> Tracked {
+        let id = self.0.next.fetch_add(1, Ordering::SeqCst);
+        self.0
+            .pending
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(id, label);
+        Tracked {
+            writes: self.clone(),
+            id,
+        }
+    }
+
+    /// The labels of the writes still pending.
+    pub fn pending(&self) -> Vec<String> {
+        let pending = self.0.pending.lock().unwrap_or_else(|e| e.into_inner());
+        pending.values().cloned().collect()
+    }
+
+    /// Whether a [`MeterWrites::wait`] is in progress (lets a test hold a write until the
+    /// shutdown waits for it).
+    pub fn is_awaited(&self) -> bool {
+        self.0.waiters.load(Ordering::SeqCst) > 0
+    }
+
+    /// Waits up to `bound` for every pending write to finish; returns the labels of those that
+    /// did not.
+    pub async fn wait(&self, bound: Duration) -> Vec<String> {
+        struct Waiter<'a>(&'a AtomicUsize);
+        impl Drop for Waiter<'_> {
+            fn drop(&mut self) {
+                self.0.fetch_sub(1, Ordering::SeqCst);
+            }
+        }
+        self.0.waiters.fetch_add(1, Ordering::SeqCst);
+        let _waiter = Waiter(&self.0.waiters);
+        let deadline = tokio::time::Instant::now() + bound;
+        loop {
+            let changed = self.0.changed.notified();
+            tokio::pin!(changed);
+            changed.as_mut().enable();
+            if self.pending().is_empty() {
+                return Vec::new();
+            }
+            if tokio::time::timeout_at(deadline, changed).await.is_err() {
+                return self.pending();
+            }
+        }
+    }
+}
+
 /// Where one job attempt meters each paid call the moment its response arrives (ADR 0061
 /// Amendment 1), under the same keys its later [`meter_keyed`] settles use, so the settle adds
 /// nothing for a call already metered here and still meters one whose write failed.
@@ -272,6 +362,8 @@ pub struct CallMeter {
     pub feature: AiFeature,
     pub ref_id: String,
     pub requested_model: AiModel,
+    /// Tracks the spawned write for the shutdown.
+    pub writes: MeterWrites,
 }
 
 impl CallMeter {
@@ -282,7 +374,8 @@ impl CallMeter {
     /// the caller receiving the response and the spawn: aborting the caller (a forced shutdown
     /// aborts the handler task) drops only the returned wait, never the write. The future
     /// resolves once the rows are committed; a failed write is logged, and the calls stay in the
-    /// caller's in-memory record for its settle to meter.
+    /// caller's in-memory record for its settle to meter. The write is tracked in
+    /// [`CallMeter::writes`] until it ends, so the worker's shutdown can wait for it.
     pub fn meter_now(
         &self,
         key_prefix: &str,
@@ -308,7 +401,13 @@ impl CallMeter {
             .collect();
         let pool = self.pool.clone();
         let feature = self.feature;
+        let tracked = self.writes.track(format!(
+            "{} {key_prefix}:{first} (+{} records)",
+            feature.as_str(),
+            rows.len()
+        ));
         let write = tokio::spawn(async move {
+            let _tracked = tracked;
             let mut tx = pool.begin().await?;
             for (r, key) in &rows {
                 usage::record_usage_once(&mut tx, r, key).await?;

@@ -307,6 +307,9 @@ pub struct AiRunnerDeps {
     pub entitlements: Arc<dyn Entitlements>,
     /// The weekly schedule's inputs: `coach_triggers::ProfileWeeklyProvider` in production.
     pub weekly: Arc<dyn WeeklyInputProvider>,
+    /// The paid-call metering writes in flight; the shutdown waits for them (ADR 0061
+    /// Amendment 1).
+    pub meter_writes: ai::jobs::budget::MeterWrites,
 }
 
 /// One handler and runner config per [`AI_RUNNER_KINDS`] entry, in that order. `start_workers`
@@ -323,6 +326,7 @@ pub fn ai_runners(d: &AiRunnerDeps, base: &RunnerConfig) -> Vec<(Arc<dyn Handler
         budgets: d.budgets,
         pricing: d.pricing.clone(),
         now: now.clone(),
+        meter_writes: d.meter_writes.clone(),
     };
     let batch = || BatchDeps {
         pool: d.pool.clone(),
@@ -346,6 +350,7 @@ pub fn ai_runners(d: &AiRunnerDeps, base: &RunnerConfig) -> Vec<(Arc<dyn Handler
             pricing: d.pricing.clone(),
             now: now.clone(),
             heartbeat_every: HEARTBEAT_EVERY,
+            meter_writes: d.meter_writes.clone(),
         })),
         Arc::new(WeeklyReviewHandler(item())),
         Arc::new(ExplainChangeHandler(item())),
