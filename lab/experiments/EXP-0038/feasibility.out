@@ -1,0 +1,6 @@
+# The one run of analysis.py before registration (preregistration.md, section 6): rematch_lab.experiments.run_measured
+# into a temporary directory in rematch-lab:st (cli algo-7.0.1+e90f85190426), docker --memory=2g --cpus=1, printing only these four lines.
+exit 0
+compute {"actual": {"profile_calls": 46716, "rank_calls": 46716}, "budget": {"profile_calls": 46716, "rank_calls": 46716}, "cap": 1.5}
+peak_mb 379.2
+seconds 771.9
