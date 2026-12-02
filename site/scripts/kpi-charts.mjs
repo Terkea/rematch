@@ -295,6 +295,20 @@ export function specFloor(board, exp, name) {
   return m ? Number(m[1]) : null;
 }
 
+/**
+ * EXP-0013's clean players (D3): the share shown a ranked weakness at 30 and 60 games, from the
+ * record's counts, with the scorecard's own 80% Wilson interval (ADR-WEB-19). Null without a record.
+ */
+export function cleanOf(rec) {
+  const out = {};
+  for (const g of ["30", "60"]) {
+    const c = rec?.measures?.[g];
+    if (!Array.isArray(c) || !finite(c[0]) || !finite(c[1]) || !c[1]) return null;
+    out[g] = { k: c[0], n: c[1], value: c[0] / c[1], interval: wilson(c[0], c[1]) };
+  }
+  return out;
+}
+
 const metric = (rec, name) => {
   const m = rec?.metrics?.[name];
   return m && finite(m.value) ? m : null;
@@ -316,6 +330,7 @@ export function perVersion(board, versions) {
       worst: metric(recordOf(board, "EXP-0002", v), "worst_coverage"),
       rho1: metric(recordOf(board, "EXP-0002", v), "rho1_coverage"),
       trajectory: trajectoryOf(recordOf(board, "EXP-0015", v)),
+      clean: cleanOf(recordOf(board, "EXP-0013", v)),
       trusted:
         trusted && Array.isArray(trusted.tags)
           ? { count: trusted.tags.length, of: 15, tags: trusted.tags, at: trusted.at }
@@ -547,6 +562,31 @@ export function buildScorecard(board, history = null, opts = {}) {
         "clean players",
       ),
     );
+  } else if (now?.clean) {
+    const c30 = now.clean["30"];
+    const c60 = now.clean["60"];
+    const status = statusFor(c30.interval, { kind: "max", value: 0.05 });
+    rows.push({
+      id: "d3",
+      group: "drivers",
+      name: "D3: false weakness on clean players",
+      question:
+        "Of players with no weakness beyond their peers', how many are shown a ranked weakness at their first report, 30 games?",
+      tier: "synthetic",
+      value: c30.value,
+      display: fmt(c30.value),
+      interval: c30.interval,
+      level: LEVEL,
+      basis: `${gen(`${c30.k} of ${c30.n}`)} simulated clean players at 30 games, five weakness types against exact peer rows, ranked as the lab runs it (${expLink("EXP-0013")}); at 60 games ${gen(`${fmt(c60.value)} ${fmtInterval(c60.interval)}`)}`,
+      target: "At or below 0.05",
+      status,
+      reason:
+        status === "misses"
+          ? `The 80% interval lies wholly above 0.05. ${expLink("EXP-0013")} traces the false weaknesses to the ranking floor, not to the minimum evidence; EXP-0038 will tune the floor.`
+          : "",
+      trend: data.map((d) => toPoint(d.clean?.["30"])),
+      trendLabel: "clean players flagged at 30 games",
+    });
   } else {
     const e1rec = champion ? recordOf(board, "EXP-0001", champion) : null;
     const e1 = metric(e1rec, "clean_false_alarms");

@@ -312,20 +312,6 @@
       "source": "math_check:EXP-0013:N7 at 60 games each key alone flags from"
     },
     {
-      "quote": "0 describes (the 30- and 60-game",
-      "value": 30,
-      "rounding": "exact",
-      "source": "literal:30",
-      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const MIN_GAMES: u32 = 30;\" (MIN_GAMES, the first eligible build)"
-    },
-    {
-      "quote": "(the 30- and 60-game shares,",
-      "value": 60,
-      "rounding": "exact",
-      "source": "literal:60",
-      "note": "lab/experiments/EXP-0013/analysis.py@\"CHECKPOINTS = (30, 60, 120)\" (the registered checkpoints)"
-    },
-    {
       "quote": "- Compute: 2,322 profile calls and",
       "value": 2322,
       "rounding": "exact",
@@ -581,6 +567,33 @@
       "rounding": "exact",
       "source": "literal:7",
       "note": "lab/experiments/EXP-0013/math.md@\"**Result 7 (\" (math.md, Result 7)"
+    },
+    {
+      "quote": "inside its cap of 1 (ADR 0121,",
+      "value": 1,
+      "rounding": "exact",
+      "source": "literal:1",
+      "note": "lab/rematch_lab/arena.py@\"MAX_CPU_HOURS = {\" (the per-pr cap)"
+    },
+    {
+      "quote": "One run costs about 0.015 CPU-hours, so",
+      "value": 0.015,
+      "rounding": "exact",
+      "source": "literal:0.015",
+      "note": "lab/experiments/EXP-0013/summary.md@\"run_cpu_hours: 0.015\" (the registered run, 51.8 s of one core)"
+    },
+    {
+      "quote": "the per-pull-request arena, at 0.47 CPU-hours before it",
+      "value": 0.47,
+      "rounding": "exact",
+      "source": "literal:0.47",
+      "note": "docs/decisions/0121-claims-are-checked-and-changes-reach-main-through-gates.md@\"**Today.** The live experiments re-run 0.47\" (ADR 0121, G16)"
+    },
+    {
+      "quote": "the difference at the 97.5% level,",
+      "value": 97.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level"
     }
   ]
 }

@@ -5,8 +5,8 @@ status: decided
 algorithm: algo-7.0.1+e90f85190426
 issue: 108
 updated: 2026-12-02
-live: false
-retired: not live yet; its arena rule (the 30- and 60-game clean shares, champion against challenger on the same seeds) is written with the first experiment it guards, EXP-0010 or EXP-0026, which registers its margin
+live: true
+rerun: per-pr
 run_cpu_hours: 0.015
 run_minutes: 1
 run_peak_mem_mb: 287
