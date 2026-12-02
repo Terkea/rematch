@@ -430,6 +430,30 @@ async fn a_cancelled_review_is_released_pending_and_meters_the_paid_call(pool: P
     assert!(events(&pool, a).await.is_empty());
 }
 
+/// A handler aborted outright (a forced shutdown) after a paid call returned has already
+/// metered it, once (ADR 0061 Amendment 1); the next delivery's settles add nothing for it.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn an_aborted_review_has_already_metered_its_paid_call(pool: PgPool) {
+    let a = account(&pool, "wk14").await;
+    let id = request(&pool, a).await.unwrap();
+    let inner = fake(|_| Ok(json!({ "nope": true })));
+    let hang = support::Hang::new(inner, 2);
+    let h = WeeklyReviewHandler(support::deps_with(&pool, hang.clone()));
+    let task = tokio::spawn(async move { h.handle(weekly_job(id), ctx()).await });
+    // Call 2 (the repair) is in flight, so call 1 has returned through the handler's client.
+    tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        while hang.n.load(std::sync::atomic::Ordering::SeqCst) < 2 {
+            tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+        }
+    })
+    .await
+    .expect("the repair started");
+    task.abort();
+    assert!(task.await.unwrap_err().is_cancelled());
+    assert_eq!(usage_rows(&pool, a).await.len(), 1, "the paid first call");
+    assert_eq!(row(&pool, id).await.status, "pending");
+}
+
 #[sqlx::test(migrator = "db::MIGRATOR")]
 async fn an_already_cancelled_review_makes_no_call(pool: PgPool) {
     let a = account(&pool, "wk13").await;

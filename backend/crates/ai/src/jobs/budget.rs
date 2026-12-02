@@ -12,6 +12,8 @@
 //! The report job and the coach-chat job (Task 25) share these, with the names of T25's
 //! stand-ins; `ChatDeps.pricing` is the same [`PricingTable`] (re-exported here).
 
+use std::sync::Arc;
+
 use futures::future::BoxFuture;
 use sqlx::{PgConnection, PgPool};
 use time::OffsetDateTime;
@@ -257,6 +259,78 @@ pub async fn meter_keyed(
         .await?;
     }
     Ok(())
+}
+
+/// Where one job attempt meters each paid call the moment its response arrives (ADR 0061
+/// Amendment 1), under the same keys its later [`meter_keyed`] settles use, so the settle adds
+/// nothing for a call already metered here and still meters one whose write failed.
+#[derive(Clone)]
+pub struct CallMeter {
+    pub pool: PgPool,
+    pub pricing: Arc<PricingTable>,
+    pub account_id: Uuid,
+    pub feature: AiFeature,
+    pub ref_id: String,
+    pub requested_model: AiModel,
+}
+
+impl CallMeter {
+    /// Meters `calls` as records `first..` of the list keyed `key_prefix` (the keys
+    /// [`meter_keyed`] gives them), in one transaction.
+    ///
+    /// The write is spawned as its own task before this returns, with no await point between
+    /// the caller receiving the response and the spawn: aborting the caller (a forced shutdown
+    /// aborts the handler task) drops only the returned wait, never the write. The future
+    /// resolves once the rows are committed; a failed write is logged, and the calls stay in the
+    /// caller's in-memory record for its settle to meter.
+    pub fn meter_now(
+        &self,
+        key_prefix: &str,
+        first: usize,
+        calls: Vec<CallRecord>,
+    ) -> BoxFuture<'static, ()> {
+        let rows: Vec<(UsageRow, String)> = calls
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                (
+                    row(
+                        &self.pricing,
+                        self.account_id,
+                        self.feature,
+                        c,
+                        &self.ref_id,
+                        self.requested_model,
+                    ),
+                    format!("{key_prefix}:{}", first + i),
+                )
+            })
+            .collect();
+        let pool = self.pool.clone();
+        let feature = self.feature;
+        let write = tokio::spawn(async move {
+            let mut tx = pool.begin().await?;
+            for (r, key) in &rows {
+                usage::record_usage_once(&mut tx, r, key).await?;
+            }
+            tx.commit().await
+        });
+        Box::pin(async move {
+            match write.await {
+                Ok(Ok(())) => {}
+                Ok(Err(e)) => tracing::warn!(
+                    feature = feature.as_str(),
+                    error = %e,
+                    "paid AI call not metered on return; the job's settle will"
+                ),
+                Err(e) => tracing::warn!(
+                    feature = feature.as_str(),
+                    error = %e,
+                    "paid AI call metering task failed; the job's settle will"
+                ),
+            }
+        })
+    }
 }
 
 #[cfg(test)]
