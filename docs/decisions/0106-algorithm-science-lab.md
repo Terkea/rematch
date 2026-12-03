@@ -44,3 +44,7 @@ EXP-0007 reads a snapshot of the Lichess puzzle database (1,177,486,537 bytes de
 3. **The snapshot is named by its checksum**, with its URL, download date, size and sha256 in section 7 of the pre-registration, so a copy can be verified wherever it comes from.
 
 Option considered: committing the sample's rows (CC0 data, a few megabytes) so CI could rerun it. Not now: the owner chose ids and checksums only. Archiving the snapshot as a release asset would let CI fetch it by checksum; that is a follow-up, not part of this amendment.
+
+## Amendment 2 (2026-12-02): feasibility runs before the freeze
+
+"Registered before anything runs" leaves one need: checking that `analysis.py` runs at all. EXP-0013, EXP-0034 and EXP-0038 each did that on their registered seeds, and EXP-0038's critic found that its run was the whole selection. A pre-freeze run now uses seed names under `scratch/`, prints only its exit code, budget and memory, and is disclosed in section 6 (`lab/experiments/README.md`, "What `analysis.py` may do"). A run on the registered seeds before the freeze retires them.
