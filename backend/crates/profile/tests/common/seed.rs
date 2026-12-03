@@ -50,6 +50,24 @@ pub fn seed_now() -> OffsetDateTime {
     SEED_NOW
 }
 
+/// Connections one build holds at once: a transaction and a second connection beside it (the
+/// repertoire's explorer read, or the band reference re-read under the build's lock). The
+/// worker budgets the same two per build (`worker::start`).
+pub const BUILD_CONNECTIONS: u32 = 2;
+
+/// A pool of its own for `builds` concurrent builds, [`BUILD_CONNECTIONS`] each, all open.
+///
+/// A build must not run on the `#[sqlx::test]` pool. That pool steals each connection from a
+/// master pool of 20 shared by every test in the binary and keeps it until the test ends, so a
+/// build that needs its second connection waits for *other tests to finish*. With every running
+/// test at that step, none finishes, and the acquire times out after 30 s ("pool timed out
+/// while waiting for an open connection"). See `testkit::dedicated_pool`.
+///
+/// Close it (`pool.close().await`) before the test returns.
+pub async fn build_pool(test_pool: &PgPool, builds: u32) -> PgPool {
+    testkit::dedicated_pool(test_pool, builds * BUILD_CONNECTIONS).await
+}
+
 /// What one seeded game looks like from the player's side.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct GameShape {
