@@ -618,3 +618,25 @@ def test_a_source_change_is_refused_unless_its_exact_content_is_reviewed(
     reviews.write_text(json.dumps([entry]))
     adr.write_text("# 0999. A review\n")
     assert run(lab_dirs, *args)[0] == 3
+
+
+def test_a_missing_output_folder_is_made_before_any_run(lab_dirs: Path) -> None:
+    fake(lab_dirs / "experiments", SAME)
+    summary = lab_dirs / "not-yet" / "deep" / "summary.md"
+    code, _ = run(lab_dirs, "--summary", str(summary))
+    assert code == 0
+    assert summary.read_text(encoding="utf-8").strip()
+
+
+def test_an_unwritable_output_stops_the_arena_before_it_runs(
+    lab_dirs: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake(lab_dirs / "experiments", SAME)
+    blocker = lab_dirs / "a-file"
+    blocker.write_text("", encoding="utf-8")
+    ran: list[str] = []
+    monkeypatch.setattr(arena, "resolve_champion", lambda args: ran.append("run") or CHAMPION)
+    with pytest.raises(SystemExit) as stop:
+        arena.main(["--champion", CHAMPION, "--summary", str(blocker / "summary.md")])
+    assert stop.value.code == 2
+    assert ran == []
