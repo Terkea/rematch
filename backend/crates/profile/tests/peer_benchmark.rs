@@ -608,9 +608,11 @@ async fn opponent_row(
 }
 
 async fn build_rapid(pool: &PgPool, account: Uuid) {
+    // A pool of its own, or the build can starve on the shared test pool (`build_pool`).
+    let own = common::seed::build_pool(pool, 1).await;
     let deps = BuildProfileDeps {
-        pool: pool.clone(),
-        queue: Queue::new(pool.clone()),
+        pool: own.clone(),
+        queue: Queue::new(own.clone()),
         now: seed_now,
         benchmark: BenchmarkSource::Peers,
     };
@@ -623,6 +625,8 @@ async fn build_rapid(pool: &PgPool, account: Uuid) {
     )
     .await
     .expect("build-profile");
+    drop(deps);
+    own.close().await;
 }
 
 /// `players` opponents in the window, one game each, plus one far above it.
