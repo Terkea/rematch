@@ -16,7 +16,8 @@ export function advisoryIgnores(denyToml, today) {
     if (/^\[/.test(line)) break;
     if (/^ignore\s*=\s*\[/.test(line)) inIgnore = true;
     if (!inIgnore) continue;
-    const id = /id\s*=\s*"([^"]+)"/.exec(line)?.[1];
+    // An advisory by id, or a yanked crate version by `crate = "name@version"` (cargo-deny).
+    const id = /\b(?:id|crate)\s*=\s*"([^"]+)"/.exec(line)?.[1];
     if (id) {
       const expires = /#\s*expires:\s*(\d{4}-\d{2}-\d{2})\b/.exec(line)?.[1];
       entries.push({ id, expires: expires ?? null });
