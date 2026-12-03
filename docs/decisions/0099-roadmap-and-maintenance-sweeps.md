@@ -96,3 +96,7 @@ ticked on GitHub; a closed issue is never edited, and an issue filed by hand sta
 for the milestone a milestone adopts (`adopt_issues`). `milestones.json` renames a milestone in place
 through `renamed_from`, and closes any other old title it names. Re-ranking is a pull request to the
 two files, not an edit on GitHub.
+
+## Amendment 2 (2026-12-03): a yanked crate's ignore expires like an advisory's
+
+When `pin-project-lite` was yanked on 2026-12-02 for a soundness bug, every older version was yanked with it, and the fix (0.2.19) fell under the 7-day crate-age rule until 2026-12-09. The owner chose a dated `deny.toml` ignore for the one yanked version, `{ crate = "pin-project-lite@0.2.17", ... } # expires: 2026-12-09`, over waiving the age rule. The weekly sweep (`scripts/sweeps/sweeps-lib.mjs`, `advisoryIgnores`) now reads `crate = "name@version"` entries as well as advisory ids, so the expiry is enforced the same way.
