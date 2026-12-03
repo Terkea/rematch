@@ -213,6 +213,26 @@ def r0_design() -> None:
         and analysis.SCRATCH_NS == "EXP-0039/scratch"
         and len(set(names)) == 12,
     )
+    check(
+        "R0 the guard arm: 30 a cell for each of 2 types, 60 a cell, 360 in all, 180 a type, 80 "
+        "games drawn",
+        analysis.GUARD_PER_CELL * 2 == 60
+        and 60 * 6 == 360
+        and analysis.GUARD_HORIZON == 80
+        and len(analysis.GUARD_TYPES) == 2,
+    )
+    check(
+        "R0 a step of 0.005 is 3.5 Elo where 0.02 is about 14",
+        "about 14 Elo" in pri and round(14 * 0.005 / 0.02, 9) == 3.5,
+    )
+    check(
+        "R0 the grid's first floors are 0.020, 0.025 and 0.030",
+        GRID[:3] == [0.02, 0.025, 0.03],
+    )
+    check(
+        "R0 the guard's interval is two-sided 90%",
+        analysis.GUARD_LEVEL == 0.90 and "GUARD_LEVEL = 0.90" in Path(analysis.__file__).read_text(encoding="utf-8"),
+    )
     manifest = json.loads(source("algorithm/manifest.json"))
     floor = manifest["components"]["recommendation"]["rank_min_excess_per_game"]
     check("R0 the manifest's floor is 0.02, the grid's first", floor == F == GRID[0])
@@ -345,6 +365,13 @@ def r5_selection() -> None:
     )
     stated = {r["shape"]: r["p_chosen_share_above_target"] for r in POWER_JSON["clean_selection"]}
     check("R5 power.json's selection errors are at most 0.025", all(v <= 0.025 for v in stated.values()))
+    linear = [POWER_JSON["clean_selection"][i] for i in (0, 3)]
+    picked = sorted({float(f) for r in linear for f in r["chosen_floor"]})
+    check(
+        f"R5 the linear shapes choose floors|from {picked[0]} to {picked[-1]}",
+        [r["shape"].startswith("linear to 0, unmoved") for r in linear] == [True, True]
+        and picked[0] >= 0.075,
+    )
     size = POWER_JSON["clean_size"]
     check(
         "R5 the size: 256 a cell is the smallest stable size with power 0.80 at 0.035",
@@ -375,6 +402,26 @@ def r6_flaws() -> None:
         and rho == {"W1": [1.7622, 1.9508, 2.1866], "W9b": [1.7932, 1.9815, 2.217]},
         f"{theta} {rho}",
     )
+    w1 = analysis.guard_theta(gen, "W1", "B2")
+    mu = gen.peer_rate("W1", "B2")
+    check(
+        f"R6 the chess example, a B2 W1 flaw|about {round(w1 * 1000)} in 1,000 chances against "
+        f"{round(mu * 1000)}, {w1 * 100:.1f}% against {mu * 100:.1f}%, "
+        f"{gen.KEYS['W1']['chances'][1]:.0f} chances a game",
+        round(w1 * 1000) == 8 and round(mu * 1000) == 4,
+    )
+    one = {}
+    for key in K:
+        rho_b2 = analysis.guard_rho(gen, key, "B2")
+        per_game = analysis.mean_chances(gen, key)
+        one[key] = [
+            round((gen.true_rate(key, b, rho_b2) - gen.peer_rate(key, b)) * per_game * 0.3, 3)
+            for b in bands
+        ]
+    check(
+        f"R6 one B2 odds ratio in every band would cost|{one}",
+        one == {"W1": [0.075, 0.06, 0.048], "W9b": [0.074, 0.06, 0.049]},
+    )
     src = Path(analysis.__file__).read_text(encoding="utf-8")
     check(
         "R6 the guard draws its flawed key at the band's own flawed rate",
@@ -403,6 +450,10 @@ def r7_once() -> None:
     check("R7 the reference held: keep", d["decision"] == "keep")
     src = Path(analysis.__file__).read_text(encoding="utf-8")
     check("R7 a test holds only strictly above -MARGIN", "return lo > -MARGIN, [d, lo, hi]" in src)
+    check(
+        "R7 a test holds when its lower end lies above -0.10",
+        analysis.MARGIN == 0.10 and analysis.guard_holds((M, 0, 0, 0))[0],
+    )
 
 
 def r8_guard() -> None:
@@ -451,6 +502,22 @@ def r8_guard() -> None:
     )
 
 
+def r8_sensitivity() -> None:
+    power = (HERE / "power.py").read_text(encoding="utf-8")
+    check(
+        "R8 the sensitivity: churn 0.20 (0.10 each way), a net loss of 0.05 (0.075 lost, 0.025 "
+        "gained) and churn 0.10 at recall 0.8, on all four tests",
+        all(
+            x in power
+            for x in (
+                "{t: (0.5, 0.10, 0.10) for t in TESTS}",
+                "{t: (0.5, 0.075, 0.025) for t in TESTS}",
+                "{t: (0.8, 0.05, 0.05) for t in TESTS}",
+            )
+        ),
+    )
+
+
 def r9_total() -> None:
     grid = {r["players_per_cell"]: r for r in POWER_JSON["guard"]["grid"]}
     worst = max(grid[analysis.GUARD_PER_CELL]["pass_loss_0.10"].values())
@@ -461,6 +528,18 @@ def r9_total() -> None:
     check(
         "R9 the budget: 1536 x 2 x 17 + 360 x 2 x 17 = 64,464",
         1536 * 2 * 17 + 360 * 2 * 17 == 64464 == analysis.BUDGET["profile_calls"],
+    )
+
+
+def r9_cost() -> None:
+    """The feasibility run's cost (feasibility.out): exit 0 and the whole budget spent."""
+    feas = (HERE / "feasibility.out").read_text(encoding="utf-8")
+    secs = float(re.search(r"^seconds ([0-9.]+)$", feas, re.M).group(1))
+    peak = float(re.search(r"^peak_mb ([0-9.]+)$", feas, re.M).group(1))
+    check(
+        f"R9 the feasibility run|{secs} seconds, {secs / 60:.1f} minutes, "
+        f"{round(secs / 3600, 3):.3f} CPU-hours, peak {peak} MB",
+        "exit 0" in feas and feas.count("64464") == 4,
     )
 
 
@@ -489,6 +568,14 @@ def r10_prediction() -> None:
         0.1: (19, 25, 0.8019, 0.9702),
     }
     check("R10 the predicted holds from EXP-0038's per-key counts", got == want, str(got))
+    none = (round(1 - want[0.1][3], 4), round(1 - want[0.1][2], 4))
+    ship = want[0.055][3]
+    costs = (round(1 - none[1] - ship, 4), round(1 - none[0], 4))
+    check(
+        f"R10 the predicted outcomes|no floor {none[0]} to {none[1]}, ship at most {ship}, "
+        f"costs detection {costs[0]} to {costs[1]}",
+        costs[0] > 0.7,
+    )
     unmoved = rows[0.02]
     check(
         "R10 W5's 16 and W4.missed's 4 at today's floor",
@@ -506,7 +593,9 @@ def main() -> int:
     r6_flaws()
     r7_once()
     r8_guard()
+    r8_sensitivity()
     r9_total()
+    r9_cost()
     r10_prediction()
     if (HERE / "results.json").exists():
         print("results.json exists: sections 5 and 6 are due with the decision")
