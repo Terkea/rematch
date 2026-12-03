@@ -355,24 +355,31 @@ def r5_selection() -> None:
 
 def r6_flaws() -> None:
     gen = analysis.load_generator(analysis.SEED_NS)
+    bands = ("B1", "B2", "B3")
     table = {}
     for key in K:
-        rho = analysis.guard_rho(gen, key)
         q = {"W1": 53.0, "W9b": 31.8 / 3}[key]
         table[key] = [
-            round((gen.true_rate(key, b, rho) - gen.peer_rate(key, b)) * q * 0.3, 4)
-            for b in ("B1", "B2", "B3")
+            round((analysis.guard_theta(gen, key, b) - gen.peer_rate(key, b)) * q * 0.3, 6)
+            for b in bands
         ]
-    want = {"W1": [0.0748, 0.06, 0.0481], "W9b": [0.0739, 0.06, 0.0486]}
-    check("R6 each guard flaw's true excess by band", table == want, str(table))
+    want = {"W1": [0.06, 0.06, 0.06], "W9b": [0.06, 0.06, 0.06]}
+    check("R6 each guard flaw's true excess is 0.06 in every band", table == want, str(table))
     inside = all(GRID[0] < x < GRID[-1] for v in table.values() for x in v)
     check("R6 every guard flaw's true excess lies inside the grid", inside)
-    theta = {k: round(analysis.guard_theta_b2(gen, k), 6) for k in K}
-    rho = {k: round(analysis.guard_rho(gen, k), 4) for k in K}
+    theta = {k: [round(analysis.guard_theta(gen, k, b), 6) for b in bands] for k in K}
+    rho = {k: [round(analysis.guard_rho(gen, k, b), 4) for b in bands] for k in K}
     check(
-        "R6 the flawed rates in B2 and their odds over the peers",
-        theta == {"W1": 0.007774, "W9b": 0.038868} and rho == {"W1": 1.9508, "W9b": 1.9815},
+        "R6 the flawed rates by band and their odds over the band's peers",
+        theta == {"W1": [0.008769, 0.007774, 0.006976], "W9b": [0.043744, 0.038868, 0.034932]}
+        and rho == {"W1": [1.7622, 1.9508, 2.1866], "W9b": [1.7932, 1.9815, 2.217]},
         f"{theta} {rho}",
+    )
+    src = Path(analysis.__file__).read_text(encoding="utf-8")
+    check(
+        "R6 the guard draws its flawed key at the band's own flawed rate",
+        "theta = guard_theta(gen, key, band) if flawed == key else gen.true_rate(key, band, RHO)"
+        in src,
     )
 
 
@@ -457,6 +464,38 @@ def r9_total() -> None:
     )
 
 
+def r10_prediction() -> None:
+    """Section 0's predicted outcome: EXP-0038's per-key counts at 774 players bound the clean
+    count a W1 and W9b floor leaves, between 16 + max(W1, W9b) and 20 + W1 + W9b; the hold at
+    1,536 players is averaged over a Jeffreys posterior of each share."""
+    from scipy import integrate
+
+    res = json.loads(source("lab/experiments/EXP-0038/results.json"))
+    rows = {r["floor"]: r["clean_by_key"] for r in res["per_floor"]}
+    n0, c = 774, hold_cut(N)
+
+    def hold(x: int) -> float:
+        dens = stats.beta(x + 0.5, n0 - x + 0.5)
+        return integrate.quad(lambda p: stats.binom.cdf(c, N, p) * dens.pdf(p), 0, 0.2, limit=200)[0]
+
+    got = {}
+    for f in (0.055, 0.06, 0.1):
+        k = rows[f]
+        lo, hi = 16 + max(k["W1"], k["W9b"]), 20 + k["W1"] + k["W9b"]
+        got[f] = (lo, hi, round(hold(hi), 4), round(hold(lo), 4))
+    want = {
+        0.055: (42, 68, 0.0, 0.0522),
+        0.06: (34, 56, 0.0004, 0.2988),
+        0.1: (19, 25, 0.8019, 0.9702),
+    }
+    check("R10 the predicted holds from EXP-0038's per-key counts", got == want, str(got))
+    unmoved = rows[0.02]
+    check(
+        "R10 W5's 16 and W4.missed's 4 at today's floor",
+        (unmoved["W5"], unmoved["W4.missed"]) == (16, 4),
+    )
+
+
 def main() -> int:
     r0_design()
     r1_identity()
@@ -468,6 +507,7 @@ def main() -> int:
     r7_once()
     r8_guard()
     r9_total()
+    r10_prediction()
     if (HERE / "results.json").exists():
         print("results.json exists: sections 5 and 6 are due with the decision")
     print(f"{len(FAILURES)} failure(s)")

@@ -44,7 +44,7 @@
       "find": "        q = {\"W1\": 53.0, \"W9b\": 31.8 / 3}[key]",
       "replace": "        q = {\"W1\": 53.0, \"W9b\": 31.8}[key]",
       "must_fail": [
-        "R6 each guard flaw's true excess by band",
+        "R6 each guard flaw's true excess is 0.06 in every band",
         "R6 every guard flaw's true excess lies inside the grid"
       ]
     },

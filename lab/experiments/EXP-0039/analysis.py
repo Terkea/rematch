@@ -8,7 +8,7 @@ At each floor:
   `inputs.sha256`), 1,536 players with every key at the peers' rate, on this experiment's seeds,
   built at 30 and 60 games; a player is flagged when the ranked list is not empty;
 - the detection guard: players flawed on W1 or on W9b, the flaw's true excess 0.06 points a game
-  in band B2 (the cost of the suite's two smallest flaws there, EXP-0038 math.md Result 5), every
+  in every band (the cost in B2 of the suite's two smallest flaws, EXP-0038 math.md Result 5), every
   other key at the peers' rate, built from EXP-0002's frozen primitives at 30 and 80 games; a hit
   is the flawed key in the top two.
 
@@ -75,10 +75,10 @@ CLEAN_GAMES = (30, 60)  # 30 decides; 60 is reported beside it
 PRIMARY_GAMES = 30
 
 # ---- the detection guard (section 7) -----------------------------------------------------------
-# Each guard flaw's true excess in band B2, in points a game: the cost there of the suite's two
+# Each guard flaw's true excess, in points a game, in every band: the cost in B2 of the suite's two
 # smallest flaws, W4.missed and W7.traps (EXP-0038 math.md, Result 5). The flaw's odds over its
-# peers are solved in B2 and kept in every band, as EXP-0038 kept the suite's.
-GUARD_EXCESS_B2 = 0.06
+# peers are solved band by band, so the flaw costs the same in each (the pre-freeze review).
+GUARD_EXCESS = 0.06
 GUARD_TYPES = FLOORED
 GUARD_PER_CELL = 30  # per flaw type and cell: 180 players a type, 360 in all (section 6)
 GUARD_GAMES = (30, 80)
@@ -140,16 +140,16 @@ def mean_chances(gen: ModuleType, key: str) -> float:
     raise SystemExit(f"{key}: no guard flaw for chances {spec[0]}")
 
 
-def guard_theta_b2(gen: ModuleType, key: str) -> float:
-    """The flawed rate in band B2 whose true excess is GUARD_EXCESS_B2: the excess
+def guard_theta(gen: ModuleType, key: str, band: str) -> float:
+    """The flawed rate in a band whose true excess is GUARD_EXCESS: the excess
     (theta - mu) * chances a game * epl_per_event solved for theta (math.md, Result 6)."""
-    epl = gen.stat(key, gen.peer_rate(key, "B2"), peer=True).epl_per_event
-    return gen.peer_rate(key, "B2") + GUARD_EXCESS_B2 / (mean_chances(gen, key) * epl)
+    epl = gen.stat(key, gen.peer_rate(key, band), peer=True).epl_per_event
+    return gen.peer_rate(key, band) + GUARD_EXCESS / (mean_chances(gen, key) * epl)
 
 
-def guard_rho(gen: ModuleType, key: str) -> float:
-    """The flaw's odds over its peers, solved in band B2 and kept in every band."""
-    return odds(guard_theta_b2(gen, key)) / odds(gen.peer_rate(key, "B2"))
+def guard_rho(gen: ModuleType, key: str, band: str) -> float:
+    """The flaw's odds over its band's peers (reported; the draws use the rate itself)."""
+    return odds(guard_theta(gen, key, band)) / odds(gen.peer_rate(key, band))
 
 
 def seed_names(gen: ModuleType) -> list[str]:
@@ -170,9 +170,8 @@ def simulate_guard(gen: ModuleType, band: str, disp: str) -> dict[str, np.ndarra
         c = gen.chances(rng, k["chances"], players * GUARD_HORIZON).reshape(players, GUARD_HORIZON)
         e = np.zeros_like(c)
         for j, flawed in enumerate(GUARD_TYPES):
-            rho = guard_rho(gen, key) if flawed == key else RHO
             block = slice(j * GUARD_PER_CELL, (j + 1) * GUARD_PER_CELL)
-            theta = gen.true_rate(key, band, rho)
+            theta = guard_theta(gen, key, band) if flawed == key else gen.true_rate(key, band, RHO)
             e[block] = gen.events(rng, c[block].ravel(), theta, k["per_game"], disp).reshape(
                 c[block].shape
             )
@@ -479,6 +478,10 @@ def summarise(gen: ModuleType, cli_floor: float, clean: dict, guard: dict) -> di
                 "recall_reference": r6((t[0] + t[2]) / n),
                 "difference": r6(d),
                 "newcombe90": [r6(lo), r6(hi)],
+                # A loss is at most the reference recall, so a test whose reference recall is at
+                # most the margin cannot show a loss beyond it: reported as uninformative
+                # (section 4); it still enters the rule unchanged.
+                "informative": (t[0] + t[2]) / n > MARGIN,
             }
         row["guard"] = g_rows
         per_floor.append(row)
@@ -492,6 +495,7 @@ def summarise(gen: ModuleType, cli_floor: float, clean: dict, guard: dict) -> di
                 "interval": [r6(x) for x in v["interval"]],
                 "recall": at[k]["recall"] if at else None,
                 "recall_reference": at[k]["recall_reference"] if at else None,
+                "informative": at[k]["informative"] if at else None,
             }
             for k, v in rule["guard"].items()
         },
@@ -529,10 +533,10 @@ def main() -> int:
         "clean_per_cell": CLEAN_PER_CELL,
         "clean_games": list(CLEAN_GAMES),
         "guard_types": list(GUARD_TYPES),
-        "guard_excess_b2": GUARD_EXCESS_B2,
+        "guard_excess": GUARD_EXCESS,
         "guard_per_cell": GUARD_PER_CELL,
         "guard_games": list(GUARD_GAMES),
-        "guard_rho": {k: r6(guard_rho(gen, k)) for k in GUARD_TYPES},
+        "guard_rho": {k: {b: r6(guard_rho(gen, k, b)) for b in gen.BANDS} for k in GUARD_TYPES},
         "seed_namespace": namespace,
         "seed_names": seed_names(gen),
         "target": TARGET,
