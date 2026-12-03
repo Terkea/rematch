@@ -1095,7 +1095,7 @@ async fn detector_bump_does_not_reannounce_an_unchanged_series(pool: PgPool) {
 async fn coaching_snapshots(pool: &PgPool, a: Uuid) -> Vec<(Uuid, String, Value)> {
     sqlx::query_as(
         "SELECT id, input_version, input FROM coaching_inputs \
-         WHERE account_id = $1 AND time_class = 'blitz' ORDER BY created_at, id",
+         WHERE account_id = $1 AND time_class = 'blitz' ORDER BY seq",
     )
     .bind(a)
     .fetch_all(pool)
@@ -1227,4 +1227,49 @@ async fn pruning_keeps_the_newest_snapshots_and_every_cited_one(pool: PgPool) {
     let mut want: BTreeSet<Uuid> = ids[ids.len() - SNAPSHOTS_KEPT..].iter().copied().collect();
     want.insert(ids[0]);
     assert_eq!(left, want);
+}
+
+/// The wall clock can step backwards, so the snapshot stored last can carry the earliest
+/// `created_at`. Pruning keeps the newest by insertion order (`seq`): the last one stays and the
+/// first one stored goes.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn pruning_keeps_the_last_stored_snapshot_when_the_clock_stepped_back(pool: PgPool) {
+    use profile::coaching::snapshot::{SNAPSHOTS_KEPT, prune_coaching_snapshots};
+
+    let s = seed(
+        &pool,
+        SeedOptions {
+            games: 0,
+            ..SeedOptions::default()
+        },
+    )
+    .await;
+    let a = s.account_id;
+    let mut ids = Vec::new();
+    for i in 0..=SNAPSHOTS_KEPT {
+        // The last insert's clock is a minute behind the first one's.
+        let at = if i == SNAPSHOTS_KEPT {
+            SEED_NOW - time::Duration::minutes(1)
+        } else {
+            SEED_NOW + time::Duration::minutes(i as i64)
+        };
+        let id: Uuid = sqlx::query_scalar(
+            "INSERT INTO coaching_inputs (account_id, time_class, input_version, generated_at,              input, created_at) VALUES ($1, 'blitz', 'coaching-input-v2', $2, '{}', $2)              RETURNING id",
+        )
+        .bind(a)
+        .bind(at)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+        ids.push(id);
+    }
+    prune_coaching_snapshots(&pool, a, chess_core::TimeClass::Blitz)
+        .await
+        .unwrap();
+    let left: BTreeSet<Uuid> = coaching_snapshots(&pool, a)
+        .await
+        .into_iter()
+        .map(|(id, _, _)| id)
+        .collect();
+    assert_eq!(left, ids[1..].iter().copied().collect::<BTreeSet<_>>());
 }

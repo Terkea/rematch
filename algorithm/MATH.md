@@ -341,6 +341,14 @@ So a non-overlap claim is a test at about 7% two-sided, stricter than its 80% ra
 
 Each section states what changed between versions as a map from inputs to outputs. "No output change" means the new map equals the old one on every input. The replay goldens' byte identity is the evidence for that, and each section says why it holds.
 
+## algo-7.1.1
+
+**What changed.** Nothing in the output, and the maths is unchanged. Which stored coaching input counts as the newest is now decided by insertion order (`seq`, an identity column) instead of the database clock (`created_at`), for the coach's read and for pruning.
+
+**Justified by** this lemma: while the clock never steps backwards, the order by `seq` equals the order by `created_at` on every pair of rows with distinct times, so the row chosen and the rows kept are the same and $f_{7.1.1} = f_{7.1.0}$. When the clock does step back, 7.1.1 picks the row stored last, which is the one built from the newest profile. Evidence: byte-identical replay goldens and lab golden responses; only `profile.source_digest` moved.
+
+**Decided by** nothing: it fixes the coach reading an older input after a backwards clock step.
+
 ## algo-7.1.0
 
 **What changed.** Nothing in the analysis, the profile or the recommendation. The language layer's acceptance map gains one rule: a validated text is kept only if it leads with the computed lead $\ell$. In the report's weaknesses section, $\ell$ is the weakness of smallest rank among those with an exemplar; in the climb plan, the first computed focus; in the weekly review's advice, the running focus. A chat paragraph is kept only if, after each suggestion cue, the first subject a token names in that sentence lies in the plan's set: the running focus and the trainer sources not working yet (ADR 0123).

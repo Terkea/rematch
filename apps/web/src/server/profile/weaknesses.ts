@@ -292,7 +292,7 @@ async function exemplarsOf(
         isNotNull(reportRuns.input),
       ),
     )
-    .orderBy(desc(reportRuns.createdAt), desc(reportRuns.id))
+    .orderBy(desc(reportRuns.seq))
     .limit(1);
   if (!run) return null;
   const def = weaknessDef(seriesKey);
