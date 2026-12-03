@@ -35,6 +35,19 @@ check("advisoryIgnores: an ignore without an expiry fails, an empty list passes"
   assert.deepEqual(advisoryIgnores("[advisories]\nignore = []\n", "2026-01-01").entries, []);
 });
 
+check("advisoryIgnores: a crate ignore (a yanked version) is dated and enforced like an id", () => {
+  const toml = deny(
+    `  { crate = "pin-project-lite@0.2.17", reason = "yanked" }, # expires: 2026-12-09`,
+  );
+  assert.deepEqual(advisoryIgnores(toml, "2026-12-09"), {
+    entries: [{ id: "pin-project-lite@0.2.17", expires: "2026-12-09" }],
+    problems: [],
+  });
+  assert.match(advisoryIgnores(toml, "2026-12-10").problems.join(), /expired on 2026-12-09/);
+  const undated = deny(`  { crate = "pin-project-lite@0.2.17", reason = "yanked" },`);
+  assert.match(advisoryIgnores(undated, "2026-12-01").problems.join(), /no "# expires/);
+});
+
 check("advisoryIgnores: ids outside [advisories] are not ignores", () => {
   const toml = `[bans]\nskip = [{ id = "RUSTSEC-0000-0000" }]\n${deny("")}`;
   assert.deepEqual(advisoryIgnores(toml, "2026-01-01").entries, []);
