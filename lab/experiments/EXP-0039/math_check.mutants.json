@@ -1,0 +1,59 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "scale-inverted",
+      "why": "W1's and W9b's rows are scaled by f / F instead of F / f, so the cli's floor no longer stands for the grid's floor and the scaled and true credits disagree far from the floor.",
+      "find": "        c = F / fl  # the scale of Result 1",
+      "replace": "        c = fl / F  # the scale of Result 1",
+      "must_fail": [
+        "R1 in doubles the scaled and the true floor disagree only within 1e-12 of the floor"
+      ]
+    },
+    {
+      "id": "rank-the-scaled-profile",
+      "why": "The ranking is run on the scaled build alone, as EXP-0038's emulation would, so W1's and W9b's priorities are shrunk against the other keys' and the top two is no longer the product's.",
+      "find": "    return [s if s[\"key\"] in K and not s[\"cred\"] else r for r, s in zip(ref, sc, strict=True)]",
+      "replace": "    return list(sc)",
+      "must_fail": ["R2 the composed profile ranks as the product's per-key floor, every floor"]
+    },
+    {
+      "id": "floor-on-every-key",
+      "why": "The model's product floor moves every key, as EXP-0038's global floor did, so the other keys' flags move with it and the composed profile no longer matches.",
+      "find": "    return [estimate(ok, ev, e, w, fk if key in K else F, key) for ok, ev, e, w, key in player]",
+      "replace": "    return [estimate(ok, ev, e, w, fk, key) for ok, ev, e, w, key in player]",
+      "must_fail": [
+        "R2 the composed profile ranks as the product's per-key floor, every floor",
+        "R4 the keys outside W1 and W9b in a list are the same at every floor"
+      ]
+    },
+    {
+      "id": "hold-cut-one-sided",
+      "why": "The hold test spends the whole 5% on one side, so c* moves off 60 and the imported EXP-0013 rule no longer holds exactly up to it.",
+      "find": "    return int(xs[stats.binom.cdf(xs, n, T) <= ALPHA / 2].max())",
+      "replace": "    return int(xs[stats.binom.cdf(xs, n, T) <= ALPHA].max())",
+      "must_fail": [
+        "R5 c* = 60 at N = 1,536 and B(60; 1536, 0.05) = 0.0250 <= 0.025",
+        "R5 the imported EXP-0013 rule holds exactly at counts up to c*",
+        "R4 the ceiling: B(60; 1536, p0) at the quoted p0"
+      ]
+    },
+    {
+      "id": "w9b-chances-every-game",
+      "why": "W9b's chances a game are read as 31.8 in every game, not in the third that reach a low clock, so its guard flaw's true excess triples and leaves the grid.",
+      "find": "        q = {\"W1\": 53.0, \"W9b\": 31.8 / 3}[key]",
+      "replace": "        q = {\"W1\": 53.0, \"W9b\": 31.8}[key]",
+      "must_fail": [
+        "R6 each guard flaw's true excess by band",
+        "R6 every guard flaw's true excess lies inside the grid"
+      ]
+    },
+    {
+      "id": "newcombe-correlation-sign",
+      "why": "The correlation term of Newcombe's lower end enters with the wrong sign, so this file's interval is no longer the one rematch_lab computes.",
+      "find": "    lo = d - math.sqrt(max((p1 - l1) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2) ** 2, 0))",
+      "replace": "    lo = d - math.sqrt(max((p1 - l1) ** 2 + 2 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2) ** 2, 0))",
+      "must_fail": ["R8 newcombe_paired is math.md's formula"]
+    }
+  ]
+}
