@@ -664,7 +664,6 @@ export const coachingInputs = pgTable(
       foreignColumns: [algorithmVersions.id],
       name: "coaching_inputs_algorithm_id_fkey",
     }),
-    unique("coaching_inputs_seq_key").on(table.seq),
   ],
 );
 
@@ -1751,7 +1750,6 @@ export const reportRuns = pgTable(
       foreignColumns: [algorithmVersions.id],
       name: "report_runs_algorithm_id_fkey",
     }),
-    unique("report_runs_seq_key").on(table.seq),
   ],
 );
 

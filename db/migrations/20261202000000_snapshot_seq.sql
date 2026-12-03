@@ -16,7 +16,6 @@ CREATE SEQUENCE coaching_inputs_seq_seq AS bigint OWNED BY coaching_inputs.seq;
 SELECT setval('coaching_inputs_seq_seq', coalesce(max(seq), 0) + 1, false) FROM coaching_inputs;
 ALTER TABLE coaching_inputs ALTER COLUMN seq SET DEFAULT nextval('coaching_inputs_seq_seq'),
   ALTER COLUMN seq SET NOT NULL;
-ALTER TABLE coaching_inputs ADD CONSTRAINT coaching_inputs_seq_key UNIQUE (seq);
 DROP INDEX coaching_inputs_latest_idx;
 CREATE INDEX coaching_inputs_latest_idx ON coaching_inputs (account_id, time_class, seq DESC);
 
@@ -28,6 +27,5 @@ CREATE SEQUENCE report_runs_seq_seq AS bigint OWNED BY report_runs.seq;
 SELECT setval('report_runs_seq_seq', coalesce(max(seq), 0) + 1, false) FROM report_runs;
 ALTER TABLE report_runs ALTER COLUMN seq SET DEFAULT nextval('report_runs_seq_seq'),
   ALTER COLUMN seq SET NOT NULL;
-ALTER TABLE report_runs ADD CONSTRAINT report_runs_seq_key UNIQUE (seq);
 DROP INDEX report_runs_account_idx;
 CREATE INDEX report_runs_account_idx ON report_runs (account_id, time_class, seq DESC);

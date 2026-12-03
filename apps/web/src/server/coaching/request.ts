@@ -104,7 +104,8 @@ export async function requestReport(
       .select({ createdAt: reports.createdAt })
       .from(reports)
       .where(and(eq(reports.accountId, accountId), eq(reports.timeClass, timeClass)))
-      .orderBy(desc(reports.createdAt))
+      // `version` is max + 1 per account and time class, so it orders reports without the clock.
+      .orderBy(desc(reports.version))
       .limit(1);
     if (latest) {
       const availableAt = new Date(latest.createdAt.getTime() + intervalDays * DAY_MS);
