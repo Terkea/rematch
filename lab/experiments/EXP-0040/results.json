@@ -1,0 +1,404 @@
+{
+  "algorithm_id": "algo-7.1.0+655b988093e6",
+  "clean": {
+    "30": {
+      "any": {
+        "candidate": {
+          "clopper_pearson": [
+            0.127896,
+            0.140019
+          ],
+          "flagged": 1645,
+          "players": 12288,
+          "share": 0.13387,
+          "wilson95": [
+            0.127964,
+            0.140006
+          ]
+        },
+        "reference": {
+          "clopper_pearson": [
+            0.139477,
+            0.152033
+          ],
+          "flagged": 1790,
+          "players": 12288,
+          "share": 0.145671,
+          "wilson95": [
+            0.139544,
+            0.152019
+          ]
+        }
+      },
+      "by_key": {
+        "candidate": {
+          "W1": 779,
+          "W4.missed": 47,
+          "W5": 154,
+          "W7.traps": 0,
+          "W9b": 750
+        },
+        "reference": {
+          "W1": 779,
+          "W4.missed": 47,
+          "W5": 322,
+          "W7.traps": 0,
+          "W9b": 750
+        }
+      },
+      "other_keys": {
+        "clopper_pearson": [
+          0.117049,
+          0.128736
+        ],
+        "flagged": 1509,
+        "players": 12288,
+        "share": 0.122803,
+        "wilson95": [
+          0.117117,
+          0.128724
+        ]
+      },
+      "w5": {
+        "candidate": {
+          "clopper_pearson": [
+            0.010641,
+            0.01466
+          ],
+          "flagged": 154,
+          "players": 12288,
+          "share": 0.012533,
+          "wilson95": [
+            0.010712,
+            0.014657
+          ]
+        },
+        "reference": {
+          "clopper_pearson": [
+            0.023452,
+            0.029184
+          ],
+          "flagged": 322,
+          "players": 12288,
+          "share": 0.026204,
+          "wilson95": [
+            0.023525,
+            0.02918
+          ]
+        }
+      },
+      "w5_credible": {
+        "candidate": 760,
+        "reference": 1649
+      },
+      "w5_evidence_met": 2161,
+      "w5_paired": {
+        "candidate": 0.012533,
+        "difference": -0.013672,
+        "level": 0.95,
+        "newcombe": [
+          -0.015847,
+          -0.011703
+        ],
+        "reference": 0.026204,
+        "table": [
+          154,
+          0,
+          168,
+          11966
+        ]
+      }
+    },
+    "60": {
+      "any": {
+        "candidate": {
+          "clopper_pearson": [
+            0.288644,
+            0.304877
+          ],
+          "flagged": 3646,
+          "players": 12288,
+          "share": 0.296712,
+          "wilson95": [
+            0.2887,
+            0.304852
+          ]
+        },
+        "reference": {
+          "clopper_pearson": [
+            0.328637,
+            0.345432
+          ],
+          "flagged": 4141,
+          "players": 12288,
+          "share": 0.336995,
+          "wilson95": [
+            0.32869,
+            0.345403
+          ]
+        }
+      },
+      "by_key": {
+        "candidate": {
+          "W1": 825,
+          "W4.missed": 1028,
+          "W5": 827,
+          "W7.traps": 635,
+          "W9b": 828
+        },
+        "reference": {
+          "W1": 825,
+          "W4.missed": 1028,
+          "W5": 1498,
+          "W7.traps": 635,
+          "W9b": 828
+        }
+      },
+      "other_keys": {
+        "clopper_pearson": [
+          0.23721,
+          0.252494
+        ],
+        "flagged": 3008,
+        "players": 12288,
+        "share": 0.244792,
+        "wilson95": [
+          0.23727,
+          0.252473
+        ]
+      },
+      "w5": {
+        "candidate": {
+          "clopper_pearson": [
+            0.062934,
+            0.071875
+          ],
+          "flagged": 827,
+          "players": 12288,
+          "share": 0.067301,
+          "wilson95": [
+            0.063005,
+            0.071868
+          ]
+        },
+        "reference": {
+          "clopper_pearson": [
+            0.116172,
+            0.127823
+          ],
+          "flagged": 1498,
+          "players": 12288,
+          "share": 0.121908,
+          "wilson95": [
+            0.116241,
+            0.127811
+          ]
+        }
+      },
+      "w5_credible": {
+        "candidate": 828,
+        "reference": 1505
+      },
+      "w5_evidence_met": 12232,
+      "w5_paired": {
+        "candidate": 0.067301,
+        "difference": -0.054606,
+        "level": 0.95,
+        "newcombe": [
+          -0.058697,
+          -0.05065
+        ],
+        "reference": 0.121908,
+        "table": [
+          827,
+          0,
+          671,
+          10790
+        ]
+      }
+    }
+  },
+  "compute": {
+    "actual": {
+      "profile_calls": 64512,
+      "rank_calls": 64512
+    },
+    "budget": {
+      "profile_calls": 64512,
+      "rank_calls": 64512
+    },
+    "cap": 1.5
+  },
+  "decision": "ship",
+  "design": {
+    "arms": [
+      "reference",
+      "candidate"
+    ],
+    "bands": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "bar": 0.02,
+    "clean_games": [
+      30,
+      60
+    ],
+    "clean_per_cell": 2048,
+    "dispersions": [
+      "none",
+      "de1.5"
+    ],
+    "guard_excess": 0.06,
+    "guard_games": [
+      30,
+      80
+    ],
+    "guard_level": 0.9,
+    "guard_per_cell": 640,
+    "guard_theta": {
+      "B1": 0.3,
+      "B2": 0.3,
+      "B3": 0.3
+    },
+    "key": "W5",
+    "keys": [
+      "W1",
+      "W4.missed",
+      "W7.traps",
+      "W9b",
+      "W5"
+    ],
+    "level": 0.95,
+    "margin": 0.1,
+    "schedule": "spread",
+    "seed_names": [
+      "players/B1/1.0/none",
+      "players/B1/1.0/de1.5",
+      "players/B2/1.0/none",
+      "players/B2/1.0/de1.5",
+      "players/B3/1.0/none",
+      "players/B3/1.0/de1.5",
+      "guard/B1/none",
+      "guard/B1/de1.5",
+      "guard/B2/none",
+      "guard/B2/de1.5",
+      "guard/B3/none",
+      "guard/B3/de1.5"
+    ],
+    "seed_namespace": "EXP-0040"
+  },
+  "experiment": "EXP-0040",
+  "guard": {
+    "30": {
+      "by_band": {
+        "B1": {
+          "candidate": 0.107813,
+          "reference": 0.132031
+        },
+        "B2": {
+          "candidate": 0.09375,
+          "reference": 0.120313
+        },
+        "B3": {
+          "candidate": 0.08125,
+          "reference": 0.105469
+        }
+      },
+      "candidate": 0.094271,
+      "difference": -0.025,
+      "informative": false,
+      "level": 0.9,
+      "newcombe": [
+        -0.029279,
+        -0.020923
+      ],
+      "reference": 0.119271,
+      "table": [
+        362,
+        0,
+        96,
+        3382
+      ],
+      "w5_evidence_met": 695,
+      "w5_flagged": {
+        "candidate": 0.094271,
+        "difference": -0.025,
+        "level": 0.9,
+        "newcombe": [
+          -0.029279,
+          -0.020923
+        ],
+        "reference": 0.119271,
+        "table": [
+          362,
+          0,
+          96,
+          3382
+        ]
+      }
+    },
+    "80": {
+      "by_band": {
+        "B1": {
+          "candidate": 0.750781,
+          "reference": 0.824219
+        },
+        "B2": {
+          "candidate": 0.741406,
+          "reference": 0.828906
+        },
+        "B3": {
+          "candidate": 0.717187,
+          "reference": 0.810937
+        }
+      },
+      "candidate": 0.736458,
+      "difference": -0.084896,
+      "informative": true,
+      "level": 0.9,
+      "newcombe": [
+        -0.092354,
+        -0.077542
+      ],
+      "reference": 0.821354,
+      "table": [
+        2828,
+        0,
+        326,
+        686
+      ],
+      "w5_evidence_met": 3840,
+      "w5_flagged": {
+        "candidate": 0.736458,
+        "difference": -0.085156,
+        "level": 0.9,
+        "newcombe": [
+          -0.092625,
+          -0.077793
+        ],
+        "reference": 0.821615,
+        "table": [
+          2828,
+          0,
+          327,
+          685
+        ]
+      }
+    }
+  },
+  "guard_at_80": {
+    "holds": true,
+    "interval": [
+      -0.084896,
+      -0.092354,
+      -0.077542
+    ]
+  },
+  "identity": {
+    "max_relative_shape_error": 4.2820164288611964e-16,
+    "players": 32256
+  },
+  "w5_upper": 0.01466
+}
