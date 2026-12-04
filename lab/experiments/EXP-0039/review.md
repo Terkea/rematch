@@ -70,3 +70,44 @@ Not checked by this critic: section 10's hash, `math_check.py` and its mutants, 
 First round: accept with changes (findings 1 and 2 blocking). Second round, on `0332ff11`: **accept for freeze**, with the two wording notes under finding 1. `analysis.py` changed in answer, so the feasibility run must be repeated on the new hash.
 
 ## Part two: the result
+
+The same critic read `results.json`, `figures/floor-grid.png` and `run.out`, as committed in `b8c41e3d`, against the registration frozen at `exp-0039-freeze` (`00085a92`).
+
+What it checked and found right:
+
+- **The frozen code.** Between the tag and the results commit, only `results.json`, `figures/floor-grid.png` and `run.out` are added. `analysis.py`'s sha256 is still `d41cf5d7…e49e472e`, the hash in section 10. The pre-registration is unchanged.
+- **Reproduction.** I ran it once with `run_measured` in `rematch-lab:cl` under `--memory=3g --cpus=1 --network none`, with the worktree mounted read-only and the outputs written to a scratch directory. The shell that launched it was stopped by the host's memory pressure, but the container ran to completion. Its `results.json` (sha256 `38a3a31d…`) and `figures/floor-grid.png` are byte-identical to the committed ones (`cmp`). The compute is 64,464 profile calls and 64,464 rank calls of a 64,464 budget each. The identity held: 0 boundary estimates, and the largest relative error of the scaled excess was 3.0e-16.
+- **The rule, applied literally.** `decide` takes the smallest grid floor whose 30-game count EXP-0013's rule holds (95% Clopper-Pearson upper end at most 0.05). No floor qualifies. The lowest upper end is 0.0529, at 0.095 and 0.10 (64 of 1,536). The point share drops below 0.05 from 0.08 (73, 0.0475), but the rule reads the upper end, not the point share. So **"no floor on the grid"** is the literal outcome, and `guard_at_floor` is correctly `{}`.
+- **The numbers.** All the author's figures match `results.json`:
+  - 231 of 1,536 at 0.02 (0.150, [0.133, 0.169]);
+  - 64 at 0.10 (0.042, [0.032, 0.053]);
+  - 8 flagged only by W1 or W9b at 0.10 (W1 7, W9b 1), against 175 at 0.02;
+  - 56 unmoved (0.036, [0.028, 0.047]): W5 52, W4.missed 4, W7.traps 0, the same at every floor;
+  - 530 at 60 games at 0.02 (0.345), and 381 unmoved at 60 games (0.248).
+- **The guard,** reported per floor in `per_floor[].guard` though the rule read none of it. W9b's 80-game lower end is −0.1015 at 0.03, so its first failure is at 0.03. From 0.035, W1's 80-game test fails too, with its upper end below zero. At 0.10, recall at 80 games is 0.928 → 0.044 (W1) and 0.917 → 0.061 (W9b). Every test is informative.
+- **Deviations.** None found. One run, on the registered namespace and version, within budget.
+
+### What the decision record must say plainly
+
+1. **The grid's top missed by 4.** It flagged 64 against the rule's 60. The unmoved 56 alone would pass (upper end 0.047). Section 9 asks which share stands between the grid's top and D3. Literally, it is the residual 8 flagged by W1 or W9b alone. But the unmoved flags use 56 of the 60 places.
+2. **The prediction failed on its input.** The unmoved share is 0.036 [0.028, 0.047]. EXP-0038's 0.021 to 0.026 lies below that interval, and the difference is almost all W5: 52 of 1,536 (0.034) against 16 of 774 (0.021). The predicted 0.75 to 0.97 for "costs detection" rested on that one sample.
+3. **The guard is reported as exploratory.** It decides nothing, but a candidate anywhere from 0.03 up would have failed it.
+4. **What is retired.** The W1 and W9b floor is retired as a route to D3. Per-key floors in general are not: no floor on W5 was tested.
+5. **D3's room.** The 0.05 target leaves about 0.014 above the share no W1 and W9b floor moves. W5 is the next lever.
+6. **60 games is secondary.** The unmoved share there is 0.248 (381 players). It decides nothing.
+
+### The decision against these points
+
+`decision.md` (at `dedb6ef6`) states all six:
+1. is its "Why the grid's top missed";
+2. is "The prediction in section 0 failed, and why";
+3. is "The guard, exploratory", with the same figures as mine;
+4. is "What is retired", which keeps per-key floors in general open;
+5. is "D3's room";
+6. is "60 games, secondary".
+
+I found no overclaim. Its "W5 is the next lever, but not on its own" is a more careful reading than my point 5, and it rests on `math.md#Result 11`, which I did not check.
+
+### Verdict, part two
+
+**The result stands: "no floor on the grid."** It is reproduced byte for byte, the rule is applied literally, and every quoted number matches `results.json`. The decision states points 1 to 6.
