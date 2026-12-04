@@ -90,3 +90,66 @@ Not checked by this critic: section 10's hash against the frozen file, the mutan
 First round, on `08be4f23`: accept with changes (finding 1 blocking). Second round, on `a9d5e154`: **accept for freeze**, with the exploratory W5-flags table that `9b77120e` added. `analysis.py` changed in answer, so the feasibility run must be on the new hash.
 
 ## Part two: the result
+
+The part-one critic did not write this part. A fresh critic, who neither wrote nor ran the experiment, read `results.json`, `figures/w5-arms.png` and `run.out`, as committed in `3eb6b05c`, against the registration frozen at `exp-0040-freeze` (`2be95b4b`).
+
+What it checked and found right:
+
+- **The frozen code.** Between the tag and the results commit, only `results.json`, `figures/w5-arms.png` and `run.out` are added. `analysis.py`'s sha256 is still `7d387c01…40e079`, the hash in section 10.
+- **Reproduction, on 7.1.1.** I ran it once with `run_measured` in `rematch-lab:sn`, whose cli is `algo-7.1.1+1a3f62c8ec48`, under `--memory=3g --cpus=1 --network none`. The worktree was mounted read-only and the outputs went to a scratch directory. It exited 0 with a peak of 234 MB. Its `results.json` differs from the committed one in one line only, `algorithm_id` (`algo-7.1.1+1a3f62c8ec48` against `algo-7.1.0+655b988093e6`). `figures/w5-arms.png` is byte-identical (`cmp`).
+- **The version deviation.** The registered run used `rematch-lab:cl`, whose cli is `algo-7.1.0+655b988093e6`. Section 3 asks for `algo-7.1.1+1a3f62c8ec48` or a later build with the same profile and ranking, in an image built from the run's commit. This image was neither.
+  - The 7.1.1 commit (`8ea805fb`) changes, in `backend/`, only the `prune_coaching_snapshots` query in `profile/src/coaching/snapshot.rs` (it now orders by `seq`), `algo::VERSION` and a test.
+  - Between 7.1.0's last commit on main (`69970e05`) and the freeze, nothing changed in `lab/rematch_lab`. The only backend changes are 7.1.1's and the coach's `db_source.rs`, which the lab path does not call.
+  - The 7.1.1 rerun settles it. The outcome and every number are the ones 7.1.1 gives.
+- **The rule, applied literally.** I recomputed each interval independently of `rematch_lab.stats`.
+  - Clopper-Pearson 95% for 154 of 12,288 gives an upper end of 0.014660. That is at most 0.02, and 215 is the largest count that passes, as registered.
+  - The guard's paired table at 80 games is [2828, 0, 326, 686]. Its Newcombe (method 10) 90% interval is −0.084896 [−0.092366, −0.077530], against the record's [−0.092354, −0.077542]. The small difference is the continuity correction in φ, which `newcombe_paired` leaves out. The lower end is above −0.10 either way, by 0.008.
+  - So `decide` gives **"ship"**, as recorded.
+- **The numbers.** Every figure the author quotes matches `results.json`:
+  - the candidate flags 154 of 12,288 (0.0125, [0.0106, 0.0147]), and today's rule 322 (0.0262, [0.0235, 0.0292]);
+  - the clean paired table at 30 games is [154, 0, 168, 11966];
+  - guard recall at 2 at 80 games goes from 0.821354 to 0.736458;
+  - the flags-only table is [2828, 0, 327, 685], −0.085156 [−0.092625, −0.077793];
+  - the identity held on 32,256 players, with the largest relative shape error 4.3e-16;
+  - compute was 64,512 profile calls and 64,512 rank calls, the budget exactly.
+
+### What the decision record must say plainly
+
+1. **The deviation.** The run was on 7.1.0, not 7.1.1, from an image not built from its commit. The 7.1.1 rerun is identical except for `algorithm_id`.
+2. **Integrity.** Only run outputs were added after the freeze, and `analysis.py` has the registered hash.
+3. **The rule, with its margin.** The primary upper end is 0.0147 against 0.02, and the guard's lower end is −0.0924 against −0.10. The guard passed by 0.008.
+4. **The loss is shown, not only allowed.** The guard's whole interval is below zero, so the loss is at least 0.078. About one player in twelve with a real 0.06 W5 flaw loses the flag at 80 games. By band the loss is 0.073 in B1, 0.088 in B2 and 0.094 in B3. Smaller flaws (0.02 to 0.05 points a game) lose about 0.10 to 0.11 on the model and are not protected.
+5. **The loss is in the flags, not the ranking.** 327 players lose the flag and 326 lose W5 from their top two. The candidate never flags anyone today's rule does not: every discordant cell in that direction is 0. The 30-game guard is uninformative (reference recall 0.119), yet it also shows a loss, 0.119 to 0.094.
+6. **D3 is still not met.** At 30 games, 0.134 of clean players are shown a weakness with the candidate and 0.146 today, against 0.05. Other keys flag 0.123 on their own. At 60 games the share is 0.297, and W5's own share falls from 0.122 to 0.067.
+7. **No overclaim.** Don't say W5 is "fixed", and don't claim D3 progress beyond W5's own share. Nothing is live until the product change merges.
+8. **What shipping requires.**
+   - A product branch whose own cli reproduces the candidate's flags and top twos on the registered seeds.
+   - `RANKING_VERSION` set to `rank-v2`, and the major `algo::VERSION` bump with the manifest, the replay goldens and the `algorithm/CHANGELOG.md` entry.
+   - An ADR amending ADR 0101, and the arena records.
+
+### The decision against these points
+
+`decision.md` (at `16b26491`) states all eight:
+1. is its "Deviation: the version" and its "Deviations" list;
+2. is "Integrity";
+3. is the first bullet, with both margins;
+4. is "What it costs: the loss is shown, not only allowed", with the same band figures and the unprotected smaller flaws;
+5. is "The loss is in the flags, not the ranking";
+6. is "D3 is still not met";
+7. is covered by "This experiment changes W5's own share. It says nothing more about D3" and by "Not live yet";
+8. is "What ships".
+
+I found no overclaim in `decision.md`. Two of its claims I did not check: "The prediction" (it reads `power.json` and section 0) and the powers quoted in "Next" (`math.md#Result 8`).
+
+`plain.md` has no overclaim either:
+- "one in 38" is 0.0262, "one in 80" is 0.0125, and "one player in seven" is 0.134.
+- "One in twelve" is the 0.085 loss at 80 games.
+- "Hanging pieces and low-clock blunders" are W1 and W9b (`profile-core` constants, ADR 0081).
+
+Two points are softer there than in the decision, but within reason for a plain record:
+- "One source … is now understood and halved" reads as done, though nothing is live until the product change. Its "What changes in Rematch" section does say this.
+- It doesn't say that smaller real flaws lose more.
+
+### Verdict, part two
+
+**The result stands: "ship".** It was reproduced on the 7.1.1 build named in section 3, and only `algorithm_id` differs. The rule was applied literally, and every quoted number matches `results.json`. The decision states all eight points.
