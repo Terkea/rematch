@@ -699,6 +699,11 @@ def numbers() -> None:
         cut == 19,
     )
     check(
+        f"R11 a W5 change that only halves its share|to {w5 / N / 2:.3f}, held with probability "
+        f"{stats.binom.cdf(cut, N, w5 / N / 2):.4f}",
+        stats.binom.cdf(cut, N, w5 / N / 2) < 0.25,
+    )
+    check(
         f"R11 W5 alone cannot meet D3 with W1 and W9b at today's floor|"
         f"{rows[0.02]['clean_floored_only']['30']} flagged by W1 or W9b alone, above c* = {c}",
         rows[0.02]["clean_floored_only"]["30"] > c,

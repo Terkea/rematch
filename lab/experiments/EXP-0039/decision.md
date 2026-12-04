@@ -26,6 +26,6 @@ None. One run, on the registered version and namespace, within budget, with no e
 
 ## Next
 
-1. A follow-up experiment on W5's false flags (`Issue: "EXP-0040: W5's false weaknesses on clean players"`, to be filed): what in W5's estimate flags a clean player, and a change that halves W5's clean share, with a detection guard on W5 flaws. It can be run and powered on this design's 1,536 clean players if the change halves W5's share or more (`math.md#Result 11`). It cannot meet D3 alone, since W1 and W9b flag 175 players alone at today's floor.
+1. A follow-up experiment on W5's false flags (`Issue: "EXP-0040: W5's false weaknesses on clean players"`): what in W5's estimate flags a clean player, and a change that cuts W5's clean share, with a detection guard on W5 flaws. It can be run and powered on this design's 1,536 clean players if the change brings W5's share to about 0.01, under a third of today's; a smaller cut needs more players (`math.md#Result 11`). It cannot meet D3 alone, since W1 and W9b flag 175 players alone at today's floor.
 2. EXP-0010 (#105): register its D3 guard against the champion's measured 0.150 at 30 games on these seeds, and report W1's and W9b's flags apart from the unmoved ones, which a ranking quantity that W5 does not share cannot move (`math.md#Result 4`).
 3. EXP-0026 (#127): read its D3 guard the same way; at 1,536 players EXP-0013's rule holds a share of 0.03 with probability 0.9813 and 0.035 with 0.8261 (`math.md#Result 5`).

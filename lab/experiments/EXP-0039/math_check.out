@@ -69,5 +69,6 @@ PASS  N7 the prediction's input: EXP-0038 W5 16 of 774 (0.021) against 52 of 153
 PASS  N8 the identity and the budget: 0 boundary estimates, largest relative error 3.0e-16; 64464 profile calls
 PASS  N9 the registered run: 882.0 seconds, 14.7 minutes, 0.245 CPU-hours, peak 568.1 MB
 PASS  R11 W5's clean share and a W5 test at 1,536 players: 52 of 1536, 0.034 [0.025, 0.044]; shown at most 0.02 at counts up to 19, with probability 0.8553 at 0.01 and 0.2333 at 0.015
+PASS  R11 a W5 change that only halves its share: to 0.017, held with probability 0.0949
 PASS  R11 W5 alone cannot meet D3 with W1 and W9b at today's floor: 175 flagged by W1 or W9b alone, above c* = 60
 0 failure(s)

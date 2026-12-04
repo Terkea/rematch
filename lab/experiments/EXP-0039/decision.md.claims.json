@@ -685,7 +685,13 @@
       "source": "math_check:EXP-0039:N2 the grid's ends"
     },
     {
-      "quote": "more (`math.md#Result 11`). It",
+      "quote": "to about 0.01, under",
+      "value": 0.01,
+      "rounding": "2dp",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "players (`math.md#Result 11`). It",
       "value": 11,
       "rounding": "exact",
       "source": "literal:11",

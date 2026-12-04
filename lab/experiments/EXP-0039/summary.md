@@ -17,4 +17,4 @@ run_peak_mem_mb: 568.1
 - The registration's prediction failed: it took the unmoved share from EXP-0038's 0.021 to 0.026, below this run's interval.
 - Exploratory: the guard would have failed at any candidate. At 0.10, recall at 2 at 80 games falls from 0.928 to 0.044 for W1 and from 0.917 to 0.061 for W9b.
 - What it cost: 64,464 profile builds and as many rankings, 882.0 seconds of one core; no engine and no AI tokens.
-- Next: a W5 experiment (EXP-0040, to be filed), since W5 takes most of D3's room; EXP-0010 and EXP-0026 read their D3 guards against 0.150.
+- Next: a W5 experiment (EXP-0040), since W5 takes most of D3's room; EXP-0010 and EXP-0026 read their D3 guards against 0.150.
