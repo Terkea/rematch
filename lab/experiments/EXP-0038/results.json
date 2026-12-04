@@ -1,0 +1,3498 @@
+{
+  "algorithm_id": "algo-7.1.0+655b988093e6",
+  "cli_floor": 0.02,
+  "compute": {
+    "actual": {
+      "profile_calls": 46716,
+      "rank_calls": 46716
+    },
+    "budget": {
+      "profile_calls": 46716,
+      "rank_calls": 46716
+    },
+    "cap": 1.5
+  },
+  "decision": "the floor costs detection",
+  "design": {
+    "bands": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "clean_games": [
+      30,
+      60
+    ],
+    "clean_per_cell": 129,
+    "dispersions": [
+      "none",
+      "de1.5"
+    ],
+    "grid": [
+      0.02,
+      0.025,
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05,
+      0.055,
+      0.06,
+      0.065,
+      0.07,
+      0.075,
+      0.08,
+      0.085,
+      0.09,
+      0.095,
+      0.1
+    ],
+    "guard_games": [
+      30,
+      80
+    ],
+    "guard_level": 0.9,
+    "guard_per_cell": 20,
+    "guard_rho": {
+      "W1": 13.105263,
+      "W4.missed": 2.333333,
+      "W5": 5.666667,
+      "W7.traps": 3.857143,
+      "W9b": 16.333333
+    },
+    "keys": [
+      "W1",
+      "W4.missed",
+      "W7.traps",
+      "W9b",
+      "W5"
+    ],
+    "margin": 0.1,
+    "reference_floor": 0.02,
+    "schedule": "spread",
+    "seed_names": [
+      "players/B1/1.0/none",
+      "players/B1/1.0/de1.5",
+      "players/B2/1.0/none",
+      "players/B2/1.0/de1.5",
+      "players/B3/1.0/none",
+      "players/B3/1.0/de1.5",
+      "guard/B1/none",
+      "guard/B1/de1.5",
+      "guard/B2/none",
+      "guard/B2/de1.5",
+      "guard/B3/none",
+      "guard/B3/de1.5"
+    ],
+    "seed_namespace": "EXP-0038/registered",
+    "target": 0.05
+  },
+  "experiment": "EXP-0038",
+  "floor": 0.075,
+  "guard_at_floor": {
+    "W1@30": {
+      "holds": true,
+      "interval": [
+        0.0,
+        -0.022049,
+        0.022049
+      ],
+      "recall": 1.0,
+      "recall_reference": 1.0
+    },
+    "W1@80": {
+      "holds": true,
+      "interval": [
+        0.0,
+        -0.022049,
+        0.022049
+      ],
+      "recall": 1.0,
+      "recall_reference": 1.0
+    },
+    "W4.missed@30": {
+      "holds": true,
+      "interval": [
+        -0.016667,
+        -0.04657,
+        0.007478
+      ],
+      "recall": 0.05,
+      "recall_reference": 0.066667
+    },
+    "W4.missed@80": {
+      "holds": false,
+      "interval": [
+        -0.808333,
+        -0.856835,
+        -0.737216
+      ],
+      "recall": 0.141667,
+      "recall_reference": 0.95
+    },
+    "W5@30": {
+      "holds": true,
+      "interval": [
+        0.0,
+        -0.016537,
+        0.016537
+      ],
+      "recall": 0.125,
+      "recall_reference": 0.125
+    },
+    "W5@80": {
+      "holds": false,
+      "interval": [
+        -0.075,
+        -0.124589,
+        -0.037083
+      ],
+      "recall": 0.925,
+      "recall_reference": 1.0
+    },
+    "W7.traps@30": {
+      "holds": true,
+      "interval": [
+        0.0,
+        -0.022049,
+        0.022049
+      ],
+      "recall": 0.0,
+      "recall_reference": 0.0
+    },
+    "W7.traps@80": {
+      "holds": false,
+      "interval": [
+        -0.791667,
+        -0.844193,
+        -0.720312
+      ],
+      "recall": 0.191667,
+      "recall_reference": 0.983333
+    },
+    "W9b@30": {
+      "holds": true,
+      "interval": [
+        0.0,
+        -0.022049,
+        0.022049
+      ],
+      "recall": 1.0,
+      "recall_reference": 1.0
+    },
+    "W9b@80": {
+      "holds": true,
+      "interval": [
+        0.0,
+        -0.022049,
+        0.022049
+      ],
+      "recall": 1.0,
+      "recall_reference": 1.0
+    }
+  },
+  "identity": {
+    "boundary_estimates": 0,
+    "max_relative_excess_error": 3.0356339472551277e-16
+  },
+  "per_floor": [
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.123056,
+            0.17424
+          ],
+          "flagged": 114,
+          "players": 774,
+          "share": 0.147287,
+          "wilson95": [
+            0.124063,
+            0.173995
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.320281,
+            0.388847
+          ],
+          "flagged": 274,
+          "players": 774,
+          "share": 0.354005,
+          "wilson95": [
+            0.321112,
+            0.38834
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 44,
+        "W4.missed": 4,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 56
+      },
+      "clean_holds": false,
+      "floor": 0.02,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019844,
+            0.019844
+          ],
+          "recall": 0.95,
+          "recall_reference": 0.95,
+          "table": [
+            114,
+            0,
+            0,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.021314,
+            0.021314
+          ],
+          "recall": 0.983333,
+          "recall_reference": 0.983333,
+          "table": [
+            118,
+            0,
+            0,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.986667,
+      "scale": 1.0
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.123056,
+            0.17424
+          ],
+          "flagged": 114,
+          "players": 774,
+          "share": 0.147287,
+          "wilson95": [
+            0.124063,
+            0.173995
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.292641,
+            0.359857
+          ],
+          "flagged": 252,
+          "players": 774,
+          "share": 0.325581,
+          "wilson95": [
+            0.293501,
+            0.359384
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 44,
+        "W4.missed": 4,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 56
+      },
+      "clean_holds": false,
+      "floor": 0.025,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.033333,
+          "newcombe90": [
+            -0.069837,
+            -0.004927
+          ],
+          "recall": 0.916667,
+          "recall_reference": 0.95,
+          "table": [
+            110,
+            0,
+            4,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.008333,
+          "newcombe90": [
+            -0.041453,
+            0.021537
+          ],
+          "recall": 0.975,
+          "recall_reference": 0.983333,
+          "table": [
+            116,
+            1,
+            2,
+            1
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.978333,
+      "scale": 0.8
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.12186,
+            0.172862
+          ],
+          "flagged": 113,
+          "players": 774,
+          "share": 0.145995,
+          "wilson95": [
+            0.122867,
+            0.172619
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.256421,
+            0.321431
+          ],
+          "flagged": 223,
+          "players": 774,
+          "share": 0.288114,
+          "wilson95": [
+            0.257316,
+            0.321004
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 44,
+        "W4.missed": 4,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 55
+      },
+      "clean_holds": false,
+      "floor": 0.03,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.058333,
+          "newcombe90": [
+            -0.105651,
+            -0.018471
+          ],
+          "recall": 0.891667,
+          "recall_reference": 0.95,
+          "table": [
+            106,
+            1,
+            8,
+            5
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.033333,
+          "newcombe90": [
+            -0.075498,
+            0.001424
+          ],
+          "recall": 0.95,
+          "recall_reference": 0.983333,
+          "table": [
+            113,
+            1,
+            5,
+            1
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.968333,
+      "scale": 0.666667
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.119469,
+            0.170106
+          ],
+          "flagged": 111,
+          "players": 774,
+          "share": 0.143411,
+          "wilson95": [
+            0.120478,
+            0.169866
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.197073,
+            0.257227
+          ],
+          "flagged": 175,
+          "players": 774,
+          "share": 0.226098,
+          "wilson95": [
+            0.198023,
+            0.256878
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 44,
+        "W4.missed": 4,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 53
+      },
+      "clean_holds": false,
+      "floor": 0.035,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.1,
+          "newcombe90": [
+            -0.152229,
+            -0.05726
+          ],
+          "recall": 0.85,
+          "recall_reference": 0.95,
+          "table": [
+            102,
+            0,
+            12,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.058333,
+          "newcombe90": [
+            -0.103919,
+            -0.02533
+          ],
+          "recall": 0.925,
+          "recall_reference": 0.983333,
+          "table": [
+            111,
+            0,
+            7,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.955,
+      "scale": 0.571429
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.113505,
+            0.163202
+          ],
+          "flagged": 106,
+          "players": 774,
+          "share": 0.136951,
+          "wilson95": [
+            0.114517,
+            0.162971
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.164083,
+            0.220722
+          ],
+          "flagged": 148,
+          "players": 774,
+          "share": 0.191214,
+          "wilson95": [
+            0.165061,
+            0.220418
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 41,
+        "W4.missed": 4,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 50
+      },
+      "clean_holds": false,
+      "floor": 0.04,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.141667,
+          "newcombe90": [
+            -0.199986,
+            -0.091888
+          ],
+          "recall": 0.808333,
+          "recall_reference": 0.95,
+          "table": [
+            97,
+            0,
+            17,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.116667,
+          "newcombe90": [
+            -0.17316,
+            -0.072192
+          ],
+          "recall": 0.866667,
+          "recall_reference": 0.983333,
+          "table": [
+            104,
+            0,
+            14,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.935,
+      "scale": 0.5
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.102815,
+            0.150729
+          ],
+          "flagged": 97,
+          "players": 774,
+          "share": 0.125323,
+          "wilson95": [
+            0.103833,
+            0.150514
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.123056,
+            0.17424
+          ],
+          "flagged": 114,
+          "players": 774,
+          "share": 0.147287,
+          "wilson95": [
+            0.124063,
+            0.173995
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 38,
+        "W4.missed": 3,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 45
+      },
+      "clean_holds": false,
+      "floor": 0.045,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.225,
+          "newcombe90": [
+            -0.291361,
+            -0.164212
+          ],
+          "recall": 0.725,
+          "recall_reference": 0.95,
+          "table": [
+            87,
+            0,
+            27,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.008333,
+          "newcombe90": [
+            -0.036487,
+            0.014646
+          ],
+          "recall": 0.991667,
+          "recall_reference": 1.0,
+          "table": [
+            119,
+            0,
+            1,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.208333,
+          "newcombe90": [
+            -0.274891,
+            -0.150593
+          ],
+          "recall": 0.775,
+          "recall_reference": 0.983333,
+          "table": [
+            93,
+            0,
+            25,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.898333,
+      "scale": 0.444444
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.08398,
+            0.128389
+          ],
+          "flagged": 81,
+          "players": 774,
+          "share": 0.104651,
+          "wilson95": [
+            0.085004,
+            0.128204
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.081642,
+            0.12558
+          ],
+          "flagged": 79,
+          "players": 774,
+          "share": 0.102067,
+          "wilson95": [
+            0.082667,
+            0.125398
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 28,
+        "W4.missed": 2,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 39
+      },
+      "clean_holds": false,
+      "floor": 0.05,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.3,
+          "newcombe90": [
+            -0.370493,
+            -0.23192
+          ],
+          "recall": 0.65,
+          "recall_reference": 0.95,
+          "table": [
+            78,
+            0,
+            36,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.008333,
+          "newcombe90": [
+            -0.036487,
+            0.014646
+          ],
+          "recall": 0.991667,
+          "recall_reference": 1.0,
+          "table": [
+            119,
+            0,
+            1,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.308333,
+          "newcombe90": [
+            -0.380591,
+            -0.24065
+          ],
+          "recall": 0.675,
+          "recall_reference": 0.983333,
+          "table": [
+            81,
+            0,
+            37,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.863333,
+      "scale": 0.4
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.063111,
+            0.102941
+          ],
+          "flagged": 63,
+          "players": 774,
+          "share": 0.081395,
+          "wilson95": [
+            0.064136,
+            0.10279
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.05739,
+            0.095797
+          ],
+          "flagged": 58,
+          "players": 774,
+          "share": 0.074935,
+          "wilson95": [
+            0.058413,
+            0.095656
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 22,
+        "W4.missed": 1,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 26
+      },
+      "clean_holds": false,
+      "floor": 0.055,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.391667,
+          "newcombe90": [
+            -0.464307,
+            -0.317299
+          ],
+          "recall": 0.558333,
+          "recall_reference": 0.95,
+          "table": [
+            67,
+            0,
+            47,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.025,
+          "newcombe90": [
+            -0.060912,
+            0.001648
+          ],
+          "recall": 0.975,
+          "recall_reference": 1.0,
+          "table": [
+            117,
+            0,
+            3,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.358333,
+          "newcombe90": [
+            -0.43198,
+            -0.287026
+          ],
+          "recall": 0.625,
+          "recall_reference": 0.983333,
+          "table": [
+            75,
+            0,
+            43,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.831667,
+      "scale": 0.363636
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.04945,
+            0.085728
+          ],
+          "flagged": 51,
+          "players": 774,
+          "share": 0.065891,
+          "wilson95": [
+            0.050469,
+            0.085601
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.040494,
+            0.074107
+          ],
+          "flagged": 43,
+          "players": 774,
+          "share": 0.055556,
+          "wilson95": [
+            0.041504,
+            0.073997
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 18,
+        "W4.missed": 1,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 18
+      },
+      "clean_holds": false,
+      "floor": 0.06,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.019109,
+            0.019109
+          ],
+          "recall": 0.066667,
+          "recall_reference": 0.066667,
+          "table": [
+            8,
+            0,
+            0,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.541667,
+          "newcombe90": [
+            -0.61213,
+            -0.46233
+          ],
+          "recall": 0.408333,
+          "recall_reference": 0.95,
+          "table": [
+            49,
+            0,
+            65,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.033333,
+          "newcombe90": [
+            -0.072195,
+            -0.004691
+          ],
+          "recall": 0.966667,
+          "recall_reference": 1.0,
+          "table": [
+            116,
+            0,
+            4,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.475,
+          "newcombe90": [
+            -0.548775,
+            -0.398186
+          ],
+          "recall": 0.508333,
+          "recall_reference": 0.983333,
+          "table": [
+            61,
+            0,
+            57,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.438333,
+      "guard_macro_80": 0.776667,
+      "scale": 0.333333
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.039385,
+            0.072644
+          ],
+          "flagged": 42,
+          "players": 774,
+          "share": 0.054264,
+          "wilson95": [
+            0.040393,
+            0.072536
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.029527,
+            0.059358
+          ],
+          "flagged": 33,
+          "players": 774,
+          "share": 0.042636,
+          "wilson95": [
+            0.030518,
+            0.059271
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 14,
+        "W4.missed": 1,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 13
+      },
+      "clean_holds": false,
+      "floor": 0.065,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.016667,
+          "newcombe90": [
+            -0.04657,
+            0.007478
+          ],
+          "recall": 0.05,
+          "recall_reference": 0.066667,
+          "table": [
+            6,
+            0,
+            2,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.683333,
+          "newcombe90": [
+            -0.745442,
+            -0.605241
+          ],
+          "recall": 0.266667,
+          "recall_reference": 0.95,
+          "table": [
+            32,
+            0,
+            82,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.033333,
+          "newcombe90": [
+            -0.072195,
+            -0.004691
+          ],
+          "recall": 0.966667,
+          "recall_reference": 1.0,
+          "table": [
+            116,
+            0,
+            4,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.6,
+          "newcombe90": [
+            -0.669415,
+            -0.521567
+          ],
+          "recall": 0.383333,
+          "recall_reference": 0.983333,
+          "table": [
+            46,
+            0,
+            72,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.435,
+      "guard_macro_80": 0.723333,
+      "scale": 0.307692
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.032786,
+            0.063813
+          ],
+          "flagged": 36,
+          "players": 774,
+          "share": 0.046512,
+          "wilson95": [
+            0.033783,
+            0.063719
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.017897,
+            0.042719
+          ],
+          "flagged": 22,
+          "players": 774,
+          "share": 0.028424,
+          "wilson95": [
+            0.018844,
+            0.042661
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 12,
+        "W4.missed": 1,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 9
+      },
+      "clean_holds": false,
+      "floor": 0.07,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.016667,
+          "newcombe90": [
+            -0.04657,
+            0.007478
+          ],
+          "recall": 0.05,
+          "recall_reference": 0.066667,
+          "table": [
+            6,
+            0,
+            2,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.75,
+          "newcombe90": [
+            -0.805727,
+            -0.674798
+          ],
+          "recall": 0.2,
+          "recall_reference": 0.95,
+          "table": [
+            24,
+            0,
+            90,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.058333,
+          "newcombe90": [
+            -0.10421,
+            -0.023937
+          ],
+          "recall": 0.941667,
+          "recall_reference": 1.0,
+          "table": [
+            113,
+            0,
+            7,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.7,
+          "newcombe90": [
+            -0.762388,
+            -0.623613
+          ],
+          "recall": 0.283333,
+          "recall_reference": 0.983333,
+          "table": [
+            34,
+            0,
+            84,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.435,
+      "guard_macro_80": 0.685,
+      "scale": 0.285714
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.016872,
+            0.041176
+          ],
+          "flagged": 21,
+          "players": 774,
+          "share": 0.027132,
+          "wilson95": [
+            0.017813,
+            0.041121
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.008036,
+            0.026925
+          ],
+          "flagged": 12,
+          "players": 774,
+          "share": 0.015504,
+          "wilson95": [
+            0.008891,
+            0.026902
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 7,
+        "W4.missed": 1,
+        "W5": 10,
+        "W7.traps": 0,
+        "W9b": 5
+      },
+      "clean_holds": true,
+      "floor": 0.075,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.016667,
+          "newcombe90": [
+            -0.04657,
+            0.007478
+          ],
+          "recall": 0.05,
+          "recall_reference": 0.066667,
+          "table": [
+            6,
+            0,
+            2,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.808333,
+          "newcombe90": [
+            -0.856835,
+            -0.737216
+          ],
+          "recall": 0.141667,
+          "recall_reference": 0.95,
+          "table": [
+            17,
+            0,
+            97,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.075,
+          "newcombe90": [
+            -0.124589,
+            -0.037083
+          ],
+          "recall": 0.925,
+          "recall_reference": 1.0,
+          "table": [
+            111,
+            0,
+            9,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.791667,
+          "newcombe90": [
+            -0.844193,
+            -0.720312
+          ],
+          "recall": 0.191667,
+          "recall_reference": 0.983333,
+          "table": [
+            23,
+            0,
+            95,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.435,
+      "guard_macro_80": 0.651667,
+      "scale": 0.266667
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.014843,
+            0.03807
+          ],
+          "flagged": 19,
+          "players": 774,
+          "share": 0.024548,
+          "wilson95": [
+            0.015771,
+            0.038021
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.003644,
+            0.018545
+          ],
+          "flagged": 7,
+          "players": 774,
+          "share": 0.009044,
+          "wilson95": [
+            0.004388,
+            0.018549
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 6,
+        "W4.missed": 1,
+        "W5": 9,
+        "W7.traps": 0,
+        "W9b": 4
+      },
+      "clean_holds": true,
+      "floor": 0.08,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.025,
+          "newcombe90": [
+            -0.058944,
+            0.001184
+          ],
+          "recall": 0.041667,
+          "recall_reference": 0.066667,
+          "table": [
+            5,
+            0,
+            3,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.833333,
+          "newcombe90": [
+            -0.878165,
+            -0.764526
+          ],
+          "recall": 0.116667,
+          "recall_reference": 0.95,
+          "table": [
+            14,
+            0,
+            100,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.083333,
+          "newcombe90": [
+            -0.134576,
+            -0.043754
+          ],
+          "recall": 0.916667,
+          "recall_reference": 1.0,
+          "table": [
+            110,
+            0,
+            10,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.858333,
+          "newcombe90": [
+            -0.900799,
+            -0.793222
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.983333,
+          "table": [
+            15,
+            0,
+            103,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.433333,
+      "guard_macro_80": 0.631667,
+      "scale": 0.25
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.011861,
+            0.033353
+          ],
+          "flagged": 16,
+          "players": 774,
+          "share": 0.020672,
+          "wilson95": [
+            0.012764,
+            0.033314
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.002101,
+            0.015011
+          ],
+          "flagged": 5,
+          "players": 774,
+          "share": 0.00646,
+          "wilson95": [
+            0.002762,
+            0.015032
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 4,
+        "W4.missed": 1,
+        "W5": 9,
+        "W7.traps": 0,
+        "W9b": 2
+      },
+      "clean_holds": true,
+      "floor": 0.085,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.033333,
+          "newcombe90": [
+            -0.070819,
+            -0.005333
+          ],
+          "recall": 0.033333,
+          "recall_reference": 0.066667,
+          "table": [
+            4,
+            0,
+            4,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.875,
+          "newcombe90": [
+            -0.912784,
+            -0.811036
+          ],
+          "recall": 0.075,
+          "recall_reference": 0.95,
+          "table": [
+            9,
+            0,
+            105,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.1,
+          "newcombe90": [
+            -0.154231,
+            -0.057279
+          ],
+          "recall": 0.9,
+          "recall_reference": 1.0,
+          "table": [
+            108,
+            0,
+            12,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.9,
+          "newcombe90": [
+            -0.934288,
+            -0.840432
+          ],
+          "recall": 0.083333,
+          "recall_reference": 0.983333,
+          "table": [
+            10,
+            0,
+            108,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.431667,
+      "guard_macro_80": 0.611667,
+      "scale": 0.235294
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.010886,
+            0.031763
+          ],
+          "flagged": 15,
+          "players": 774,
+          "share": 0.01938,
+          "wilson95": [
+            0.011779,
+            0.031728
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.0008,
+            0.011285
+          ],
+          "flagged": 3,
+          "players": 774,
+          "share": 0.003876,
+          "wilson95": [
+            0.001319,
+            0.011333
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 4,
+        "W4.missed": 0,
+        "W5": 9,
+        "W7.traps": 0,
+        "W9b": 2
+      },
+      "clean_holds": true,
+      "floor": 0.09,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.041667,
+          "newcombe90": [
+            -0.082313,
+            -0.012031
+          ],
+          "recall": 0.025,
+          "recall_reference": 0.066667,
+          "table": [
+            3,
+            0,
+            5,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.908333,
+          "newcombe90": [
+            -0.939559,
+            -0.849507
+          ],
+          "recall": 0.041667,
+          "recall_reference": 0.95,
+          "table": [
+            5,
+            0,
+            109,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.125,
+          "newcombe90": [
+            -0.183068,
+            -0.077979
+          ],
+          "recall": 0.875,
+          "recall_reference": 1.0,
+          "table": [
+            105,
+            0,
+            15,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.925,
+          "newcombe90": [
+            -0.953318,
+            -0.869672
+          ],
+          "recall": 0.058333,
+          "recall_reference": 0.983333,
+          "table": [
+            7,
+            0,
+            111,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.43,
+      "guard_macro_80": 0.595,
+      "scale": 0.222222
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.009923,
+            0.030162
+          ],
+          "flagged": 14,
+          "players": 774,
+          "share": 0.018088,
+          "wilson95": [
+            0.010805,
+            0.030131
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.0008,
+            0.011285
+          ],
+          "flagged": 3,
+          "players": 774,
+          "share": 0.003876,
+          "wilson95": [
+            0.001319,
+            0.011333
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 4,
+        "W4.missed": 0,
+        "W5": 8,
+        "W7.traps": 0,
+        "W9b": 2
+      },
+      "clean_holds": true,
+      "floor": 0.095,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.041667,
+          "newcombe90": [
+            -0.082313,
+            -0.012031
+          ],
+          "recall": 0.025,
+          "recall_reference": 0.066667,
+          "table": [
+            3,
+            0,
+            5,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.933333,
+          "newcombe90": [
+            -0.959422,
+            -0.87963
+          ],
+          "recall": 0.016667,
+          "recall_reference": 0.95,
+          "table": [
+            2,
+            0,
+            112,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.016537,
+            0.016537
+          ],
+          "recall": 0.125,
+          "recall_reference": 0.125,
+          "table": [
+            15,
+            0,
+            0,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.15,
+          "newcombe90": [
+            -0.211297,
+            -0.099112
+          ],
+          "recall": 0.85,
+          "recall_reference": 1.0,
+          "table": [
+            102,
+            0,
+            18,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.966667,
+          "newcombe90": [
+            -0.982281,
+            -0.921166
+          ],
+          "recall": 0.016667,
+          "recall_reference": 0.983333,
+          "table": [
+            2,
+            0,
+            116,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.43,
+      "guard_macro_80": 0.576667,
+      "scale": 0.210526
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.007115,
+            0.025286
+          ],
+          "flagged": 11,
+          "players": 774,
+          "share": 0.014212,
+          "wilson95": [
+            0.007954,
+            0.025268
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            3.3e-05,
+            0.007177
+          ],
+          "flagged": 1,
+          "players": 774,
+          "share": 0.001292,
+          "wilson95": [
+            0.000228,
+            0.007282
+          ]
+        }
+      },
+      "clean_by_key": {
+        "W1": 3,
+        "W4.missed": 0,
+        "W5": 6,
+        "W7.traps": 0,
+        "W9b": 2
+      },
+      "clean_holds": true,
+      "floor": 0.1,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W4.missed@30": {
+          "difference": -0.05,
+          "newcombe90": [
+            -0.093484,
+            -0.018866
+          ],
+          "recall": 0.016667,
+          "recall_reference": 0.066667,
+          "table": [
+            2,
+            0,
+            6,
+            112
+          ]
+        },
+        "W4.missed@80": {
+          "difference": -0.95,
+          "newcombe90": [
+            -0.973927,
+            -0.900989
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.95,
+          "table": [
+            0,
+            0,
+            114,
+            6
+          ]
+        },
+        "W5@30": {
+          "difference": -0.008333,
+          "newcombe90": [
+            -0.030838,
+            0.012083
+          ],
+          "recall": 0.116667,
+          "recall_reference": 0.125,
+          "table": [
+            14,
+            0,
+            1,
+            105
+          ]
+        },
+        "W5@80": {
+          "difference": -0.183333,
+          "newcombe90": [
+            -0.248195,
+            -0.127866
+          ],
+          "recall": 0.816667,
+          "recall_reference": 1.0,
+          "table": [
+            98,
+            0,
+            22,
+            0
+          ]
+        },
+        "W7.traps@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.0,
+          "table": [
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "W7.traps@80": {
+          "difference": -0.983333,
+          "newcombe90": [
+            -0.994469,
+            -0.944101
+          ],
+          "recall": 0.0,
+          "recall_reference": 0.983333,
+          "table": [
+            0,
+            0,
+            118,
+            2
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "newcombe90": [
+            -0.022049,
+            0.022049
+          ],
+          "recall": 1.0,
+          "recall_reference": 1.0,
+          "table": [
+            120,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "guard_macro_30": 0.426667,
+      "guard_macro_80": 0.563333,
+      "scale": 0.2
+    }
+  ]
+}

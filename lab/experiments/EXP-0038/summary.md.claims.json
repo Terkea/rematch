@@ -1,0 +1,193 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "meets D3 at 30 games is",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "30 games is 0.075 points a",
+      "value": 0.075,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "a game (21 of 774",
+      "value": 21,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "game (21 of 774 clean players",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "clean players flagged, 0.027 [0.017, 0.041]),",
+      "value": 0.027,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "flagged, 0.027 [0.017, 0.041]),",
+      "value": 0.017,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "flagged, 0.027 [0.017, 0.041]), and",
+      "value": 0.041,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "floor stays at 0.02, and",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged)"
+    },
+    {
+      "quote": "- At 0.075, missed",
+      "value": 0.075,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N2 the candidate"
+    },
+    {
+      "quote": "five detections at 80 games: W4.missed",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    },
+    {
+      "quote": "80 games: W4.missed 0.950 to 0.142,",
+      "value": 0.95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N4 W4.missed@80"
+    },
+    {
+      "quote": "W4.missed 0.950 to 0.142, W7.traps",
+      "value": 0.142,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N4 W4.missed@80"
+    },
+    {
+      "quote": "to 0.142, W7.traps 0.983 to 0.192.",
+      "value": 0.983,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N4 W7.traps@80"
+    },
+    {
+      "quote": "W7.traps 0.983 to 0.192. W5",
+      "value": 0.192,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N4 W7.traps@80"
+    },
+    {
+      "quote": "0.192. W5 loses 0.075.",
+      "value": 0.075,
+      "rounding": "3dp",
+      "source": "expr:abs({json:lab/experiments/EXP-0038/results.json#/guard_at_floor/W5@80/interval/0})"
+    },
+    {
+      "quote": "false flags (44 to 7",
+      "value": 44,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N5 the ranked keys"
+    },
+    {
+      "quote": "flags (44 to 7 and 56",
+      "value": 7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N5 the ranked keys"
+    },
+    {
+      "quote": "to 7 and 56 to 5)",
+      "value": 56,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N5 the ranked keys"
+    },
+    {
+      "quote": "and 56 to 5) against",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N5 the ranked keys"
+    },
+    {
+      "quote": "true cost is 0.052 to 0.068",
+      "value": 0.052,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:"
+    },
+    {
+      "quote": "is 0.052 to 0.068 points a",
+      "value": 0.068,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:"
+    },
+    {
+      "quote": "on fresh seeds: 114 of 774,",
+      "value": 114,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N3 the reference floor"
+    },
+    {
+      "quote": "seeds: 114 of 774, 0.147",
+      "value": 774,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N3 the reference floor"
+    },
+    {
+      "quote": "114 of 774, 0.147 [0.123, 0.174].",
+      "value": 0.147,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N3 the reference floor"
+    },
+    {
+      "quote": "774, 0.147 [0.123, 0.174].",
+      "value": 0.123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N3 the reference floor"
+    },
+    {
+      "quote": "774, 0.147 [0.123, 0.174].",
+      "value": 0.174,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N3 the reference floor"
+    },
+    {
+      "quote": "What it cost: 46,716 profile builds",
+      "value": 46716,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the budget is"
+    },
+    {
+      "quote": "as many rankings, 745.6 seconds of",
+      "value": 745.6,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N8 the registered run"
+    },
+    {
+      "quote": "experiment's `math.md`, Result 9; EXP-0010",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0038/math.md@\"**Result 9 (\" (math.md, Result 9)"
+    },
+    {
+      "quote": "their guards against 0.147 and, for",
+      "value": 0.147,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:N3 the reference floor"
+    },
+    {
+      "quote": "for EXP-0026, at 80 games.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0038:R0 the arms:"
+    }
+  ]
+}

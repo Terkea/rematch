@@ -1,0 +1,1699 @@
+{
+  "schema": "recheck-v1",
+  "hash": "ec8f2509cb3f7ab264708592231ee97706db60cbfbf9caec736551cc61a09a46",
+  "claims": [
+    {
+      "path": "lab/experiments/EXP-0013/preregistration.md",
+      "quote": "so the floor stays at 0.02 (`lab/experiments/EXP-0038/decision.md`)",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "their D3 guards against 0.155 and 0.350.",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "guards against 0.155 and 0.350.",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0013/summary.md",
+      "quote": "so the floor stays at 0.02 and EXP-0039 tries",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "The candidate is 0.075 points a",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "grid floor whose 30-game clean",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "EXP-0013's rule holds: 21 of 774",
+      "value": 21,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "holds: 21 of 774 clean players",
+      "value": 774,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "clean players flagged, 0.027, 95%",
+      "value": 0.027,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "players flagged, 0.027, 95% Clopper-Pearson",
+      "value": 95,
+      "source": "math_check:EXP-0038:R0 EXP-0013's rule",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "Clopper-Pearson interval [0.017, 0.041].",
+      "value": 0.017,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "Clopper-Pearson interval [0.017, 0.041]. At",
+      "value": 0.041,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "[0.017, 0.041]. At 0.070, 36",
+      "value": 0.07,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.041]. At 0.070, 36 were flagged",
+      "value": 36,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "upper end is 0.064. At",
+      "value": 0.064,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "is 0.064. At 0.075, three",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "floor stays at 0.02, and",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "seeds the champion's 30-game share",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "share replicates EXP-0013's: 114 of 774",
+      "value": 114,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "EXP-0013's: 114 of 774 at 0.02,",
+      "value": 774,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "of 774 at 0.02, 0.147",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "774 at 0.02, 0.147 [0.123, 0.174],",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.02, 0.147 [0.123, 0.174],",
+      "value": 0.123,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.02, 0.147 [0.123, 0.174], against",
+      "value": 0.174,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.174], against EXP-0013's 0.155 [0.130, 0.182].",
+      "value": 0.155,
+      "source": "json:lab/experiments/EXP-0013/results.json#/primary/share",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "EXP-0013's 0.155 [0.130, 0.182].",
+      "value": 0.13,
+      "source": "json:lab/experiments/EXP-0013/results.json#/primary/clopper_pearson/0",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "EXP-0013's 0.155 [0.130, 0.182].",
+      "value": 0.182,
+      "source": "json:lab/experiments/EXP-0013/results.json#/primary/clopper_pearson/1",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "- **What 0.075 would cost.**",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "type's recall at 2, at",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "floor and at 0.075, with",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "difference and its 90% Newcombe",
+      "value": 90,
+      "source": "math_check:EXP-0038:R0 the guard:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "- W4.missed at 80 games: 0.950",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "at 80 games: 0.950 to 0.142,",
+      "value": 0.95,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "games: 0.950 to 0.142, −0.808",
+      "value": 0.142,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.950 to 0.142, −0.808 [−0.857, −0.737];",
+      "value": -0.808,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.142, −0.808 [−0.857, −0.737];",
+      "value": -0.857,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.142, −0.808 [−0.857, −0.737];",
+      "value": -0.737,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "- W7.traps at 80 games: 0.983",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "at 80 games: 0.983 to 0.192,",
+      "value": 0.983,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "games: 0.983 to 0.192, −0.792",
+      "value": 0.192,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.983 to 0.192, −0.792 [−0.844, −0.720];",
+      "value": -0.792,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.192, −0.792 [−0.844, −0.720];",
+      "value": -0.844,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.192, −0.792 [−0.844, −0.720];",
+      "value": -0.72,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "- W5 at 80 games: 1.000",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "at 80 games: 1.000 to 0.925,",
+      "value": 1,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "games: 1.000 to 0.925, −0.075",
+      "value": 0.925,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "1.000 to 0.925, −0.075 [−0.125, −0.037].",
+      "value": -0.075,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.925, −0.075 [−0.125, −0.037].",
+      "value": -0.125,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.925, −0.075 [−0.125, −0.037].",
+      "value": -0.037,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "their detections at 80 games: the",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "far beyond the 0.10 margin. W5's",
+      "value": 0.1,
+      "source": "math_check:EXP-0038:R0 the target",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "and traps.** From 0.02 to 0.075,",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "From 0.02 to 0.075, the",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "clean players at 30 games fall",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "games fall from 44 to 7",
+      "value": 44,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "from 44 to 7 for W1",
+      "value": 7,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "W1 and from 56 to 5",
+      "value": 56,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "from 56 to 5 for W9b.",
+      "value": 5,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "The guard flaws 0.075 hides are",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "true excess is 0.052 to 0.068",
+      "value": 0.052,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "is 0.052 to 0.068 points a",
+      "value": 0.068,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "game (`math.md`, Result 5), below",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "true excess is 0.14, also",
+      "value": 0.14,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.14, also lost 9 of its",
+      "value": 9,
+      "source": "json:lab/experiments/EXP-0038/results.json#/per_floor/11/guard/W5@80/table/2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "9 of its 120 players at",
+      "value": 120,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "120 players at 80 games (above).",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "W9b flaws cost 0.59 to 0.90",
+      "value": 0.59,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "cost 0.59 to 0.90 and were",
+      "value": 0.9,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "- **The 30-game tests",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "cannot rank at 30 games and",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "top two for 8 of 120",
+      "value": 8,
+      "source": "json:lab/experiments/EXP-0038/results.json#/per_floor/0/guard/W4.missed@30/table/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "for 8 of 120 at today's",
+      "value": 120,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "detection is at 80 games.",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "`math.md`, and Result 9 gives them",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "gives them (`math.md#Result 9`):",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "floor W5 ranked 16 clean players",
+      "value": 16,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "clean players at 30 games and",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "games and W4.missed 4, and",
+      "value": 4,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "4, and W5's 16 did not",
+      "value": 16,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "not move until 0.075. A",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "all: at least 16 of 774,",
+      "value": 16,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "least 16 of 774, 0.021,",
+      "value": 774,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "16 of 774, 0.021, and",
+      "value": 0.021,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "and up to 0.026. At",
+      "value": 0.026,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "to 0.026. At 774 players EXP-0013's",
+      "value": 774,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "holds with probability 0.9931 at 0.021,",
+      "value": 0.9931,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "probability 0.9931 at 0.021, 0.9248",
+      "value": 0.021,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.9931 at 0.021, 0.9248 at 0.026",
+      "value": 0.9248,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.021, 0.9248 at 0.026 and 0.7607",
+      "value": 0.026,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "at 0.026 and 0.7607 at 0.03.",
+      "value": 0.7607,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "and 0.7607 at 0.03. So",
+      "value": 0.03,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "almost no flags. 0.80 at 0.03",
+      "value": 0.8,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "flags. 0.80 at 0.03 needs 852",
+      "value": 0.03,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "at 0.03 needs 852 players.",
+      "value": 852,
+      "source": "math_check:EXP-0038:R9 (a) the flags a W1 and W9b floor cannot move",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "No floor below 0.59 can hide",
+      "value": 0.59,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "its grid. Result 9 gives their",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "not recall at 2. The",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "measured champion, now 0.147 on fresh",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "fresh seeds, not 0.05, as",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "flaws sit at 0.05 to 0.07",
+      "value": 0.05,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "at 0.05 to 0.07 points a",
+      "value": 0.07,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "2dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "guard must read 80 games, since",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "games, since at 30 those keys",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "already guards the 30-game D3",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "- Compute: 46,716 profile calls",
+      "value": 46716,
+      "source": "math_check:EXP-0038:R0 the budget is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "profile calls and 46,716 rank calls,",
+      "value": 46716,
+      "source": "math_check:EXP-0038:R0 the budget is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "a budget of 46,716 each (cap",
+      "value": 46716,
+      "source": "math_check:EXP-0038:R0 the budget is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "46,716 each (cap 150%). It",
+      "value": 150,
+      "source": "math_check:EXP-0038:R0 the budget's cap",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "150%). It took 745.6 seconds of",
+      "value": 745.6,
+      "source": "math_check:EXP-0038:N8 the registered run",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "and peaked at 378.1 MB (`run.out`).",
+      "value": 378.1,
+      "source": "math_check:EXP-0038:N8 the registered run",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "fell within 1e-9 of a",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "excess was 3.0e-16. No",
+      "value": 16,
+      "source": "math_check:EXP-0038:N7 the identity and the budget",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "The guard at 0.075",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N1 the decision",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| Recall at 0.02 | Recall",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| Recall at 0.075 | Difference",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| Difference [90% interval]",
+      "value": 90,
+      "source": "math_check:EXP-0038:R0 the guard:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| W4.missed, 80 games |",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "80 games | 0.950 | 0.142",
+      "value": 0.95,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.950 | 0.142 | −0.808",
+      "value": 0.142,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.142 | −0.808 [−0.857, −0.737]",
+      "value": -0.808,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.808 [−0.857, −0.737]",
+      "value": -0.857,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.808 [−0.857, −0.737] |",
+      "value": -0.737,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| W7.traps, 80 games |",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "80 games | 0.983 | 0.192",
+      "value": 0.983,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.983 | 0.192 | −0.792",
+      "value": 0.192,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.192 | −0.792 [−0.844, −0.720]",
+      "value": -0.792,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.792 [−0.844, −0.720]",
+      "value": -0.844,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.792 [−0.844, −0.720] |",
+      "value": -0.72,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| W5, 80 games |",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "80 games | 1.000 | 0.925",
+      "value": 1,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 1.000 | 0.925 | −0.075",
+      "value": 0.925,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.925 | −0.075 [−0.125, −0.037]",
+      "value": -0.075,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.075 [−0.125, −0.037]",
+      "value": -0.125,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.075 [−0.125, −0.037] |",
+      "value": -0.037,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| W4.missed, 30 games |",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "30 games | 0.067 | 0.050",
+      "value": 0.067,
+      "source": "math_check:EXP-0038:N4 W4.missed@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.067 | 0.050 | −0.017",
+      "value": 0.05,
+      "source": "math_check:EXP-0038:N4 W4.missed@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| 0.050 | −0.017 [−0.047, 0.007]",
+      "value": -0.017,
+      "source": "math_check:EXP-0038:N4 W4.missed@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.017 [−0.047, 0.007]",
+      "value": -0.047,
+      "source": "math_check:EXP-0038:N4 W4.missed@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| −0.017 [−0.047, 0.007] |",
+      "value": 0.007,
+      "source": "math_check:EXP-0038:N4 W4.missed@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "W1, W9b (30 and 80",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "W9b (30 and 80 games), W5",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "and W7.traps (30 games) |",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "| unchanged | 0, within",
+      "value": 0,
+      "source": "math_check:EXP-0038:N4 W1@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0, within ±0.022 | yes",
+      "value": 0.022,
+      "source": "math_check:EXP-0038:N4 W1@30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "other key at 0.02. It",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "conditions of `math.md#Result 9`. It",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "champion's measured share, 0.147 at 30",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "share, 0.147 at 30 games on",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "sizes that guard: 774 clean players",
+      "value": 774,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "a share of 0.025 with probability",
+      "value": 0.025,
+      "source": "math_check:EXP-0038:R4 B(26; 774, p) at the quoted p:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "0.025 with probability 0.9446 (`math.md#Result 4`).",
+      "value": 0.9446,
+      "source": "math_check:EXP-0038:R4 B(26; 774, p) at the quoted p:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "probability 0.9446 (`math.md#Result 4`).",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "detection guard at 80 games, where",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "measured share, not 0.05. Only",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "lose detection (`math.md#Result 5`), and",
+      "value": 5,
+      "source": "literal:5",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/decision.md",
+      "quote": "that of `math.md#Result 4`.",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/plain.md",
+      "quote": "a weakness after 30 games. How",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/plain.md",
+      "quote": "We tried 17 heights of",
+      "value": 17,
+      "source": "math_check:EXP-0038:R0 the grid is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/plain.md",
+      "quote": "their warning after 80 games. The",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "meets D3 at 30 games is",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "30 games is 0.075 points a",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "a game (21 of 774",
+      "value": 21,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "game (21 of 774 clean players",
+      "value": 774,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "clean players flagged, 0.027 [0.017, 0.041]),",
+      "value": 0.027,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "flagged, 0.027 [0.017, 0.041]),",
+      "value": 0.017,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "flagged, 0.027 [0.017, 0.041]), and",
+      "value": 0.041,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "floor stays at 0.02, and",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "- At 0.075, missed",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "five detections at 80 games: W4.missed",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "80 games: W4.missed 0.950 to 0.142,",
+      "value": 0.95,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "W4.missed 0.950 to 0.142, W7.traps",
+      "value": 0.142,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "to 0.142, W7.traps 0.983 to 0.192.",
+      "value": 0.983,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "W7.traps 0.983 to 0.192. W5",
+      "value": 0.192,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "0.192. W5 loses 0.075.",
+      "value": 0.075,
+      "source": "expr:abs({json:lab/experiments/EXP-0038/results.json#/guard_at_floor/W5@80/interval/0})",
+      "rounding": "3dp"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "false flags (44 to 7",
+      "value": 44,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "flags (44 to 7 and 56",
+      "value": 7,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "to 7 and 56 to 5)",
+      "value": 56,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "and 56 to 5) against",
+      "value": 5,
+      "source": "math_check:EXP-0038:N5 the ranked keys",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "true cost is 0.052 to 0.068",
+      "value": 0.052,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "is 0.052 to 0.068 points a",
+      "value": 0.068,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "on fresh seeds: 114 of 774,",
+      "value": 114,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "seeds: 114 of 774, 0.147",
+      "value": 774,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "114 of 774, 0.147 [0.123, 0.174].",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "774, 0.147 [0.123, 0.174].",
+      "value": 0.123,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "774, 0.147 [0.123, 0.174].",
+      "value": 0.174,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "What it cost: 46,716 profile builds",
+      "value": 46716,
+      "source": "math_check:EXP-0038:R0 the budget is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "as many rankings, 745.6 seconds of",
+      "value": 745.6,
+      "source": "math_check:EXP-0038:N8 the registered run",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "experiment's `math.md`, Result 9; EXP-0010",
+      "value": 9,
+      "source": "literal:9",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "their guards against 0.147 and, for",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0038/summary.md",
+      "quote": "for EXP-0026, at 80 games.",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "a grid of 17 floors from",
+      "value": 17,
+      "source": "math_check:EXP-0038:R0 the grid is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "17 floors from 0.020 to 0.100",
+      "value": 0.02,
+      "source": "math_check:EXP-0038:R0 the grid is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "from 0.020 to 0.100 points a",
+      "value": 0.1,
+      "source": "math_check:EXP-0038:R0 the grid is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "estimate), on EXP-0013's 774 clean players",
+      "value": 774,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "clean players and 600 flawed players",
+      "value": 600,
+      "source": "math_check:EXP-0038:R0 the guard:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "rule holds at 30 games is",
+      "value": 30,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "30 games is 0.075: 21",
+      "value": 0.075,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "games is 0.075: 21 of 774",
+      "value": 21,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.075: 21 of 774 flagged, 0.027",
+      "value": 774,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "of 774 flagged, 0.027 [0.017, 0.041].",
+      "value": 0.027,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "flagged, 0.027 [0.017, 0.041].",
+      "value": 0.017,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "flagged, 0.027 [0.017, 0.041]. At",
+      "value": 0.041,
+      "source": "math_check:EXP-0038:N2 the candidate",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "W4.missed's recall at 2 at 80",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "at 2 at 80 games falls",
+      "value": 80,
+      "source": "math_check:EXP-0038:R0 the arms:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "games falls from 0.950 to 0.142,",
+      "value": 0.95,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "from 0.950 to 0.142, W7.traps'",
+      "value": 0.142,
+      "source": "math_check:EXP-0038:N4 W4.missed@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.142, W7.traps' from 0.983 to 0.192",
+      "value": 0.983,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "from 0.983 to 0.192 and W5's",
+      "value": 0.192,
+      "source": "math_check:EXP-0038:N4 W7.traps@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "and W5's from 1.000 to 0.925,",
+      "value": 1,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "from 1.000 to 0.925, three",
+      "value": 0.925,
+      "source": "math_check:EXP-0038:N4 W5@80",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share replicates EXP-0013's: 0.147 [0.123, 0.174]",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "EXP-0013's: 0.147 [0.123, 0.174]",
+      "value": 0.123,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "EXP-0013's: 0.147 [0.123, 0.174] at",
+      "value": 0.174,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "[0.123, 0.174] at 0.02. The",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "floor stays at 0.02 and D3",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "true cost is 0.052 to 0.068",
+      "value": 0.052,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "is 0.052 to 0.068 points a",
+      "value": 0.068,
+      "source": "math_check:EXP-0038:R5 each flaw's true excess by band:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "guards against EXP-0038's 0.147. |",
+      "value": 0.147,
+      "source": "math_check:EXP-0038:N3 the reference floor",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "EXP-0013 built 774 synthetic players at",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "30 games 120 of 774 were shown a",
+      "value": 774,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "`cli lab rank`. At 30 games 120 of",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "rank`. At 30 games 120 of 774 were",
+      "value": 120,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "estimates. At 60 and 120 games the share",
+      "value": 120,
+      "source": "literal:120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "shown a ranked weakness: 0.155 [0.130, 0.182]",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "D3 guards against EXP-0013's 0.155 and 0.350.",
+      "value": 0.155,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "ranked weakness: 0.155 [0.130, 0.182] (95%",
+      "value": 0.13,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "ranked weakness: 0.155 [0.130, 0.182] (95% Clopper-Pearson",
+      "value": 0.182,
+      "source": "math_check:EXP-0013:N1 the primary is",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "0.155 [0.130, 0.182] (95% Clopper-Pearson)",
+      "value": 95,
+      "source": "math_check:EXP-0013:R0 the target is 0.05, the decision level",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "(95% Clopper-Pearson), about 3.1 times D3's 0.05.",
+      "value": 3.1,
+      "source": "math_check:EXP-0013:N9 the target is exceeded about",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "about 3.1 times D3's 0.05. W1 and",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "past their minimums, carry 92 of the 124",
+      "value": 92,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "carry 92 of the 124 flags; without",
+      "value": 124,
+      "source": "math_check:EXP-0013:N4 at 30 games, ranked weaknesses and the keys past their minimums",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "keys' flags at least 0.114 stay flagged. The",
+      "value": 0.114,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "The minimums held back 208 credible estimates. At",
+      "value": 208,
+      "source": "math_check:EXP-0013:N6 Result 9: without the held-back keys' flags the share is at least",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "208 credible estimates. At 60 and 120 games",
+      "value": 60,
+      "source": "literal:60",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "games the share is 0.350 and 0.279 (secondaries",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "against EXP-0013's 0.155 and 0.350.",
+      "value": 0.35,
+      "source": "math_check:EXP-0013:N2 at",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "share is 0.350 and 0.279 (secondaries, deciding",
+      "value": 0.279,
+      "source": "math_check:EXP-0013:N2 at 120",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/findings.md",
+      "quote": "so the floor stays at 0.02, and EXP-0039 tries W1 and W9b alone.",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:docs/scorecard/index.html",
+      "quote": "so the floor stays at 0.02; EXP-0039 tries",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact"
+    }
+  ],
+  "files": [
+    {
+      "path": "lab/experiments/EXP-0038/preregistration.md",
+      "text_sha256": "adf5877195f9b0a9d3fc00cfaa6ca3812a34184edbd87337f86f288bdc93efe1"
+    }
+  ]
+}
