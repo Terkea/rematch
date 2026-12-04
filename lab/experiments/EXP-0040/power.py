@@ -20,7 +20,8 @@ analysis.py, on simulated counts. No algorithm is called.
 3. The guard's size, simulated. The paired table at 80 games is multinomial. `decide` is called
    with a clean count that the criterion holds, so it reads the guard, and "ship" is a pass. The
    size is the smallest number a cell on the list at which (i) the guard passes with probability
-   at least 0.80 at the model's own paired table, and (ii) a pure loss of exactly the margin passes
+   at least 0.90 at the model's paired table with its loss 0.005 larger (the model's loss is a
+   lower bound on the top-two loss), and (ii) a pure loss of exactly the margin passes
    at most 0.10 of the time at every reference recall simulated.
 4. The predicted outcome: `decide` on simulated counts and tables at the registered sizes, at the
    model's shares and at the calibrated ones.
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -69,12 +71,17 @@ MODEL_PLAYERS = 200_000
 BATCH = 25_000
 
 # ---- the planning inputs -----------------------------------------------------------------------
-# EXP-0039's W5 count at 30 games on 1,536 clean players (results.json, per_floor[0].clean_by_key).
+# EXP-0039's W5 count at 30 games on 1,536 clean players, and EXP-0038's on 774 (results.json,
+# per_floor[0].clean_by_key). The planning share uses EXP-0039's, the larger: the conservative one.
 EXP39_W5 = (52, 1536)
+EXP38_W5 = (16, 774)
 SIZE_POWER = 0.90  # at the planning share, itself one sample's calibration (section 6)
 CLEAN_SIZES = list(range(256, 3072 + 1, 256))  # clean players a cell
-GUARD_SIZES = [64, 128, 192, 256, 320, 384, 512]  # guard players a cell
-GUARD_POWER = 0.80
+GUARD_SIZES = [128, 256, 384, 512, 640, 768, 896, 1024, 1280, 1536]  # guard players a cell
+GUARD_POWER = 0.90  # the guard decides the outcome (the pre-freeze review)
+# The guard is sized at a loss this much above the model's flag loss, which is a lower bound on
+# the top-two loss (math.md, Result 3): halfway to the "loss + 0.01" of the predicted outcome.
+SIZING_EXTRA = 0.005
 MARGIN_PASS = 0.10
 RECALLS = [0.6, 0.7, 0.8, 0.9]
 SIMS = 4_000
@@ -238,6 +245,12 @@ def pure_loss(p0: float, loss: float) -> list[float]:
     return [p0 - loss, 0.0, loss, 1.0 - p0]
 
 
+def shifted(table: list[float], extra: float) -> list[float]:
+    """The model's table with `extra` more players found at the reference only: a larger loss.
+    The model counts a flag, not a top two, so its loss is a lower bound (math.md, Result 3)."""
+    return [table[0] - extra, table[1], table[2] + extra, table[3]]
+
+
 def guard_size(rng: np.random.Generator, table80: list[float]) -> dict:
     """Section 3."""
     rows = {}
@@ -245,16 +258,23 @@ def guard_size(rng: np.random.Generator, table80: list[float]) -> dict:
         n = 6 * m
         rows[m] = {
             "model": guard_pass(rng, n, table80),
+            "sizing": guard_pass(rng, n, shifted(table80, SIZING_EXTRA)),
+            "plus_0.01": guard_pass(rng, n, shifted(table80, 0.01)),
             "margin": {str(p0): guard_pass(rng, n, pure_loss(p0, analysis.MARGIN)) for p0 in RECALLS},
         }
     chosen = next(
         m
         for m in GUARD_SIZES
-        if rows[m]["model"] >= GUARD_POWER and max(rows[m]["margin"].values()) <= MARGIN_PASS
+        if rows[m]["sizing"] >= GUARD_POWER and max(rows[m]["margin"].values()) <= MARGIN_PASS
     )
     return {
         "by_size": {
-            str(m): {"model": r4(v["model"]), "margin": {k: r4(x) for k, x in v["margin"].items()}}
+            str(m): {
+                "model": r4(v["model"]),
+                "sizing": r4(v["sizing"]),
+                "plus_0.01": r4(v["plus_0.01"]),
+                "margin": {k: r4(x) for k, x in v["margin"].items()},
+            }
             for m, v in rows.items()
         },
         "chosen_per_cell": chosen,
@@ -267,7 +287,7 @@ def predicted(rng: np.random.Generator, shares: dict[str, float], table80: list[
     p = np.asarray(table80, dtype=float)
     p = p / p.sum()
     loss = p[2] - p[1]
-    worse = [p[0] - 0.01, p[1], p[2] + 0.01, p[3]]  # the guard's loss 0.01 larger than modelled
+    worse = shifted(list(p), 0.01)  # the guard's loss 0.01 larger than modelled
     out = {}
     for label, share in shares.items():
         for tlabel, probs in (("model", list(p)), ("loss+0.01", worse)):
@@ -296,6 +316,11 @@ def main() -> None:
     out = {
         "model": m,
         "calibration": {
+            "exp38_ratio": r4(EXP38_W5[0] / EXP38_W5[1] / today),
+            "pooled_ratio": r4((EXP39_W5[0] + EXP38_W5[0]) / (EXP39_W5[1] + EXP38_W5[1]) / today),
+            "exp39_z": r4(
+                (EXP39_W5[0] - EXP39_W5[1] * today) / math.sqrt(EXP39_W5[1] * today * (1 - today))
+            ),
             "exp39_w5_share": r4(EXP39_W5[0] / EXP39_W5[1]),
             "model_today": today,
             "ratio": r4(ratio),

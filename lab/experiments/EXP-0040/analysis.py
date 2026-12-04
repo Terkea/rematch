@@ -70,7 +70,7 @@ PRIMARY_GAMES = 30
 # The W5 flaw's true excess, in points a game, in every band: the cost in B2 of the suite's two
 # smallest flaws (EXP-0038 math.md, Result 5), the size EXP-0039's guard protected.
 GUARD_EXCESS = 0.06
-GUARD_PER_CELL = 256  # 1,536 W5-flawed players (section 6, power.py)
+GUARD_PER_CELL = 640  # 3,840 W5-flawed players (section 6, power.py)
 GUARD_GAMES = (30, 80)
 GUARD_DECIDING = 80  # the checkpoint the rule reads; 30 is reported (math.md, Result 6)
 GUARD_HORIZON = 80  # games drawn per guard player
@@ -290,13 +290,15 @@ def arm_rows(
         data = draw(band, disp)
         meta += [(band, disp)] * per_cell
         for g in games:
-            facts = [
-                gen.facts(band, f"{prefix}{band}-{disp}-{i:04d}-{g}", data, i, g, SCHEDULE, RHO)
-                for i in range(per_cell)
-            ]
-            got = build(facts, budget, ident, ids, tallies[g])
-            for arm in ARMS:
-                rows[g][arm] += got[arm]
+            # The facts are built one CHUNK at a time, so a cell's facts are never all in memory.
+            for j in range(0, per_cell, CHUNK):
+                facts = [
+                    gen.facts(band, f"{prefix}{band}-{disp}-{i:04d}-{g}", data, i, g, SCHEDULE, RHO)
+                    for i in range(j, min(j + CHUNK, per_cell))
+                ]
+                got = build(facts, budget, ident, ids, tallies[g])
+                for arm in ARMS:
+                    rows[g][arm] += got[arm]
         del data
     return rows, meta, tallies
 
@@ -433,9 +435,10 @@ def summarise(gen: ModuleType, clean: dict, guard: dict) -> dict[str, Any]:
     for g in GUARD_GAMES:
         t = tables[g]
         rep = paired_report(t, GUARD_LEVEL)
-        # A loss is at most the reference recall, so a test whose reference recall is at most the
-        # margin cannot show a loss beyond it (section 4); the rule reads 80 games only.
-        rep["informative"] = (t[0] + t[2]) / sum(t) > MARGIN
+        # A loss beyond the margin needs a reference recall above it; a test is marked informative
+        # only when it could lose the margin and still keep half its detections, a reference
+        # recall above twice the margin (section 4, math.md Result 5c). The rule reads 80 games.
+        rep["informative"] = (t[0] + t[2]) / sum(t) > 2 * MARGIN
         rep["by_band"] = {
             band: {
                 arm: r6(

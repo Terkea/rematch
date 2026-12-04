@@ -123,9 +123,9 @@ def one_estimate(c: np.ndarray, e: np.ndarray, prior: str) -> tuple[bool, float]
 
 def r0_design() -> None:
     check(
-        "R0 the arms: 12,288 clean players at 30 and 60 games; 1,536 W5-flawed at 30 and 80",
+        "R0 the arms: 12,288 clean players at 30 and 60 games; 3,840 W5-flawed at 30 and 80",
         (N, analysis.CLEAN_GAMES, M, analysis.GUARD_GAMES, analysis.GUARD_DECIDING)
-        == (12288, (30, 60), 1536, (30, 80), 80),
+        == (12288, (30, 60), 3840, (30, 80), 80),
     )
     check(
         "R0 the bar 0.02, the interval 95% two-sided, the margin 0.10, the guard's level 0.90",
@@ -133,8 +133,8 @@ def r0_design() -> None:
         == (BAR, 1 - ALPHA, MARGIN, 0.90),
     )
     check(
-        "R0 the budget is 55,296 profile and rank calls, cap 150%",
-        analysis.BUDGET == {"profile_calls": 55296, "rank_calls": 55296} and DEFAULT_CAP == 1.5,
+        "R0 the budget is 64,512 profile and rank calls, cap 150%",
+        analysis.BUDGET == {"profile_calls": 64512, "rank_calls": 64512} and DEFAULT_CAP == 1.5,
     )
     gen = analysis.load_generator(analysis.SEED_NS)
     w5 = gen.KEYS["W5"]
@@ -415,6 +415,17 @@ def r3_model() -> None:
         f"{ratio:.4f} (52 of 1,536 in EXP-0039), planning {c30['candidate'] * ratio:.4f}",
         abs(cal["ratio"] - ratio) < 1e-4 and abs(cal["planning_candidate"] - c30["candidate"] * ratio) < 1e-4,
     )
+    z = (52 - 1536 * c30["flat"]) / math.sqrt(1536 * c30["flat"] * (1 - c30["flat"]))
+    r38 = 16 / 774 / c30["flat"]
+    pooled = 68 / 2310 / c30["flat"]
+    check(
+        f"R3 the calibration's samples|EXP-0039's ratio {ratio:.4f} (z = {z:.2f} against the "
+        f"model), EXP-0038's {r38:.4f}, pooled {pooled:.4f}; the planning ratio is the largest",
+        abs(cal["exp39_z"] - z) < 1e-3
+        and abs(cal["exp38_ratio"] - r38) < 1e-4
+        and abs(cal["pooled_ratio"] - pooled) < 1e-4
+        and ratio > pooled > r38,
+    )
     t = g80["table"]
     check(
         f"R3 the guard on the model, 80 games|recall {g80['share']['flat']} today, "
@@ -499,21 +510,22 @@ def r5_guard() -> None:
     gs = POWER_JSON["guard_size"]
     rows = {int(k): v for k, v in gs["by_size"].items()}
     chosen = next(
-        m for m in sorted(rows) if rows[m]["model"] >= 0.80 and max(rows[m]["margin"].values()) <= 0.10
+        m for m in sorted(rows) if rows[m]["sizing"] >= 0.90 and max(rows[m]["margin"].values()) <= 0.10
     )
     check(
-        f"R5 256 a cell is the smallest guard size that passes the model's table 0.80 of the time "
-        f"and the margin at most 0.10|{chosen} a cell: {rows[chosen]['model']}, margin "
-        f"{max(rows[chosen]['margin'].values())}",
+        f"R5 640 a cell is the smallest guard size that passes the model's table with its loss 0.005 "
+        f"larger 0.90 of the time and the margin at most 0.10|{chosen} a cell: "
+        f"{rows[chosen]['sizing']} (at the model's loss {rows[chosen]['model']}, 0.01 larger "
+        f"{rows[chosen]['plus_0.01']}), margin {max(rows[chosen]['margin'].values())}",
         chosen == analysis.GUARD_PER_CELL == gs["chosen_per_cell"],
     )
     sims = 3000
     tables = RNG.multinomial(M, [0.7, 0.0, MARGIN, 0.2], sims)
     passed = np.mean([analysis.decide(0, N, tuple(int(v) for v in t))["decision"] == "ship" for t in tables])
     check(
-        f"R5 a loss of exactly the margin passes at most 0.10 of the time, re-simulated at 1,536|"
+        f"R5 a loss of exactly the margin passes at most 0.10 of the time, re-simulated at 3,840|"
         f"{passed:.4f} at recall 0.8",
-        passed <= 0.10 and abs(passed - gs["by_size"]["256"]["margin"]["0.8"]) < 4 * math.sqrt(0.0025 / sims) + 0.01,
+        passed <= 0.10 and abs(passed - gs["by_size"]["640"]["margin"]["0.8"]) < 4 * math.sqrt(0.0025 / sims) + 0.01,
     )
 
 
@@ -534,11 +546,11 @@ def r6_rule() -> None:
         "failed costs detection",
         got == ["not enough", "ship", "the prior costs detection", None],
     )
-    margin = max(POWER_JSON["guard_size"]["by_size"]["256"]["margin"].values())
+    margin = max(POWER_JSON["guard_size"]["by_size"]["640"]["margin"].values())
     total = float(stats.binom.cdf(cut, N, BAR)) + margin
     check(f"R6 the rule's error|at most {total:.4f}", total < 0.10)
-    calls = 2048 * 6 * 2 * 2 + 256 * 6 * 2 * 2
-    check(f"R6 the budget|{calls} profile calls and as many rank calls", calls == 55296)
+    calls = 2048 * 6 * 2 * 2 + 640 * 6 * 2 * 2
+    check(f"R6 the budget|{calls} profile calls and as many rank calls", calls == 64512)
 
 
 def r7_predicted() -> None:
@@ -555,7 +567,7 @@ def r7_predicted() -> None:
     check(
         f"R7 the predicted outcome|ship {min(ship)} to {max(ship)}; guard loss "
         f"{pr['guard_loss_model']}",
-        0.2 < min(ship) < max(ship) < 0.95,
+        0.5 < min(ship) < max(ship) <= 1.0,
     )
 
 
