@@ -914,7 +914,8 @@ async fn a_reservation_waits_for_the_account_quota_lock(pool: PgPool) {
             async move {
                 let waiting: i64 = sqlx::query_scalar(
                     "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted \
-                     AND classid = $1::int::oid",
+                     AND classid = $1::int::oid \
+                     AND database = (SELECT oid FROM pg_database WHERE datname = current_database())",
                 )
                 .bind(QUOTA_LOCK_CLASS)
                 .fetch_one(&pool)
