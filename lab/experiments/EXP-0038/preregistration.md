@@ -150,3 +150,5 @@ The trade-offs this rule accepts, recorded now:
 ## 11. Deviations
 
 None.
+
+- 2026-12-04, a later correction, not a deviation: EXP-0039 tried a floor for W1 and W9b only, under the three conditions of `math.md`, Result 9, and found none that meets D3 (`lab/experiments/EXP-0039/decision.md`). Result 9a's figure for the share no such floor moves, 0.021 to 0.026, was one sample's: EXP-0039 measured 0.036 [0.028, 0.047], almost all of it W5. Where `summary.md` and `decision.md` name EXP-0039 as next, read that it has run.

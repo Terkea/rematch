@@ -167,7 +167,7 @@
       "source": "math_check:EXP-0038:R5 each flaw's true excess by band:"
     },
     {
-      "quote": "guards against EXP-0038's 0.147. |",
+      "quote": "guards against EXP-0038's 0.147. Later, on 2026-12-04",
       "value": 0.147,
       "rounding": "exact",
       "source": "math_check:EXP-0038:N3 the reference floor"
@@ -3131,7 +3131,7 @@
       "source": "math_check:EXP-0013:N2 at 120"
     },
     {
-      "quote": "so the floor stays at 0.02, and EXP-0039 found that a floor for W1 and W9b alone cannot meet D3 either.",
+      "quote": "so the floor stays at 0.02. Later, on 2026-12-04: EXP-0039 found that a floor for W1 and W9b alone",
       "value": 0.02,
       "rounding": "exact",
       "source": "literal:0.02",
