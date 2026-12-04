@@ -60,10 +60,14 @@ async fn build(pool: &PgPool, account_id: Uuid) -> BuildProfileSummary {
         account_id,
         time_class: "blitz".to_owned(),
     };
-    tokio::time::timeout(TEST_TIMEOUT, handle_build_profile(&deps(pool), payload))
+    // A pool of its own, or the build can starve on the shared test pool (`build_pool`).
+    let own = common::seed::build_pool(pool, 1).await;
+    let summary = tokio::time::timeout(TEST_TIMEOUT, handle_build_profile(&deps(&own), payload))
         .await
         .expect("build-profile timed out")
-        .expect("build-profile")
+        .expect("build-profile");
+    own.close().await;
+    summary
 }
 
 fn binomial_keys() -> usize {
