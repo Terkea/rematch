@@ -567,7 +567,7 @@
       "note": "backend/crates/bench/src/kpi.rs:30 (RECALL_TARGET, D1a's threshold)"
     },
     {
-      "quote": "so the floor stays at 0.02; EXP-0039 tries",
+      "quote": "so the floor stays at 0.02; EXP-0039 found",
       "value": 0.02,
       "source": "literal:0.02",
       "rounding": "exact",

@@ -583,6 +583,128 @@ def r10_prediction() -> None:
     )
 
 
+# ---- after the run: the numbers of math.md, section 5, and Result 11 ---------------------------
+
+
+def cp(x: int, n: int) -> tuple[float, float]:
+    """Clopper-Pearson 95% from the binomial law, written out again (EXP-0013, Result 2)."""
+    from scipy import optimize
+
+    lo = (
+        0.0
+        if x == 0
+        else optimize.brentq(lambda p: stats.binom.sf(x - 1, n, p) - 0.025, 1e-12, 1 - 1e-12)
+    )
+    hi = (
+        1.0
+        if x == n
+        else optimize.brentq(lambda p: stats.binom.cdf(x, n, p) - 0.025, 1e-12, 1 - 1e-12)
+    )
+    return lo, hi
+
+
+def numbers() -> None:
+    res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    rows = {r["floor"]: r for r in res["per_floor"]}
+    c = hold_cut(N)
+    check(
+        f"N1 the decision|{res['decision']}, on {res['algorithm_id']}, namespace "
+        f"{res['design']['seed_namespace']}",
+        res["decision"] == "no floor on the grid"
+        and res["floor"] is None
+        and res["guard_at_floor"] == {}
+        and res["algorithm_id"] == "algo-7.1.0+655b988093e6"
+        and res["design"]["seed_namespace"] == "EXP-0039",
+    )
+    held = [f for f in GRID if rows[f]["clean"]["30"]["flagged"] <= c]
+    x0, xt = rows[0.02]["clean"]["30"]["flagged"], rows[0.1]["clean"]["30"]["flagged"]
+    lo0, hi0 = cp(x0, N)
+    lot, hit = cp(xt, N)
+    check(
+        f"N2 the grid's ends|at 0.02 {x0} of {N}, {x0 / N:.3f} [{lo0:.3f}, {hi0:.3f}]; at 0.10 {xt} "
+        f"of {N}, {xt / N:.3f} [{lot:.3f}, {hit:.3f}], {xt - c} above c* = {c}",
+        not held and xt > c and abs(rows[0.1]["clean"]["30"]["clopper_pearson"][1] - hit) < 1e-5,
+    )
+    u = res["clean_unmoved"]["30"]["flagged"]
+    ulo, uhi = cp(u, N)
+    k0, kt = rows[0.02]["clean_by_key"]["30"], rows[0.1]["clean_by_key"]["30"]
+    alone = rows[0.1]["clean_floored_only"]["30"]
+    check(
+        f"N3 the unmoved flags|{u} of {N}, {u / N:.3f} [{ulo:.3f}, {uhi:.3f}]: W5 {k0['W5']}, "
+        f"W4.missed {k0['W4.missed']}, W7.traps {k0['W7.traps']}; at 0.10 W1 {kt['W1']} and W9b "
+        f"{kt['W9b']}, {alone} by W1 or W9b alone; D3's room above them {T - u / N:.3f}",
+        u <= c < u + alone
+        and xt == u + alone
+        and all(rows[f]["clean_by_key"]["30"]["W5"] == k0["W5"] for f in GRID),
+    )
+    check(
+        f"N4 at today's floor|W1 {k0['W1']} and W9b {k0['W9b']} ranked; "
+        f"{rows[0.02]['clean_floored_only']['30']} flagged by W1 or W9b alone",
+        k0["W1"] + k0["W9b"] > 0,
+    )
+    u60 = res["clean_unmoved"]["60"]["flagged"]
+    x60 = rows[0.02]["clean"]["60"]["flagged"]
+    check(
+        f"N5 at 60 games|{x60} of {N} ({x60 / N:.3f}) at 0.02; unmoved {u60} ({u60 / N:.3f})",
+        u60 <= x60,
+    )
+    g3 = rows[0.03]["guard"]
+    gt = rows[0.1]["guard"]
+    check(
+        f"N6 the guard, exploratory|at 0.03 W9b@80 {g3['W9b@80']['recall_reference']:.3f} to "
+        f"{g3['W9b@80']['recall']:.3f}, lower end {g3['W9b@80']['newcombe90'][0]:.3f}; W1@80 "
+        f"{g3['W1@80']['recall_reference']:.3f} to {g3['W1@80']['recall']:.3f}; at 0.10 W1@80 "
+        f"{gt['W1@80']['recall_reference']:.3f} to {gt['W1@80']['recall']:.3f}, W9b@80 "
+        f"{gt['W9b@80']['recall_reference']:.3f} to {gt['W9b@80']['recall']:.3f}",
+        g3["W9b@80"]["newcombe90"][0] <= -0.10 and all(v["informative"] for v in gt.values()),
+    )
+    first_fail = next(
+        f for f in GRID[1:] if any(v["newcombe90"][0] <= -0.10 for v in rows[f]["guard"].values())
+    )
+    check(f"N6 the first floor where a guard test would fail|{first_fail}", first_fail == 0.03)
+    old = json.loads(source("lab/experiments/EXP-0038/results.json"))["per_floor"][0]
+    o5 = old["clean_by_key"]["W5"]
+    on = old["clean"]["30"]["players"]
+    check(
+        f"N7 the prediction's input|EXP-0038 W5 {o5} of {on} ({o5 / on:.3f}) against {k0['W5']} "
+        f"of {N} ({k0['W5'] / N:.3f}) here; EXP-0038's 0.021 to 0.026 below this interval's "
+        f"{ulo:.3f}",
+        (o5 + 4) / on < ulo,
+    )
+    ident = res["identity"]
+    check(
+        f"N8 the identity and the budget|{ident['boundary_estimates']} boundary estimates, largest "
+        f"relative error {ident['max_relative_excess_error']:.1e}; "
+        f"{res['compute']['actual']['profile_calls']} profile calls",
+        ident["boundary_estimates"] == 0 and res["compute"]["actual"] == res["compute"]["budget"],
+    )
+    run = (HERE / "run.out").read_text(encoding="utf-8")
+    secs = float(re.search(r"^wall_seconds ([0-9.]+)$", run, re.M).group(1))
+    peak = float(re.search(r"^run_peak_mem_mb ([0-9.]+)$", run, re.M).group(1))
+    check(
+        f"N9 the registered run|{secs} seconds, {secs / 60:.1f} minutes, "
+        f"{round(secs / 3600, 3):.3f} CPU-hours, peak {peak} MB",
+        "exit 0" in run,
+    )
+    # Result 11: what a W5 experiment on this design can show.
+    w5 = k0["W5"]
+    wlo, whi = cp(w5, N)
+    xs = np.arange(N + 1)
+    cut = int(xs[stats.binom.cdf(xs, N, 0.02) <= ALPHA / 2].max())
+    check(
+        f"R11 W5's clean share and a W5 test at 1,536 players|{w5} of {N}, {w5 / N:.3f} "
+        f"[{wlo:.3f}, {whi:.3f}]; shown at most 0.02 at counts up to {cut}, with probability "
+        f"{stats.binom.cdf(cut, N, 0.01):.4f} at 0.01 and {stats.binom.cdf(cut, N, 0.015):.4f} at "
+        f"0.015",
+        cut == 19,
+    )
+    check(
+        f"R11 W5 alone cannot meet D3 with W1 and W9b at today's floor|"
+        f"{rows[0.02]['clean_floored_only']['30']} flagged by W1 or W9b alone, above c* = {c}",
+        rows[0.02]["clean_floored_only"]["30"] > c,
+    )
+
+
 def main() -> int:
     r0_design()
     r1_identity()
@@ -598,7 +720,7 @@ def main() -> int:
     r9_cost()
     r10_prediction()
     if (HERE / "results.json").exists():
-        print("results.json exists: sections 5 and 6 are due with the decision")
+        numbers()
     print(f"{len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 

@@ -1,6 +1,6 @@
 # EXP-0039: the maths
 
-EXP-0039 reads one clean count at each of 17 floors for W1 and W9b, with every other key at the cli's own floor, and, at the smallest floor that meets D3, four paired detection tables. This file proves that scaling W1's and W9b's rows credits each key as a per-key floor would (Result 1); that ranking a profile composed from the scaled and the reference builds is the product's ranking at the per-key floor, except for an estimate whose excess lies within $10^{-9}$ of the floor, which the run counts, while scaling alone is not (Result 2); that a clean player's flag can only switch off as the floor rises, and a flawed player's hit on any other key can only switch on (Result 3); that the flags of the other keys do not move at all, which puts a floor under the clean share that no W1 and W9b floor can cross (Result 4, the D3 ceiling); that the rule reads 17 floors with no correction, and what the clean arm's size buys (Result 5); that the guard's flaws lie inside the grid, so the guard can fail (Result 6); that testing the guard once, at a floor the clean players chose, keeps its error, and why only W1's and W9b's flaws are tested (Result 7); the guard's size and power, by simulation (Result 8); and the whole rule's error and the budget (Result 9). `math_check.py` checks each result symbolically, in IEEE doubles, on a model of the product's estimate and ranking, against seeded simulations and against `power.json`; none of its checks calls the algorithm or prints a share or a recall of the run. Sections 5 and 6 are due with the decision.
+EXP-0039 reads one clean count at each of 17 floors for W1 and W9b, with every other key at the cli's own floor, and, at the smallest floor that meets D3, four paired detection tables. This file proves that scaling W1's and W9b's rows credits each key as a per-key floor would (Result 1); that ranking a profile composed from the scaled and the reference builds is the product's ranking at the per-key floor, except for an estimate whose excess lies within $10^{-9}$ of the floor, which the run counts, while scaling alone is not (Result 2); that a clean player's flag can only switch off as the floor rises, and a flawed player's hit on any other key can only switch on (Result 3); that the flags of the other keys do not move at all, which puts a floor under the clean share that no W1 and W9b floor can cross (Result 4, the D3 ceiling); that the rule reads 17 floors with no correction, and what the clean arm's size buys (Result 5); that the guard's flaws lie inside the grid, so the guard can fail (Result 6); that testing the guard once, at a floor the clean players chose, keeps its error, and why only W1's and W9b's flaws are tested (Result 7); the guard's size and power, by simulation (Result 8); and the whole rule's error and the budget (Result 9). `math_check.py` checks each result symbolically, in IEEE doubles, on a model of the product's estimate and ranking, against seeded simulations and against `power.json`; none of its checks calls the algorithm or prints a share or a recall of the run. Sections 5 and 6 give the run's numbers, what a W5 experiment needs (Result 11), and the assumptions that can fail.
 
 ## 1. Notation
 
@@ -125,8 +125,35 @@ So a W1 and W9b floor can meet D3 only if $p_O$ is well below 0.05: at $p_O = 0.
 
 ## 5. Numbers
 
-Due with the decision.
+From the registered run (`results.json`, `algo-7.1.0+655b988093e6`, namespace `EXP-0039`), recomputed by `math_check.py` `numbers` (N1 to N9): the Clopper-Pearson ends from the binomial law, written out again in `math_check.py`, from the committed counts.
+
+| Quoted as | Formula | Key | Value |
+|---|---|---|---|
+| no floor on the grid | section 3, `decide` | `decision`, `floor`, `guard_at_floor` | no $f \in G$ has $X(f) \le c^\* = 60$; the guard is not read |
+| 231 of 1,536, 0.150 [0.133, 0.169] at 0.02 | section 3 | `per_floor[0].clean.30` | – |
+| 64 of 1,536, 0.042 [0.032, 0.053] at 0.10 | section 3 | `per_floor[16].clean.30` | $64 > c^\*$ by 4 |
+| 56 of 1,536 unmoved, 0.036 [0.028, 0.047] | section 3, Result 4 | `clean_unmoved.30` | W5 52, W4.missed 4, W7.traps 0 |
+| at 0.10, 8 flagged by W1 or W9b alone (W1 7, W9b 1) | Result 4 | `per_floor[16].clean_floored_only`, `clean_by_key` | $X = X_O + 8$ |
+| D3's room above the unmoved share, 0.014 | $t - \hat p_O$ | – | – |
+| W1 98 and W9b 90 ranked at 0.02; 175 flagged by them alone | exploratory | `per_floor[0]` | – |
+| W5's 52 the same at every floor | Result 4 | `per_floor[].clean_by_key.30.W5` | – |
+| 60 games: 530 of 1,536 (0.345) at 0.02; unmoved 381 (0.248) | exploratory | `per_floor[0].clean.60`, `clean_unmoved.60` | – |
+| guard, exploratory: at 0.03 W9b at 80 games 0.917 to 0.850, lower end $-0.101$ | section 3 | `per_floor[2].guard` | the first floor at which a test would fail |
+| guard, exploratory: at 0.10 W1 at 80 games 0.928 to 0.044, W9b 0.917 to 0.061 | section 3 | `per_floor[16].guard` | – |
+| Result 10's input against this run: EXP-0038's W5 16 of 774 (0.021) against 52 of 1,536 (0.034) | Result 10 | EXP-0038 `per_floor[0].clean_by_key` | 0.021 to 0.026 lies below 0.028 |
+| identity: 0 boundary estimates, largest relative error 3.0e-16 | Result 1 | `identity` | – |
+| 64,464 profile and rank calls; 568.1 MB; 882.0 seconds | Result 9 | `compute`, `run.out` | – |
+
+**Result 11 (after the run: what a W5 experiment needs to be run and powered).** (a) With W1 and W9b at today's floor, 175 of 1,536 clean players are flagged by W1 or W9b alone, above $c^\* = 60$: no change to W5 alone can meet D3 on this design. (b) W5 flagged 52 of 1,536 clean players at 30 games, 0.034 [0.025, 0.044], the same at every W1 and W9b floor. A W5 experiment on this design's 1,536 clean players that must show W5's own clean share at most 0.02, by the one-sided 97.5% exact rule, holds at counts up to 19, with probability 0.8553 when the true share is 0.01 and 0.2333 at 0.015. So it can be run and powered on this generator and size if the change it tests halves W5's share or more; a smaller change needs more players, by Result 5's arithmetic.
+
+*Proof.* (a) Result 4: the flags of W1 and W9b alone and the unmoved ones are disjoint, and $X(F) \ge$ the former. (b) The count of W5 flags is binomial on independent players (M3) at the true share; the hold cut is the largest $x$ with $B(x; 1536, 0.02) \le 0.025$, and its power is $B(19; 1536, p)$. These are this run's counts, one sample; the follow-up registers its own power. $\blacksquare$ Checked by `math_check.py` `R11`.
 
 ## 6. Assumptions that can fail
 
-Due with the decision.
+- **The per-key identity and the composition (Results 1 and 2).** They held on every estimate of the run: no excess fell within $10^{-9}$ of a floor, and the largest relative error of the scaled excess was $3.0 \times 10^{-16}$. So no ranked list rests on the boundary that Result 2 leaves to the product branch.
+- **Unmoved flags (Result 4).** The run checked it on every clean player: W5's 52 and W4.missed's 4 were the same at every floor, and each player's keys outside W1 and W9b did not change.
+- **Result 10's prediction failed on its input.** It assumed EXP-0038's unmoved share, 16 to 20 of 774 (0.021 to 0.026). Here the unmoved share is 56 of 1,536, 0.036 [0.028, 0.047], almost all W5 (52). EXP-0038's figures lie below this interval. The prediction's structure held, since W1's and W9b's own counts fell to 8 at the grid's top as EXP-0038's counts suggested. What failed was its floor: with 0.036 already taken, the 60 places the rule allows left W1 and W9b only 4, and they kept 8. One sample's planning figure was used as if it were the population's, which Result 10 said it was not.
+- **The guard is exploratory here.** The rule named no candidate, so `guard_at_floor` is empty and no guard test decided anything. The per-floor tables say a candidate anywhere on the grid would have failed it: a test's lower end is below $-\delta$ from 0.03 up.
+- **Independence of the arms (Result 7).** By construction: disjoint seed names, constant peer rows.
+- **The lab path for production.** EXP-0013's bounds carry over: exact peer rows and five keys push the clean share down against real profiles; the missing exemplar rule pushes it up. Not measured.
+- **The generator.** Its chances a game, peer rates, W5's evaluation baseline and the dispersion are EXP-0002's assumptions; W5's share of clean flags rests on them, and Result 11's planning figures with it.

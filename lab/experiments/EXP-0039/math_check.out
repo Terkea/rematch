@@ -58,4 +58,16 @@ PASS  R9 the feasibility run: 898.3 seconds, 15.0 minutes, 0.250 CPU-hours, peak
 PASS  R10 the predicted holds from EXP-0038's per-key counts: {0.055: (42, 68, 0.0, 0.0522), 0.06: (34, 56, 0.0004, 0.2988), 0.1: (19, 25, 0.8019, 0.9702)}
 PASS  R10 the predicted outcomes: no floor 0.0298 to 0.1981, ship at most 0.0522, costs detection 0.7497 to 0.9702
 PASS  R10 W5's 16 and W4.missed's 4 at today's floor
+PASS  N1 the decision: no floor on the grid, on algo-7.1.0+655b988093e6, namespace EXP-0039
+PASS  N2 the grid's ends: at 0.02 231 of 1536, 0.150 [0.133, 0.169]; at 0.10 64 of 1536, 0.042 [0.032, 0.053], 4 above c* = 60
+PASS  N3 the unmoved flags: 56 of 1536, 0.036 [0.028, 0.047]: W5 52, W4.missed 4, W7.traps 0; at 0.10 W1 7 and W9b 1, 8 by W1 or W9b alone; D3's room above them 0.014
+PASS  N4 at today's floor: W1 98 and W9b 90 ranked; 175 flagged by W1 or W9b alone
+PASS  N5 at 60 games: 530 of 1536 (0.345) at 0.02; unmoved 381 (0.248)
+PASS  N6 the guard, exploratory: at 0.03 W9b@80 0.917 to 0.850, lower end -0.101; W1@80 0.928 to 0.894; at 0.10 W1@80 0.928 to 0.044, W9b@80 0.917 to 0.061
+PASS  N6 the first floor where a guard test would fail: 0.03
+PASS  N7 the prediction's input: EXP-0038 W5 16 of 774 (0.021) against 52 of 1536 (0.034) here; EXP-0038's 0.021 to 0.026 below this interval's 0.028
+PASS  N8 the identity and the budget: 0 boundary estimates, largest relative error 3.0e-16; 64464 profile calls
+PASS  N9 the registered run: 882.0 seconds, 14.7 minutes, 0.245 CPU-hours, peak 568.1 MB
+PASS  R11 W5's clean share and a W5 test at 1,536 players: 52 of 1536, 0.034 [0.025, 0.044]; shown at most 0.02 at counts up to 19, with probability 0.8553 at 0.01 and 0.2333 at 0.015
+PASS  R11 W5 alone cannot meet D3 with W1 and W9b at today's floor: 175 flagged by W1 or W9b alone, above c* = 60
 0 failure(s)

@@ -1,0 +1,23 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "player in 24 with nothing",
+      "value": 24,
+      "rounding": "exact",
+      "source": "expr:{json:lab/experiments/EXP-0039/results.json#/per_floor/16/clean/30/players} / {json:lab/experiments/EXP-0039/results.json#/per_floor/16/clean/30/flagged}"
+    },
+    {
+      "quote": "one in 20, but",
+      "value": 20,
+      "rounding": "exact",
+      "source": "expr:1 / {json:lab/experiments/EXP-0039/results.json#/design/target}"
+    },
+    {
+      "quote": "more: after 80 games only",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the arms:"
+    }
+  ]
+}

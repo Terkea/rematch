@@ -17,4 +17,4 @@ run_peak_mem_mb: 378.1
 - A global floor trades W1's and W9b's false flags (44 to 7 and 56 to 5) against flaws whose true cost is 0.052 to 0.068 points a game.
 - The champion's D3 replicates on fresh seeds: 114 of 774, 0.147 [0.123, 0.174].
 - What it cost: 46,716 profile builds and as many rankings, 745.6 seconds of one core; no engine and no AI tokens.
-- Next: EXP-0039, a floor for W1 and W9b only, under the three conditions of this experiment's `math.md`, Result 9; EXP-0010 and EXP-0026 read their guards against 0.147 and, for EXP-0026, at 80 games.
+- Next: EXP-0039 tried a floor for W1 and W9b only and found none that meets D3, since W5's false flags take most of the room; EXP-0010 and EXP-0026 read their guards against 0.147 and, for EXP-0026, at 80 games.
