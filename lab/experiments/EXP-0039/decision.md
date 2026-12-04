@@ -10,7 +10,7 @@
 - **60 games, secondary.** At 60 games 530 of 1,536 were flagged at 0.02, 0.345, and the unmoved share is 0.248 (381 players). It decides nothing; it says W5's false flags grow with the games.
 - **What is not measured,** as in EXP-0013 and EXP-0038: real peer rows, more keys than five, production's exemplar rule, and W5 under any change.
 - **Not live.** A decision that ships nothing leaves no champion constant to re-check, and EXP-0013 already guards the 30-game D3 share on every pull request, so `summary.md` says `live: false` with the reason.
-- Algorithm: `algo-7.1.0+655b988093e6`. Results: one run of the frozen `analysis.py` (the freeze tag, at `00085a92`) in `rematch-lab:cl`, on the namespace `EXP-0039`. The part-two critic found that only `results.json`, `figures/floor-grid.png` and `run.out` changed after the freeze, and confirmed the outcome and its numbers (`review.md`, part two).
+- Algorithm: `algo-7.1.0+655b988093e6`. Results: one run of the frozen `analysis.py` (the freeze tag, at `00085a92`) in `rematch-lab:cl`, on the namespace `EXP-0039`. The part-two critic found that only `results.json`, `figures/floor-grid.png` and `run.out` changed after the freeze, confirmed the outcome and its numbers, and reproduced `results.json` and the figure byte for byte (`review.md`, part two).
 - Compute: 64,464 profile calls and 64,464 rank calls, of a budget of 64,464 each (cap 150%). It took 882.0 seconds of one core and peaked at 568.1 MB (`run.out`). The identity held on every estimate: no excess fell within 1e-9 of a floor, and the largest relative error of the scaled excess was 3.0e-16. No engine, no database, no AI tokens.
 
 ## The clean arm at the grid's ends
