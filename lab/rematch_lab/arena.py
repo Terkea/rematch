@@ -594,6 +594,16 @@ def render(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def prepare_output(path: Path) -> None:
+    """Makes the output's folder and proves a file can be written there, before any run."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_dir():
+        raise IsADirectoryError(f"{path} is a folder")
+    probe = path.parent / f".{path.name}.arena-probe"
+    probe.write_text("", encoding="utf-8")
+    probe.unlink()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m rematch_lab.arena")
     ap.add_argument("--scope", choices=list(SCOPES), default="release")
@@ -634,6 +644,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", type=Path, help="write the report as JSON")
     ap.add_argument("--summary", type=Path, help="append the Markdown report (a job summary)")
     args = ap.parse_args(argv)
+    # A release run takes hours: an output it cannot write must stop it now, not at the end.
+    outputs = [args.json, args.summary]
+    if args.write and not args.dry_run:
+        outputs.append(args.write_to or args.leaderboard)
+    for out in outputs:
+        if out is not None:
+            try:
+                prepare_output(out)
+            except OSError as e:
+                ap.error(f"cannot write {out}: {e}")
 
     champion = resolve_champion(args)
     challenger = resolve_challenger(args)

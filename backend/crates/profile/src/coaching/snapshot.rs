@@ -54,7 +54,8 @@ pub async fn store_coaching_snapshot(
 }
 
 /// Deletes the account × time class's snapshots older than the newest [`SNAPSHOTS_KEPT`] that no
-/// chat answer cites. Returns how many were deleted.
+/// chat answer cites. "Newest" is insertion order (`seq`), never `created_at`: the wall clock can
+/// step backwards, and pruning must never delete the snapshot stored last. Returns how many were deleted.
 pub async fn prune_coaching_snapshots(
     pool: &PgPool,
     account_id: Uuid,
@@ -63,7 +64,7 @@ pub async fn prune_coaching_snapshots(
     let r = sqlx::query(
         "DELETE FROM coaching_inputs c WHERE c.account_id = $1 AND c.time_class = $2::time_class \
          AND c.id NOT IN (SELECT k.id FROM coaching_inputs k WHERE k.account_id = $1 \
-           AND k.time_class = $2::time_class ORDER BY k.created_at DESC, k.id DESC LIMIT $3) \
+           AND k.time_class = $2::time_class ORDER BY k.seq DESC LIMIT $3) \
          AND NOT EXISTS (SELECT 1 FROM coach_messages m WHERE m.coaching_input_id = c.id)",
     )
     .bind(account_id)

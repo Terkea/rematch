@@ -10,8 +10,8 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use common::seed::{
-    PROTOCOL, SEED_NOW, SEED_WEEKS, SeedOptions, insert_analysed_game, insert_unanalysed_game,
-    seed, seed_metrics, seed_now,
+    BUILD_CONNECTIONS, PROTOCOL, SEED_NOW, SEED_WEEKS, SeedOptions, build_pool,
+    insert_analysed_game, insert_unanalysed_game, seed, seed_metrics, seed_now,
 };
 use profile::build_profile::{
     BUILD_PROFILE_STAGES, BuildProfileDeps, BuildProfileHandler, BuildProfileSummary,
@@ -55,13 +55,17 @@ fn payload(account_id: Uuid) -> BuildProfilePayload {
     }
 }
 
+/// One build, on a pool of its own ([`build_pool`]).
 async fn build(pool: &PgPool, account_id: Uuid) -> BuildProfileSummary {
-    within(
+    let own = build_pool(pool, 1).await;
+    let summary = within(
         "build-profile",
-        handle_build_profile(&deps(pool), payload(account_id)),
+        handle_build_profile(&deps(&own), payload(account_id)),
     )
     .await
-    .expect("build-profile")
+    .expect("build-profile");
+    own.close().await;
+    summary
 }
 
 async fn count(pool: &PgPool, sql: &'static str, account_id: Uuid) -> i64 {
@@ -404,6 +408,33 @@ async fn build_enqueues_schedule_analysis(pool: PgPool) {
     );
 }
 
+/// A build holds [`BUILD_CONNECTIONS`] connections at once, the worker's budget per build. With
+/// one fewer its second acquire never succeeds: the failure these tests met at random when
+/// builds ran on the shared `#[sqlx::test]` pool (see [`build_pool`]).
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn a_build_holds_two_connections_at_once(pool: PgPool) {
+    let s = seed(&pool, SeedOptions::default()).await;
+    let short = sqlx::postgres::PgPoolOptions::new()
+        .max_connections(BUILD_CONNECTIONS - 1)
+        .acquire_timeout(Duration::from_secs(1))
+        .connect_with((*pool.connect_options()).clone())
+        .await
+        .unwrap();
+    let err = within(
+        "build-profile on one connection",
+        handle_build_profile(&deps(&short), payload(s.account_id)),
+    )
+    .await
+    .expect_err("a build cannot run on one connection");
+    short.close().await;
+    assert!(
+        format!("{err:?}").contains("pool timed out while waiting for an open connection"),
+        "{err:?}"
+    );
+    // Exactly the budget is enough.
+    build(&pool, s.account_id).await;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Concurrency, follow-ups and the honesty guards
 
@@ -412,7 +443,8 @@ async fn build_enqueues_schedule_analysis(pool: PgPool) {
 #[sqlx::test(migrator = "db::MIGRATOR")]
 async fn concurrent_builds_serialise_and_append_no_duplicates(pool: PgPool) {
     let s = seed(&pool, SeedOptions::default()).await;
-    let (d1, d2) = (deps(&pool), deps(&pool));
+    let own = build_pool(&pool, 2).await;
+    let (d1, d2) = (deps(&own), deps(&own));
     let (a, b) = within("two builds", async {
         tokio::join!(
             handle_build_profile(&d1, payload(s.account_id)),
@@ -420,6 +452,7 @@ async fn concurrent_builds_serialise_and_append_no_duplicates(pool: PgPool) {
         )
     })
     .await;
+    own.close().await;
     let (a, b) = (a.unwrap(), b.unwrap());
     // One build wrote everything, the other found it written.
     assert_eq!(a.transitions.min(b.transitions), 0, "{a:?} {b:?}");
@@ -544,18 +577,7 @@ async fn running_build_job_releases_its_dedupe_key_before_its_final_check(pool: 
             .await
             .unwrap()
     );
-    let handler = BuildProfileHandler(Arc::new(deps(&pool)));
-    let out = within(
-        "handler",
-        handler.handle(
-            job.clone(),
-            JobContext {
-                cancel: CancellationToken::new(),
-            },
-        ),
-    )
-    .await
-    .expect("handler");
+    let out = run_handler(&pool, &job).await;
     assert!(out.get("snapshots").is_some(), "{out}");
     // The runner has not completed the job yet: it is still running...
     let state: String = sqlx::query_scalar("SELECT state::text FROM jobs WHERE id = $1")
@@ -659,9 +681,11 @@ async fn claim_build_job(pool: &PgPool, account_id: Uuid) -> queue::Job {
         .unwrap()
 }
 
+/// Runs the job through the runner's handler, on a pool of its own ([`build_pool`]).
 async fn run_handler(pool: &PgPool, job: &queue::Job) -> Value {
-    let handler = BuildProfileHandler(Arc::new(deps(pool)));
-    within(
+    let own = build_pool(pool, 1).await;
+    let handler = BuildProfileHandler(Arc::new(deps(&own)));
+    let out = within(
         "handler",
         handler.handle(
             job.clone(),
@@ -671,7 +695,10 @@ async fn run_handler(pool: &PgPool, job: &queue::Job) -> Value {
         ),
     )
     .await
-    .expect("handler")
+    .expect("handler");
+    drop(handler);
+    own.close().await;
+    out
 }
 
 /// Keyed build jobs still queued (the follow-up), not the running job itself.
@@ -1068,7 +1095,7 @@ async fn detector_bump_does_not_reannounce_an_unchanged_series(pool: PgPool) {
 async fn coaching_snapshots(pool: &PgPool, a: Uuid) -> Vec<(Uuid, String, Value)> {
     sqlx::query_as(
         "SELECT id, input_version, input FROM coaching_inputs \
-         WHERE account_id = $1 AND time_class = 'blitz' ORDER BY created_at, id",
+         WHERE account_id = $1 AND time_class = 'blitz' ORDER BY seq",
     )
     .bind(a)
     .fetch_all(pool)
@@ -1113,9 +1140,13 @@ async fn every_build_stores_a_current_coaching_input_snapshot(pool: PgPool) {
     build(&pool, s.account_id).await;
     let second = coaching_snapshots(&pool, s.account_id).await;
     assert_eq!(second.len(), 2, "{second:?}");
-    assert_ne!(second[1].0, first[0].0);
+    // The new row is the one the first build did not write. Not the later `created_at`: that is
+    // the server's wall clock (`now()`), which can step backwards between the two builds (the
+    // Docker VM's clock did, by ~1.9 s, and this test then read the first row as the newer).
+    let new: Vec<_> = second.iter().filter(|r| r.0 != first[0].0).collect();
+    assert_eq!(new.len(), 1, "{second:?}");
     assert_eq!(
-        second[1].2["basis"]["analysedGames"].as_u64().unwrap(),
+        new[0].2["basis"]["analysedGames"].as_u64().unwrap(),
         games + 1
     );
 }
@@ -1196,4 +1227,49 @@ async fn pruning_keeps_the_newest_snapshots_and_every_cited_one(pool: PgPool) {
     let mut want: BTreeSet<Uuid> = ids[ids.len() - SNAPSHOTS_KEPT..].iter().copied().collect();
     want.insert(ids[0]);
     assert_eq!(left, want);
+}
+
+/// The wall clock can step backwards, so the snapshot stored last can carry the earliest
+/// `created_at`. Pruning keeps the newest by insertion order (`seq`): the last one stays and the
+/// first one stored goes.
+#[sqlx::test(migrator = "db::MIGRATOR")]
+async fn pruning_keeps_the_last_stored_snapshot_when_the_clock_stepped_back(pool: PgPool) {
+    use profile::coaching::snapshot::{SNAPSHOTS_KEPT, prune_coaching_snapshots};
+
+    let s = seed(
+        &pool,
+        SeedOptions {
+            games: 0,
+            ..SeedOptions::default()
+        },
+    )
+    .await;
+    let a = s.account_id;
+    let mut ids = Vec::new();
+    for i in 0..=SNAPSHOTS_KEPT {
+        // The last insert's clock is a minute behind the first one's.
+        let at = if i == SNAPSHOTS_KEPT {
+            SEED_NOW - time::Duration::minutes(1)
+        } else {
+            SEED_NOW + time::Duration::minutes(i as i64)
+        };
+        let id: Uuid = sqlx::query_scalar(
+            "INSERT INTO coaching_inputs (account_id, time_class, input_version, generated_at,              input, created_at) VALUES ($1, 'blitz', 'coaching-input-v2', $2, '{}', $2)              RETURNING id",
+        )
+        .bind(a)
+        .bind(at)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+        ids.push(id);
+    }
+    prune_coaching_snapshots(&pool, a, chess_core::TimeClass::Blitz)
+        .await
+        .unwrap();
+    let left: BTreeSet<Uuid> = coaching_snapshots(&pool, a)
+        .await
+        .into_iter()
+        .map(|(id, _, _)| id)
+        .collect();
+    assert_eq!(left, ids[1..].iter().copied().collect::<BTreeSet<_>>());
 }

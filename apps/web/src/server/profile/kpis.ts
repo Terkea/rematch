@@ -22,33 +22,32 @@ export async function latestSnapshots(
   windowKey?: string,
 ): Promise<SnapshotRow[]> {
   if (metrics != null && metrics.length === 0) return [];
-  return tx
-    .selectDistinctOn([kpiSnapshot.metric, kpiSnapshot.windowKey], {
-      metric: kpiSnapshot.metric,
-      windowKey: kpiSnapshot.windowKey,
-      value: kpiSnapshot.value,
-      ciLow: kpiSnapshot.ciLow,
-      ciHigh: kpiSnapshot.ciHigh,
-      n: kpiSnapshot.n,
-      computedAt: kpiSnapshot.computedAt,
-    })
-    .from(kpiSnapshot)
-    .where(
-      and(
-        eq(kpiSnapshot.accountId, scope.accountId),
-        eq(kpiSnapshot.timeClass, scope.timeClass),
-        // The colour filter's side (ADR 0082); every game unless the scope names a colour.
-        eq(kpiSnapshot.side, scope.side ?? "both"),
-        metrics == null ? undefined : inArray(kpiSnapshot.metric, metrics),
-        windowKey == null ? undefined : eq(kpiSnapshot.windowKey, windowKey),
-      ),
-    )
-    .orderBy(
-      kpiSnapshot.metric,
-      kpiSnapshot.windowKey,
-      desc(kpiSnapshot.computedAt),
-      desc(kpiSnapshot.id),
-    );
+  return (
+    tx
+      .selectDistinctOn([kpiSnapshot.metric, kpiSnapshot.windowKey], {
+        metric: kpiSnapshot.metric,
+        windowKey: kpiSnapshot.windowKey,
+        value: kpiSnapshot.value,
+        ciLow: kpiSnapshot.ciLow,
+        ciHigh: kpiSnapshot.ciHigh,
+        n: kpiSnapshot.n,
+        computedAt: kpiSnapshot.computedAt,
+      })
+      .from(kpiSnapshot)
+      .where(
+        and(
+          eq(kpiSnapshot.accountId, scope.accountId),
+          eq(kpiSnapshot.timeClass, scope.timeClass),
+          // The colour filter's side (ADR 0082); every game unless the scope names a colour.
+          eq(kpiSnapshot.side, scope.side ?? "both"),
+          metrics == null ? undefined : inArray(kpiSnapshot.metric, metrics),
+          windowKey == null ? undefined : eq(kpiSnapshot.windowKey, windowKey),
+        ),
+      )
+      // Newest is the row appended last (`id`), never the latest `computed_at`: the wall clock can
+      // step backwards (the worker's KPI reads order the same way).
+      .orderBy(kpiSnapshot.metric, kpiSnapshot.windowKey, desc(kpiSnapshot.id))
+  );
 }
 
 /** A stored row as a current value: nulls stay null, and `n` is checked against `minN`. */

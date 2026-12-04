@@ -50,7 +50,9 @@ describe("kpiTrends", () => {
     });
   });
 
-  it("newest snapshot per week wins", async () => {
+  // The row appended last wins, even when the clock stepped back and its `computed_at` is
+  // earlier than an older row's (the worker's KPI reads order by `id` the same way).
+  it("the snapshot appended last per week wins", async () => {
     await seedProfile(db, accountId, {
       timeClass: "rapid",
       games: 1,
@@ -65,17 +67,17 @@ describe("kpiTrends", () => {
         {
           metric: "accuracy",
           windowKey: "2026-W45",
-          value: 70,
-          ciLow: 66,
-          ciHigh: 73,
-          n: 10,
+          value: 60,
+          n: 8,
           computedAt: t("2026-11-12T00:00:00Z"),
         },
         {
           metric: "accuracy",
           windowKey: "2026-W45",
-          value: 60,
-          n: 8,
+          value: 70,
+          ciLow: 66,
+          ciHigh: 73,
+          n: 10,
           computedAt: t("2026-11-11T00:00:00Z"),
         },
       ],

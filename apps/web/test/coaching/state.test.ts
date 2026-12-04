@@ -29,6 +29,7 @@ function run(over: Partial<ReportRunRow> = {}): ReportRunRow {
     createdAt: T0,
     reconcileCount: 0,
     algorithmId: null,
+    seq: 1n,
     ...over,
   };
 }

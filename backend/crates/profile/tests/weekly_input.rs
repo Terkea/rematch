@@ -42,9 +42,11 @@ async fn within<T>(what: &str, fut: impl std::future::Future<Output = T>) -> T {
 }
 
 async fn run_build(pool: &PgPool, account_id: Uuid) {
+    // A pool of its own, or the build can starve on the shared test pool (`build_pool`).
+    let own = common::seed::build_pool(pool, 1).await;
     let deps = BuildProfileDeps {
-        pool: pool.clone(),
-        queue: Queue::new(pool.clone()),
+        pool: own.clone(),
+        queue: Queue::new(own.clone()),
         now: seed_now,
         benchmark: profile::peer_benchmark::BenchmarkSource::LichessBands,
     };
@@ -60,6 +62,8 @@ async fn run_build(pool: &PgPool, account_id: Uuid) {
     )
     .await
     .expect("build-profile");
+    drop(deps);
+    own.close().await;
 }
 
 async fn built(pool: &PgPool) -> Uuid {
