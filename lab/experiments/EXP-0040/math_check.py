@@ -1,0 +1,577 @@
+"""EXP-0040's math_check (math.md, ADR 0118): every result of math.md, sections 1 to 4.
+
+The diagnosis (Result 1) is checked in exact arithmetic (the evidence gate's binomial, the
+smallest excess of a W5 estimate whose interval clears the baseline, by enumeration) and on the
+model of W5's estimate, which is itself checked against a per-player transcription of
+`priority.rs` and `posterior.rs`. The emulation (Result 2) is checked against the lines of the
+product it reads, and `analysis.Identity` against posteriors built by hand that it must accept and
+reject. The planning figures (Result 3) are re-simulated from this script's own seed and compared
+with the committed power.json; the rule's criterion, size and error (Results 4 to 6) in exact
+binomial arithmetic and by simulation of `decide`. Nothing here calls the algorithm: no check
+prints a share or a recall of the run. Randomness only from
+`seed("EXP-0040", "math_check/simulation")`.
+
+Each check prints `PASS  <name>` or `FAIL  <name>: <detail>`; the script exits 1 if any fails.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import sympy as sp
+from scipy import stats
+
+from rematch_lab.experiments import DEFAULT_CAP, seed
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+import analysis  # noqa: E402
+import power  # noqa: E402
+
+EXP = "EXP-0040"
+N = analysis.CLEAN_PER_CELL * 6
+M = analysis.GUARD_PER_CELL * 6
+BAR = 0.02
+ALPHA = 0.05
+MARGIN = 0.10
+MEDIAN = 0.15
+CHANCE = 0.4
+MIN_EVIDENCE_W5 = 15
+FLOOR = 0.02
+POWER_JSON = json.loads((HERE / "power.json").read_text(encoding="utf-8"))
+RNG = np.random.default_rng(seed(EXP, "math_check/simulation"))
+FAILURES: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    if "|" in name:  # a fixed name, then the figures it found (mutants match the name)
+        name, found = name.split("|", 1)
+        detail = found + (f"; {detail}" if detail else "")
+    print(f"{'PASS' if ok else 'FAIL'}  {name}{': ' + detail if detail else ''}")
+    if not ok:
+        FAILURES.append(name)
+
+
+def source(rel: str) -> str:
+    return (REPO / rel).read_text(encoding="utf-8")
+
+
+def body_of(text: str, start: str, end: str) -> str:
+    """The text from `start` to `end`, comments removed."""
+    part = text[text.index(start) :]
+    part = part[: part.index(end)]
+    return "\n".join(line.split("//")[0] for line in part.splitlines())
+
+
+def hold_cut(n: int) -> int:
+    """x*: the largest count with B(x; n, 0.02) <= alpha / 2 (Result 4)."""
+    xs = np.arange(int(3 * BAR * n) + 1)
+    return int(xs[stats.binom.cdf(xs, n, BAR) <= ALPHA / 2].max())
+
+
+def flat_shapes(k: float, n: float) -> tuple[float, float]:
+    """Today's W5 posterior: the flat Beta(1, 1), i.e. (mu, n0) = (0.5, 2), updated."""
+    return 2 * 0.5 + k, 2 * (1 - 0.5) + n - k
+
+
+def one_estimate(c: np.ndarray, e: np.ndarray, prior: str) -> tuple[bool, float]:
+    """One player's W5 flag and excess, transcribed line by line from `estimate_with_prior`,
+    `data_counts`, `dispersion`, `prior_strength` and `posterior` (no vectors)."""
+    g = len(c)
+    k_w = n_w = s2 = 0.0
+    for t in range(g):
+        w = 0.5 ** (((g - 1 - t) * 0.5 + 1 / 24) / 60.0)
+        k_w += w * e[t]
+        n_w += w * c[t]
+        s2 += w * w * c[t]
+    k, n = k_w, n_w
+    if n > 0 and s2 > 0:
+        rate = min(max(k_w / n_w, 0.0), 1.0)
+        n_eff = n_w * n_w / s2
+        var = rate * (1 - rate)
+        played = [t for t in range(g) if c[t] > 0]
+        if len(played) >= 2 and var > 0:
+            chi2 = sum((e[t] - c[t] * rate) ** 2 / (c[t] * var) for t in played)
+            phi = min(max(chi2 / (len(played) - 1), 1.0), 10.0)
+        else:
+            phi = 1.0
+        n_eff /= phi
+        k, n = rate * n_eff, n_eff
+    if prior == "flat":
+        a, b = flat_shapes(k, n)
+    else:
+        s = min(30.0, 2.0 * n / g)
+        a, b = s * MEDIAN + k, s * (1 - MEDIAN) + n - k
+    a, b = (a if a > 0 else 1e-3), (b if b > 0 else 1e-3)
+    mean = a / (a + b)
+    low = min(stats.beta.ppf(0.1, a, b), mean)
+    n_raw, k_raw = float(sum(c)), float(sum(e))
+    excess = max(0.0, mean - MEDIAN) * n_raw / g * 1.0
+    flag = k_raw > 0 and low > MEDIAN and excess >= FLOOR and n_raw >= MIN_EVIDENCE_W5
+    return flag, excess
+
+
+# ---- R0: the design and the lines of the product the proofs read -------------------------------
+
+
+def r0_design() -> None:
+    check(
+        "R0 the arms: 12,288 clean players at 30 and 60 games; 1,536 W5-flawed at 30 and 80",
+        (N, analysis.CLEAN_GAMES, M, analysis.GUARD_GAMES, analysis.GUARD_DECIDING)
+        == (12288, (30, 60), 1536, (30, 80), 80),
+    )
+    check(
+        "R0 the bar 0.02, the interval 95% two-sided, the margin 0.10, the guard's level 0.90",
+        (analysis.BAR, analysis.LEVEL, analysis.MARGIN, analysis.GUARD_LEVEL)
+        == (BAR, 1 - ALPHA, MARGIN, 0.90),
+    )
+    check(
+        "R0 the budget is 55,296 profile and rank calls, cap 150%",
+        analysis.BUDGET == {"profile_calls": 55296, "rank_calls": 55296} and DEFAULT_CAP == 1.5,
+    )
+    gen = analysis.load_generator(analysis.SEED_NS)
+    w5 = gen.KEYS["W5"]
+    row = gen.stat("W5", w5["mu_b2"], peer=False)
+    check(
+        "R0 the generator's W5: one chance a game with probability 0.4, the baseline 0.15 with an "
+        "epl of 1.0 in every band, no peer row",
+        w5["chances"] == ("bernoulli", CHANCE)
+        and not w5["peer"]
+        and (row.median, row.pooled_rate, row.p25, row.p75, row.epl_per_event)
+        == (MEDIAN, MEDIAN, MEDIAN, MEDIAN, 1.0)
+        and all(gen.peer_rate("W5", b) == MEDIAN for b in gen.BANDS),
+    )
+    names = analysis.seed_names(gen)
+    check(
+        "R0 the registered namespace is EXP-0040; a feasibility run's is under scratch/; 12 names",
+        analysis.SEED_NS == "EXP-0040"
+        and analysis.SCRATCH_NS == "EXP-0040/scratch"
+        and len(set(names)) == 12
+        and not any(n.startswith(("power/", "math_check/")) for n in names),
+    )
+    pri = source("backend/crates/profile-core/src/stats/priority.rs")
+    lines = [
+        "..estimate_with_prior(i, Some((0.5, 2.0)), variant::current())",
+        "estimate_with_prior(i, None, variant::current())",
+        "(Some((mu, strength)), _) => posterior(k, n, mu, strength),",
+        "(None, Some((_, pooled, _))) => posterior(",
+        "prior_strength(i.key, n, i.games_in_window, rule),",
+        "Some(g) if games_in_window > 0 => n0(key).min(g * n / f64::from(games_in_window)),",
+        "let excess = (post.mean - r.median).max(0.0) * per_game * epl;",
+        "post.interval.low > r.median,",
+        "let credible = reason == EstimateReason::Ok && above && excess >= RANK_MIN_EXCESS_PER_GAME;",
+        "pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;",
+        "min_evidence_met: n_unweighted >= min_evidence(i.key),",
+        "pub const MODEL_LOSS_PER_WINNING_EPISODE: f64 = (100.0 - T_WIN) / 100.0;",
+    ]
+    missing = [x for x in lines if x not in pri]
+    check("R0 priority.rs has the lines Results 1 and 2 read", not missing, f"{missing}")
+    post = source("backend/crates/profile-core/src/stats/posterior.rs")
+    check(
+        "R0 posterior.rs: alpha = n0 mu + k, beta = n0 (1 - mu) + (n - k), the 10% quantile",
+        "let alpha = floor_zero(n0 * mu + k);" in post
+        and "let beta = floor_zero(n0 * (1.0 - mu) + (n - k));" in post
+        and "let low = dist.quantile(tail).unwrap_or(mean).min(mean);" in post,
+    )
+    consts = source("backend/crates/profile-core/src/constants.rs")
+    variant = source("backend/crates/profile-core/src/stats/variant.rs")
+    check(
+        "R0 n0(W5) = 30, min_evidence(W5) = 15, and the champion's prior is worth two games",
+        "W5 | W6 => 30.0," in consts
+        and "W5 | W6 => 15.0," in consts
+        and "pub const CHAMPION: PriorRule = PriorRule::CHALLENGER;" in variant
+        and re.search(r"CHALLENGER: PriorRule = PriorRule \{\s*prior_games: Some\(2\.0\),", variant)
+        is not None
+        and (analysis.N0_W5, analysis.PRIOR_GAMES, analysis.FLAT) == (30.0, 2.0, (0.5, 2.0)),
+    )
+    est = source("backend/crates/profile/src/estimates.rs")
+    check(
+        "R0 compute_estimates: a key with a benchmark row uses it and the band prior; only a key "
+        "without one uses its evaluation baseline and the flat prior",
+        "let peer = reference.and_then(|r| r.get(&MetricId::Weakness(key)));" in est
+        and re.search(r"let modelled = peer\s*\.is_none\(\)", est) is not None
+        and "reference: peer.or(modelled)," in est
+        and re.search(
+            r"if modelled\.is_some\(\) \{\s*estimate_weakness_against_model\(&input\)\s*\} else "
+            r"\{\s*estimate_weakness\(&input\)",
+            est,
+        )
+        is not None,
+    )
+    lab_rs = source("backend/crates/bench/src/lab.rs")
+    mapping = source("backend/crates/profile/src/coaching/mapping.rs")
+    ranking = [
+        body_of(lab_rs, "pub fn rank_player(", "let drills"),
+        body_of(mapping, "pub fn claimable_weakness(", "fn count("),
+        body_of(mapping, "pub fn ranked_weakness(", "\n}\n"),
+        body_of(pri, "pub fn rank_weaknesses(", "\n}\n"),
+    ]
+    check(
+        "R0 the ranking never reads model_baseline (rank_player, claimable_weakness, "
+        "ranked_weakness, rank_weaknesses)",
+        all("model_baseline" not in b for b in ranking) and all(len(b) > 100 for b in ranking),
+    )
+    check(
+        "R0 profile_player passes the facts' reference and model_reference to compute_estimates",
+        "f.reference.as_ref(),\n        &f.model_reference," in lab_rs,
+    )
+
+
+# ---- R1: why W5 flags clean players ------------------------------------------------------------
+
+
+def r1_diagnosis() -> None:
+    ev30 = float(stats.binom.sf(MIN_EVIDENCE_W5 - 1, 30, CHANCE))
+    ev60 = float(stats.binom.sf(MIN_EVIDENCE_W5 - 1, 60, CHANCE))
+    check(
+        f"R1 the evidence gate: P(Bin(30, 0.4) >= 15)|{ev30:.4f} at 30 games, {ev60:.4f} at 60",
+        abs(ev30 - 0.1754) < 5e-5 and abs(ev60 - 0.9950) < 5e-5,
+    )
+    best = None
+    for g in (30, 60, 80):
+        low = None
+        for n in range(MIN_EVIDENCE_W5, g + 1):
+            for k in range(1, n + 1):
+                a, b = flat_shapes(k, n)
+                if stats.beta.ppf(0.1, a, b) > MEDIAN:
+                    ex = (a / (a + b) - MEDIAN) * n / g
+                    if low is None or ex < low[0]:
+                        low = (ex, k, n)
+                    break
+        if g == 30:
+            best = low
+    assert best is not None
+    k, n = sp.Integer(best[1]), sp.Integer(best[2])
+    exact = (sp.Rational(1) + k) / (n + 2) - sp.Rational(3, 20)
+    exact = exact * n / 30
+    check(
+        f"R1 at 30 games the smallest excess of a W5 estimate whose interval clears 0.15|"
+        f"{best[0]:.4f} at k = {best[1]}, n = {best[2]} (exactly {exact})",
+        (best[1], best[2]) == (4, 16) and exact == sp.Rational(92, 1350) and best[0] > 0.06,
+    )
+    kk, nn = sp.symbols("k n", positive=True)
+    pull = sp.simplify((kk + 1) / (nn + 2) - kk / nn)
+    check(
+        "R1 the flat prior pulls the mean towards 1/2: (k + 1)/(n + 2) - k/n = (n - 2k)/(n (n + 2))",
+        sp.simplify(pull - (nn - 2 * kk) / (nn * (nn + 2))) == 0,
+    )
+    m = POWER_JSON["model"]
+    c30, c60 = m["clean"]["30"], m["clean"]["60"]
+    check(
+        f"R1 on the model, 30 games|evidence {c30['evidence']}, interval above 0.15 given evidence "
+        f"{c30['above_given_evidence']}, smallest flagged excess {c30['min_excess_flagged']}, "
+        f"floors of 0.06 and 0.07 {c30['share']['floor 0.06']} and {c30['share']['floor 0.07']} "
+        f"against {c30['share']['flat']}",
+        abs(c30["evidence"] - ev30) < 0.003
+        and c30["above_given_evidence"] > 0.12
+        and c30["min_excess_flagged"] > 0.06
+        and c30["share"]["floor 0.06"] == c30["share"]["flat"],
+    )
+    check(
+        f"R1 on the model, 60 games: the gate opens and the share follows the interval|evidence "
+        f"{c60['evidence']}, above given evidence {c60['above_given_evidence']}, share "
+        f"{c60['share']['flat']}",
+        c60["evidence"] > 0.99 and abs(c60["share"]["flat"] - c60["above_given_evidence"]) < 0.01,
+    )
+
+
+def r1_model() -> None:
+    """The vectorised model in power.py against the per-player transcription, on random players
+    at the clean rate and at the guard's, under both priors."""
+    bad = 0
+    total = 0
+    for theta in (MEDIAN, 0.30, 0.45):
+        for g in (30, 60, 80):
+            c, e = power.draw(RNG, 300, g, theta)
+            for prior in ("flat", "candidate"):
+                got = power.w5_flags(c, e, prior)
+                for i in range(len(c)):
+                    flag, excess = one_estimate(c[i], e[i], prior)
+                    total += 1
+                    if flag != bool(got["flag"][i]) or abs(excess - got["excess"][i]) > 1e-12:
+                        bad += 1
+    check(
+        f"R1 the model equals a per-player transcription of priority.rs|{total} estimates, "
+        f"{bad} different",
+        bad == 0,
+    )
+
+
+# ---- R2: the emulation is exact ----------------------------------------------------------------
+
+
+def fake(key: str, k: float, n: float, a: float, b: float, base: bool, **kw) -> SimpleNamespace:
+    est = {
+        "key": key,
+        "k": k,
+        "n": n,
+        "n_unweighted": n,
+        "k_unweighted": k,
+        "band_median": MEDIAN,
+        "band_p40": MEDIAN,
+        "trainability": 0.9,
+        "min_evidence_met": True,
+        "reason": "ok",
+        "invalid_points": 0,
+        "model_baseline": base,
+        "posterior": SimpleNamespace(alpha=a, beta=b),
+    }
+    est.update(kw)
+    return SimpleNamespace(**est)
+
+
+class Prof(SimpleNamespace):
+    def model_dump(self, exclude: set[str]) -> dict:
+        return {k: v for k, v in vars(self).items() if k not in exclude}
+
+
+def r2_identity() -> None:
+    k, n, g = 3.7, 11.2, 30
+    s = min(30.0, 2.0 * n / g)
+    other = SimpleNamespace(key="W1", value=1)
+
+    def pair(cand_a: float, cand_b: float, cand_base: bool = False) -> tuple[Prof, Prof]:
+        ref = Prof(id="p", games_in_window=g, estimates=[other, fake("W5", k, n, *flat_shapes(k, n), True)])
+        cand = Prof(
+            id="p",
+            games_in_window=g,
+            estimates=[other, fake("W5", k, n, cand_a, cand_b, cand_base)],
+        )
+        return ref, cand
+
+    def accepts(ref: Prof, cand: Prof) -> bool:
+        try:
+            analysis.Identity(MEDIAN).player(ref, cand)
+        except SystemExit:
+            return False
+        return True
+
+    right = pair(s * MEDIAN + k, s * (1 - MEDIAN) + n - k)
+    wrong_prior = pair(*flat_shapes(k, n))
+    uncapped = pair(30 * MEDIAN + k, 30 * (1 - MEDIAN) + n - k)
+    marked = pair(s * MEDIAN + k, s * (1 - MEDIAN) + n - k, cand_base=True)
+    check(
+        "R2 Identity accepts the champion's prior at the baseline and rejects the flat prior, an "
+        "uncapped n0 and a candidate still marked model_baseline",
+        accepts(*right) and not accepts(*wrong_prior) and not accepts(*uncapped) and not accepts(*marked),
+    )
+    gen = analysis.load_generator(analysis.SCRATCH_NS)
+    data = {
+        key: np.stack([np.ones((1, 40), dtype=np.int64), np.zeros((1, 40), dtype=np.int64)])
+        for key in gen.KEYS
+    }
+    f = gen.facts("B2", "x", data, 0, 30, analysis.SCHEDULE, analysis.RHO)
+    cf = analysis.candidate(f)
+    added = set(cf.reference) - set(f.reference)
+    check(
+        "R2 the candidate's facts add W5's own baseline row as its benchmark row and change nothing "
+        "else",
+        added == {"weakness:W5"}
+        and cf.reference["weakness:W5"] == f.model_reference["W5"]
+        and all(cf.reference[x] == f.reference[x] for x in f.reference)
+        and cf.model_dump(exclude={"reference"}) == f.model_dump(exclude={"reference"}),
+    )
+    a, b = sp.symbols("a b", positive=True)
+    kk, nn, ss, mu = sp.symbols("k n s mu", positive=True)
+    shapes = {a: ss * mu + kk, b: ss * (1 - mu) + nn - kk}
+    check(
+        "R2 the candidate's posterior mean is (k + 0.15 s)/(n + s), shrunk to the baseline",
+        sp.simplify((a / (a + b)).subs(shapes) - (kk + ss * mu) / (nn + ss)) == 0,
+    )
+
+
+# ---- R3: the planning figures ------------------------------------------------------------------
+
+
+def r3_model() -> None:
+    m = POWER_JSON["model"]
+    players = 40_000
+    agree = True
+    rows = []
+    for arm, theta in (("clean", MEDIAN), ("guard", 0.30)):
+        c, e = power.draw(RNG, players, 80, theta)
+        for g in (30, 60, 80):
+            for prior in ("flat", "candidate"):
+                p = float(power.w5_flags(c[:, :g], e[:, :g], prior)["flag"].mean())
+                want = m[arm][str(g)]["share"][prior]
+                se = math.sqrt(max(want * (1 - want), 1e-6) / players + want * (1 - want) / m["players"])
+                ok = abs(p - want) <= 4 * se + 1e-4
+                agree &= ok
+                rows.append(f"{arm}@{g} {prior} {p:.4f}/{want}")
+    check(f"R3 the model's shares, re-simulated, within 4 standard errors of power.json|{'; '.join(rows)}", agree)
+    c30 = m["clean"]["30"]["share"]
+    g80 = m["guard"]["80"]
+    cal = POWER_JSON["calibration"]
+    ratio = 52 / 1536 / c30["flat"]
+    check(
+        f"R3 the planning share|today {c30['flat']}, candidate {c30['candidate']}, ratio "
+        f"{ratio:.4f} (52 of 1,536 in EXP-0039), planning {c30['candidate'] * ratio:.4f}",
+        abs(cal["ratio"] - ratio) < 1e-4 and abs(cal["planning_candidate"] - c30["candidate"] * ratio) < 1e-4,
+    )
+    t = g80["table"]
+    check(
+        f"R3 the guard on the model, 80 games|recall {g80['share']['flat']} today, "
+        f"{g80['share']['candidate']} with the candidate, loss {t[2] - t[1]:.4f}, no gain",
+        t[1] == 0.0 and 0.05 < t[2] - t[1] < MARGIN,
+    )
+    levers = m["clean"]["30"]["share"]
+    check(
+        f"R3 the levers set aside|clean at 30: floor 0.07 {levers['floor 0.07']}, evidence 20 "
+        f"{levers['evidence 20']} (at 60 {m['clean']['60']['share']['evidence 20']}), Jeffreys "
+        f"{levers['jeffreys']}, n0 30 uncapped {levers['baseline30']}; guard at 80: floor 0.06 "
+        f"{g80['share']['floor 0.06']}, n0 30 {g80['share']['baseline30']}, Jeffreys "
+        f"{g80['share']['jeffreys']}",
+        g80["share"]["floor 0.06"] < g80["share"]["flat"] - MARGIN
+        and g80["share"]["baseline30"] < g80["share"]["flat"] - MARGIN
+        and m["clean"]["60"]["share"]["evidence 20"] > 0.10
+        and levers["jeffreys"] * ratio > 0.019,
+    )
+
+
+# ---- R4: the primary criterion, its error and its power ----------------------------------------
+
+
+def r4_primary() -> None:
+    cut = hold_cut(N)
+    err = float(stats.binom.cdf(cut, N, BAR))
+    check(
+        f"R4 x* at N = 12,288 and its error|x* = {cut}, B(x*; N, 0.02) = {err:.4f} <= 0.025",
+        cut == 215 and err <= ALPHA / 2,
+    )
+    holds = [analysis.w5_holds(x, N)[0] for x in (cut - 1, cut, cut + 1)]
+    check(
+        "R4 the rule's Clopper-Pearson criterion holds exactly at counts up to x*",
+        holds == [True, True, False],
+    )
+    cs = POWER_JSON["clean_size"]
+    rows = {p: float(stats.binom.cdf(cut, N, p)) for p in (0.012, 0.014, 0.016, 0.018)}
+    check(
+        "R4 the power at 12,288|"
+        + ", ".join(f"{v:.4f} at {p}" for p, v in rows.items()),
+        all(abs(rows[p] - cs["power_at"][str(p)]) < 1e-4 for p in rows) and rows[0.016] > 0.9,
+    )
+    sizes = {int(k): v for k, v in cs["power_by_size"].items()}
+    chosen = next(m for m in sorted(sizes) if all(sizes[x] >= 0.90 for x in sizes if x >= m))
+    check(
+        f"R4 2,048 a cell is the smallest size with power 0.90 at the planning share|"
+        f"{chosen} a cell, {sizes[chosen]:.4f}",
+        chosen == analysis.CLEAN_PER_CELL == cs["chosen_per_cell"],
+    )
+    old = float(stats.binom.cdf(hold_cut(1536), 1536, cs["planning_share"]))
+    check(
+        f"R4 at EXP-0039's 1,536 the same share would be shown with probability|{old:.4f}",
+        old < 0.5,
+    )
+
+
+# ---- R5: the guard -----------------------------------------------------------------------------
+
+
+def r5_guard() -> None:
+    gen = analysis.load_generator(analysis.SEED_NS)
+    thetas = {b: analysis.guard_theta(gen, b) for b in gen.BANDS}
+    excess = {b: (t - MEDIAN) * CHANCE * 1.0 for b, t in thetas.items()}
+    check(
+        f"R5 the W5 flaw: the same rate and a true excess of 0.06 in every band|{thetas}",
+        all(abs(t - 0.30) < 1e-12 for t in thetas.values())
+        and all(abs(x - 0.06) < 1e-12 for x in excess.values()),
+    )
+    src = Path(analysis.__file__).read_text(encoding="utf-8")
+    check(
+        "R5 simulate_guard draws W5 at the flaw's rate and every other key at the peers'",
+        "theta = guard_theta(gen, band) if key == KEY else gen.true_rate(key, band, RHO)" in src,
+    )
+    bound = float(stats.binom.sf(MIN_EVIDENCE_W5 - 1, 30, CHANCE))
+    g30 = POWER_JSON["model"]["guard"]["30"]
+    check(
+        f"R5 at 30 games no W5 flaw is found more often than the gate allows|recall at most "
+        f"{bound:.4f} for any flaw; the model's {g30['share']['flat']}, loss "
+        f"{g30['table'][2] - g30['table'][1]:.4f}",
+        g30["share"]["flat"] <= bound and g30["table"][2] - g30["table"][1] < MARGIN / 2,
+    )
+    gs = POWER_JSON["guard_size"]
+    rows = {int(k): v for k, v in gs["by_size"].items()}
+    chosen = next(
+        m for m in sorted(rows) if rows[m]["model"] >= 0.80 and max(rows[m]["margin"].values()) <= 0.10
+    )
+    check(
+        f"R5 256 a cell is the smallest guard size that passes the model's table 0.80 of the time "
+        f"and the margin at most 0.10|{chosen} a cell: {rows[chosen]['model']}, margin "
+        f"{max(rows[chosen]['margin'].values())}",
+        chosen == analysis.GUARD_PER_CELL == gs["chosen_per_cell"],
+    )
+    sims = 3000
+    tables = RNG.multinomial(M, [0.7, 0.0, MARGIN, 0.2], sims)
+    passed = np.mean([analysis.decide(0, N, tuple(int(v) for v in t))["decision"] == "ship" for t in tables])
+    check(
+        f"R5 a loss of exactly the margin passes at most 0.10 of the time, re-simulated at 1,536|"
+        f"{passed:.4f} at recall 0.8",
+        passed <= 0.10 and abs(passed - gs["by_size"]["256"]["margin"]["0.8"]) < 4 * math.sqrt(0.0025 / sims) + 0.01,
+    )
+
+
+# ---- R6: the rule, its error and the budget ----------------------------------------------------
+
+
+def r6_rule() -> None:
+    cut = hold_cut(N)
+    good, bad = (300, 0, 50, 1186), (300, 0, 250, 986)
+    got = [
+        analysis.decide(cut + 1, N, good)["decision"],
+        analysis.decide(cut, N, good)["decision"],
+        analysis.decide(cut, N, bad)["decision"],
+        analysis.decide(cut + 1, N, bad)["guard"],
+    ]
+    check(
+        "R6 decide: not shown is 'not enough' and reads no guard; shown and held ships; shown and "
+        "failed costs detection",
+        got == ["not enough", "ship", "the prior costs detection", None],
+    )
+    margin = max(POWER_JSON["guard_size"]["by_size"]["256"]["margin"].values())
+    total = float(stats.binom.cdf(cut, N, BAR)) + margin
+    check(f"R6 the rule's error|at most {total:.4f}", total < 0.10)
+    calls = 2048 * 6 * 2 * 2 + 256 * 6 * 2 * 2
+    check(f"R6 the budget|{calls} profile calls and as many rank calls", calls == 55296)
+
+
+def r7_predicted() -> None:
+    pr = POWER_JSON["predicted"]
+    cut = hold_cut(N)
+    plan = POWER_JSON["calibration"]["planning_candidate"]
+    miss = 1 - float(stats.binom.cdf(cut, N, plan))
+    got = pr["calibrated, guard model"]["not enough"]
+    check(
+        f"R7 the predicted 'not enough' matches the binomial|{got} simulated, {miss:.4f} exact",
+        abs(got - miss) < 4 * math.sqrt(miss * (1 - miss) / 4000),
+    )
+    ship = [pr[k]["ship"] for k in pr if k != "guard_loss_model"]
+    check(
+        f"R7 the predicted outcome|ship {min(ship)} to {max(ship)}; guard loss "
+        f"{pr['guard_loss_model']}",
+        0.2 < min(ship) < max(ship) < 0.95,
+    )
+
+
+def main() -> int:
+    r0_design()
+    r1_diagnosis()
+    r1_model()
+    r2_identity()
+    r3_model()
+    r4_primary()
+    r5_guard()
+    r6_rule()
+    r7_predicted()
+    print(f"{len(FAILURES)} failure(s)")
+    return 1 if FAILURES else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
