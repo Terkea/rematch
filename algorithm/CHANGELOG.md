@@ -8,6 +8,17 @@ One entry per algorithm version, newest first. The id is `algo-<version>+<hash>`
 
 Each entry says what changed, why, the ADR, and the benchmark delta (the scorecard before and after; `cli bench compare` once it exists).
 
+## algo-8.0.0+74ffe6b4a7e2
+
+2026-12-04. W5 (not winning won games) is shrunk towards its evaluation baseline by the same prior as every other key, as EXP-0040 decided (#230).
+
+- What changed: `estimate_weakness_against_model` in `backend/crates/profile-core/src/stats/priority.rs` no longer forces the flat `Beta(1, 1)`. W5's evaluation baseline (ADR 0101) now sets its prior as a peer row sets any other key's: centred on the baseline rate, worth at most two of the player's games and never more than W5's cap. The estimate is still marked `model_baseline`, so W5 is still never offered as a strength. Nothing else in the estimate or the ranking changed. The ranking rule is `rank-v2` (`RANKING_VERSION`).
+- Why: with the flat prior, W5 was ranked for 322 of 12,288 simulated clean players at 30 games; with the champion's prior it was 154, and the upper end of its interval, 0.0147, is inside EXP-0040's bar of 0.02. It costs detection, and the loss is shown: recall at 2 of a W5 flaw costing 0.06 points a game fell from 0.821 to 0.736 at 80 games, inside the registered margin (`lab/experiments/EXP-0040/decision.md`).
+- Shown to be the experiment's candidate: `lab/experiments/EXP-0040/dev/ship_check.py` replays EXP-0040's registered players through this version's cli with no emulation, and through the run's cli with the candidate emulated. All 32,256 of EXP-0040's builds give the same ranked list and the same estimates (all but W5's `model_baseline` mark), and both give the run's candidate numbers in `results.json` exactly (`dev/ship_check.out`).
+- ADRs: 0101 Amendment 1 (the rule), 0110 (the prior rule), 0105 (the version policy), 0109 (the arena).
+- Benchmark: the replay goldens change only in their header, because no replay fixture compares W5 with a benchmark. In the lab's golden responses, `lab-hangs`' W5 posterior mean falls from 0.2703 to 0.2426, its 80% range now reaches below the baseline of 0.15, and W5 is no longer ranked there (`algorithm/MATH.md`, A7). The Tier 1 smoke suite is rerun by the bench workflow on this change.
+- Prose: README.md's "When Rematch stays quiet" says W5's range is shrunk towards the evaluation's allowance, and "A rate per chance is a Beta posterior" and the W5 paragraph name the new prior.
+
 ## algo-7.1.1+1a3f62c8ec48
 
 2026-12-02. The newest coaching-input snapshot and report input are the ones stored last, not the ones with the latest clock time, with no output change.
