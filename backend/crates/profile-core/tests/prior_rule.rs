@@ -137,15 +137,24 @@ fn dispersion_shrinks_the_counts_of_a_lumpy_series_only() {
 }
 
 #[test]
-fn the_model_baseline_keeps_its_flat_prior() {
+fn the_model_baseline_takes_the_rule_s_prior() {
+    // EXP-0040 (rank-v2): W5's evaluation baseline is a benchmark like a peer row, so every
+    // rule shrinks W5 towards it exactly as it shrinks a key towards its peers.
     let r = reference(WeaknessKey::W5, 0.15);
     let pts = series(&[1.0, 0.0], 1.0);
     let i = input(WeaknessKey::W5, &pts, &r);
-    let e = estimate_weakness_against_model_with(&i, DEV(Some(1.0), false, false));
-    let champ = estimate_weakness_against_model_with(&i, PriorRule::ALGO_1);
-    assert_eq!(
-        e.posterior, champ.posterior,
-        "prior_games leaves the flat prior alone"
-    );
-    assert!(e.model_baseline);
+    for rule in [
+        PriorRule::ALGO_1,
+        PriorRule::CHAMPION,
+        DEV(Some(1.0), false, false),
+        DEV(None, true, true),
+    ] {
+        let e = estimate_weakness_against_model_with(&i, rule);
+        let peer = estimate_weakness_with(&i, rule);
+        assert_eq!(e.posterior, peer.posterior, "{rule:?}");
+        assert!(e.model_baseline);
+    }
+    let a = estimate_weakness_against_model_with(&i, DEV(Some(1.0), false, false));
+    let b = estimate_weakness_against_model_with(&i, PriorRule::ALGO_1);
+    assert_ne!(a.posterior, b.posterior, "prior_games now moves W5's prior");
 }
