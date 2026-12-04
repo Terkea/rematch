@@ -1,0 +1,2164 @@
+{
+  "algorithm_id": "algo-7.1.0+655b988093e6",
+  "clean_unmoved": {
+    "30": {
+      "clopper_pearson": [
+        0.027655,
+        0.047085
+      ],
+      "flagged": 56,
+      "players": 1536,
+      "share": 0.036458,
+      "wilson95": [
+        0.028182,
+        0.047047
+      ]
+    },
+    "60": {
+      "clopper_pearson": [
+        0.226622,
+        0.27044
+      ],
+      "flagged": 381,
+      "players": 1536,
+      "share": 0.248047,
+      "wilson95": [
+        0.227095,
+        0.270256
+      ]
+    }
+  },
+  "cli_floor": 0.02,
+  "compute": {
+    "actual": {
+      "profile_calls": 64464,
+      "rank_calls": 64464
+    },
+    "budget": {
+      "profile_calls": 64464,
+      "rank_calls": 64464
+    },
+    "cap": 1.5
+  },
+  "decision": "no floor on the grid",
+  "design": {
+    "bands": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "clean_games": [
+      30,
+      60
+    ],
+    "clean_per_cell": 256,
+    "dispersions": [
+      "none",
+      "de1.5"
+    ],
+    "floored_keys": [
+      "W1",
+      "W9b"
+    ],
+    "grid": [
+      0.02,
+      0.025,
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05,
+      0.055,
+      0.06,
+      0.065,
+      0.07,
+      0.075,
+      0.08,
+      0.085,
+      0.09,
+      0.095,
+      0.1
+    ],
+    "guard_excess": 0.06,
+    "guard_games": [
+      30,
+      80
+    ],
+    "guard_level": 0.9,
+    "guard_per_cell": 30,
+    "guard_rho": {
+      "W1": {
+        "B1": 1.762155,
+        "B2": 1.950787,
+        "B3": 2.18658
+      },
+      "W9b": {
+        "B1": 1.793187,
+        "B2": 1.981547,
+        "B3": 2.217042
+      }
+    },
+    "guard_types": [
+      "W1",
+      "W9b"
+    ],
+    "keys": [
+      "W1",
+      "W4.missed",
+      "W7.traps",
+      "W9b",
+      "W5"
+    ],
+    "margin": 0.1,
+    "reference_floor": 0.02,
+    "schedule": "spread",
+    "seed_names": [
+      "players/B1/1.0/none",
+      "players/B1/1.0/de1.5",
+      "players/B2/1.0/none",
+      "players/B2/1.0/de1.5",
+      "players/B3/1.0/none",
+      "players/B3/1.0/de1.5",
+      "guard/B1/none",
+      "guard/B1/de1.5",
+      "guard/B2/none",
+      "guard/B2/de1.5",
+      "guard/B3/none",
+      "guard/B3/de1.5"
+    ],
+    "seed_namespace": "EXP-0039",
+    "target": 0.05
+  },
+  "experiment": "EXP-0039",
+  "floor": null,
+  "guard_at_floor": {},
+  "identity": {
+    "boundary_estimates": 0,
+    "max_relative_excess_error": 3.0480461149311954e-16
+  },
+  "per_floor": [
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.13287,
+            0.169259
+          ],
+          "flagged": 231,
+          "players": 1536,
+          "share": 0.150391,
+          "wilson95": [
+            0.133388,
+            0.169138
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.321268,
+            0.36943
+          ],
+          "flagged": 530,
+          "players": 1536,
+          "share": 0.345052,
+          "wilson95": [
+            0.321691,
+            0.369186
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 98,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 90
+        },
+        "60": {
+          "W1": 112,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 95
+        }
+      },
+      "clean_floored_only": {
+        "30": 175,
+        "60": 149
+      },
+      "clean_holds": false,
+      "floor": 0.02,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.012669,
+            0.012669
+          ],
+          "recall": 0.927778,
+          "recall_reference": 0.927778,
+          "table": [
+            167,
+            0,
+            0,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.01234,
+            0.01234
+          ],
+          "recall": 0.916667,
+          "recall_reference": 0.916667,
+          "table": [
+            165,
+            0,
+            0,
+            15
+          ]
+        }
+      },
+      "scale": 1.0
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.13287,
+            0.169259
+          ],
+          "flagged": 231,
+          "players": 1536,
+          "share": 0.150391,
+          "wilson95": [
+            0.133388,
+            0.169138
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.317434,
+            0.365467
+          ],
+          "flagged": 524,
+          "players": 1536,
+          "share": 0.341146,
+          "wilson95": [
+            0.317859,
+            0.365225
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 98,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 90
+        },
+        "60": {
+          "W1": 108,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 91
+        }
+      },
+      "clean_floored_only": {
+        "30": 175,
+        "60": 143
+      },
+      "clean_holds": false,
+      "floor": 0.025,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.012669,
+            0.012669
+          ],
+          "recall": 0.927778,
+          "recall_reference": 0.927778,
+          "table": [
+            167,
+            0,
+            0,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.005556,
+          "informative": true,
+          "newcombe90": [
+            -0.021528,
+            0.008898
+          ],
+          "recall": 0.911111,
+          "recall_reference": 0.916667,
+          "table": [
+            164,
+            0,
+            1,
+            15
+          ]
+        }
+      },
+      "scale": 0.8
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.13287,
+            0.169259
+          ],
+          "flagged": 231,
+          "players": 1536,
+          "share": 0.150391,
+          "wilson95": [
+            0.133388,
+            0.169138
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.300202,
+            0.34761
+          ],
+          "flagged": 497,
+          "players": 1536,
+          "share": 0.323568,
+          "wilson95": [
+            0.300637,
+            0.347379
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 98,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 90
+        },
+        "60": {
+          "W1": 84,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 75
+        }
+      },
+      "clean_floored_only": {
+        "30": 175,
+        "60": 116
+      },
+      "clean_holds": false,
+      "floor": 0.03,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.033333,
+          "informative": true,
+          "newcombe90": [
+            -0.060598,
+            -0.010879
+          ],
+          "recall": 0.894444,
+          "recall_reference": 0.927778,
+          "table": [
+            161,
+            0,
+            6,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.066667,
+          "informative": true,
+          "newcombe90": [
+            -0.101478,
+            -0.036964
+          ],
+          "recall": 0.85,
+          "recall_reference": 0.916667,
+          "table": [
+            153,
+            0,
+            12,
+            15
+          ]
+        }
+      },
+      "scale": 0.666667
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.131635,
+            0.167895
+          ],
+          "flagged": 229,
+          "players": 1536,
+          "share": 0.149089,
+          "wilson95": [
+            0.132153,
+            0.167775
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.28428,
+            0.331043
+          ],
+          "flagged": 472,
+          "players": 1536,
+          "share": 0.307292,
+          "wilson95": [
+            0.284723,
+            0.330822
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 97,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 88
+        },
+        "60": {
+          "W1": 67,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 56
+        }
+      },
+      "clean_floored_only": {
+        "30": 173,
+        "60": 91
+      },
+      "clean_holds": false,
+      "floor": 0.035,
+      "guard": {
+        "W1@30": {
+          "difference": 0.0,
+          "informative": true,
+          "newcombe90": [
+            -0.003784,
+            0.003784
+          ],
+          "recall": 0.627778,
+          "recall_reference": 0.627778,
+          "table": [
+            113,
+            0,
+            0,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.088889,
+          "informative": true,
+          "newcombe90": [
+            -0.127947,
+            -0.055416
+          ],
+          "recall": 0.838889,
+          "recall_reference": 0.927778,
+          "table": [
+            151,
+            0,
+            16,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.005556,
+          "informative": true,
+          "newcombe90": [
+            -0.015387,
+            0.004159
+          ],
+          "recall": 0.622222,
+          "recall_reference": 0.627778,
+          "table": [
+            112,
+            0,
+            1,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.111111,
+          "informative": true,
+          "newcombe90": [
+            -0.153112,
+            -0.073968
+          ],
+          "recall": 0.805556,
+          "recall_reference": 0.916667,
+          "table": [
+            145,
+            0,
+            20,
+            15
+          ]
+        }
+      },
+      "scale": 0.571429
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.119304,
+            0.154236
+          ],
+          "flagged": 209,
+          "players": 1536,
+          "share": 0.136068,
+          "wilson95": [
+            0.119827,
+            0.154125
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.265853,
+            0.311782
+          ],
+          "flagged": 443,
+          "players": 1536,
+          "share": 0.288411,
+          "wilson95": [
+            0.266306,
+            0.311573
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 89,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 76
+        },
+        "60": {
+          "W1": 42,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 46
+        }
+      },
+      "clean_floored_only": {
+        "30": 153,
+        "60": 62
+      },
+      "clean_holds": false,
+      "floor": 0.04,
+      "guard": {
+        "W1@30": {
+          "difference": -0.022222,
+          "informative": true,
+          "newcombe90": [
+            -0.040558,
+            -0.004024
+          ],
+          "recall": 0.605556,
+          "recall_reference": 0.627778,
+          "table": [
+            109,
+            0,
+            4,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.188889,
+          "informative": true,
+          "newcombe90": [
+            -0.239324,
+            -0.14224
+          ],
+          "recall": 0.738889,
+          "recall_reference": 0.927778,
+          "table": [
+            133,
+            0,
+            34,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.038889,
+          "informative": true,
+          "newcombe90": [
+            -0.062654,
+            -0.015167
+          ],
+          "recall": 0.588889,
+          "recall_reference": 0.627778,
+          "table": [
+            106,
+            0,
+            7,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.172222,
+          "informative": true,
+          "newcombe90": [
+            -0.220957,
+            -0.127191
+          ],
+          "recall": 0.744444,
+          "recall_reference": 0.916667,
+          "table": [
+            134,
+            0,
+            31,
+            15
+          ]
+        }
+      },
+      "scale": 0.5
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.107026,
+            0.140524
+          ],
+          "flagged": 189,
+          "players": 1536,
+          "share": 0.123047,
+          "wilson95": [
+            0.107553,
+            0.140421
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.251272,
+            0.296472
+          ],
+          "flagged": 420,
+          "players": 1536,
+          "share": 0.273438,
+          "wilson95": [
+            0.251733,
+            0.296272
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 72,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 67
+        },
+        "60": {
+          "W1": 29,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 29
+        }
+      },
+      "clean_floored_only": {
+        "30": 133,
+        "60": 39
+      },
+      "clean_holds": false,
+      "floor": 0.045,
+      "guard": {
+        "W1@30": {
+          "difference": -0.061111,
+          "informative": true,
+          "newcombe90": [
+            -0.090317,
+            -0.031735
+          ],
+          "recall": 0.566667,
+          "recall_reference": 0.627778,
+          "table": [
+            102,
+            0,
+            11,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.233333,
+          "informative": true,
+          "newcombe90": [
+            -0.286877,
+            -0.182421
+          ],
+          "recall": 0.694444,
+          "recall_reference": 0.927778,
+          "table": [
+            125,
+            0,
+            42,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.094444,
+          "informative": true,
+          "newcombe90": [
+            -0.129813,
+            -0.058473
+          ],
+          "recall": 0.533333,
+          "recall_reference": 0.627778,
+          "table": [
+            96,
+            0,
+            17,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.25,
+          "informative": true,
+          "newcombe90": [
+            -0.304226,
+            -0.197491
+          ],
+          "recall": 0.666667,
+          "recall_reference": 0.916667,
+          "table": [
+            120,
+            0,
+            45,
+            15
+          ]
+        }
+      },
+      "scale": 0.444444
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.091764,
+            0.123299
+          ],
+          "flagged": 164,
+          "players": 1536,
+          "share": 0.106771,
+          "wilson95": [
+            0.092296,
+            0.123208
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.246841,
+            0.291807
+          ],
+          "flagged": 413,
+          "players": 1536,
+          "share": 0.26888,
+          "wilson95": [
+            0.247304,
+            0.29161
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 55,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 59
+        },
+        "60": {
+          "W1": 24,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 19
+        }
+      },
+      "clean_floored_only": {
+        "30": 108,
+        "60": 32
+      },
+      "clean_holds": false,
+      "floor": 0.05,
+      "guard": {
+        "W1@30": {
+          "difference": -0.083333,
+          "informative": true,
+          "newcombe90": [
+            -0.116841,
+            -0.049378
+          ],
+          "recall": 0.544444,
+          "recall_reference": 0.627778,
+          "table": [
+            98,
+            0,
+            15,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.311111,
+          "informative": true,
+          "newcombe90": [
+            -0.368245,
+            -0.254391
+          ],
+          "recall": 0.616667,
+          "recall_reference": 0.927778,
+          "table": [
+            111,
+            0,
+            56,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.133333,
+          "informative": true,
+          "newcombe90": [
+            -0.174141,
+            -0.091318
+          ],
+          "recall": 0.494444,
+          "recall_reference": 0.627778,
+          "table": [
+            89,
+            0,
+            24,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.322222,
+          "informative": true,
+          "newcombe90": [
+            -0.37945,
+            -0.264638
+          ],
+          "recall": 0.594444,
+          "recall_reference": 0.916667,
+          "table": [
+            107,
+            0,
+            58,
+            15
+          ]
+        }
+      },
+      "scale": 0.4
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.079635,
+            0.109439
+          ],
+          "flagged": 144,
+          "players": 1536,
+          "share": 0.09375,
+          "wilson95": [
+            0.08017,
+            0.109357
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.237987,
+            0.282467
+          ],
+          "flagged": 399,
+          "players": 1536,
+          "share": 0.259766,
+          "wilson95": [
+            0.238455,
+            0.282275
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 46,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 46
+        },
+        "60": {
+          "W1": 15,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 10
+        }
+      },
+      "clean_floored_only": {
+        "30": 88,
+        "60": 18
+      },
+      "clean_holds": false,
+      "floor": 0.055,
+      "guard": {
+        "W1@30": {
+          "difference": -0.138889,
+          "informative": true,
+          "newcombe90": [
+            -0.180364,
+            -0.096113
+          ],
+          "recall": 0.488889,
+          "recall_reference": 0.627778,
+          "table": [
+            88,
+            0,
+            25,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.372222,
+          "informative": true,
+          "newcombe90": [
+            -0.430841,
+            -0.31217
+          ],
+          "recall": 0.555556,
+          "recall_reference": 0.927778,
+          "table": [
+            100,
+            0,
+            67,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.177778,
+          "informative": true,
+          "newcombe90": [
+            -0.223339,
+            -0.130238
+          ],
+          "recall": 0.45,
+          "recall_reference": 0.627778,
+          "table": [
+            81,
+            0,
+            32,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.377778,
+          "informative": true,
+          "newcombe90": [
+            -0.436231,
+            -0.317291
+          ],
+          "recall": 0.538889,
+          "recall_reference": 0.916667,
+          "table": [
+            97,
+            0,
+            68,
+            15
+          ]
+        }
+      },
+      "scale": 0.363636
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.065794,
+            0.093394
+          ],
+          "flagged": 121,
+          "players": 1536,
+          "share": 0.078776,
+          "wilson95": [
+            0.066331,
+            0.093323
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.234828,
+            0.279128
+          ],
+          "flagged": 394,
+          "players": 1536,
+          "share": 0.25651,
+          "wilson95": [
+            0.235297,
+            0.278939
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 38,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 30
+        },
+        "60": {
+          "W1": 13,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 7
+        }
+      },
+      "clean_floored_only": {
+        "30": 65,
+        "60": 13
+      },
+      "clean_holds": false,
+      "floor": 0.06,
+      "guard": {
+        "W1@30": {
+          "difference": -0.188889,
+          "informative": true,
+          "newcombe90": [
+            -0.235454,
+            -0.140144
+          ],
+          "recall": 0.438889,
+          "recall_reference": 0.627778,
+          "table": [
+            79,
+            0,
+            34,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.444444,
+          "informative": true,
+          "newcombe90": [
+            -0.503523,
+            -0.381674
+          ],
+          "recall": 0.483333,
+          "recall_reference": 0.927778,
+          "table": [
+            87,
+            0,
+            80,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.255556,
+          "informative": true,
+          "newcombe90": [
+            -0.306953,
+            -0.200743
+          ],
+          "recall": 0.372222,
+          "recall_reference": 0.627778,
+          "table": [
+            67,
+            0,
+            46,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.472222,
+          "informative": true,
+          "newcombe90": [
+            -0.53089,
+            -0.408567
+          ],
+          "recall": 0.444444,
+          "recall_reference": 0.916667,
+          "table": [
+            80,
+            0,
+            85,
+            15
+          ]
+        }
+      },
+      "scale": 0.333333
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.057437,
+            0.08356
+          ],
+          "flagged": 107,
+          "players": 1536,
+          "share": 0.069661,
+          "wilson95": [
+            0.057974,
+            0.083496
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.229776,
+            0.273783
+          ],
+          "flagged": 386,
+          "players": 1536,
+          "share": 0.251302,
+          "wilson95": [
+            0.230248,
+            0.273597
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 32,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 22
+        },
+        "60": {
+          "W1": 6,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 3
+        }
+      },
+      "clean_floored_only": {
+        "30": 51,
+        "60": 5
+      },
+      "clean_holds": false,
+      "floor": 0.065,
+      "guard": {
+        "W1@30": {
+          "difference": -0.222222,
+          "informative": true,
+          "newcombe90": [
+            -0.271439,
+            -0.170213
+          ],
+          "recall": 0.405556,
+          "recall_reference": 0.627778,
+          "table": [
+            73,
+            0,
+            40,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.561111,
+          "informative": true,
+          "newcombe90": [
+            -0.618202,
+            -0.496556
+          ],
+          "recall": 0.366667,
+          "recall_reference": 0.927778,
+          "table": [
+            66,
+            0,
+            101,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.322222,
+          "informative": true,
+          "newcombe90": [
+            -0.376827,
+            -0.262974
+          ],
+          "recall": 0.305556,
+          "recall_reference": 0.627778,
+          "table": [
+            55,
+            0,
+            58,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.527778,
+          "informative": true,
+          "newcombe90": [
+            -0.585543,
+            -0.463241
+          ],
+          "recall": 0.388889,
+          "recall_reference": 0.916667,
+          "table": [
+            70,
+            0,
+            95,
+            15
+          ]
+        }
+      },
+      "scale": 0.307692
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.0462,
+            0.070111
+          ],
+          "flagged": 88,
+          "players": 1536,
+          "share": 0.057292,
+          "wilson95": [
+            0.046736,
+            0.070056
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.228514,
+            0.272446
+          ],
+          "flagged": 384,
+          "players": 1536,
+          "share": 0.25,
+          "wilson95": [
+            0.228987,
+            0.27226
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 21,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 13
+        },
+        "60": {
+          "W1": 5,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 2
+        }
+      },
+      "clean_floored_only": {
+        "30": 32,
+        "60": 3
+      },
+      "clean_holds": false,
+      "floor": 0.07,
+      "guard": {
+        "W1@30": {
+          "difference": -0.283333,
+          "informative": true,
+          "newcombe90": [
+            -0.336239,
+            -0.226495
+          ],
+          "recall": 0.344444,
+          "recall_reference": 0.627778,
+          "table": [
+            62,
+            0,
+            51,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.638889,
+          "informative": true,
+          "newcombe90": [
+            -0.692773,
+            -0.574951
+          ],
+          "recall": 0.288889,
+          "recall_reference": 0.927778,
+          "table": [
+            52,
+            0,
+            115,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.366667,
+          "informative": true,
+          "newcombe90": [
+            -0.422691,
+            -0.305222
+          ],
+          "recall": 0.261111,
+          "recall_reference": 0.627778,
+          "table": [
+            47,
+            0,
+            66,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.6,
+          "informative": true,
+          "newcombe90": [
+            -0.655462,
+            -0.535409
+          ],
+          "recall": 0.316667,
+          "recall_reference": 0.916667,
+          "table": [
+            57,
+            0,
+            108,
+            15
+          ]
+        }
+      },
+      "scale": 0.285714
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.039761,
+            0.062259
+          ],
+          "flagged": 77,
+          "players": 1536,
+          "share": 0.05013,
+          "wilson95": [
+            0.040296,
+            0.062209
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.227883,
+            0.271777
+          ],
+          "flagged": 383,
+          "players": 1536,
+          "share": 0.249349,
+          "wilson95": [
+            0.228356,
+            0.271592
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 14,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 9
+        },
+        "60": {
+          "W1": 2,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 1
+        }
+      },
+      "clean_floored_only": {
+        "30": 21,
+        "60": 2
+      },
+      "clean_holds": false,
+      "floor": 0.075,
+      "guard": {
+        "W1@30": {
+          "difference": -0.305556,
+          "informative": true,
+          "newcombe90": [
+            -0.359488,
+            -0.247282
+          ],
+          "recall": 0.322222,
+          "recall_reference": 0.627778,
+          "table": [
+            58,
+            0,
+            55,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.666667,
+          "informative": true,
+          "newcombe90": [
+            -0.719015,
+            -0.603327
+          ],
+          "recall": 0.261111,
+          "recall_reference": 0.927778,
+          "table": [
+            47,
+            0,
+            120,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.411111,
+          "informative": true,
+          "newcombe90": [
+            -0.468064,
+            -0.34803
+          ],
+          "recall": 0.216667,
+          "recall_reference": 0.627778,
+          "table": [
+            39,
+            0,
+            74,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.672222,
+          "informative": true,
+          "newcombe90": [
+            -0.724034,
+            -0.608887
+          ],
+          "recall": 0.244444,
+          "recall_reference": 0.916667,
+          "table": [
+            44,
+            0,
+            121,
+            15
+          ]
+        }
+      },
+      "scale": 0.266667
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.037435,
+            0.059389
+          ],
+          "flagged": 73,
+          "players": 1536,
+          "share": 0.047526,
+          "wilson95": [
+            0.037968,
+            0.059341
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.227252,
+            0.271108
+          ],
+          "flagged": 382,
+          "players": 1536,
+          "share": 0.248698,
+          "wilson95": [
+            0.227726,
+            0.270924
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 13,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 4
+        },
+        "60": {
+          "W1": 0,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 1
+        }
+      },
+      "clean_floored_only": {
+        "30": 17,
+        "60": 1
+      },
+      "clean_holds": false,
+      "floor": 0.08,
+      "guard": {
+        "W1@30": {
+          "difference": -0.361111,
+          "informative": true,
+          "newcombe90": [
+            -0.416986,
+            -0.29991
+          ],
+          "recall": 0.266667,
+          "recall_reference": 0.627778,
+          "table": [
+            48,
+            0,
+            65,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.727778,
+          "informative": true,
+          "newcombe90": [
+            -0.775945,
+            -0.666537
+          ],
+          "recall": 0.2,
+          "recall_reference": 0.927778,
+          "table": [
+            36,
+            0,
+            131,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.427778,
+          "informative": true,
+          "newcombe90": [
+            -0.484963,
+            -0.364224
+          ],
+          "recall": 0.2,
+          "recall_reference": 0.627778,
+          "table": [
+            36,
+            0,
+            77,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.75,
+          "informative": true,
+          "newcombe90": [
+            -0.796184,
+            -0.689711
+          ],
+          "recall": 0.166667,
+          "recall_reference": 0.916667,
+          "table": [
+            30,
+            0,
+            135,
+            15
+          ]
+        }
+      },
+      "scale": 0.25
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.035117,
+            0.05651
+          ],
+          "flagged": 69,
+          "players": 1536,
+          "share": 0.044922,
+          "wilson95": [
+            0.035649,
+            0.056465
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.227252,
+            0.271108
+          ],
+          "flagged": 382,
+          "players": 1536,
+          "share": 0.248698,
+          "wilson95": [
+            0.227726,
+            0.270924
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 11,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 2
+        },
+        "60": {
+          "W1": 0,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 1
+        }
+      },
+      "clean_floored_only": {
+        "30": 13,
+        "60": 1
+      },
+      "clean_holds": false,
+      "floor": 0.085,
+      "guard": {
+        "W1@30": {
+          "difference": -0.416667,
+          "informative": true,
+          "newcombe90": [
+            -0.473704,
+            -0.35342
+          ],
+          "recall": 0.211111,
+          "recall_reference": 0.627778,
+          "table": [
+            38,
+            0,
+            75,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.788889,
+          "informative": true,
+          "newcombe90": [
+            -0.831616,
+            -0.731012
+          ],
+          "recall": 0.138889,
+          "recall_reference": 0.927778,
+          "table": [
+            25,
+            0,
+            142,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.45,
+          "informative": true,
+          "newcombe90": [
+            -0.507406,
+            -0.385933
+          ],
+          "recall": 0.177778,
+          "recall_reference": 0.627778,
+          "table": [
+            32,
+            0,
+            81,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.783333,
+          "informative": true,
+          "newcombe90": [
+            -0.826483,
+            -0.725004
+          ],
+          "recall": 0.133333,
+          "recall_reference": 0.916667,
+          "table": [
+            24,
+            0,
+            141,
+            15
+          ]
+        }
+      },
+      "scale": 0.235294
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.034539,
+            0.055789
+          ],
+          "flagged": 68,
+          "players": 1536,
+          "share": 0.044271,
+          "wilson95": [
+            0.035071,
+            0.055744
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.227252,
+            0.271108
+          ],
+          "flagged": 382,
+          "players": 1536,
+          "share": 0.248698,
+          "wilson95": [
+            0.227726,
+            0.270924
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 10,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 2
+        },
+        "60": {
+          "W1": 0,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 1
+        }
+      },
+      "clean_floored_only": {
+        "30": 12,
+        "60": 1
+      },
+      "clean_holds": false,
+      "floor": 0.09,
+      "guard": {
+        "W1@30": {
+          "difference": -0.433333,
+          "informative": true,
+          "newcombe90": [
+            -0.490584,
+            -0.369638
+          ],
+          "recall": 0.194444,
+          "recall_reference": 0.627778,
+          "table": [
+            35,
+            0,
+            78,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.833333,
+          "informative": true,
+          "newcombe90": [
+            -0.871158,
+            -0.778929
+          ],
+          "recall": 0.094444,
+          "recall_reference": 0.927778,
+          "table": [
+            17,
+            0,
+            150,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.488889,
+          "informative": true,
+          "newcombe90": [
+            -0.546448,
+            -0.424257
+          ],
+          "recall": 0.138889,
+          "recall_reference": 0.627778,
+          "table": [
+            25,
+            0,
+            88,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.822222,
+          "informative": true,
+          "newcombe90": [
+            -0.86129,
+            -0.76681
+          ],
+          "recall": 0.094444,
+          "recall_reference": 0.916667,
+          "table": [
+            17,
+            0,
+            148,
+            15
+          ]
+        }
+      },
+      "scale": 0.222222
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.032234,
+            0.052898
+          ],
+          "flagged": 64,
+          "players": 1536,
+          "share": 0.041667,
+          "wilson95": [
+            0.032764,
+            0.052856
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.226622,
+            0.27044
+          ],
+          "flagged": 381,
+          "players": 1536,
+          "share": 0.248047,
+          "wilson95": [
+            0.227095,
+            0.270256
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 7,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 1
+        },
+        "60": {
+          "W1": 0,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 0
+        }
+      },
+      "clean_floored_only": {
+        "30": 8,
+        "60": 0
+      },
+      "clean_holds": false,
+      "floor": 0.095,
+      "guard": {
+        "W1@30": {
+          "difference": -0.472222,
+          "informative": true,
+          "newcombe90": [
+            -0.52975,
+            -0.40778
+          ],
+          "recall": 0.155556,
+          "recall_reference": 0.627778,
+          "table": [
+            28,
+            0,
+            85,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.855556,
+          "informative": true,
+          "newcombe90": [
+            -0.890588,
+            -0.803318
+          ],
+          "recall": 0.072222,
+          "recall_reference": 0.927778,
+          "table": [
+            13,
+            0,
+            154,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.522222,
+          "informative": true,
+          "newcombe90": [
+            -0.579707,
+            -0.457456
+          ],
+          "recall": 0.105556,
+          "recall_reference": 0.627778,
+          "table": [
+            19,
+            0,
+            94,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.844444,
+          "informative": true,
+          "newcombe90": [
+            -0.880902,
+            -0.791081
+          ],
+          "recall": 0.072222,
+          "recall_reference": 0.916667,
+          "table": [
+            13,
+            0,
+            152,
+            15
+          ]
+        }
+      },
+      "scale": 0.210526
+    },
+    {
+      "clean": {
+        "30": {
+          "clopper_pearson": [
+            0.032234,
+            0.052898
+          ],
+          "flagged": 64,
+          "players": 1536,
+          "share": 0.041667,
+          "wilson95": [
+            0.032764,
+            0.052856
+          ]
+        },
+        "60": {
+          "clopper_pearson": [
+            0.226622,
+            0.27044
+          ],
+          "flagged": 381,
+          "players": 1536,
+          "share": 0.248047,
+          "wilson95": [
+            0.227095,
+            0.270256
+          ]
+        }
+      },
+      "clean_by_key": {
+        "30": {
+          "W1": 7,
+          "W4.missed": 4,
+          "W5": 52,
+          "W7.traps": 0,
+          "W9b": 1
+        },
+        "60": {
+          "W1": 0,
+          "W4.missed": 123,
+          "W5": 222,
+          "W7.traps": 67,
+          "W9b": 0
+        }
+      },
+      "clean_floored_only": {
+        "30": 8,
+        "60": 0
+      },
+      "clean_holds": false,
+      "floor": 0.1,
+      "guard": {
+        "W1@30": {
+          "difference": -0.505556,
+          "informative": true,
+          "newcombe90": [
+            -0.563099,
+            -0.440814
+          ],
+          "recall": 0.122222,
+          "recall_reference": 0.627778,
+          "table": [
+            22,
+            0,
+            91,
+            67
+          ]
+        },
+        "W1@80": {
+          "difference": -0.883333,
+          "informative": true,
+          "newcombe90": [
+            -0.914563,
+            -0.83436
+          ],
+          "recall": 0.044444,
+          "recall_reference": 0.927778,
+          "table": [
+            8,
+            0,
+            159,
+            13
+          ]
+        },
+        "W9b@30": {
+          "difference": -0.538889,
+          "informative": true,
+          "newcombe90": [
+            -0.596277,
+            -0.474187
+          ],
+          "recall": 0.088889,
+          "recall_reference": 0.627778,
+          "table": [
+            16,
+            0,
+            97,
+            67
+          ]
+        },
+        "W9b@80": {
+          "difference": -0.855556,
+          "informative": true,
+          "newcombe90": [
+            -0.890635,
+            -0.803347
+          ],
+          "recall": 0.061111,
+          "recall_reference": 0.916667,
+          "table": [
+            11,
+            0,
+            154,
+            15
+          ]
+        }
+      },
+      "scale": 0.2
+    }
+  ]
+}
