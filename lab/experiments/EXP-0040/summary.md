@@ -6,7 +6,7 @@ algorithm: algo-7.1.0+655b988093e6
 issue: 230
 updated: 2026-12-04
 live: false
-retired: the candidate ships by a separate pull request under #230, which makes it the champion and sets live true with rerun release and its arena.py; until then there is no champion constant to re-check
+retired: the candidate ships under #230 as rank-v2; its frozen analysis.py checks the flat W5 prior in the reference arm, so it cannot re-run on the new champion (preregistration.md, section 11, 2026-12-04); EXP-0013 guards D3 on every pull request
 run_cpu_hours: 0.265
 run_minutes: 16
 run_peak_mem_mb: 427.7
