@@ -26,10 +26,22 @@
       "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
     },
     {
-      "quote": "so after 80 games.",
+      "quote": "so after 80 games. Players",
       "value": 80,
       "rounding": "exact",
       "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "them less, 0.02 to 0.05",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P9 test sizes and the smaller flaws"
+    },
+    {
+      "quote": "0.02 to 0.05 points a",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P9 test sizes and the smaller flaws"
     }
   ]
 }
