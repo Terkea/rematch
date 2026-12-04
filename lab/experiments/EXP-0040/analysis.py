@@ -450,6 +450,13 @@ def summarise(gen: ModuleType, clean: dict, guard: dict) -> dict[str, Any]:
             for band in gen.BANDS
         }
         rep["w5_evidence_met"] = guard["tally"][g]["evidence"]
+        # Exploratory, never read by `decide`: W5 anywhere in the list (a flag, not a top two), the
+        # quantity the planning model measures, so the run shows the gap that math.md's Results 3
+        # and 7 call a lower bound.
+        flags = [
+            [KEY in r for r in guard["rows"][g][arm]] for arm in ("reference", "candidate")
+        ]
+        rep["w5_flagged"] = paired_report(paired(*flags), GUARD_LEVEL)
         guard_out[str(g)] = rep
     return {
         "decision": rule["decision"],
