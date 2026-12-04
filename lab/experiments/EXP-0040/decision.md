@@ -18,5 +18,5 @@
 
 ## Next
 
-1. Ship the candidate under #230: the product pull request of "What ships" above, whose own cli must reproduce this run's candidate flags and top twos on the registered seeds before it merges. It closes #230.
+1. Ship the candidate under #230 (Issue: "EXP-0040: W5's false weaknesses on clean players"): the product pull request of "What ships" above, whose own cli must reproduce this run's candidate flags and top twos on the registered seeds before it merges. It closes #230.
 2. D3 after W5: keys other than W5 still flag 0.123 of clean players at 30 games, and EXP-0039 showed that a floor for W1 and W9b reaches D3 only by hiding their 0.06 flaws. The next lever changes what the ranking reads, not its floor: EXP-0010 (#105), with its D3 guard read against this run's 0.134 at 30 games with the candidate. At 12,288 players such a change can be shown to meet D3 with probability 0.9996 if it brings the share to 0.04, and 0.7236 if to 0.045 (`math.md#Result 8`).
