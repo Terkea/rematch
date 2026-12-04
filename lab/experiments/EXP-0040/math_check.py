@@ -571,6 +571,161 @@ def r7_predicted() -> None:
     )
 
 
+# ---- P: the figures the pre-registration quotes (its freeze claims read these lines) ----------
+
+
+def p_figures() -> None:
+    pri = source("backend/crates/profile-core/src/stats/priority.rs")
+    consts = source("backend/crates/profile-core/src/constants.rs")
+    limits = source("backend/crates/coaching-input/src/limits.rs")
+    t_win = int(re.search(r"pub const T_WIN: \w+ = (\d+)", source(
+        "backend/crates/profile-core/src/weakness/observe_game.rs")).group(1))
+    ok = (
+        "pub const MIN_GAMES: u32 = 30;" in pri
+        and "W5 | W6 => 15.0," in consts
+        and "W5 | W6 => 30.0," in consts
+        and "    weaknesses: 24," in limits
+        and t_win == 85
+        and (100 - t_win) / 100 == MEDIAN
+    )
+    check(
+        f"P1 the product's constants|MIN_GAMES 30; min_evidence(W5) 15; n0(W5) 30; the prior worth "
+        f"2 games; the flat prior (0.5, 2.0), Beta(1, 1), one pseudo-event at 1/2 (50%); the floor "
+        f"0.02; T_WIN {t_win}, so the baseline {MEDIAN} ({MEDIAN * 100:.0f}%); an 80% interval; "
+        f"24 weaknesses kept",
+        ok,
+    )
+    gen = analysis.load_generator(analysis.SEED_NS)
+    check(
+        f"P2 the design|checkpoints 30, 60 and 80 games; {analysis.CLEAN_PER_CELL:,} a cell in 6 "
+        f"cells, {N:,} clean players; {analysis.GUARD_PER_CELL} a cell, {M:,} guard players; "
+        f"{analysis.BUDGET['profile_calls']:,} calls, cap {DEFAULT_CAP * 100:.0f}%; the bar "
+        f"{analysis.BAR}; a two-sided {analysis.LEVEL * 100:.0f}% interval; the guard's "
+        f"{analysis.GUARD_LEVEL * 100:.0f}% interval and margin {analysis.MARGIN:.2f}, twice it "
+        f"{2 * analysis.MARGIN:.2f}, a lower end above -{analysis.MARGIN:.2f}; recall at 2; facts {analysis.CHUNK} players a call; rho "
+        f"{analysis.RHO:.0f}; a design effect of {gen.DESIGN_EFFECT}; the smoke run 2 players a cell; "
+        f"the shapes' tolerance {analysis.PRIOR_TOL:.0e}",
+        (analysis.CHUNK, analysis.RHO, gen.DESIGN_EFFECT, DEFAULT_CAP, analysis.PRIOR_TOL)
+        == (100, 1.0, 1.5, 1.5, 1e-12),
+    )
+    theta = analysis.guard_theta(gen, "B2")
+    check(
+        f"P3 the generator's W5|a chance a game with probability {CHANCE}: about "
+        f"{CHANCE * 30:.0f} chances at 30 games, {CHANCE * 60:.0f} at 60; e = 1, an epl of 1.0; the "
+        f"guard's rate {theta:.2f}, whose excess ({theta:.2f} - {MEDIAN}) x {CHANCE} x 1.0 is "
+        f"{(theta - MEDIAN) * CHANCE:.2f}",
+        abs(theta - 0.30) < 1e-12,
+    )
+    r39 = json.loads(source("lab/experiments/EXP-0039/results.json"))
+    k30 = r39["per_floor"][0]["clean_by_key"]["30"]
+    k60 = r39["per_floor"][0]["clean_by_key"]["60"]
+    n39 = r39["per_floor"][0]["clean"]["30"]["players"]
+    alone = r39["per_floor"][0]["clean_floored_only"]["30"]
+    other = k30["W4.missed"] + k30["W7.traps"]
+    r38 = json.loads(source("lab/experiments/EXP-0038/results.json"))["per_floor"][0]
+    n38, w38 = r38["clean"]["30"]["players"], r38["clean_by_key"]["W5"]
+    run39 = source("lab/experiments/EXP-0039/run.out")
+    secs39 = float(re.search(r"^wall_seconds ([0-9.]+)$", run39, re.M).group(1))
+    calls39 = r39["compute"]["actual"]["profile_calls"]
+    d3 = source("docs/decisions/0119-what-success-means-for-the-engine.md")
+    target = float(re.search(r"D3 false weakness on clean players: at most ([0-9.]+)", d3).group(1))
+    room = target - other / n39 - BAR
+    pooled = (k30["W5"] + w38) / (n39 + n38)
+    plan_pooled = POWER_JSON["model"]["clean"]["30"]["share"]["candidate"] * pooled / POWER_JSON[
+        "model"]["clean"]["30"]["share"]["flat"]
+    check(
+        f"P4 EXP-0039's and EXP-0038's records|EXP-0039: W5 {k30['W5']} of {n39:,} at 30 games "
+        f"({k30['W5'] / n39:.3f}, {k30['W5'] / n39:.4f}), {k60['W5']} at 60 ({k60['W5'] / n39:.3f}, "
+        f"{k60['W5'] / n39:.4f}); W4.missed {k60['W4.missed']}, W1 {k60['W1']}, W9b {k60['W9b']} at "
+        f"60; {alone} flagged by W1 or W9b alone ({alone / n39:.2f}); W4.missed and W7.traps {other} "
+        f"({other / n39:.3f}); D3 {target}, leaving {room:.3f} beside a W5 share of 0.02; its run "
+        f"{secs39:.0f} seconds for {calls39:,} calls; EXP-0038: W5 {w38} of {n38}; pooled "
+        f"{k30['W5'] + w38} of {n39 + n38:,}, a planning share of {plan_pooled:.4f}; Result 11's "
+        f"share 0.01",
+        (k30["W5"], k60["W5"], w38, n38, target) == (52, 222, 16, 774, 0.05),
+    )
+    feas = (HERE / "feasibility.out").read_text(encoding="utf-8")
+    fsecs = float(re.search(r"^seconds ([0-9.]+)$", feas, re.M).group(1))
+    fpeak = float(re.search(r"^peak_mb ([0-9.]+)$", feas, re.M).group(1))
+    fcalls = json.loads(re.search(r"^compute (.+)$", feas, re.M).group(1))
+    check(
+        f"P5 the scratch feasibility run|exit 0; {fcalls['actual']['profile_calls']:,} of "
+        f"{fcalls['budget']['profile_calls']:,} calls; {fsecs:,} seconds, {fsecs / 60:.1f} minutes, "
+        f"{fsecs / 3600:.3f} CPU-hours; peak {fpeak} MB; the kill rule 2 GB or 1 hour",
+        "exit 0" in feas
+        and fcalls["actual"] == fcalls["budget"] == analysis.BUDGET
+        and fpeak < 2048
+        and fsecs < 3600,
+    )
+    pr = POWER_JSON["predicted"]
+    ship_m = [pr["model, guard model"]["ship"], pr["calibrated, guard model"]["ship"]]
+    ship_w = [pr["model, guard loss+0.01"]["ship"], pr["calibrated, guard loss+0.01"]["ship"]]
+    cost_m = [pr["model, guard model"]["the prior costs detection"],
+              pr["calibrated, guard model"]["the prior costs detection"]]
+    cost_w = [pr["model, guard loss+0.01"]["the prior costs detection"],
+              pr["calibrated, guard loss+0.01"]["the prior costs detection"]]
+    ne = [v["not enough"] for k, v in pr.items() if k != "guard_loss_model"]
+    prim = [float(stats.binom.cdf(hold_cut(N), N, p)) for p in (
+        POWER_JSON["calibration"]["planning_candidate"], POWER_JSON["calibration"]["model_candidate"])]
+    check(
+        f"P6 the predicted outcome, rounded|the primary shown {min(prim):.2f} to {max(prim):.1f}; at "
+        f"the model's loss ship {min(ship_m):.2f} to {max(ship_m):.2f}, costs detection about "
+        f"{max(cost_m):.2f}; at a loss 0.01 larger ship {min(ship_w):.2f} to {max(ship_w):.2f}, "
+        f"costs detection {min(cost_w):.2f} to {max(cost_w):.2f}; not enough {min(ne):.0f} to "
+        f"{max(ne):.2f}",
+        min(ship_m) < max(ship_m) and min(cost_w) < max(cost_w),
+    )
+    heads = [int(x) for x in re.findall(r"^\*\*Result (\d+) ", source(
+        "lab/experiments/EXP-0040/math.md"), re.M)]
+    r39_11 = re.search(r"^\*\*Result (11) \(", source("lab/experiments/EXP-0039/math.md"), re.M)
+    r38_5 = re.search(r"^\*\*Result (5) \(", source("lab/experiments/EXP-0038/math.md"), re.M)
+    check(
+        f"P7 the results math.md proves|{', '.join(map(str, heads))}; EXP-0039's Result "
+        f"{r39_11.group(1)}; EXP-0038's Result {r38_5.group(1)}",
+        heads == [1, 2, 3, 4, 5, 6, 7],
+    )
+    gs = POWER_JSON["guard_size"]["by_size"]
+    clean_sizes = [int(k) for k in POWER_JSON["clean_size"]["power_by_size"]]
+    extra = {m: (m - analysis.GUARD_PER_CELL) * 6 * 2 * 2 for m in (1024, 1536)}
+    check(
+        f"P8 the sizes searched|clean: {min(clean_sizes)} to {max(clean_sizes):,} a cell by 256, "
+        f"first 1,792 at a power of 0.80; guard: {', '.join(f'{int(k):,}' for k in sorted(gs, key=int))} "
+        f"a cell; sized at a loss of {POWER_JSON['model']['guard']['80']['table'][2] + 0.005:.3f}, "
+        f"0.005 above the model's; at a loss 0.01 larger, "
+        f"{POWER_JSON['model']['guard']['80']['table'][2] + 0.01:.3f}, 1,024 a cell passes "
+        f"{gs['1024']['plus_0.01']} and 1,536 {gs['1536']['plus_0.01']}, for {extra[1024]:,} and "
+        f"{extra[1536]:,} more builds; reference recalls 0.6, 0.7, 0.8 and 0.9; the powers 0.80 "
+        f"and 0.90",
+        sorted(clean_sizes) == list(range(256, 3073, 256)) and extra == {1024: 9216, 1536: 21504},
+    )
+    issues = json.loads(source(".github/settings/roadmap-issues.json"))
+    body = next(i["body"] for i in issues if i["title"].startswith("EXP-0040"))
+    body = " ".join(body) if isinstance(body, list) else body
+    score = re.search(r"impact (\d) × uncertainty (\d) ÷ cost (\d) = (\d+)", body)
+    check(
+        f"P10 the issue's value score|impact {score.group(1)}, uncertainty {score.group(2)}, cost "
+        f"{score.group(3)}, score {score.group(4)}",
+        int(score.group(1)) * int(score.group(2)) // int(score.group(3)) == int(score.group(4)),
+    )
+    c = POWER_JSON["model"]["clean"]
+    size_c = [c[g]["share"]["candidate"] / c[g]["evidence"] for g in ("30", "60")]
+    size_t = [c[g]["above_given_evidence"] for g in ("30", "60")]
+    losses = []
+    for theta in (0.20, 0.225, 0.25, 0.275):
+        cc, ee = power.draw(RNG, 40_000, 80, theta)
+        losses.append(float(power.w5_flags(cc, ee, "flat")["flag"].mean()
+                            - power.w5_flags(cc, ee, "candidate")["flag"].mean()))
+    check(
+        f"P9 test sizes and the smaller flaws|a calibrated test clears it 0.10 of the time; given the "
+        f"gate the candidate's interval clears the "
+        f"baseline {min(size_c):.2f} of the time, today's {min(size_t):.2f} to {max(size_t):.2f}; "
+        f"flaws of 0.02 to 0.05 a game (rates 0.20 to 0.275) lose {min(losses):.2f} to "
+        f"{max(losses):.2f} of their 80-game flags; the diagnosis also ran floors of 0.03 to 0.06, "
+        f"minimum evidence 20 and 25, and rates 0.20 to 0.40",
+        min(losses) > 0.09 and max(losses) < 0.12,
+    )
+
+
 def main() -> int:
     r0_design()
     r1_diagnosis()
@@ -581,6 +736,7 @@ def main() -> int:
     r5_guard()
     r6_rule()
     r7_predicted()
+    p_figures()
     print(f"{len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 
