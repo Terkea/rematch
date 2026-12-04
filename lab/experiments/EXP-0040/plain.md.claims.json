@@ -1,0 +1,35 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "mistake. Among 12,288 simulated players",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "one in 38 to one",
+      "value": 38,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "one in 80 at 30",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "80 at 30 games. Among",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "so after 80 games.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    }
+  ]
+}

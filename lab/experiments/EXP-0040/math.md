@@ -117,8 +117,33 @@ So the outcome turns on the guard. The model's loss of 0.081 is a lower bound on
 
 ## 5. Numbers
 
-With the decision.
+From the registered run (`results.json`, namespace `EXP-0040`, run from the freeze tag at `2be95b4b`), recomputed by `math_check.py` `numbers` (N1 to N6): the Clopper-Pearson ends from the beta quantiles and the guard's interval from `newcombe_paired`, both from the committed counts.
+
+| Quoted as | Formula | Key | Value |
+|---|---|---|---|
+| ship | section 3, `decide` | `decision`, `w5_upper`, `guard_at_80` | $X = 154 \le x^\* = 215$; $L = -0.0924 > -\delta$ |
+| 154 of 12,288, 0.0125 [0.0106, 0.0147] | section 3 | `clean.30.w5.candidate` | upper end 0.01466 |
+| today 322 of 12,288, 0.0262 [0.023, 0.029] | section 3 | `clean.30.w5.reference` | – |
+| 168 W5 flags removed, none added | paired table | `clean.30.w5_paired` | $(154, 0, 168, 11966)$ |
+| guard at 80 games: 0.821 to 0.736, $-0.0849$ [$-0.0924$, $-0.0775$] | section 3 | `guard.80` | $(2828, 0, 326, 686)$; inside the margin by 0.008, and the loss is shown |
+| flags alone at 80 games: 327 lost, $-0.0852$ [$-0.0926$, $-0.0778$] | exploratory | `guard.80.w5_flagged` | – |
+| by band, the loss at 80 games: B1 0.073, B2 0.088, B3 0.094 | exploratory | `guard.80.by_band` | – |
+| guard at 30 games: 0.119 to 0.094, uninformative | Result 5(c) | `guard.30` | – |
+| any key at 30 games: 0.134 [0.128, 0.140], today 0.146; keys other than W5 0.123 | Result 2 | `clean.30.any`, `other_keys` | D3 is not met |
+| at 60 games: W5 0.122 to 0.067; any key 0.337 to 0.297 | exploratory | `clean.60` | – |
+| the identity on 32,256 players, largest relative error $4.3 \times 10^{-16}$ | Result 2 | `identity` | – |
+| 64,512 profile and rank calls; 427.7 MB; 953.5 seconds | Result 6 | `compute`, `run.out` | – |
+| the model against the run: today's share 0.0262 against 0.0256, the candidate's 0.0125 against 0.0121 | Result 3 | `power.json` | ratio 1.02 |
+
+**Result 8 (after the run: what D3 needs next).** With the candidate, keys other than W5 flag 1,509 of 12,288 clean players at 30 games, 0.123: W1 779, W9b 750 and W4.missed 47. D3 is any key at most 0.05. With W5 at 0.0125, the other keys must fall to about 0.037, a cut of about 0.69 of their flags. No W5 change can do that (Result 2). A follow-up that registers a change to the other keys' ranking can be run and powered at this size: at 12,288 players the any-key share is shown at most 0.05 at counts up to 566, with probability 0.9996 when the true share is 0.04 and 0.7236 when it is 0.045. EXP-0039 showed that a floor for W1 and W9b reaches that only by hiding their 0.06 flaws, so the follow-up's lever is not a floor.
+
+*Proof.* The counts are the run's. A W5 change leaves every other key's estimate as it is (Result 2), so the other keys' flags bound the any-key share from below. The cut and power are EXP-0013's criterion at $N = 12{,}288$ and $t = 0.05$, by Result 4's argument. $\blacksquare$ Checked by `math_check.py` `R8`.
 
 ## 6. Assumptions that can fail
 
-With the decision.
+- **The version.** The run used the image `rematch-lab:cl`, whose cli is `algo-7.1.0+655b988093e6`. That is older than section 3's `algo-7.1.1+1a3f62c8ec48`, and the image was not built from the run's commit. The 7.1.1 change (`8ea805fb`) touches only the coaching snapshot's query and the version, not the profile or the ranking. The part-two review reran the frozen `analysis.py` on 7.1.1, and its `results.json` differed only in `algorithm_id` (`review.md`).
+- **The emulation (Result 2).** It held on all 32,256 players: every other key identical, W5's data and reason identical, and both posteriors' shapes within a relative $4.3 \times 10^{-16}$ of their priors. A product branch must still reproduce the candidate's flags and top twos with its own cli before the change ships.
+- **The planning model (Result 3).** It predicted today's 30-game W5 share at 0.0256, and the run measured 0.0262. It predicted the candidate's at 0.0121, and the run measured 0.0125. The calibration ratio of 1.32 from EXP-0039's one sample was too high: that sample was high, as its $z = 2.05$ suggested. The guard's modelled flag loss, 0.081, was a lower bound, as Result 3 said: the run's top-two loss is 0.0849 and its flag loss 0.0852. So almost all of the loss is lost flags, not lost places in the top two.
+- **The guard.** It held, with its lower end 0.008 inside the margin, and the loss is shown: about one player in twelve with a real 0.06 W5 flaw is no longer told of it at 80 games. Smaller W5 flaws lose more on the model and are not protected (section 9 of the pre-registration).
+- **D3.** Not met. The candidate removes about half of W5's clean flags, but keys other than W5 flag 0.123 at 30 games (Result 8).
+- **The lab path for production.** EXP-0013's bounds carry over. In production W5's baseline moves with the player's score lost per failure; the lab fixes it at 0.15.

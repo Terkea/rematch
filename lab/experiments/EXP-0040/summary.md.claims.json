@@ -1,0 +1,167 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "flags at 30 games from",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "games from 322 to 154",
+      "value": 322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "322 to 154 of 12,288",
+      "value": 154,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "154 of 12,288 clean players,",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "clean players, 0.0125 [0.0106, 0.0147],",
+      "value": 0.0125,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "players, 0.0125 [0.0106, 0.0147], inside",
+      "value": 0.0106,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "0.0125 [0.0106, 0.0147], inside the",
+      "value": 0.0147,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "bar of 0.02.",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "recall at 2 of a",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "flaw costing 0.06 points a",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P3 the generator's W5"
+    },
+    {
+      "quote": "fell from 0.821 to 0.736",
+      "value": 0.821,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "0.821 to 0.736 at 80",
+      "value": 0.736,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "0.736 at 80 games, −0.0849",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "80 games, −0.0849 [−0.0924, −0.0775],",
+      "value": -0.0849,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "games, −0.0849 [−0.0924, −0.0775], inside",
+      "value": -0.0924,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "−0.0849 [−0.0924, −0.0775], inside the",
+      "value": -0.0775,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "inside the 0.10 margin by",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "margin by 0.008. About one",
+      "value": 0.008,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "flaw at 80 games.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "players: at 30 games only",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "players with 15 W5 chances",
+      "value": 15,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P1 the product's constants"
+    },
+    {
+      "quote": "the candidate, 0.134 of clean",
+      "value": 0.134,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "weakness at 30 games, 0.123",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "30 games, 0.123 by keys",
+      "value": 0.123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "it cost: 64,512 profile builds",
+      "value": 64512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "many rankings, 953.5 seconds of",
+      "value": 953.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "peak of 427.7 MB; no",
+      "value": 427.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    }
+  ]
+}

@@ -28,6 +28,7 @@ import sympy as sp
 from scipy import stats
 
 from rematch_lab.experiments import DEFAULT_CAP, seed
+from rematch_lab.stats import newcombe_paired
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -682,7 +683,7 @@ def p_figures() -> None:
     check(
         f"P7 the results math.md proves|{', '.join(map(str, heads))}; EXP-0039's Result "
         f"{r39_11.group(1)}; EXP-0038's Result {r38_5.group(1)}",
-        heads == [1, 2, 3, 4, 5, 6, 7],
+        heads[:7] == [1, 2, 3, 4, 5, 6, 7],
     )
     gs = POWER_JSON["guard_size"]["by_size"]
     clean_sizes = [int(k) for k in POWER_JSON["clean_size"]["power_by_size"]]
@@ -726,6 +727,99 @@ def p_figures() -> None:
     )
 
 
+# ---- N: the registered run's numbers (math.md, section 5) --------------------------------------
+
+
+def cp(x: int, n: int) -> tuple[float, float]:
+    """The 95% Clopper-Pearson interval, written out again from the beta quantiles."""
+    lo = 0.0 if x == 0 else float(stats.beta.ppf(ALPHA / 2, x, n - x + 1))
+    hi = 1.0 if x == n else float(stats.beta.ppf(1 - ALPHA / 2, x + 1, n - x))
+    return lo, hi
+
+
+def numbers() -> None:
+    res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    c30, c60 = res["clean"]["30"], res["clean"]["60"]
+    x = c30["w5"]["candidate"]["flagged"]
+    xr = c30["w5"]["reference"]["flagged"]
+    lo, hi = cp(x, N)
+    rlo, rhi = cp(xr, N)
+    t30 = c30["w5_paired"]["table"]
+    check(
+        f"N1 the primary|candidate {x} of {N:,} ({x / N:.4f}, {x / N:.3f}), 95% interval "
+        f"[{lo:.4f}, {hi:.4f}], [{lo:.3f}, {hi:.3f}]; upper end {hi:.5f} at most 0.02 (x* = "
+        f"{hold_cut(N)}); today {xr} ({xr / N:.4f}, {xr / N:.3f}) [{rlo:.3f}, {rhi:.3f}]; {t30[2]} "
+        f"flags removed, {t30[1]} added; about half ({x / xr:.2f}); one in {N / xr:.0f} today, one in "
+        f"{N / x:.0f} with the candidate",
+        x <= hold_cut(N) and abs(hi - res["w5_upper"]) < 1e-6 and res["decision"] == "ship",
+    )
+    g80, g30 = res["guard"]["80"], res["guard"]["30"]
+    t = tuple(g80["table"])
+    d, glo, ghi = newcombe_paired(*t, 0.90)
+    f80 = g80["w5_flagged"]
+    fd, flo, fhi = newcombe_paired(*f80["table"], 0.90)
+    band = {b: v["reference"] - v["candidate"] for b, v in g80["by_band"].items()}
+    check(
+        f"N2 the guard at 80 games|table {t[0]:,}, {t[1]}, {t[2]}, {t[3]} of {M:,}; recall "
+        f"{g80['reference']:.3f} to {g80['candidate']:.3f}, {g80['reference']:.4f} to "
+        f"{g80['candidate']:.4f}; difference {d:.4f}, 90% interval [{glo:.4f}, {ghi:.4f}], "
+        f"[{glo:.3f}, {ghi:.3f}]; a loss of {-d:.4f}, at least {-ghi:.3f}; inside the margin by {glo + MARGIN:.3f}; one flawed player in "
+        f"{1 / -d:.0f} loses the flag; flags alone {f80['table'][2]} lost, {fd:.4f} "
+        f"[{flo:.4f}, {fhi:.4f}]; by band B1 {band['B1']:.3f}, B2 {band['B2']:.3f}, B3 "
+        f"{band['B3']:.3f}; the model's loss 0.081",
+        glo > -MARGIN and ghi < 0 and t[1] == 0 and abs(d - res["guard_at_80"]["interval"][0]) < 1e-6,
+    )
+    check(
+        f"N3 the 30-game guard, uninformative|recall {g30['reference']:.3f} to "
+        f"{g30['candidate']:.3f}, a loss of {-g30['difference']:.3f} [{-g30['newcombe'][1]:.3f}, "
+        f"{-g30['newcombe'][0]:.3f}]; below twice the margin, 0.20",
+        not g30["informative"] and g30["reference"] < 2 * MARGIN,
+    )
+    a30, a60 = c30["any"], c60["any"]
+    o30 = c30["other_keys"]
+    check(
+        f"N4 D3, which the run does not meet|any key at 30 games {a30['candidate']['share']:.3f} "
+        f"[{a30['candidate']['clopper_pearson'][0]:.3f}, {a30['candidate']['clopper_pearson'][1]:.3f}] "
+        f"with the candidate, {a30['reference']['share']:.3f} today; keys other than W5 "
+        f"{o30['flagged']:,} ({o30['share']:.3f}); W1 {c30['by_key']['candidate']['W1']}, W9b "
+        f"{c30['by_key']['candidate']['W9b']}, W4.missed {c30['by_key']['candidate']['W4.missed']}; "
+        f"at 60 games any key {a60['candidate']['share']:.3f} ({a60['reference']['share']:.3f} "
+        f"today), W5 {c60['w5']['reference']['share']:.3f} to {c60['w5']['candidate']['share']:.3f} "
+        f"({c60['w5']['reference']['flagged']:,} to {c60['w5']['candidate']['flagged']}); target 0.05",
+        a30["candidate"]["share"] > 0.05 and o30["share"] > 0.05,
+    )
+    run = (HERE / "run.out").read_text(encoding="utf-8")
+    secs = float(re.search(r"^wall_seconds ([0-9.]+)$", run, re.M).group(1))
+    peak = float(re.search(r"^run_peak_mem_mb ([0-9.]+)$", run, re.M).group(1))
+    ident = res["identity"]
+    check(
+        f"N5 the run|{res['compute']['actual']['profile_calls']:,} profile and rank calls of "
+        f"{res['compute']['budget']['profile_calls']:,}; {secs} seconds, {secs / 60:.1f} minutes, "
+        f"{secs / 3600:.3f} CPU-hours; peak {peak} MB; the identity on {ident['players']:,} players, "
+        f"largest relative error {ident['max_relative_shape_error']:.1e}",
+        "exit 0" in run and res["compute"]["actual"] == res["compute"]["budget"],
+    )
+    model = POWER_JSON["model"]["clean"]["30"]["share"]
+    check(
+        f"N6 the planning model against the run|today's W5 share {xr / N:.4f} against the model's "
+        f"{model['flat']} (ratio {xr / N / model['flat']:.2f}), the candidate's {x / N:.4f} against "
+        f"{model['candidate']}; the planning share {POWER_JSON['calibration']['planning_candidate']} "
+        f"and ratio {POWER_JSON['calibration']['ratio']} rested on EXP-0039's 0.0339",
+        abs(xr / N - model["flat"]) < 0.005,
+    )
+    # Result 8: what D3 needs after the candidate.
+    cut = int(np.arange(N + 1)[stats.binom.cdf(np.arange(N + 1), N, 0.05) <= ALPHA / 2].max())
+    need = 0.05 - x / N
+    check(
+        f"R8 what D3 needs next|keys other than W5 flag {o30['share']:.3f}; with W5 at "
+        f"{x / N:.4f} they must fall to about {need:.3f}, a cut of {1 - need / o30['share']:.2f}; at "
+        f"{N:,} players any-key share is shown at most 0.05 at counts up to {cut}, with probability "
+        f"{stats.binom.cdf(cut, N, 0.04):.4f} at 0.04 and {stats.binom.cdf(cut, N, 0.045):.4f} at "
+        f"0.045",
+        o30["share"] > need,
+    )
+
+
 def main() -> int:
     r0_design()
     r1_diagnosis()
@@ -737,6 +831,8 @@ def main() -> int:
     r6_rule()
     r7_predicted()
     p_figures()
+    if (HERE / "results.json").exists():
+        numbers()
     print(f"{len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 

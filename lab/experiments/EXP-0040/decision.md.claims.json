@@ -1,0 +1,617 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "ranked for 154 of 12,288",
+      "value": 154,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "154 of 12,288 clean players",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "players at 30 games, 0.0125,",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "30 games, 0.0125, 95% Clopper-Pearson",
+      "value": 0.0125,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "games, 0.0125, 95% Clopper-Pearson interval",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "Clopper-Pearson interval [0.0106, 0.0147]. The",
+      "value": 0.0106,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "interval [0.0106, 0.0147]. The upper",
+      "value": 0.0147,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "upper end, 0.01466, is inside",
+      "value": 0.01466,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "bar of 0.02 (at most",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "(at most 215 of 12,288).",
+      "value": 215,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "215 of 12,288). The guard",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "held at 80 games: recall",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "recall at 2 of a",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "flaw costing 0.06 points a",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P3 the generator's W5"
+    },
+    {
+      "quote": "fell from 0.821 to 0.736,",
+      "value": 0.821,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "0.821 to 0.736, a difference",
+      "value": 0.736,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "difference of −0.0849, 90% Newcombe",
+      "value": -0.0849,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "of −0.0849, 90% Newcombe interval",
+      "value": 90,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "Newcombe interval [−0.0924, −0.0775]. Its",
+      "value": -0.0924,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "interval [−0.0924, −0.0775]. Its lower",
+      "value": -0.0775,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "is above −0.10, by 0.008.",
+      "value": -0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "−0.10, by 0.008. `decide` read",
+      "value": 0.008,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "W5 for 322 of 12,288",
+      "value": 322,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "322 of 12,288 clean players",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "players at 30 games, 0.0262",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "30 games, 0.0262 [0.023, 0.029].",
+      "value": 0.0262,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "games, 0.0262 [0.023, 0.029]. The",
+      "value": 0.023,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "0.0262 [0.023, 0.029]. The candidate",
+      "value": 0.029,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "candidate removed 168 of those",
+      "value": 168,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "half. At 60 games W5's",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "fell from 0.122 to 0.067.",
+      "value": 0.122,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "0.122 to 0.067.",
+      "value": 0.067,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "flaws. At 80 games about",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "a real 0.06 W5 flaw",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P3 the generator's W5"
+    },
+    {
+      "quote": "at least 0.078 on this",
+      "value": 0.078,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "it is 0.073 (B1), 0.088",
+      "value": 0.073,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "0.073 (B1), 0.088 (B2) and",
+      "value": 0.088,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "(B2) and 0.094 (B3). Smaller",
+      "value": 0.094,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "flaws, costing 0.02 to 0.05",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P9 test sizes and the smaller flaws"
+    },
+    {
+      "quote": "0.02 to 0.05 points a",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P9 test sizes and the smaller flaws"
+    },
+    {
+      "quote": "lose about 0.10 to 0.11",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P9 test sizes and the smaller flaws"
+    },
+    {
+      "quote": "0.10 to 0.11 on the",
+      "value": 0.11,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P9 test sizes and the smaller flaws"
+    },
+    {
+      "quote": "flags alone, 327 flawed players",
+      "value": 327,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "flag, against 326 who lost",
+      "value": 326,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "top two: −0.0852 [−0.0926, −0.0778].",
+      "value": -0.0852,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "two: −0.0852 [−0.0926, −0.0778]. The",
+      "value": -0.0926,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "−0.0852 [−0.0926, −0.0778]. The candidate",
+      "value": -0.0778,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "not. The 30-game guard is",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "recall is 0.119, below 0.20),",
+      "value": 0.119,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N3 the 30-game guard, uninformative"
+    },
+    {
+      "quote": "0.119, below 0.20), but it",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N3 the 30-game guard, uninformative"
+    },
+    {
+      "quote": "a loss: 0.119 to 0.094.",
+      "value": 0.119,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N3 the 30-game guard, uninformative"
+    },
+    {
+      "quote": "0.119 to 0.094.",
+      "value": 0.094,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N3 the 30-game guard, uninformative"
+    },
+    {
+      "quote": "the candidate, 0.134 [0.128, 0.140]",
+      "value": 0.134,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "candidate, 0.134 [0.128, 0.140] of",
+      "value": 0.128,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "0.134 [0.128, 0.140] of clean",
+      "value": 0.14,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "weakness at 30 games, against",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "games, against 0.146 today and",
+      "value": 0.146,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "target of 0.05. Keys other",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "W5 flag 0.123 on their",
+      "value": 0.123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "own (W1 779, W9b 750,",
+      "value": 779,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "779, W9b 750, W4.missed 47",
+      "value": 750,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "750, W4.missed 47 of 12,288),",
+      "value": 47,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "47 of 12,288), which no",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "moves. At 60 games the",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "key is 0.297. This experiment",
+      "value": 0.297,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "D3 (`math.md#Result 8`).",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P7 the results math.md proves"
+    },
+    {
+      "quote": "primary at 0.91 to 1.0",
+      "value": 0.91,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "0.91 to 1.0 and \"ship\"",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "\"ship\" at 0.90 to 0.99",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "0.90 to 0.99 if the",
+      "value": 0.99,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "the model's 0.081, falling to",
+      "value": 0.081,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:R3 the guard on the model, 80 games"
+    },
+    {
+      "quote": "falling to 0.55 to 0.61",
+      "value": 0.55,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "0.55 to 0.61 if it",
+      "value": 0.61,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "it was 0.01 larger. The",
+      "value": 0.01,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P6 the predicted outcome, rounded"
+    },
+    {
+      "quote": "run's loss, 0.0849, lies between",
+      "value": 0.0849,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N2 the guard at 80 games"
+    },
+    {
+      "quote": "share at 0.0256 and the",
+      "value": 0.0256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N6 the planning model against the run"
+    },
+    {
+      "quote": "candidate's at 0.0121, and the",
+      "value": 0.0121,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N6 the planning model against the run"
+    },
+    {
+      "quote": "run measured 0.0262 and 0.0125.",
+      "value": 0.0262,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "0.0262 and 0.0125. EXP-0039's 52",
+      "value": 0.0125,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "0.0125. EXP-0039's 52 of 1,536,",
+      "value": 52,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P4 EXP-0039's and EXP-0038's records"
+    },
+    {
+      "quote": "52 of 1,536, which set",
+      "value": 1536,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P4 EXP-0039's and EXP-0038's records"
+    },
+    {
+      "quote": "ratio of 1.32, was a",
+      "value": 1.32,
+      "rounding": "2dp",
+      "source": "math_check:EXP-0040:R3 the planning share"
+    },
+    {
+      "quote": "on all 32,256 players, with",
+      "value": 32256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "a relative 4.3e-16 of their",
+      "value": 16,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "- Compute: 64,512 profile calls",
+      "value": 64512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "calls and 64,512 rank calls,",
+      "value": 64512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "budget of 64,512 each (cap",
+      "value": 64512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "each (cap 150%). It took",
+      "value": 150,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "It took 953.5 seconds of",
+      "value": 953.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "one core, 15.9 minutes, and",
+      "value": 15.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "peaked at 427.7 MB (`run.out`).",
+      "value": 427.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N5 the run"
+    },
+    {
+      "quote": "still flag 0.123 of clean",
+      "value": 0.123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "players at 30 games, and",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "hiding their 0.06 flaws. The",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P3 the generator's W5"
+    },
+    {
+      "quote": "this run's 0.134 at 30",
+      "value": 0.134,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "0.134 at 30 games with",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P2 the design"
+    },
+    {
+      "quote": "candidate. At 12,288 players such",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:N1 the primary"
+    },
+    {
+      "quote": "with probability 0.9996 if it",
+      "value": 0.9996,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:R8 what D3 needs next"
+    },
+    {
+      "quote": "share to 0.04, and 0.7236",
+      "value": 0.04,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:R8 what D3 needs next"
+    },
+    {
+      "quote": "0.04, and 0.7236 if to",
+      "value": 0.7236,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:R8 what D3 needs next"
+    },
+    {
+      "quote": "if to 0.045 (`math.md#Result 8`).",
+      "value": 0.045,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:R8 what D3 needs next"
+    },
+    {
+      "quote": "0.045 (`math.md#Result 8`).",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0040:P7 the results math.md proves"
+    }
+  ]
+}

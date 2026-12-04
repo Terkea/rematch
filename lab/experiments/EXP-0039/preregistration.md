@@ -164,3 +164,5 @@ The trade-offs this rule accepts, recorded now:
 ## 11. Deviations
 
 None.
+
+- 2026-12-04, a later correction, not a deviation: EXP-0040 ran the W5 experiment this record names as its next item and decided "ship": W5's prior changes in the next algorithm version, which cuts W5's false flags at the first report by about half, and D3 is still not met (`lab/experiments/EXP-0040/decision.md`). Where `decision.md` and `summary.md` point to EXP-0040 as to come, read that it has run.
