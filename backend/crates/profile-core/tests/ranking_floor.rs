@@ -200,7 +200,10 @@ fn w5_is_shrunk_towards_its_baseline_like_every_key() {
     let s0 = (2.0 * e.n / 80.0).min(30.0);
     let mu = base.pooled_rate.expect("a rate");
     assert!((e.posterior.alpha - (s0 * mu + e.k)).abs() < 1e-12, "{e:?}");
-    assert!((e.posterior.beta - (s0 * (1.0 - mu) + e.n - e.k)).abs() < 1e-12, "{e:?}");
+    assert!(
+        (e.posterior.beta - (s0 * (1.0 - mu) + e.n - e.k)).abs() < 1e-12,
+        "{e:?}"
+    );
     assert_ne!(e.posterior.alpha, 1.0 + e.k, "no longer the flat prior");
     assert!(e.model_baseline);
     assert_eq!(e.band_median, Some(base.median));
