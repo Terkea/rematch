@@ -133,7 +133,7 @@
       "source": "math_check:EXP-0013:N2 at"
     },
     {
-      "quote": "so the floor stays at 0.02 and EXP-0039 tries",
+      "quote": "so the floor stays at 0.02, and EXP-0039 found",
       "value": 0.02,
       "rounding": "exact",
       "source": "literal:0.02",

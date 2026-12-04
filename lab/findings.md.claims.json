@@ -167,7 +167,7 @@
       "source": "math_check:EXP-0038:R5 each flaw's true excess by band:"
     },
     {
-      "quote": "guards against EXP-0038's 0.147. |",
+      "quote": "guards against EXP-0038's 0.147. Later, on 2026-12-04",
       "value": 0.147,
       "rounding": "exact",
       "source": "math_check:EXP-0038:N3 the reference floor"
@@ -3131,11 +3131,201 @@
       "source": "math_check:EXP-0013:N2 at 120"
     },
     {
-      "quote": "so the floor stays at 0.02, and EXP-0039 tries W1 and W9b alone.",
+      "quote": "so the floor stays at 0.02. Later, on 2026-12-04: EXP-0039 found that a floor for W1 and W9b alone",
       "value": 0.02,
       "rounding": "exact",
       "source": "literal:0.02",
       "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged by EXP-0038)"
+    },
+    {
+      "quote": "EXP-0039 tried 17 floors for",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the grid is"
+    },
+    {
+      "quote": "W9b only, 0.020 to 0.100",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the grid is"
+    },
+    {
+      "quote": "only, 0.020 to 0.100 points a",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the grid is"
+    },
+    {
+      "quote": "key at 0.02, on",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged by EXP-0039)"
+    },
+    {
+      "quote": "0.02, on 1,536 clean players",
+      "value": 1536,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "players and 360 players flawed",
+      "value": 360,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the guard arm:"
+    },
+    {
+      "quote": "W9b at 0.06 points a",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R6 each guard flaw's true excess is"
+    },
+    {
+      "quote": "rule at 30 games: at",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the arms:"
+    },
+    {
+      "quote": "games: at 0.10, 64",
+      "value": 0.1,
+      "rounding": "2dp",
+      "source": "math_check:EXP-0039:R0 the grid is"
+    },
+    {
+      "quote": "at 0.10, 64 of 1,536",
+      "value": 64,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "64 of 1,536 flagged, 0.042",
+      "value": 1536,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "1,536 flagged, 0.042 [0.032, 0.053],",
+      "value": 0.042,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "0.042 [0.032, 0.053],",
+      "value": 0.032,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "0.042 [0.032, 0.053], 4",
+      "value": 0.053,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "[0.032, 0.053], 4 above the",
+      "value": 4,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "above the 60 it allows.",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N2 the grid's ends"
+    },
+    {
+      "quote": "alone flag 175 at 0.02",
+      "value": 175,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N4 at today's floor"
+    },
+    {
+      "quote": "175 at 0.02 and 8",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged by EXP-0039)"
+    },
+    {
+      "quote": "0.02 and 8 at 0.10;",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "8 at 0.10; the",
+      "value": 0.1,
+      "rounding": "2dp",
+      "source": "math_check:EXP-0039:R0 the grid is"
+    },
+    {
+      "quote": "0.10; the 56 flagged by",
+      "value": 56,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "other keys, 0.036 [0.028, 0.047],",
+      "value": 0.036,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "0.036 [0.028, 0.047],",
+      "value": 0.028,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "0.036 [0.028, 0.047], do",
+      "value": 0.047,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "not move, 52 of them",
+      "value": 52,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "Exploratory: at 0.10 W1's recall",
+      "value": 0.1,
+      "rounding": "2dp",
+      "source": "math_check:EXP-0039:R0 the grid is"
+    },
+    {
+      "quote": "W1's recall at 2 at 80",
+      "value": 2,
+      "rounding": "exact",
+      "source": "literal:2",
+      "note": "lab/experiments/EXP-0039/analysis.py@\"t in r[:2]\" (recall at 2: the first two)"
+    },
+    {
+      "quote": "W1's recall at 2 at 80 games falls from 0.928",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:R0 the arms:"
+    },
+    {
+      "quote": "falls from 0.928 to 0.044.",
+      "value": 0.928,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N6 the guard, exploratory"
+    },
+    {
+      "quote": "0.928 to 0.044. |",
+      "value": 0.044,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N6 the guard, exploratory"
+    },
+    {
+      "quote": "grid: nothing ships, the floor stays at 0.02 and D3 stays failed. In EXP-0039",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "literal:0.02",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\" (the floor, unchanged by EXP-0039)"
     }
   ]
 }

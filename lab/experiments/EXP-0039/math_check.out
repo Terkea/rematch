@@ -1,0 +1,74 @@
+PASS  R0 the grid is 0.020 to 0.100 by 0.005, 17 floors, on W1 and W9b only
+PASS  R0 the arms: 1,536 clean players at 30 and 60 games; 180 a type, W1 and W9b, at 30 and 80
+PASS  R0 the target 0.05, the margin 0.10 and the guard's level 0.90
+PASS  R0 the budget is 64,464 profile and rank calls, cap 150%
+PASS  R0 priority.rs has the lines Results 1 and 2 read
+PASS  R0 the row's epl is used once in the estimate, in the excess
+PASS  R0 claimable_weakness needs a positive priority
+PASS  R0 rank_player skips an unclaimable estimate without counting it, up to LIMITS
+PASS  R0 LIMITS.weaknesses (24) is at least the number of keys: 19 keys
+PASS  R0 the clean arm: EXP-0013's rule (95% Clopper-Pearson, held at an upper end at most 0.05); 256 a cell in 6 cells; rho 1; a design effect of 1.5; peer rows of 40 players
+PASS  R0 the registered namespace is EXP-0039; a feasibility run's is under scratch/
+PASS  R0 the guard arm: 30 a cell for each of 2 types, 60 a cell, 360 in all, 180 a type, 80 games drawn
+PASS  R0 a step of 0.005 is 3.5 Elo where 0.02 is about 14
+PASS  R0 the grid's first floors are 0.020, 0.025 and 0.030
+PASS  R0 the guard's interval is two-sided 90%
+PASS  R0 the manifest's floor is 0.02, the grid's first
+PASS  R1 the excess scales with the row: E(c e) = c E(e)
+PASS  R1 in doubles the scaled and the true floor disagree only within 1e-12 of the floor: 0 far, worst 1.39e-17
+PASS  R1 at_floor scales W1's and W9b's rows only
+PASS  R2 the composed profile ranks as the product's per-key floor, every floor
+PASS  R2 the scaled profile alone does not (Result 9c of EXP-0038): its top two differ: 5155 players and floors
+PASS  R3 a flag at a floor is a flag at every lower floor
+PASS  R3 a key outside W1 and W9b: its top-two hit never falls as the floor rises
+PASS  R3 W1's own hit can fall and can rise
+PASS  R4 the keys outside W1 and W9b in a list are the same at every floor
+PASS  R4 the ceiling: B(60; 1536, p0) at the quoted p0: {'0.021': 1.0, '0.026': 0.999, '0.03': 0.9813, '0.035': 0.8261, '0.04': 0.4591}
+PASS  R4 power.json agrees
+PASS  R5 c* = 60 at N = 1,536 and B(60; 1536, 0.05) = 0.0250 <= 0.025: 0.024975
+PASS  R5 the imported EXP-0013 rule holds exactly at counts up to c*
+PASS  R5 Hoeffding's condition N t - 1 >= c* + 1 holds
+PASS  R5 the lower tail applies up to p = (c* - 1) / N = 0.0384
+PASS  R5 coupled flags: the chosen floor's share is above 0.05 at most 0.025 of the time: 0.0200
+PASS  R5 power.json's selection errors are at most 0.025
+PASS  R5 the linear shapes choose floors: from 0.075 to 0.1
+PASS  R5 the size: 256 a cell is the smallest stable size with power 0.80 at 0.035: 256
+PASS  R6 each guard flaw's true excess is 0.06 in every band: {'W1': [0.06, 0.06, 0.06], 'W9b': [0.06, 0.06, 0.06]}
+PASS  R6 every guard flaw's true excess lies inside the grid
+PASS  R6 the flawed rates by band and their odds over the band's peers: {'W1': [0.008769, 0.007774, 0.006976], 'W9b': [0.043744, 0.038868, 0.034932]} {'W1': [1.7622, 1.9508, 2.1866], 'W9b': [1.7932, 1.9815, 2.217]}
+PASS  R6 the chess example, a B2 W1 flaw: about 8 in 1,000 chances against 4, 0.8% against 0.4%, 53 chances a game
+PASS  R6 one B2 odds ratio in every band would cost: {'W1': [0.075, 0.06, 0.048], 'W9b': [0.074, 0.06, 0.049]}
+PASS  R6 the guard draws its flawed key at the band's own flawed rate
+PASS  R7 the arms' seed names are disjoint, six each
+PASS  R7 the guard is read at the candidate alone
+PASS  R7 one failing test of four stops the ship
+PASS  R7 no held floor: no floor on the grid
+PASS  R7 the reference held: keep
+PASS  R7 a test holds only strictly above -MARGIN
+PASS  R7 a test holds when its lower end lies above -0.10
+PASS  R8 newcombe_paired is math.md's formula
+PASS  R8 the margin's pass rate at 180 a type is below 0.10 and as power.json says
+PASS  R8 the size: 30 a cell is the smallest that passes 0.90 under the registered churn with the margin's pass rate at most 0.10: {15: 0.6603, 20: 0.861, 25: 0.934, 30: 0.9728, 35: 0.9932, 40: 0.997}
+PASS  R8 at 25 a cell the churn passes but the margin passes 0.112 at recall 0.5
+PASS  R8 the registered churn: 0.05 lost and 0.05 gained at recall 0.5 on all four tests
+PASS  R8 the sensitivity: churn 0.20 (0.10 each way), a net loss of 0.05 (0.075 lost, 0.025 gained) and churn 0.10 at recall 0.8, on all four tests
+PASS  R9 the rule's error is at most 0.025 + the margin's largest pass rate: 0.1088
+PASS  R9 the budget: 1536 x 2 x 17 + 360 x 2 x 17 = 64,464
+PASS  R9 the feasibility run: 898.3 seconds, 15.0 minutes, 0.250 CPU-hours, peak 845.1 MB
+PASS  R10 the predicted holds from EXP-0038's per-key counts: {0.055: (42, 68, 0.0, 0.0522), 0.06: (34, 56, 0.0004, 0.2988), 0.1: (19, 25, 0.8019, 0.9702)}
+PASS  R10 the predicted outcomes: no floor 0.0298 to 0.1981, ship at most 0.0522, costs detection 0.7497 to 0.9702
+PASS  R10 W5's 16 and W4.missed's 4 at today's floor
+PASS  N1 the decision: no floor on the grid, on algo-7.1.0+655b988093e6, namespace EXP-0039
+PASS  N2 the grid's ends: at 0.02 231 of 1536, 0.150 [0.133, 0.169]; at 0.10 64 of 1536, 0.042 [0.032, 0.053], 4 above c* = 60
+PASS  N3 the unmoved flags: 56 of 1536, 0.036 [0.028, 0.047]: W5 52, W4.missed 4, W7.traps 0; at 0.10 W1 7 and W9b 1, 8 by W1 or W9b alone; D3's room above them 0.014
+PASS  N4 at today's floor: W1 98 and W9b 90 ranked; 175 flagged by W1 or W9b alone
+PASS  N5 at 60 games: 530 of 1536 (0.345) at 0.02; unmoved 381 (0.248)
+PASS  N6 the guard, exploratory: at 0.03 W9b@80 0.917 to 0.850, lower end -0.101; W1@80 0.928 to 0.894; at 0.10 W1@80 0.928 to 0.044, W9b@80 0.917 to 0.061
+PASS  N6 the first floor where a guard test would fail: 0.03
+PASS  N7 the prediction's input: EXP-0038 W5 16 of 774 (0.021) against 52 of 1536 (0.034) here; EXP-0038's 0.021 to 0.026 below this interval's 0.028
+PASS  N8 the identity and the budget: 0 boundary estimates, largest relative error 3.0e-16; 64464 profile calls
+PASS  N9 the registered run: 882.0 seconds, 14.7 minutes, 0.245 CPU-hours, peak 568.1 MB
+PASS  R11 W5's clean share and a W5 test at 1,536 players: 52 of 1536, 0.034 [0.025, 0.044]; shown at most 0.02 at counts up to 19, with probability 0.8553 at 0.01 and 0.2333 at 0.015
+PASS  R11 a W5 change that only halves its share: to 0.017, held with probability 0.0949
+PASS  R11 W5 alone cannot meet D3 with W1 and W9b at today's floor: 175 flagged by W1 or W9b alone, above c* = 60
+0 failure(s)

@@ -171,13 +171,6 @@
       "source": "math_check:EXP-0038:N8 the registered run"
     },
     {
-      "quote": "experiment's `math.md`, Result 9; EXP-0010",
-      "value": 9,
-      "rounding": "exact",
-      "source": "literal:9",
-      "note": "lab/experiments/EXP-0038/math.md@\"**Result 9 (\" (math.md, Result 9)"
-    },
-    {
       "quote": "their guards against 0.147 and, for",
       "value": 0.147,
       "rounding": "exact",

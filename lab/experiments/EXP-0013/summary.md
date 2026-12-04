@@ -17,4 +17,4 @@ run_peak_mem_mb: 340
 - 0.155 is the lab path's share on five keys with perfect benchmarks, not a rate for real players.
 - At 60 and 120 games the share is 0.350 and 0.279; they decide nothing.
 - What it cost: 2,322 profile builds and as many rankings, 51.8 seconds of one core; no engine and no AI tokens.
-- Next: EXP-0038 tried one floor for every key and found none that meets D3 without hiding missed mates and early traps, so the floor stays at 0.02 and EXP-0039 tries W1 and W9b alone; EXP-0010 and EXP-0026 set their D3 guards against 0.155 and 0.350.
+- Next: EXP-0038 tried one floor for every key and found none that meets D3 without hiding missed mates and early traps, so the floor stays at 0.02, and EXP-0039 found that a floor for W1 and W9b alone cannot meet D3 either; EXP-0010 and EXP-0026 set their D3 guards against 0.155 and 0.350.

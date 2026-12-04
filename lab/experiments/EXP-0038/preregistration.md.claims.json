@@ -1,0 +1,42 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "conditions of `math.md`, Result 9, and",
+      "value": 9,
+      "rounding": "exact",
+      "source": "literal:9",
+      "note": "lab/experiments/EXP-0038/math.md@\"**Result 9 (\" (EXP-0038, math.md, Result 9)"
+    },
+    {
+      "quote": "moves, 0.021 to 0.026, was",
+      "value": 0.021,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N7 the prediction's input"
+    },
+    {
+      "quote": "0.021 to 0.026, was one",
+      "value": 0.026,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N7 the prediction's input"
+    },
+    {
+      "quote": "EXP-0039 measured 0.036 [0.028,",
+      "value": 0.036,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "0.036 [0.028, 0.047], almost",
+      "value": 0.028,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    },
+    {
+      "quote": "[0.028, 0.047], almost all",
+      "value": 0.047,
+      "rounding": "exact",
+      "source": "math_check:EXP-0039:N3 the unmoved flags"
+    }
+  ]
+}

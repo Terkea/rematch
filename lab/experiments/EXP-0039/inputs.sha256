@@ -1,0 +1,3 @@
+# EXP-0013's frozen analysis.py (its rule, interval and runner pieces) and EXP-0002's frozen generator, imported by analysis.py (preregistration.md, section 7).
+4ab45a3c228ae1d68302487dfc772e421f5f4402026b707a1906e54c280202e7  ../EXP-0013/analysis.py
+bc0a9ec07c49f65f175008784d359c09491b3f29263d42779d19081e09f2f391  ../EXP-0002/analysis.py
