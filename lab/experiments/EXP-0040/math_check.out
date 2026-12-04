@@ -1,0 +1,58 @@
+PASS  R0 the arms: 12,288 clean players at 30 and 60 games; 3,840 W5-flawed at 30 and 80
+PASS  R0 the bar 0.02, the interval 95% two-sided, the margin 0.10, the guard's level 0.90
+PASS  R0 the budget is 64,512 profile and rank calls, cap 150%
+PASS  R0 the generator's W5: one chance a game with probability 0.4, the baseline 0.15 with an epl of 1.0 in every band, no peer row
+PASS  R0 the registered namespace is EXP-0040; a feasibility run's is under scratch/; 12 names
+PASS  R0 priority.rs has the lines Results 1 and 2 read: []
+PASS  R0 posterior.rs: alpha = n0 mu + k, beta = n0 (1 - mu) + (n - k), the 10% quantile
+PASS  R0 n0(W5) = 30, min_evidence(W5) = 15, and the champion's prior is worth two games
+PASS  R0 compute_estimates: a key with a benchmark row uses it and the band prior; only a key without one uses its evaluation baseline and the flat prior
+PASS  R0 the ranking never reads model_baseline (rank_player, claimable_weakness, ranked_weakness, rank_weaknesses)
+PASS  R0 profile_player passes the facts' reference and model_reference to compute_estimates
+PASS  R1 the evidence gate: P(Bin(30, 0.4) >= 15): 0.1754 at 30 games, 0.9950 at 60
+PASS  R1 at 30 games the smallest excess of a W5 estimate whose interval clears 0.15: 0.0681 at k = 4, n = 16 (exactly 46/675)
+PASS  R1 the flat prior pulls the mean towards 1/2: (k + 1)/(n + 2) - k/n = (n - 2k)/(n (n + 2))
+PASS  R1 on the model, 30 games: evidence 0.1744, interval above 0.15 given evidence 0.1469, smallest flagged excess 0.0689, floors of 0.06 and 0.07 0.0256 and 0.0249 against 0.0256
+PASS  R1 on the model, 60 games: the gate opens and the share follows the interval: evidence 0.9949, above given evidence 0.1286, share 0.1279
+PASS  R1 the model equals a per-player transcription of priority.rs: 5400 estimates, 0 different
+PASS  R2 Identity accepts the champion's prior at the baseline and rejects the flat prior, an uncapped n0 and a candidate still marked model_baseline
+PASS  R2 the candidate's facts add W5's own baseline row as its benchmark row and change nothing else
+PASS  R2 the candidate's posterior mean is (k + 0.15 s)/(n + s), shrunk to the baseline
+PASS  R3 the model's shares, re-simulated, within 4 standard errors of power.json: clean@30 flat 0.0261/0.0256; clean@30 candidate 0.0123/0.0121; clean@60 flat 0.1262/0.1279; clean@60 candidate 0.0704/0.0712; clean@80 flat 0.1237/0.1265; clean@80 candidate 0.0735/0.0746; guard@30 flat 0.1150/0.1169; guard@30 candidate 0.0891/0.0913; guard@60 flat 0.7427/0.7423; guard@60 candidate 0.6369/0.6353; guard@80 flat 0.8148/0.8163; guard@80 candidate 0.7333/0.7354
+PASS  R3 the planning share: today 0.0256, candidate 0.0121, ratio 1.3224 (52 of 1,536 in EXP-0039), planning 0.0160
+PASS  R3 the calibration's samples: EXP-0039's ratio 1.3224 (z = 2.05 against the model), EXP-0038's 0.8075, pooled 1.1499; the planning ratio is the largest
+PASS  R3 the guard on the model, 80 games: recall 0.8163 today, 0.7354 with the candidate, loss 0.0810, no gain
+PASS  R3 the levers set aside: clean at 30: floor 0.07 0.0249, evidence 20 0.0004 (at 60 0.1134), Jeffreys 0.0148, n0 30 uncapped 0.0021; guard at 80: floor 0.06 0.5457, n0 30 0.5827, Jeffreys 0.7795
+PASS  R4 x* at N = 12,288 and its error: x* = 215, B(x*; N, 0.02) = 0.0238 <= 0.025
+PASS  R4 the rule's Clopper-Pearson criterion holds exactly at counts up to x*
+PASS  R4 the power at 12,288: 1.0000 at 0.012, 0.9994 at 0.014, 0.9113 at 0.016, 0.3533 at 0.018
+PASS  R4 2,048 a cell is the smallest size with power 0.90 at the planning share: 2048 a cell, 0.9111
+PASS  R4 at EXP-0039's 1,536 the same share would be shown with probability: 0.1500
+PASS  R5 the W5 flaw: the same rate and a true excess of 0.06 in every band: {'B1': 0.3, 'B2': 0.3, 'B3': 0.3}
+PASS  R5 simulate_guard draws W5 at the flaw's rate and every other key at the peers'
+PASS  R5 at 30 games no W5 flaw is found more often than the gate allows: recall at most 0.1754 for any flaw; the model's 0.1169, loss 0.0256
+PASS  R5 640 a cell is the smallest guard size that passes the model's table with its loss 0.005 larger 0.90 of the time and the margin at most 0.10: 640 a cell: 0.9113 (at the model's loss 0.995, 0.01 larger 0.6165), margin 0.0575
+PASS  R5 a loss of exactly the margin passes at most 0.10 of the time, re-simulated at 3,840: 0.0580 at recall 0.8
+PASS  R6 decide: not shown is 'not enough' and reads no guard; shown and held ships; shown and failed costs detection
+PASS  R6 the rule's error: at most 0.0813
+PASS  R6 the budget: 64512 profile calls and as many rank calls
+PASS  R7 the predicted 'not enough' matches the binomial: 0.0925 simulated, 0.0887 exact
+PASS  R7 the predicted outcome: ship 0.5507 to 0.9942; guard loss 0.081
+PASS  P1 the product's constants: MIN_GAMES 30; min_evidence(W5) 15; n0(W5) 30; the prior worth 2 games; the flat prior (0.5, 2.0), Beta(1, 1), one pseudo-event at 1/2 (50%); the floor 0.02; T_WIN 85, so the baseline 0.15 (15%); an 80% interval; 24 weaknesses kept
+PASS  P2 the design: checkpoints 30, 60 and 80 games; 2,048 a cell in 6 cells, 12,288 clean players; 640 a cell, 3,840 guard players; 64,512 calls, cap 150%; the bar 0.02; a two-sided 95% interval; the guard's 90% interval and margin 0.10, twice it 0.20, a lower end above -0.10; recall at 2; facts 100 players a call; rho 1; a design effect of 1.5; the smoke run 2 players a cell; the shapes' tolerance 1e-12
+PASS  P3 the generator's W5: a chance a game with probability 0.4: about 12 chances at 30 games, 24 at 60; e = 1, an epl of 1.0; the guard's rate 0.30, whose excess (0.30 - 0.15) x 0.4 x 1.0 is 0.06
+PASS  P4 EXP-0039's and EXP-0038's records: EXP-0039: W5 52 of 1,536 at 30 games (0.034, 0.0339), 222 at 60 (0.145, 0.1445); W4.missed 123, W1 112, W9b 95 at 60; 175 flagged by W1 or W9b alone (0.11); W4.missed and W7.traps 4 (0.003); D3 0.05, leaving 0.027 beside a W5 share of 0.02; its run 882 seconds for 64,464 calls; EXP-0038: W5 16 of 774; pooled 68 of 2,310, a planning share of 0.0139; Result 11's share 0.01
+PASS  P5 the scratch feasibility run: exit 0; 64,512 of 64,512 calls; 1,018.6 seconds, 17.0 minutes, 0.283 CPU-hours; peak 232.8 MB; the kill rule 2 GB or 1 hour
+PASS  P6 the predicted outcome, rounded: the primary shown 0.91 to 1.0; at the model's loss ship 0.90 to 0.99, costs detection about 0.01; at a loss 0.01 larger ship 0.55 to 0.61, costs detection 0.36 to 0.39; not enough 0 to 0.09
+PASS  P7 the results math.md proves: 1, 2, 3, 4, 5, 6, 7, 8; EXP-0039's Result 11; EXP-0038's Result 5
+PASS  P8 the sizes searched: clean: 256 to 3,072 a cell by 256, first 1,792 at a power of 0.80; guard: 128, 256, 384, 512, 640, 768, 896, 1,024, 1,280, 1,536 a cell; sized at a loss of 0.086, 0.005 above the model's; at a loss 0.01 larger, 0.091, 1,024 a cell passes 0.7873 and 1,536 0.9147, for 9,216 and 21,504 more builds; reference recalls 0.6, 0.7, 0.8 and 0.9; the powers 0.80 and 0.90
+PASS  P10 the issue's value score: impact 3, uncertainty 2, cost 1, score 6
+PASS  P9 test sizes and the smaller flaws: a calibrated test clears it 0.10 of the time; given the gate the candidate's interval clears the baseline 0.07 of the time, today's 0.13 to 0.15; flaws of 0.02 to 0.05 a game (rates 0.20 to 0.275) lose 0.10 to 0.11 of their 80-game flags; the diagnosis also ran floors of 0.03 to 0.06, minimum evidence 20 and 25, and rates 0.20 to 0.40
+PASS  N1 the primary: candidate 154 of 12,288 (0.0125, 0.013), 95% interval [0.0106, 0.0147], [0.011, 0.015]; upper end 0.01466 at most 0.02 (x* = 215); today 322 (0.0262, 0.026) [0.023, 0.029]; 168 flags removed, 0 added; about half (0.48); one in 38 today, one in 80 with the candidate
+PASS  N2 the guard at 80 games: table 2,828, 0, 326, 686 of 3,840; recall 0.821 to 0.736, 0.8214 to 0.7365; difference -0.0849, 90% interval [-0.0924, -0.0775], [-0.092, -0.078]; a loss of 0.0849, at least 0.078; inside the margin by 0.008; one flawed player in 12 loses the flag; flags alone 327 lost, -0.0852 [-0.0926, -0.0778]; by band B1 0.073, B2 0.088, B3 0.094; the model's loss 0.081
+PASS  N3 the 30-game guard, uninformative: recall 0.119 to 0.094, a loss of 0.025 [0.021, 0.029]; below twice the margin, 0.20
+PASS  N4 D3, which the run does not meet: any key at 30 games 0.134 [0.128, 0.140] with the candidate, 0.146 today; keys other than W5 1,509 (0.123); W1 779, W9b 750, W4.missed 47; at 60 games any key 0.297 (0.337 today), W5 0.122 to 0.067 (1,498 to 827); target 0.05
+PASS  N5 the run: 64,512 profile and rank calls of 64,512; 953.5 seconds, 15.9 minutes, 0.265 CPU-hours; peak 427.7 MB; the identity on 32,256 players, largest relative error 4.3e-16
+PASS  N6 the planning model against the run: today's W5 share 0.0262 against the model's 0.0256 (ratio 1.02), the candidate's 0.0125 against 0.0121; the planning share 0.016 and ratio 1.3224 rested on EXP-0039's 0.0339
+PASS  R8 what D3 needs next: keys other than W5 flag 0.123; with W5 at 0.0125 they must fall to about 0.037, a cut of 0.69; at 12,288 players any-key share is shown at most 0.05 at counts up to 566, with probability 0.9996 at 0.04 and 0.7236 at 0.045
+0 failure(s)

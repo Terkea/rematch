@@ -1,0 +1,4 @@
+exit 0
+compute {"actual": {"profile_calls": 64512, "rank_calls": 64512}, "budget": {"profile_calls": 64512, "rank_calls": 64512}, "cap": 1.5}
+peak_mb 232.8
+seconds 1018.6

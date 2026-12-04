@@ -1,0 +1,50 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "evidence-fourteen",
+      "why": "W5's minimum evidence is taken as 14 chances instead of 15, so the gate that decides which clean players W5 can flag at 30 games no longer matches min_evidence(W5).",
+      "find": "MIN_EVIDENCE_W5 = 15",
+      "replace": "MIN_EVIDENCE_W5 = 14",
+      "must_fail": [
+        "R1 the evidence gate: P(Bin(30, 0.4) >= 15)",
+        "R1 the model equals a per-player transcription of priority.rs"
+      ]
+    },
+    {
+      "id": "jeffreys-not-flat",
+      "why": "Today's W5 prior is written as Beta(1/2, 1/2) instead of the flat Beta(1, 1), so the smallest excess that clears the baseline, the transcription and the identity check all move.",
+      "find": "    return 2 * 0.5 + k, 2 * (1 - 0.5) + n - k",
+      "replace": "    return 0.5 + k, 0.5 + n - k",
+      "must_fail": [
+        "R1 at 30 games the smallest excess of a W5 estimate whose interval clears 0.15",
+        "R1 the model equals a per-player transcription of priority.rs",
+        "R2 Identity accepts the champion's prior at the baseline and rejects the flat prior, an uncapped n0 and a candidate still marked model_baseline"
+      ]
+    },
+    {
+      "id": "prior-uncapped",
+      "why": "The candidate's prior is n0(W5) = 30 chances, not capped at two of the player's games, which is the champion's rule only for a player with 75 games' worth of W5 chances.",
+      "find": "        s = min(30.0, 2.0 * n / g)",
+      "replace": "        s = 30.0",
+      "must_fail": ["R1 the model equals a per-player transcription of priority.rs"]
+    },
+    {
+      "id": "cut-one-sided-five",
+      "why": "The primary criterion spends 5% on one side instead of 2.5%, so x* moves off 215 and the rule's Clopper-Pearson criterion no longer holds exactly up to it.",
+      "find": "    return int(xs[stats.binom.cdf(xs, n, BAR) <= ALPHA / 2].max())",
+      "replace": "    return int(xs[stats.binom.cdf(xs, n, BAR) <= ALPHA].max())",
+      "must_fail": [
+        "R4 x* at N = 12,288 and its error",
+        "R4 the rule's Clopper-Pearson criterion holds exactly at counts up to x*"
+      ]
+    },
+    {
+      "id": "guard-chances",
+      "why": "The flaw's excess is computed with half a chance a game instead of 0.4, so the guard flaw no longer costs 0.06 a game.",
+      "find": "    excess = {b: (t - MEDIAN) * CHANCE * 1.0 for b, t in thetas.items()}",
+      "replace": "    excess = {b: (t - MEDIAN) * 0.5 * 1.0 for b, t in thetas.items()}",
+      "must_fail": ["R5 the W5 flaw: the same rate and a true excess of 0.06 in every band"]
+    }
+  ]
+}

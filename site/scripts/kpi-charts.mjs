@@ -582,7 +582,7 @@ export function buildScorecard(board, history = null, opts = {}) {
       status,
       reason:
         status === "misses"
-          ? `The 80% interval lies wholly above 0.05. ${expLink("EXP-0013")} traces the false weaknesses to the ranking floor, not to the minimum evidence. ${expLink("EXP-0038")} found no single floor that meets the target without hiding missed mates and early traps, so the floor stays at 0.02; ${expLink("EXP-0039")} found that a floor for W1 and W9b alone cannot meet it either.`
+          ? `The 80% interval lies wholly above 0.05. ${expLink("EXP-0013")} traces the false weaknesses to the ranking floor, not to the minimum evidence. ${expLink("EXP-0038")} found no single floor that meets the target without hiding missed mates and early traps, so the floor stays at 0.02; ${expLink("EXP-0039")} found that a floor for W1 and W9b alone cannot meet it either. ${expLink("EXP-0040")} found a prior for W5 that halves its false flags within its detection guard; it ships as the next algorithm version, and the other keys' false flags still keep the share above the target.`
           : "",
       trend: data.map((d) => toPoint(d.clean?.["30"])),
       trendLabel: "clean players flagged at 30 games",
