@@ -666,10 +666,8 @@ def build(n0: dict) -> None:
             ref = player["reference"].get(f"weakness:{key}")
             model = ref is None and key in player.get("model_reference", {})
             if model:
-                # rank-v2 (EXP-0040): W5's baseline sets its prior by the peers' rule.
-                ref = player["model_reference"][key]
-                mu = ref["pooledRate"]
-                s0 = min(n0[KEYMAP[key]], C["PRIOR_GAMES"] * nt / g)
+                ref = player["model_reference"][key]  # rank-v2 (EXP-0040): the peers' prior rule
+                mu, s0 = ref["pooledRate"], min(n0[KEYMAP[key]], C["PRIOR_GAMES"] * nt / g)
             elif ref is not None:
                 mu = ref["pooledRate"]
                 s0 = min(n0[KEYMAP[key]], C["PRIOR_GAMES"] * nt / g)

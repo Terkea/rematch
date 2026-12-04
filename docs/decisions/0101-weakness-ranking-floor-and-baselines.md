@@ -40,3 +40,21 @@ The two keys were left out for different reasons, and only one of them still hol
 - A stricter standard for W5. The win-chance curve (0.00368208) was fitted to strong players' results, and weaker players convert less of a +2 position (`docs/research/improvement-engine.md` section 4). So W5 is judged against what a strong player would score, and a club player with many winning episodes may see it ranked where a peer comparison would not. We don't know yet how often that happens with real players; Tier 2 (predictive validity) is the measurement.
 - Fewer ranked weaknesses. Rows that ranked on thin excesses before now show as "not enough evidence yet". The owner's own rapid W4.allowed (range 0.0029 to 0.0078 around a peer rate of 0.0035, ADR 0084) is one: it moves from "Costing you games" to "Worth watching".
 - The first build after deploy recomputes every account's opponent sides from cached evals (no engine), so W1 is compared from then on.
+
+## Amendment 1 (2026-12-04): W5 takes the champion's prior against its baseline (`rank-v2`, EXP-0040)
+
+Status: accepted. Amends decision 2. Decided by EXP-0040 (#230), shipped as `algo-8.0.0`.
+
+**Context.** Decision 2 kept W5's posterior on the flat `Beta(1, 1)`, because the evaluation's prediction is no population of players. Its evidence was the first smoke run, where the row as a prior with `n0 = 30` chances pulled `bench-noconvert` from 0.53 to 0.29. That prior was the `algo-1` rule. Since `algo-2.0.0` every other key's prior is worth at most two of the player's own games (EXP-0006, ADR 0110), so it can no longer outweigh the player's record. Meanwhile EXP-0013 and EXP-0039 found W5 among the keys that flag clean players, and EXP-0040 traced its share to the flat prior: at 30 games, only players with 15 W5 chances can be flagged, and with the flat prior their 80% range cleared the baseline too often.
+
+**Decision.** `estimate_weakness_against_model` gives W5 the champion's prior against its evaluation baseline, by the same rule as a peer row: centred on `model_baseline`'s rate, worth `min(n0, 2 n / games)` chances with W5's `n0` of 30. Everything else about the baseline stays: where it applies (decision 3), the floor (decision 4), the `model_baseline` mark, and W5 never being offered as a strength. The ranking rule's name goes from `rank-v1` to `rank-v2` (`RANKING_VERSION`), and `algo::VERSION` takes a major bump.
+
+**Why.** EXP-0040's registered rule read "ship" (`lab/experiments/EXP-0040/decision.md`). W5's false flags among simulated clean players at 30 games fell to about half, inside its bar, and the guard on W5's recall at 2 at 80 games held inside its margin. The loss in that recall is shown, not only allowed: about one player in twelve with a real W5 flaw of the guard's size is no longer told of it at 80 games, and smaller flaws lose more. The registration accepted that trade.
+
+**How it was shown to be the experiment's candidate.** The lab emulated the candidate by serving W5's baseline row as a peer row, which makes `compute_estimates` call `estimate_weakness`. `lab/experiments/EXP-0040/dev/ship_check.py` replays the registered players through this version's cli with no emulation and through the run's cli with the emulation. It checks that each player gets the same ranked list and the same estimates in both, all but W5's `model_baseline` mark, and that both reproduce the run's candidate numbers in `results.json` (`dev/ship_check.out`).
+
+**Consequences.**
+
+- Fewer W5 flags on players without the flaw, and fewer on players with it. D3 is still not met: keys other than W5 still flag clean players (EXP-0040, "D3 is still not met"), which is EXP-0010's question.
+- `lab-hangs`' W5 is no longer ranked in the lab's golden responses: its 80% range now reaches below the baseline (`algorithm/MATH.md`, A7).
+- The "stricter standard for W5" above still holds: the baseline itself has not moved, only how much the player's own record is shrunk towards it.
