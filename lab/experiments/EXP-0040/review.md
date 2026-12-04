@@ -98,8 +98,12 @@ What it checked and found right:
 - **The frozen code.** Between the tag and the results commit, only `results.json`, `figures/w5-arms.png` and `run.out` are added. `analysis.py`'s sha256 is still `7d387c01…40e079`, the hash in section 10.
 - **Reproduction, on 7.1.1.** I ran it once with `run_measured` in `rematch-lab:sn`, whose cli is `algo-7.1.1+1a3f62c8ec48`, under `--memory=3g --cpus=1 --network none`. The worktree was mounted read-only and the outputs went to a scratch directory. It exited 0 with a peak of 234 MB. Its `results.json` differs from the committed one in one line only, `algorithm_id` (`algo-7.1.1+1a3f62c8ec48` against `algo-7.1.0+655b988093e6`). `figures/w5-arms.png` is byte-identical (`cmp`).
 - **The version deviation.** The registered run used `rematch-lab:cl`, whose cli is `algo-7.1.0+655b988093e6`. Section 3 asks for `algo-7.1.1+1a3f62c8ec48` or a later build with the same profile and ranking, in an image built from the run's commit. This image was neither.
-  - The 7.1.1 commit (`8ea805fb`) changes, in `backend/`, only the `prune_coaching_snapshots` query in `profile/src/coaching/snapshot.rs` (it now orders by `seq`), `algo::VERSION` and a test.
-  - Between 7.1.0's last commit on main (`69970e05`) and the freeze, nothing changed in `lab/rematch_lab`. The only backend changes are 7.1.1's and the coach's `db_source.rs`, which the lab path does not call.
+  - The 7.1.1 commit (`8ea805fb`, `git show --stat`) changes how the coaching readers pick the newest row:
+    - pruning in `profile/src/coaching/snapshot.rs` and the coach's `ai/src/chat/db_source.rs` now order by `seq`;
+    - a migration, `db/migrations/20261202000000_snapshot_seq.sql`, adds that column;
+    - the web's readers (`apps/web/src/server/coaching/` and `profile/`) change to match.
+  - The same commit also changes `algo::VERSION`, the manifest, `algorithm/CHANGELOG.md` and `MATH.md`, the tests, `lab/leaderboard.json` and the generated schema.
+  - None of these files is on the lab's profile or rank path, and nothing changed in `lab/rematch_lab` between 7.1.0's last commit on main (`69970e05`) and the freeze.
   - The 7.1.1 rerun settles it. The outcome and every number are the ones 7.1.1 gives.
 - **The rule, applied literally.** I recomputed each interval independently of `rematch_lab.stats`.
   - Clopper-Pearson 95% for 154 of 12,288 gives an upper end of 0.014660. That is at most 0.02, and 215 is the largest count that passes, as registered.
