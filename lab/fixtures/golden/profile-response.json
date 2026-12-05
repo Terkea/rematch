@@ -189,25 +189,25 @@
           "nUnweighted": 20.0,
           "kUnweighted": 5.0,
           "posterior": {
-            "alpha": 5.593005995815029,
-            "beta": 15.101714579151963,
-            "mean": 0.27026245537137195,
+            "alpha": 4.686479598689864,
+            "beta": 14.631398328776028,
+            "mean": 0.24259805431458348,
             "interval": {
-              "low": 0.15222753195057917,
-              "high": 0.39845907495737437
+              "low": 0.12622948074034118,
+              "high": 0.3712110585268592
             }
           },
           "bandMedian": 0.15,
           "bandP40": 0.15,
           "percentile": 25.0,
-          "confidence": 0.9052319498995556,
-          "excess": 0.04008748512379065,
+          "confidence": 0.8305442957397069,
+          "excess": 0.03086601810486116,
           "trainability": 0.9,
-          "priority": 0.0326596250926606,
+          "priority": 0.0,
           "precise": false,
           "minEvidenceMet": true,
           "reason": "ok",
-          "credible": true,
+          "credible": false,
           "modelBaseline": true,
           "invalidPoints": 0
         },

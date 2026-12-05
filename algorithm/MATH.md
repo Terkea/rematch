@@ -109,7 +109,7 @@ with $\varphi = 1$ when fewer than two games have a chance ($G_c < 2$) or $\hat 
 \theta \mid \text{data} \sim \operatorname{Beta}\big(s_0\mu + \tilde k,\ s_0(1 - \mu) + \tilde n - \tilde k\big).
 ```
 
-If a shape would be 0 or less, it is floored at $10^{-3}$, and counts whose total would exceed $10^7$ (`MAX_SHAPE`) are scaled down together; no real series comes near it. Without a benchmark the prior is the flat $\operatorname{Beta}(1, 1)$ ($\mu = \tfrac12$, $s = 2$), and so is W5's (A7).
+If a shape would be 0 or less, it is floored at $10^{-3}$, and counts whose total would exceed $10^7$ (`MAX_SHAPE`) are scaled down together; no real series comes near it. Without a benchmark the prior is the flat $\operatorname{Beta}(1, 1)$ ($\mu = \tfrac12$, $s = 2$). W5's benchmark is its evaluation baseline, and since `algo-8.0.0` that row sets its prior by this rule too (A7).
 
 **Result A5.**
 
@@ -180,7 +180,7 @@ With the band's expected points lost per event $\epsilon$ (`eplPerEvent`) and $G
 
 with $\tau_{\kappa, B}$ the key's trainability in the band (`constants::trainability`). Fatigue is 0 until plans exist.
 
-W5 has no peer rate (ADR 0101). `model_baseline` gives it the rate $\nu_5 = \min(0.15/e, 1)$ and $\epsilon = e$ ($e$ is taken as 1 when it is missing or invalid, and capped at 1). Here $0.15 = (100 - T_{\text{win}})/100$ with $T_{\text{win}} = 85$, and $e \in (0, 1]$ is the player's own score lost per failure (0.5 for a draw, 1 for a loss). The posterior keeps the flat $\operatorname{Beta}(1, 1)$.
+W5 has no peer rate (ADR 0101). `model_baseline` gives it the rate $\nu_5 = \min(0.15/e, 1)$ and $\epsilon = e$ ($e$ is taken as 1 when it is missing or invalid, and capped at 1). Here $0.15 = (100 - T_{\text{win}})/100$ with $T_{\text{win}} = 85$, and $e \in (0, 1]$ is the player's own score lost per failure (0.5 for a draw, 1 for a loss). Since `algo-8.0.0` (`rank-v2`, EXP-0040) the row is also W5's prior, by A5's rule: $\mu = \nu_5$ and $s_0 = \min(n_0, 2\tilde n/g)$ with $n_0 = 30$. Before, the posterior kept the flat $\operatorname{Beta}(1, 1)$.
 
 **Result A7.**
 
@@ -190,7 +190,7 @@ W5 has no peer rate (ADR 0101). `model_baseline` gives it the rate $\nu_5 = \min
 
 (c) A winning episode is three own moves in a row at $W \ge 85$. Read as an expected score (A1), the evaluation predicts a loss of $1 - W/100 \le 0.15$ per episode. So the benchmark 0.15 is the largest loss the evaluation allows, and W5's excess is a lower bound on the excess over the evaluation's own prediction.
 
-*Proof.* (a) By linearity of expectation, the expected points lost a game are $\theta \cdot (\text{chances a game}) \cdot \epsilon$, and the difference at $\theta$ against $\nu$ is $(\theta - \nu)(\text{chances a game})\epsilon$. The posterior mean is plugged in, and the difference is floored at 0. (b) is algebra. (c) $W \ge 85$ at each move, so $1 - W/100 \le 0.15$ at the episode's start. Replacing the prediction by its upper bound can only lower $e\theta - \text{prediction}$. $\blacksquare$ Checked by `A7 symbolic` and `A5-A7 build`. On `lab-hangs`, W5's excess is $(0.2703 - 0.15)(20/60)\cdot 1 = 0.0401$.
+*Proof.* (a) By linearity of expectation, the expected points lost a game are $\theta \cdot (\text{chances a game}) \cdot \epsilon$, and the difference at $\theta$ against $\nu$ is $(\theta - \nu)(\text{chances a game})\epsilon$. The posterior mean is plugged in, and the difference is floored at 0. (b) is algebra. (c) $W \ge 85$ at each move, so $1 - W/100 \le 0.15$ at the episode's start. Replacing the prediction by its upper bound can only lower $e\theta - \text{prediction}$. $\blacksquare$ Checked by `A7 symbolic` and `A5-A7 build`. On `lab-hangs`, W5's excess is $(0.2426 - 0.15)(20/60)\cdot 1 = 0.0309$. It clears the floor of 0.02, but the 80% range $[0.1262, 0.3712]$ reaches below 0.15, so W5 is not credible there and not ranked (under `algo-7`'s flat prior it was, with $0.2703$ and $0.0401$).
 
 ## A8. Comparisons between two posteriors
 
@@ -340,6 +340,21 @@ So a non-overlap claim is a test at about 7% two-sided, stricter than its 80% ra
 # Part B: version by version
 
 Each section states what changed between versions as a map from inputs to outputs. "No output change" means the new map equals the old one on every input. The replay goldens' byte identity is the evidence for that, and each section says why it holds.
+
+## algo-8.0.0
+
+**What changed.** W5's prior (A5, A7). With $\nu_5$ W5's evaluation baseline and $\tilde k, \tilde n, g$ as in A5:
+
+```math
+\text{before: } \theta_5 \mid \text{data} \sim \operatorname{Beta}\big(1 + \tilde k,\ 1 + \tilde n - \tilde k\big) \qquad
+\text{after: } \theta_5 \mid \text{data} \sim \operatorname{Beta}\big(s_0\nu_5 + \tilde k,\ s_0(1 - \nu_5) + \tilde n - \tilde k\big),\ s_0 = \min(30, 2\tilde n/g).
+```
+
+The confidence, the excess, `credible` and the priority read the new posterior through the same formulas (A6, A7). No other key's estimate changes, nor W5's data, benchmark, evidence or reason. The ranking rule is `rank-v2`.
+
+**Decided by** EXP-0040 (ADR 0101 Amendment 1). On 12,288 simulated clean players at 30 games, W5 was ranked for 154 under the new prior against 322 under the flat one. The 95% Clopper–Pearson upper end, 0.0147, is inside the bar of 0.02. The guard's recall at 2 of a W5 flaw costing 0.06 points a game fell from 0.821 to 0.736 at 80 games. Its 90% Newcombe lower end, −0.0924, is inside the margin of −0.10.
+
+**Justified by** EXP-0040's Result 2: with W5's baseline row served as a peer row, `compute_estimates` calls `estimate_weakness`, which is this version's W5 estimate on every input, except the `model_baseline` mark that the ranking never reads. `lab/experiments/EXP-0040/dev/ship_check.py` checks this on the registered players: this version's cli with no emulation and the run's cli with the emulation give the same ranked list and the same estimates for every player, and both give the run's candidate numbers. The replay goldens change only in their header, because no replay fixture compares W5 with a benchmark. In the lab's golden responses, `lab-hangs`' W5 is no longer credible (A7).
 
 ## algo-7.1.1
 

@@ -43,7 +43,7 @@ async fn show_prints_this_builds_id() {
     let (code, out, _) = run(&["algo", "show"], None).await;
     assert_eq!(code, 0);
     assert!(out.starts_with(common::algorithm::id()), "{out}");
-    assert!(out.contains("rank-v1"), "{out}");
+    assert!(out.contains("rank-v2"), "{out}");
     let (code, json, _) = run(&["algo", "show", "--json"], None).await;
     assert_eq!(code, 0);
     assert_eq!(json.trim_end(), common::algorithm::manifest().trim_end());

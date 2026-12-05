@@ -16,7 +16,8 @@
 //!   confidence are still reported, but nothing is ranked: "not enough evidence yet";
 //! - W5 has no peer row by design (the opponents' W5 in games against the player is the
 //!   player's own W6 mirrored, ADR 0081), so [`model_baseline`] gives it the evaluation's own
-//!   prediction as its benchmark, with a flat prior ([`estimate_weakness_against_model`]);
+//!   prediction as its benchmark, and since `rank-v2` (EXP-0040) its prior, by the same rule
+//!   as a peer row ([`estimate_weakness_against_model`]);
 //! - with no in-window event, confidence is 0 and the percentile is `None`: we never express
 //!   certainty about a weakness that was never observed;
 //! - invalid points are skipped and counted, so no NaN or infinity reaches the output.
@@ -33,8 +34,10 @@ use crate::weakness::observe_game::T_WIN;
 
 /// The name of the ranking rule (ADR 0101's floor: [`RANK_MIN_EXCESS_PER_GAME`], the credible
 /// 80% interval, [`MIN_GAMES`], `MODEL_LOSS_PER_WINNING_EPISODE`). A change to the rule is a
-/// new name and a new algorithm version (ADR 0104, `algorithm/CHANGELOG.md`).
-pub const RANKING_VERSION: &str = "rank-v1";
+/// new name and a new algorithm version (ADR 0104, `algorithm/CHANGELOG.md`). `rank-v2`
+/// (EXP-0040, algo-8.0.0): W5 takes the champion's prior against its evaluation baseline,
+/// instead of the flat `Beta(1, 1)` of `rank-v1`.
+pub const RANKING_VERSION: &str = "rank-v2";
 /// Points older than this many days are outside the 6-month window (inclusive bound).
 pub const WINDOW_DAYS: f64 = 183.0;
 /// Fewer analysed games in the window than this gives `InsufficientData` (section 6.3).
@@ -195,14 +198,11 @@ pub fn estimate_weakness_with(i: &EstimateInput, rule: PriorRule) -> WeaknessEst
 }
 
 /// [`estimate_weakness`] against a [`model_baseline`] row (ADR 0101): the row sets the
-/// comparison (median, excess, the ranking floor), but the evaluation's prediction is no
-/// population of players, so it is not a prior: the posterior keeps the flat `Beta(1, 1)`.
+/// comparison (median, excess, the ranking floor), and since `rank-v2` (EXP-0040, ADR 0101
+/// Amendment 1) also the prior, by the same rule as a peer row: `{rate, min(N0, 2 n / games)}`.
 /// The estimate is marked `model_baseline`.
 pub fn estimate_weakness_against_model(i: &EstimateInput) -> WeaknessEstimate {
-    WeaknessEstimate {
-        model_baseline: true,
-        ..estimate_with_prior(i, Some((0.5, 2.0)), variant::current())
-    }
+    estimate_weakness_against_model_with(i, variant::current())
 }
 
 /// [`estimate_weakness_against_model`] under an explicit prior rule.
@@ -212,7 +212,7 @@ pub fn estimate_weakness_against_model_with(
 ) -> WeaknessEstimate {
     WeaknessEstimate {
         model_baseline: true,
-        ..estimate_with_prior(i, Some((0.5, 2.0)), rule)
+        ..estimate_with_prior(i, None, rule)
     }
 }
 

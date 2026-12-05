@@ -177,25 +177,36 @@ fn w5_ranks_a_player_who_throws_wins_away_and_not_a_clean_one() {
 }
 
 #[test]
-fn the_evaluation_is_a_yardstick_not_a_prior() {
-    // The evaluation's prediction is no population of players, so it does not shrink the rate:
-    // the posterior keeps the flat Beta(1, 1) prior and the row only sets the comparison.
+fn w5_is_shrunk_towards_its_baseline_like_every_key() {
+    // EXP-0040 (rank-v2): W5's estimate takes the champion's prior, centred on its evaluation
+    // baseline and worth at most two of the player's games, like every key with a peer row. The
+    // row still only marks the comparison as the evaluation's (`model_baseline`).
     use profile_core::stats::priority::estimate_weakness_against_model;
     let base = model_baseline(WeaknessKey::W5, Some(0.9)).expect("W5 has one");
     let pts = points(11, 21, 80);
-    let e = estimate_weakness_against_model(&EstimateInput {
+    let input = EstimateInput {
         key: WeaknessKey::W5,
         points: &pts,
         games_in_window: 80,
         band: Band::B3,
         reference: Some(&base),
         fatigue: 0.0,
-    });
-    assert_eq!(e.posterior.alpha, 1.0 + e.k);
-    assert_eq!(e.posterior.beta, 1.0 + e.n - e.k);
+    };
+    let e = estimate_weakness_against_model(&input);
+    let peer_rule = estimate_weakness(&input);
+    assert_eq!(e.posterior, peer_rule.posterior);
+    assert_eq!(e.credible, peer_rule.credible);
+    assert_eq!(e.priority, peer_rule.priority);
+    let s0 = (2.0 * e.n / 80.0).min(30.0);
+    let mu = base.pooled_rate.expect("a rate");
+    assert!((e.posterior.alpha - (s0 * mu + e.k)).abs() < 1e-12, "{e:?}");
+    assert!(
+        (e.posterior.beta - (s0 * (1.0 - mu) + e.n - e.k)).abs() < 1e-12,
+        "{e:?}"
+    );
+    assert_ne!(e.posterior.alpha, 1.0 + e.k, "no longer the flat prior");
     assert!(e.model_baseline);
     assert_eq!(e.band_median, Some(base.median));
-    assert!(e.credible);
 }
 
 fn model_estimate(
