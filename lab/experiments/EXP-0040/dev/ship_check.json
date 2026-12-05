@@ -21,9 +21,7 @@
     "differ": [],
     "fields": 12
   },
-  "registered_algorithm_ids": [
-    "algo-7.1.0+655b988093e6"
-  ],
+  "registered_algorithm_ids": ["algo-7.1.0+655b988093e6"],
   "registered_rerun_vs_results_candidate": {
     "differ": [],
     "fields": 12
