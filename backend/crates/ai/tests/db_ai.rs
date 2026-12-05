@@ -175,7 +175,8 @@ async fn concurrent_first_reports_get_distinct_versions(pool: PgPool) {
             async move {
                 let waiting: i64 = sqlx::query_scalar(
                     "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted \
-                     AND classid = 30001",
+                     AND classid = 30001 \
+                     AND database = (SELECT oid FROM pg_database WHERE datname = current_database())",
                 )
                 .fetch_one(&pool)
                 .await

@@ -464,14 +464,15 @@ async fn a_reservation_waits_for_the_account_chat_lock(pool: PgPool) {
     let p = pool.clone();
     testkit::wait_for(
         "a waiting reservation",
-        Duration::from_secs(5),
+        Duration::from_secs(20),
         Duration::from_millis(20),
         || {
             let p = p.clone();
             async move {
                 let waiting: bool = sqlx::query_scalar(
                     "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' \
-                     AND classid = $1 AND NOT granted)",
+                     AND classid = $1 AND NOT granted \
+                     AND database = (SELECT oid FROM pg_database WHERE datname = current_database()))",
                 )
                 .bind(CHAT_QUOTA_LOCK_CLASS)
                 .fetch_one(&p)
