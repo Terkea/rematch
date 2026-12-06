@@ -1,0 +1,35 @@
+{
+  "schema": "recheck-v1",
+  "hash": "b1d0db85d7b4ebf556f0a3d1900e5987dc8ca8722d82638a3aa24c6ed63ff951",
+  "claims": [
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on its own when its 80% interval lies",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is at least 0.02 points a game",
+      "value": 0.02,
+      "source": "json:algorithm/pipelines/champion.json#/flag/min_excess",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the p-value surrogate `1 - confidence`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 4,000 seeded random profiles",
+      "value": 4000,
+      "source": "literal:4000",
+      "rounding": "exact"
+    }
+  ],
+  "files": []
+}

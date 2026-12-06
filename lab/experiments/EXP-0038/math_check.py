@@ -113,15 +113,17 @@ def r0_design() -> None:
         "level: INTERVAL_LEVEL," in spec_text
         and "min_excess: RANK_MIN_EXCESS_PER_GAME," in spec_text
         and "prior: PriorRule::CHAMPION," in spec_text
-        and "let FlagRule::PerKey { level, min_excess } = spec.flag;" in pri
+        and "pub const CHAMPION_FLAG: FlagRule = FlagRule::PerKey {" in spec_text
+        and "FlagRule::PerKey { level, .. } => estimates" in pri
+        and "let min_excess = rule.min_excess();" in pri
     )
     spec_lines = source("backend/crates/profile-core/src/stats/posterior.rs") + spec_text + pri
     spec_form = {
         "let credible = reason == EstimateReason::Ok && above && excess >= RANK_MIN_EXCESS_PER_GAME;": [
-            "let credible = reason == EstimateReason::Ok && above && excess >= min_excess;"
+            "e.credible = e.reason == EstimateReason::Ok && sel && e.excess >= min_excess;"
         ],
         "post.interval.low > r.median,": [
-            "lower_bound(&post, level) > r.median,",
+            ".is_some_and(|m| lower_bound(&e.posterior, level) > m)",
             "    if level == INTERVAL_LEVEL {\n        return p.interval.low;\n    }",
         ],
         "estimate_with_prior(i, None, variant::current())": [
@@ -132,6 +134,9 @@ def r0_design() -> None:
             "estimate_weakness_against_model_by(i, &PipelineSpec::champion())"
         ],
         "..estimate_with_prior(i, None, rule)": ["..estimate_with_prior(i, None, spec)"],
+        "excess * train * confidence * (1.0 - fatigue)": [
+            "e.excess * e.trainability * e.confidence * (1.0 - e.fatigue)"
+        ],
     }
 
     def has(line: str) -> bool:

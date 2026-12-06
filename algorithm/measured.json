@@ -45,8 +45,8 @@
     },
     "pipeline.flag.level": {
       "value": 0.8,
-      "fixed_by": "ADR 0111",
-      "note": "every range in the product is an 80% interval; 95% ranges on 30 games are too wide to say anything"
+      "fixed_by": "ADR 0101",
+      "note": "ADR 0101 Decision 4 (the ranking floor) flags an estimate when its 80% interval's lower end lies above the benchmark median"
     },
     "pipeline.flag.min_excess": {
       "value": 0.02,
