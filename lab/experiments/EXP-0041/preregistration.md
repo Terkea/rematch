@@ -9,7 +9,7 @@
 
 ## 0. Value case
 
-- **The decision.** Is D3 reachable by any flagging rule at a detection cost the guard accepts? D3 asks that a clean player be shown a weakness at 30 games at most 0.05 of the time (ADR 0119). If it is reachable, which rule gets there?
+- Decision it informs: is D3 reachable by any flagging rule at a detection cost the guard accepts? D3 asks that a clean player be shown a weakness at 30 games at most 0.05 of the time (ADR 0119). If it is reachable, which rule gets there?
   - Today each of the 17 rankable keys is flagged on its own. The test is the 80% interval clearing the median plus the 0.02 floor (`per_key`, ADR 0101), so a clean player meets seventeen tests.
   - On the current champion (rank-v2) 1,645 of EXP-0040's 12,288 clean players, 0.134, were flagged at 30 games. Keys other than W5 flagged 0.123.
   - EXP-0038 and EXP-0039 moved the floor and EXP-0040 moved W5's prior. None of them changed how many tests a player meets.
@@ -19,7 +19,7 @@
   - its worst loss, over EXP-0001's five flaw types, in recall at 2 at 80 games, paired against the champion.
 
   The frontier of those points answers the issue's question directly: the least worst loss at which 0.05 is reached, and the least clean share within the margin (`math.md`, Results 5 and 9).
-- **The outcomes.** `decide` gives exactly one.
+- If the result is any one of the three outcomes below (`decide` gives exactly one), we act as follows.
   - **"ship"**: a candidate, Holm or BH at 0.3, meets D3 (shown, with Bonferroni over the two) and no flaw type's recall is shown to fall by 0.10. It ships as a major algorithm version, through its own pull request. That pull request carries the changes of section 9's "What a family-rule champion must fix", the CHANGELOG entry and an ADR amending ADR 0101. Before it merges, its cli must reproduce this run's candidate flags on the registered seeds.
   - **"reachable, not by a candidate"**: no candidate ships, but a grid rule reaches a clean share of at most 0.05 with a worst loss under 0.10 (point estimates). Nothing ships. A follow-up registers that rule, on new seeds, as a confirmatory test.
   - **"out of reach"**: no rule of the grid reaches 0.05 within the margin. Nothing ships, and we stop moving thresholds. D3's target goes back to the owner with the measured frontier. The owner then chooses among keeping 0.05 and accepting the frontier's least loss at 0.05, relaxing 0.05 to the frontier's least share within the margin, and narrowing the guard (for example, without W5, the frontier reported beside it). A change of detection or of ranking quantity (EXP-0010, #105) can also move the frontier itself.
@@ -30,16 +30,16 @@
   - W5 is the binding type, with about 32 chances in 80 games. If the model overstates W5's loss by 40%, "out of reach" falls to 0.62 and "reachable" rises to 0.38. With the clean shares also 20% lower, "reachable" is 0.94.
   - Our stated prediction: "out of reach" about 0.9, "reachable, not by a candidate" about 0.1, "ship" below 0.01. The 0.1 is our allowance for model error of the size the sensitivity shows, not a computed figure.
 - **Why run it when the model predicts it.** The decision goes to the owner, and it should rest on the product's frontier, not on a transcription. The lab forbids deciding on a re-implementation (`lab/experiments/README.md`), and EXP-0040's planning model was off by a quarter in one calibration. The run also measures the frontier without W5, which the model puts on the edge (0.050 against 0.075). It is the first experiment run through `--pipeline` with no edited data, which ADR 0120 names as the seam's proof. And it is cheap.
-- **Expected cost.** No engine, no database, no AI tokens. That is 32,256 profile calls (12,288 clean players at 30 and 60 games, and 7,680 flawed players at 80) and 376,320 rank calls (seventeen rules a player, and three more at 60 games).
+- Expected cost: no engine, no database, no AI tokens. That is 32,256 profile calls (12,288 clean players at 30 and 60 games, and 7,680 flawed players at 80) and 376,320 rank calls (seventeen rules a player, and three more at 60 games).
   - EXP-0040 spent 953.5 seconds of one core on 64,512 profile and 64,512 rank calls. At most that rate per call, this run is under 100 minutes of one core; about an hour is expected.
   - A feasibility run on scratch seeds measures it before the freeze (section 6). Kill rule for that run, set now: a peak above 1 GB or more than two hours of one core cuts the grid before the freeze. Holm and BH at 0.05 and 0.1 go first, since Result 3 puts them strictly inside the 0.2 rules.
   - About two days of maintainer time.
 - If it goes live (decided with the decision, ADR 0121 G16), it runs at `rerun: release`. The frontier moves only when an estimate or the flagging seam changes, and EXP-0013 guards the champion's 30-game share on every pull request.
-- **Value score:** impact 3 × uncertainty 1 ÷ cost 1 = 3.
+- Value score: impact 3 × uncertainty 1 ÷ cost 1 = 3.
   - Impact 3: D3 is a release KPI that no lever has met, and the outcome either changes what "credible" means for every player or sends D3's target back to the owner.
   - Uncertainty 1: the model predicts the outcome with little doubt. The run is the product's measurement of it.
   - Cost 1: about a CPU-hour.
-- **Cheaper alternative?** None that decides.
+- Cheaper alternative? None that decides.
   - The planning model decides nothing on its own (above).
   - EXP-0040's records hold only the champion's flags, not the confidences a family rule reads.
   - A tournament (ADR 0120, section 2) is not built yet, and its promotion needs a sealed holdout this question does not need: no rule of the frontier ships from it.
@@ -48,7 +48,7 @@
   - the flagging seam (#237) does not merge, or changes what `holm` or `bh` read;
   - EXP-0010 (#105) or EXP-0026 (#127) registers a ranking quantity that replaces the confidence the rules read;
   - an estimate of a generator key changes in the champion.
-- **Compute budget:** 32,256 `profile_calls` and 376,320 `rank_calls`; cap 150%.
+- Compute budget: 32,256 `profile_calls` and 376,320 `rank_calls`; cap 150%.
 
 ## 1. Question
 
