@@ -1,35 +1,7 @@
 {
   "schema": "recheck-v1",
-  "hash": "9420215ecb6c2f3c0bee2d7b4c86fdb2ac8f34ccb36164730743cc076b3b053d",
+  "hash": "38e6533bb27d4b36c0ce3aee3acf3ca0c882a4fdcd337d86a068eb96c409bbb5",
   "claims": [
-    {
-      "path": "algorithm/CHANGELOG.md",
-      "quote": "on its own when its 80% interval lies",
-      "value": 80,
-      "source": "literal:80",
-      "rounding": "exact"
-    },
-    {
-      "path": "algorithm/CHANGELOG.md",
-      "quote": "is at least 0.02 points a game",
-      "value": 0.02,
-      "source": "json:algorithm/pipelines/champion.json#/flag/min_excess",
-      "rounding": "exact"
-    },
-    {
-      "path": "algorithm/CHANGELOG.md",
-      "quote": "the p-value surrogate `1 - confidence`",
-      "value": 1,
-      "source": "literal:1",
-      "rounding": "exact"
-    },
-    {
-      "path": "algorithm/CHANGELOG.md",
-      "quote": "on 4,000 seeded random profiles",
-      "value": 4000,
-      "source": "literal:4000",
-      "rounding": "exact"
-    },
     {
       "path": "lab/experiments/EXP-0041/decision.md",
       "quote": "D3 to 0.05 in",
