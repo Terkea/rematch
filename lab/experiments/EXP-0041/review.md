@@ -137,3 +137,76 @@ Not checked by this critic:
 - the freeze commit `a6666d9e` and its claims.
 
 ## Part two: the result
+
+The part-one critic did not write this part. A fresh critic, who neither wrote nor ran the experiment, read `results.json`, `figures/frontier.png` and `run.out`, as committed in `1991a621`, against the registration frozen at `exp-0041-freeze` (`a6666d9e`).
+
+What it checked and found right:
+
+- **The frozen code.** `exp-0041-freeze` is an annotated tag on `a6666d9e`. `git diff exp-0041-freeze 1991a621` adds only `results.json`, `figures/frontier.png` and `run.out`. `analysis.py`'s sha256 is still `e73785e0…5be039e`, the hash in section 10.
+- **Reproduction, byte for byte.** I ran it once with `run_measured` in `rematch-lab:pa` (cli `algo-8.0.1+f5133b5aceb1`, the `algorithm_id` in `results.json`), under `--memory=3g --cpus=1 --network none`. The worktree was mounted read-only and the outputs went to a scratch directory. It exited 0 in 1,251 seconds with a peak of 216 MB. Its `results.json` and `figures/frontier.png` are byte-identical to the committed ones (`cmp`). `run.out` records 1,302.9 seconds and 403.2 MB for the registered run. The peaks differ between hosts and runs, and neither is near the 1 GB of section 0's kill rule.
+- **The budget.** Compute was 32,256 profile calls and 364,032 rank calls, the budget exactly.
+- **The rule, applied literally.** I recomputed every interval from the raw tables in `results.json`, with my own Clopper–Pearson and Newcombe (method 10, φ without continuity correction, as `newcombe_paired` has it), and then applied `decide` and `frontier` by hand.
+  - The candidate, BH at 0.3, flags 274 of 12,288 (0.0223). Its 95% Clopper–Pearson upper end is 0.025065, at most 0.05, so the primary holds. Its guard fails. The Newcombe 95% lower ends are −0.295 for W5, −0.174 for W1 and −0.169 for W9b, all below −0.10. W4.missed's is −0.066 and W7.traps's −0.005. So there is no ship.
+  - Over all five types, no rule has a share of at most 0.05 and a worst loss under 0.10. Every rule at or under 0.05 loses at least 0.1927 (per_key-0.94), and its interval's lower end, 0.1729, is far from 0.10. Every rule with a loss under 0.10 flags at least 0.1015 (per_key-0.85), with a lower end of 0.0962. No rule's intervals reach the other side either, so the five-type frontier is not flagged as close.
+  - Without W5, no rule reaches either. per_key-0.92 has the margin, with a worst loss of 0.0775 (W1 and W9b tie), but flags 0.0522 [0.0483, 0.0562]. per_key-0.94 flags 0.0398 [0.0364, 0.0434], under D3, but its worst loss is 0.1042 [0.0893, 0.1200] (W9b). Each misses on a different axis. Both rules' interval ends could reach, so `frontier` flags them too close to call.
+  - So `decide` gives **"out of reach"**, as recorded. The wording rule applies to the frontier without W5: "on the point estimates, too close to call at per_key-0.92, per_key-0.94".
+- **The numbers.** Every figure the author quotes matches `results.json`:
+  - the champion flags 1,686 of 12,288 (0.137, [0.131, 0.143]);
+  - over five types, $x^\dagger$ is 0.1015 [0.0962, 0.1070] at per_key-0.85 and $y^\dagger$ is 0.1927 [0.1729, 0.2123] at per_key-0.94;
+  - without W5, $x^\dagger$ is 0.0522 [0.0483, 0.0562] at per_key-0.92 and $y^\dagger$ is 0.1042 [0.0893, 0.1200] at per_key-0.94;
+  - at per_key-0.92, W5 loses 0.1504 [0.1325, 0.1682], and that sets its five-type point.
+- **The planning model held.** At per_key-0.92 it planned a share of 0.0498 against a measured 0.0522, and losses of 0.1568, 0.0737 and 0.0773 on W5, W1 and W9b against 0.1504, 0.0775 and 0.0775. The side of D3 that per_key-0.92 fell on is the whole difference between the two "out of reach" outcomes, as section 0 said it would be.
+
+### What the decision record must say plainly
+
+1. **The outcome, with its wording.** It is "out of reach". Without W5 it is "on the point estimates, too close to call at per_key-0.92, per_key-0.94". The two rules miss on different axes: per_key-0.92 on the share (0.0522), per_key-0.94 on the loss (0.1042). Over five types the call is not close.
+2. **The scope.** This holds in the lab only. A lab profile has five live keys, and a family rule there is a per-key threshold near its level over 17 on about two keys (`math.md`, Result 2). Nothing here says how Holm or BH behave in production. By Result 10 the lab's clean share is a lower bound on production's, rule by rule, and that bound says nothing about the detection cost in production.
+3. **What "out of reach" does to D3.** As section 9 registers, we stop moving flagging thresholds, and D3's lab target goes back to the owner with the measured frontier: each rule's point and intervals, and $x^\dagger$ and $y^\dagger$ with their intervals, over five types and without W5.
+4. **The prediction.** It was "out of reach but for W5" at about 0.55 and "out of reach" at about 0.4 (`power.json`: 0.585 and 0.415). The less likely of the two happened, on a margin of 0.0022 in per_key-0.92's share, a little over one standard error.
+5. **The champion's figure.** It is 1,686 of 12,288 (0.137) here, against EXP-0040's 1,645 (0.134). The draws are new, and the difference is within sampling noise. It is not a regression.
+6. **The follow-up.** The result points to revisiting D3's lab target with the owner, plus the 17-key generator that section 9 files whatever the outcome. A W5-specific change can't settle D3 alone, since even without W5 no rule reaches on the points. Per-key levels by key were registered for "but for W5" only, so filing them needs a reason beyond this outcome. A confirmation of the close rules on new seeds is the owner's to ask for, as Result 9 says.
+7. **The overclaims to avoid.**
+   - "D3 can't be met", or "D3 is impossible": the claim is about this grid, this guard flaw (0.06 points a game), this margin and this lab.
+   - "Family rules fail": they were not tested as family rules.
+   - "per_key-0.92 meets D3 without W5": it misses on the point.
+   - BH at 0.3's passing primary as a finding: the candidate was pro forma and fails its guard by a wide margin.
+
+### The decision against these points
+
+`decision.md` (at `a87884a8`) states all seven:
+
+1. is its first bullet and "The two close rules miss on different axes", with both rules, both axes and the close-call wording;
+2. is "The scope: the lab only", with Results 2 and 10;
+3. is "D3's target went back to the owner", which also records the owner's decision of 2026-12-06: keep the target at 0.05 and stop moving thresholds;
+4. is "The prediction", with `power.json`'s 0.415 and 0.585, the stated 0.4 and 0.55, and the 0.0022 that decided;
+5. is "The champion here", with the 60-game share, 0.3035;
+6. is "D3's target went back to the owner" and "## Next". Its first item is the lab with every key live, and the per-key priors stand in for a W5-specific route. Per-key levels by key are not filed, rightly for this outcome;
+7. is "What not to read into it", all four.
+
+Every number I compared against `results.json` matches: the frontiers, the candidate's table, the champion's, and the 60-game share (3,729 of 12,288). `math_check.out` N1 to N8 pass on the same numbers.
+
+There's no overclaim, but two phrases are a little stronger than the evidence:
+
+- "Flagging thresholds are exhausted" reads as general. It is scoped in the same sentence ("on this lab") and in "What not to read into it", so it stands as the owner's decision, not as a finding.
+- In the scope bullet, "makes a production D3 by thresholds no likelier" goes slightly past Result 10. That result bounds the share, rule by rule, but not the detection loss, which production may price differently. What the lab shows is narrower: no rule whose lab share is above 0.05 can meet D3 in production.
+
+I did not check Result 11's powers in "Next" (0.9996 and 0.7236) beyond `math_check` N8. Nor did I check the owner's decision itself, which the record states as given.
+
+`plain.md` has no overclaim:
+
+- "about one clean player in seven" is 0.137;
+- "failing to convert won positions" is W5 (section 1's example);
+- "two settings came within a whisker but neither made it" is the too-close call without W5;
+- the line on the all-weakness tests is the scope point, in plain words;
+- "What we still don't know" keeps the lab-only caveat.
+
+It leaves out the prediction, which a plain record needn't carry.
+
+The scorecard's D3 reason in `site/scripts/kpi-charts.mjs` (changed in `a87884a8`):
+
+- "EXP-0040 … it shipped" is right. `algorithm/CHANGELOG.md` records EXP-0040's W5 prior as shipped under `rank-v2`, the ranking this run's champion uses.
+- The EXP-0041 sentence says "reaches the target in the lab within the detection guard, so the thresholds stay". It is scoped to the lab, and it does not say "exhausted". "Across them" names the family rules. Read alone it could suggest they were judged as family rules, but "in the lab" bounds it, and the decision gives the reason.
+
+### Verdict, part two
+
+**The result stands: "out of reach"**, and without W5 it is too close to call at per_key-0.92 and per_key-0.94. The run reproduces byte for byte, the rule applied literally gives the recorded outcome, and every quoted number matches `results.json`. The decision states all seven points, with no overclaim.
