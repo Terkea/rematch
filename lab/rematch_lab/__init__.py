@@ -9,6 +9,7 @@
     found = lab.evaluate(fens, nodes=300_000)    # positions -> Stockfish searches (EXP-0008)
     judged = lab.judge(request)                  # games and searches -> judgements, accuracy
     observed = lab.observe(request)              # Lichess games -> eval-only weakness counts
+    ref = lab.reference(sides)                   # observed sides -> the band reference (T2)
     traj = lab.trajectory(players)               # rated games -> the trajectory verdict (EXP-0015)
     states = lab.timeline(players)               # series points -> change states (EXP-0014)
     goals = lab.focus_target(items)              # rate and peer -> the weekly target (EXP-0011)
@@ -40,6 +41,7 @@ from .bridge import (
     positions,
     profile,
     rank,
+    reference,
     tag_motifs,
     timeline,
     trainer_sources,
@@ -64,6 +66,7 @@ __all__ = [
     "positions",
     "profile",
     "rank",
+    "reference",
     "tag_motifs",
     "timeline",
     "trainer_sources",

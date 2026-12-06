@@ -131,5 +131,33 @@
     "experiment": "EXP-0001",
     "path": "backend/crates/bench/src/run.rs",
     "reason": "run() passes the champion spec to the harness instead of relying on the process-wide rule (ADR 0120, PR1); the players, the games and the scoring are untouched."
+  },
+  {
+    "adr": "docs/decisions/0124-the-lab-reads-points-lost-per-key-and-builds-the-band-reference.md",
+    "blob": "46cf616c5e986b4ffb1a61e6dce57d437b3d5b38",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/lib.rs",
+    "reason": "registers the new reference module only; the suite, the players and the scoring are untouched (ADR 0124)"
+  },
+  {
+    "adr": "docs/decisions/0124-the-lab-reads-points-lost-per-key-and-builds-the-band-reference.md",
+    "blob": "b2ae2fb6abbf144b08fc5d477acf190bba34562e",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/observe.rs",
+    "reason": "cli lab observe's KeyCount gains epl, serialised last; EXP-0001's bench run never calls observe (ADR 0124)"
+  },
+  {
+    "adr": "docs/decisions/0124-the-lab-reads-points-lost-per-key-and-builds-the-band-reference.md",
+    "blob": "b2ae2fb6abbf144b08fc5d477acf190bba34562e",
+    "experiment": "EXP-0009",
+    "path": "backend/crates/bench/src/observe.rs",
+    "reason": "each key gains epl, serialised after events and opportunities; with the epl lines removed the response is lab/fixtures/golden/observe-response.json, written by the cli before the change, byte for byte (the_fields_exp_0009_reads_are_the_golden_file_byte_for_byte), so accuracy, moves, the judgement counts, events and opportunities are unchanged (ADR 0124)"
+  },
+  {
+    "adr": "docs/decisions/0124-the-lab-reads-points-lost-per-key-and-builds-the-band-reference.md",
+    "blob": "31576765cf8869808b38cdac21fa6d832829f6bb",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/reference.rs",
+    "reason": "a new module, cli lab reference, which calls production's band-reference aggregation; the bench run never calls it (ADR 0124)"
   }
 ]
