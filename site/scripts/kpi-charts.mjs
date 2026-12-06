@@ -830,7 +830,20 @@ export function buildScorecard(board, history = null, opts = {}) {
       chart: "chart-calibration",
     });
   }
-  return { versions, champion, data, decisions, rows, board, fixture, history: Boolean(history) };
+  // Every arena version up to the champion, unwindowed: the sentences that name the version
+  // which made a change read it, so a change stays explained after it leaves the charts' window.
+  const past = perVersion(board, arenaVersions(board, Number.POSITIVE_INFINITY, champion));
+  return {
+    versions,
+    champion,
+    data,
+    past,
+    decisions,
+    rows,
+    board,
+    fixture,
+    history: Boolean(history),
+  };
 }
 
 function benchRow(
@@ -1653,8 +1666,6 @@ export function scorecardPage(model) {
 
   out.push("### The trajectory's trade-off", "");
   const t = model.data.filter((d) => d.trajectory);
-  const first = t[0]?.trajectory;
-  const lastT = t.at(-1)?.trajectory;
   out.push(
     chartBlock(
       "chart-trajectory",
@@ -1680,8 +1691,9 @@ export function scorecardPage(model) {
     ),
     "",
   );
-  if (first && lastT && t.length > 1) {
-    out.push(trajectoryNarrative(model, t), "");
+  const pastT = (model.past ?? model.data).filter((d) => d.trajectory);
+  if (pastT.length > 1) {
+    out.push(trajectoryNarrative(model, pastT), "");
   }
 
   out.push("### Motif tags", "");

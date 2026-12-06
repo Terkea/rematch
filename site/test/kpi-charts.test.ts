@@ -367,6 +367,16 @@ describe("the scorecard from the real leaderboard", () => {
 });
 
 describe("the trajectory sentence names the version that made the change", () => {
+  it("keeps the trade-off sentence when the change has left the chart's window", () => {
+    // The live page's champion is the newest version; the change that cut the false alarms
+    // (6.0.0) stays explained however many versions follow it.
+    const newest = arenaVersions(board).at(-1) as string;
+    const page = unmark(
+      scorecardPage(buildScorecard(board, null, { champion: newest, changelog, baseline })),
+    );
+    expect(page).toMatch(/The rule that shipped in 6\.0\.0, decided by .*EXP-0030/);
+    expect(page).toContain("excludes 0: this is a real loss of detection");
+  });
   it("credits the first version with the new rate, not the newest one", () => {
     const page = unmark(
       scorecardPage(
