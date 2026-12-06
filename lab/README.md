@@ -60,6 +60,26 @@ Regenerate the lock only in the image, then check it: `docker build --target bas
 - `tournaments/TRN-NNNN/`: one folder per tournament, many pipeline specs screened against the champion (`rematch_lab/tournament.py`, ADR 0120; [how to run one](tournaments/README.md)), and `tournaments/sealed-log.json`, every opening of a sealed set.
 - `findings.md`: the running log of every decided experiment.
 - `tests/`: the contract tests and the experiment rules' tests.
+- `benchmarks/clean17/reference.json`: the measured band rows behind the clean-player generator's W4.allowed and W9a (below).
+
+## Clean players with every live key
+
+`rematch_lab/generators.py` draws clean synthetic players (each key at exactly its peers' rate, or at `rho` times their odds) with every weakness key that production's default benchmark can rank. EXP-0002's generator, which EXP-0013 to EXP-0041 use, has five keys; this one has seven.
+
+Production ranks a key only when its estimate has a benchmark. The peer benchmark (ADR 0080) serves rows only for what an opponent's unenriched side measures exactly (`is_peer_comparable`): W1, W4.missed, W4.allowed, W7.traps, W9a and W9b. W5 is compared with the evaluation's own baseline (ADR 0101). The other ten `RANKABLE` keys are always `no_benchmark`, so their data can never change a ranking, and the generator gives them no series:
+
+- W6 and W7.prep are the player's own episodes mirrored (ADR 0081);
+- W2, W3.shallow, W3.deep, W8.basics, W8.advanced, W9c, W10 and W11 need the enrichment, which the opponent side never gets.
+
+The five EXP-0002 keys keep its registered design, imported from its frozen `analysis.py`, so on those keys this generator is EXP-0013's clean arm. W4.allowed (every eligible own move is a chance) and W9a (one chance in a clocked game) take their chance structure from production's detectors. Their rates and EPL per event come from the B1 to B3 rows of a band reference built by production's code (`cli lab observe`, then `cli lab reference`) over real Lichess rapid games. `python -m rematch_lab.generators measure` rebuilds the file, and `... design` prints every parameter with its source.
+
+Limits:
+
+- the keys are drawn independently, at exact rates, against exact benchmarks;
+- the two measured keys come from Lichess bands, not chess.com peers;
+- the opt-in Lichess band reference (`BENCHMARK_SOURCE=lichess-bands`) could make all seventeen keys live, but nothing in the lab measures the enrichment keys' rates, so that source is not modelled.
+
+A D3 measurement on this generator is a registered experiment, not a run of the generator.
 
 ## Credits
 

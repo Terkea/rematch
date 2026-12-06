@@ -1,0 +1,323 @@
+{
+  "provenance": {
+    "algorithm_id": "algo-8.0.1+f5133b5aceb1",
+    "command": "python -m rematch_lab.generators measure",
+    "counts": {
+      "failed": 3,
+      "games": 20000,
+      "lines": 20000,
+      "not_rapid": 0,
+      "not_standard": 0
+    },
+    "input": "exp29-cohort/2025-10/games.jsonl",
+    "input_lines_sha256": "7f88e4c1e6686d09ecb8ebed8b672d644d5b9a0a08295e7eb4b153789a3ecb2a",
+    "sides": 39994,
+    "start_search_nodes": 1000000
+  },
+  "rows": {
+    "W4.allowed": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.32147707095627936,
+        "low_sample": false,
+        "median": 0.006326801590279132,
+        "n_games": 9186,
+        "n_players": 6665,
+        "opps_per_game": 22.85521445678206,
+        "p25": 0.0028372851198846254,
+        "p75": 0.012007357486818809,
+        "pooled_rate": 0.0086592870615581
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.29754855140176045,
+        "low_sample": false,
+        "median": 0.004796168346364903,
+        "n_games": 14678,
+        "n_players": 10560,
+        "opps_per_game": 26.64838533860199,
+        "p25": 0.002420695644344449,
+        "p75": 0.008408610845831157,
+        "pooled_rate": 0.0061230489971749605
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.27249105858740624,
+        "low_sample": false,
+        "median": 0.003676996624031754,
+        "n_games": 8952,
+        "n_players": 6187,
+        "opps_per_game": 30.469839142091153,
+        "p25": 0.0019370051060923269,
+        "p75": 0.006258822490884094,
+        "pooled_rate": 0.004582682592405212
+      }
+    },
+    "W4.missed": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.2109740942355718,
+        "low_sample": false,
+        "median": 0.07436897104546787,
+        "n_games": 2701,
+        "n_players": 2296,
+        "opps_per_game": 3.1232876712328768,
+        "p25": 0.020684838721231228,
+        "p75": 0.18207912385336686,
+        "pooled_rate": 0.12399241346609767
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.21350076554243735,
+        "low_sample": false,
+        "median": 0.05305609356531935,
+        "n_games": 3470,
+        "n_players": 3010,
+        "opps_per_game": 2.7331412103746398,
+        "p25": 0.011813912731513443,
+        "p75": 0.1484085576341288,
+        "pooled_rate": 0.10301560522986082
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.19039990632897857,
+        "low_sample": false,
+        "median": 0.058123797225963704,
+        "n_games": 1655,
+        "n_players": 1452,
+        "opps_per_game": 2.493655589123867,
+        "p25": 0.015823447297605014,
+        "p75": 0.14544103135049874,
+        "pooled_rate": 0.10055730554882482
+      }
+    },
+    "W5": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.924892703862661,
+        "low_sample": false,
+        "median": 0.15700680954869742,
+        "n_games": 3621,
+        "n_players": 3012,
+        "opps_per_game": 1.0,
+        "p25": 0.07290239044203954,
+        "p75": 0.27911422235484695,
+        "pooled_rate": 0.19304059652029826
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.9056490384615384,
+        "low_sample": false,
+        "median": 0.11881913462743092,
+        "n_games": 5482,
+        "n_players": 4527,
+        "opps_per_game": 1.0,
+        "p25": 0.05316091103233189,
+        "p75": 0.21849588885324062,
+        "pooled_rate": 0.1517694272163444
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.8739837398373984,
+        "low_sample": false,
+        "median": 0.07901002139432628,
+        "n_games": 3054,
+        "n_players": 2522,
+        "opps_per_game": 1.0,
+        "p25": 0.025865711388385206,
+        "p75": 0.17653966872463392,
+        "pooled_rate": 0.12082514734774066
+      }
+    },
+    "W6": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.5,
+        "low_sample": false,
+        "median": 0.8597264676342606,
+        "n_games": 3213,
+        "n_players": 2795,
+        "opps_per_game": 1.0,
+        "p25": 0.7658904638194735,
+        "p75": 0.9271034305971259,
+        "pooled_rate": 0.83348895113601
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.5,
+        "low_sample": false,
+        "median": 0.8945024715464406,
+        "n_games": 4566,
+        "n_players": 4047,
+        "opps_per_game": 1.0,
+        "p25": 0.8091660903601862,
+        "p75": 0.9511621179968999,
+        "pooled_rate": 0.8661848445028472
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.5,
+        "low_sample": false,
+        "median": 0.9255289906500058,
+        "n_games": 2561,
+        "n_players": 2201,
+        "opps_per_game": 1.0,
+        "p25": 0.8501035215968836,
+        "p75": 0.9706431539148402,
+        "pooled_rate": 0.8957438500585708
+      }
+    },
+    "W7.prep": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.2702710857898141,
+        "low_sample": false,
+        "median": 0.3269106999143229,
+        "n_games": 9186,
+        "n_players": 6665,
+        "opps_per_game": 1.0,
+        "p25": 0.26833245731071953,
+        "p75": 0.38936156212914347,
+        "pooled_rate": 0.33104724580883954
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.2644966517013609,
+        "low_sample": false,
+        "median": 0.24729872407315068,
+        "n_games": 14678,
+        "n_players": 10560,
+        "opps_per_game": 1.0,
+        "p25": 0.1776573459865367,
+        "p75": 0.32721217096325805,
+        "pooled_rate": 0.2580051778171413
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.25071199627055024,
+        "low_sample": false,
+        "median": 0.1815212034553987,
+        "n_games": 8952,
+        "n_players": 6187,
+        "opps_per_game": 1.0,
+        "p25": 0.11577858550628542,
+        "p75": 0.26303016679934527,
+        "pooled_rate": 0.19772117962466487
+      }
+    },
+    "W7.traps": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.371346137417999,
+        "low_sample": false,
+        "median": 0.45397338519773706,
+        "n_games": 9186,
+        "n_players": 6665,
+        "opps_per_game": 1.0,
+        "p25": 0.3596815345952955,
+        "p75": 0.5505621919173709,
+        "pooled_rate": 0.45634661441323754
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.3078286039397764,
+        "low_sample": false,
+        "median": 0.27881118852172826,
+        "n_games": 14678,
+        "n_players": 10560,
+        "opps_per_game": 1.0,
+        "p25": 0.19846299367664352,
+        "p75": 0.37016751571806567,
+        "pooled_rate": 0.2901621474315302
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.2675446869002414,
+        "low_sample": false,
+        "median": 0.15836496963222543,
+        "n_games": 8952,
+        "n_players": 6187,
+        "opps_per_game": 1.0,
+        "p25": 0.10680760085147005,
+        "p75": 0.22124340538874915,
+        "pooled_rate": 0.17024128686327078
+      }
+    },
+    "W9a": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.4089906182300443,
+        "low_sample": false,
+        "median": 0.02433388542755083,
+        "n_games": 9186,
+        "n_players": 6665,
+        "opps_per_game": 1.0,
+        "p25": 0.004901585422744412,
+        "p75": 0.07353773154258988,
+        "pooled_rate": 0.05366862617025909
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.41913968859038486,
+        "low_sample": false,
+        "median": 0.022169348440349467,
+        "n_games": 14678,
+        "n_players": 10560,
+        "opps_per_game": 1.0,
+        "p25": 0.002554920050081045,
+        "p75": 0.09037542091093137,
+        "pooled_rate": 0.06894672298678294
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.4213365393664314,
+        "low_sample": false,
+        "median": 0.05671621090578696,
+        "n_games": 8950,
+        "n_players": 6185,
+        "opps_per_game": 1.0,
+        "p25": 0.013216965345766619,
+        "p75": 0.15443435066394637,
+        "pooled_rate": 0.10670391061452514
+      }
+    },
+    "W9b": {
+      "B1": {
+        "cell_games": 9186,
+        "epl_per_event": 0.37847805976427007,
+        "low_sample": false,
+        "median": 0.1525062444799184,
+        "n_games": 194,
+        "n_players": 189,
+        "opps_per_game": 4.5,
+        "p25": 0.1301470451696228,
+        "p75": 0.17682183918672884,
+        "pooled_rate": 0.15463917525773196
+      },
+      "B2": {
+        "cell_games": 14678,
+        "epl_per_event": 0.33872147095883975,
+        "low_sample": false,
+        "median": 0.10872228054187466,
+        "n_games": 436,
+        "n_players": 413,
+        "opps_per_game": 6.137614678899083,
+        "p25": 0.06650246380386161,
+        "p75": 0.16383538736813816,
+        "pooled_rate": 0.12219730941704036
+      },
+      "B3": {
+        "cell_games": 8952,
+        "epl_per_event": 0.31957783515924165,
+        "low_sample": false,
+        "median": 0.0831234230636101,
+        "n_games": 512,
+        "n_players": 479,
+        "opps_per_game": 6.4296875,
+        "p25": 0.04397923575931597,
+        "p75": 0.1388855694414037,
+        "pooled_rate": 0.10024301336573511
+      }
+    }
+  }
+}
