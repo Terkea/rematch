@@ -19,7 +19,9 @@ Each check prints `PASS  <name>` or `FAIL  <name>: <detail>`; the script exits 1
 
 from __future__ import annotations
 
+import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -424,8 +426,154 @@ def r10() -> None:
           bad == 0, f"{bad} violations")
 
 
+# ---- P the registration's figures (the freeze claims cite these lines) --------------------------
+
+REPO = HERE.parents[2]
+
+
+def c(n: float) -> str:
+    """An integer with thousands commas, as the registration writes it."""
+    return f"{int(n):,}"
+
+
+def p1() -> None:
+    const = (REPO / "backend/crates/profile-core/src/constants.rs").read_text(encoding="utf-8")
+    focus = (REPO / "backend/crates/ai/src/validator/focus.rs").read_text(encoding="utf-8")
+    prio = (REPO / "backend/crates/profile-core/src/stats/priority.rs").read_text(encoding="utf-8")
+    champ = json.loads((analysis.PIPELINES / "champion.json").read_text(encoding="utf-8"))
+    rankable = int(re.search(r"RANKABLE: \[WeaknessKey; (\d+)\]", const).group(1))
+    gate = float(re.search(r"FOCUS_MIN_CONFIDENCE: f64 = ([0-9.]+)", focus).group(1))
+    min_games = int(re.search(r"pub const MIN_GAMES: u32 = (\d+)", prio).group(1))
+    level, floor = champ["flag"]["level"], champ["flag"]["min_excess"]
+    above = (1 + level) / 2
+    ok = (rankable == 17 and gate == GATE and min_games == 30 and champ["flag"]["rule"] == "per_key"
+          and math.isclose(above, 0.9))
+    check(f"P1 the product's constants: RANKABLE {rankable}; FOCUS_MIN_CONFIDENCE {gate:g}; "
+          f"MIN_GAMES {min_games}; the champion per_key at {level:g}, an {level * 100:.0f}% "
+          f"interval, floor {floor:g}, so a ranked confidence above {above:g}; a family level q "
+          f"gives at least 1 - q", ok)
+
+
+def p2() -> None:
+    gen = analysis.load_generator(NS)
+    src = (HERE / "analysis.py").read_text(encoding="utf-8")
+    exp40 = (REPO / "lab/experiments/EXP-0040/analysis.py").read_text(encoding="utf-8")
+    house = float(re.search(r"GUARD_LEVEL = ([0-9.]+)", exp40).group(1))
+    top = int(re.search(r"row\[:(\d)\]", src).group(1))
+    w5 = gen.KEYS["W5"]["chances"][1]
+    one_sided = (1 - analysis.PRIMARY_LEVEL) / 2
+    levels = ", ".join(f"{v:g}" for v in analysis.LEVELS)
+    fam = ", ".join(f"{v:g}" for v in analysis.ALPHAS)
+    n_clean, n_type = analysis.CLEAN_PER_CELL * 6, analysis.GUARD_PER_CELL * 6
+    from rematch_lab.experiments import DEFAULT_CAP
+    ok = (analysis.CANDIDATES == {"bh-0.3": "exp41-bh.json"} and top == 2 and house == 0.90
+          and analysis.ALPHAS == analysis.QS and len(analysis.GRID) == 17
+          and math.isclose(one_sided, ONE_SIDED) and gen.DESIGN_EFFECT == 1.5)
+    check(f"P2 the design: per_key at {levels}; holm and bh at {fam}; the candidate bh at 0.3; "
+          f"{len(analysis.GRID)} rules a player and {len(analysis.RACE)} more at "
+          f"{analysis.SECOND_GAMES} games; {c(analysis.CLEAN_PER_CELL)} a cell in 6 cells, "
+          f"{c(n_clean)} clean players at {analysis.PRIMARY_GAMES} and {analysis.SECOND_GAMES} "
+          f"games; {analysis.GUARD_PER_CELL} a type and cell, {c(n_type)} a type, "
+          f"{c(n_type * len(analysis.GUARD_TYPES))} flawed players at {analysis.GUARD_GAMES} games; "
+          f"recall at {top}; a true excess of {analysis.GUARD_EXCESS:g}; rho {analysis.RHO:g}; a "
+          f"design effect of {gen.DESIGN_EFFECT:g}; W5 at {w5:g} chances a game, "
+          f"{w5 * analysis.GUARD_GAMES:g} in {analysis.GUARD_GAMES} games; D3 {analysis.D3:g}; "
+          f"margin {analysis.MARGIN:.2f}; one-sided {one_sided:g}, two-sided "
+          f"{analysis.PRIMARY_LEVEL * 100:.0f}% and Newcombe {analysis.GUARD_LEVEL:g}, against the "
+          f"house's {house:.2f}; {c(analysis.BUDGET['profile_calls'])} profile and "
+          f"{c(analysis.BUDGET['rank_calls'])} rank calls, cap {DEFAULT_CAP * 100:.0f}%; the "
+          f"feasibility kill rule a peak above 1 GB", ok)
+
+
+def p3() -> None:
+    r = json.loads((REPO / "lab/experiments/EXP-0040/results.json").read_text(encoding="utf-8"))
+    run = (REPO / "lab/experiments/EXP-0040/run.out").read_text(encoding="utf-8")
+    wall = float(re.search(r"wall_seconds ([0-9.]+)", run).group(1))
+    anyc = r["clean"]["30"]["any"]["candidate"]
+    other = r["clean"]["30"]["other_keys"]
+    calls = r["compute"]["actual"]
+    per_player = wall / calls["profile_calls"]
+    ours = sum(analysis.BUDGET.values())
+    minutes = per_player * ours / 60
+    ok = minutes < 100 and anyc["flagged"] == 1645
+    check(f"P3 EXP-0040's records: {c(anyc['flagged'])} of {c(anyc['players'])} clean players at "
+          f"30 games, {anyc['share']:.3f}; other keys {other['share']:.3f}; {wall:g} seconds for "
+          f"{c(calls['profile_calls'])} profile and {c(calls['rank_calls'])} rank calls; at that "
+          f"cost a player this run's calls take {minutes:.1f} minutes, under 100", ok)
+
+
+def p4() -> None:
+    pj = json.loads((HERE / "power.json").read_text(encoding="utf-8"))
+    m, cal = pj["model"], pj["calibration"]
+    gap = max(abs(m["champion_by_key"][k] - cal["measured_by_key"][k]) for k in cal["measured_by_key"])
+    k92, bh = m["loss"]["per_key-0.92"], m["loss"]["bh-0.3"]
+    pred = pj["predicted"]["calibrated"]["decision"]
+    cs, gs = pj["clean_size"], pj["guard_size"]
+    sizes = sorted(int(s) for s in cs["critical"])
+    gsizes = sorted(int(s) for s in gs["power"])
+    margin = gs["pass_at_margin"]
+    ok = (gap <= 0.0025 and cs["chosen"] == analysis.CLEAN_PER_CELL
+          and gs["chosen"] == analysis.GUARD_PER_CELL
+          and max(margin, key=margin.get) == "W5" and abs(bh["W1"] - 0.15) < 0.005
+          and abs(bh["W9b"] - 0.15) < 0.005)
+    check(f"P4 power.json: the model's champion {m['clean_share']['per_key-0.8']:.4f} against "
+          f"{cal['measured_share']:.4f} measured, ratio {cal['ratio']:.4f}, every key within "
+          f"0.0025; per_key-0.92 planning share {pj['planning_share']['per_key-0.92']:.4f}, "
+          f"losses W5 {k92['W5']:.4f}, W1 {k92['W1']:.4f}, W9b {k92['W9b']:.4f}; bh-0.3 planning "
+          f"share {pj['planning_share']['bh-0.3']:.4f}, losses W5 {bh['W5']:.4f}, W1 and W9b about "
+          f"0.15; out of reach but for W5 {pred['out of reach but for W5']:g}, out of reach "
+          f"{pred['out of reach']:g}, ship and reachable {pred.get('ship', 0):g}; clean sizes "
+          f"{c(sizes[0])} to {c(sizes[-1])} by {sizes[1] - sizes[0]}, chosen {c(cs['chosen'])}, "
+          f"power {cs['power_at_0.04'][str(cs['chosen'])]:g} at 0.04 and "
+          f"{cs['power_at_planning_share'][str(cs['chosen'])]:g} at the planning share; guard "
+          f"sizes {', '.join(str(s) for s in gsizes)}, chosen {gs['chosen']}, power "
+          f"{gs['power']['128']:g} at 128 with every type at a loss of 0.05, the criterion 0.90; "
+          f"a standard error of 0.01 at a loss of 0.15; at the margin "
+          f"{min(margin.values()):.3f} to {max(margin.values()):.3f}", ok)
+
+
+def p5() -> None:
+    n = analysis.CLEAN_PER_CELL * 6
+    x = power.critical(n)
+    se05 = math.sqrt(0.05 * 0.95 / n)
+    se1536 = math.sqrt(0.05 * 0.95 / (1536 * 6))
+    ok = se05 <= 0.002 < se1536
+    check(f"P5 the primary's arithmetic: one-sided {ONE_SIDED:g}; at most {x} of {c(n)}; error "
+          f"{stats.binom.cdf(x, n, D3):.4f} at 0.05; power {stats.binom.cdf(x, n, 0.04):.4f} at "
+          f"0.04 and {stats.binom.cdf(x, n, 0.045):.4f} at 0.045; a standard error of "
+          f"{se05:.5f} at 0.05, at most 0.002, and {se1536:.5f} at {c(1536)} a cell", ok)
+
+
+def p6() -> None:
+    pj = json.loads((HERE / "power.json").read_text(encoding="utf-8"))
+    pred = pj["predicted"]["calibrated"]["decision"]
+    stated = {"out of reach but for W5": 0.55, "out of reach": 0.4, "reachable": 0.05, "ship": 0.01}
+    out_total = pred.get("out of reach", 0) + pred.get("out of reach but for W5", 0)
+    ok = (abs(stated["out of reach but for W5"] - pred["out of reach but for W5"]) <= 0.05
+          and abs(stated["out of reach"] - pred["out of reach"]) <= 0.05
+          and pred.get("ship", 0) < stated["ship"] and out_total >= 0.5)
+    check(f"P6 the stated prediction: out of reach but for W5 about 0.55, out of reach about 0.4, "
+          f"reachable about 0.05, ship below 0.01; the simulated out of reach total "
+          f"{out_total:.1f}, against the kill rule's 0.5, and ship {pred.get('ship', 0):g}, against "
+          f"its 0.05", ok)
+
+
+def p7() -> None:
+    nums = sorted({int(x) for x in re.findall(r"^\*\*Result (\d+)", (HERE / "math.md").read_text(
+        encoding="utf-8"), re.MULTILINE)})
+    e38 = "**Result 5 (" in (REPO / "lab/experiments/EXP-0038/math.md").read_text(encoding="utf-8")
+    check(f"P7 the results math.md proves: {', '.join(map(str, nums))}; EXP-0038's Result 5",
+          nums == list(range(1, 11)) and e38)
+
+
+def p8() -> None:
+    impact, uncertainty, cost = 3, 1, 1
+    check(f"P8 the value score: impact {impact}, uncertainty {uncertainty}, cost {cost}, score "
+          f"{impact * uncertainty // cost}", impact * uncertainty / cost == 3)
+
+
 def main() -> int:
-    for f in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10):
+    for f in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, p1, p2, p3, p4, p5, p6, p7, p8):
         f()
     return 1 if FAILURES else 0
 

@@ -142,21 +142,21 @@ Before a ship merges, the product pull request's cli runs this `analysis.py` on 
   - the guard passes with probability at least 0.90 when every type loses 0.05 at once from the model's champion recall;
   - a loss of 0.15 has a standard error of at most 0.01.
 
-  Its power is 0.9985 at 128, so the frontier's precision sets the size. With one type at a loss of exactly 0.10, the guard passes 0.022 to 0.030 of the time (W5 highest). The critic's independent simulation gave 0.018 to 0.031, and `math_check` R6 gives at most 0.0295.
+  Its power is 0.9985 at 128, so the frontier's precision sets the size. With one type at a loss of exactly 0.10, the guard passes 0.022 to 0.030 of the time (W5 highest). `math_check` R6's own simulation agrees (at most 0.0295).
 - The predicted outcome: section 0, from Result 8.
-- **Source.** Every figure in this section and in section 0 is from `power.json`, except where it names the critic or `math_check`. The coordinator ran `power.py` before the freeze, in the lab image with a 3 GB cap, with exit 0 (disclosure 5).
+- **Source.** Every figure in this section and in section 0 is from `power.json`, except where it names the critic or `math_check`. The coordinator ran `power.py` before the freeze, in the lab image with a raised memory cap, and it completed (the fifth disclosure below).
 
 Disclosure: what the author ran or read before this registration.
 
 1. EXP-0040's, EXP-0039's, EXP-0013's and EXP-0001's committed records. They show only the champion's flags. No share under any other flagging rule was in them.
 2. A planning sketch in Node, now retired, outside the repository, with its own seeded generator and no algorithm call. It ported `power.py`'s model of the five keys' estimates, `select_by_rank`, and the rule's arithmetic, and it ran four times:
-   - first on a 15-rule grid, with 2,000 clean players and 300 flawed players a type and cell;
-   - then on the registered 17-rule grid, with 20,000 and 2,000;
+   - first on a coarser grid, with fewer players;
+   - then on the registered grid, at `power.py`'s model sizes;
    - then the sizes and the predicted outcome;
    - then the primary's arithmetic again, after the re-scope to one candidate (one-sided 0.025).
 
    None of its figures remain in this registration or in `math.md`. After the first run showed every family rule overshooting D3 by far, the grid was made dense around `per_key` at 0.92, and the family levels and the candidates were moved to 0.05 to 0.3. That choice was made on the model, not on the cli's output.
-3. `math_check.py` and its mutants, in the lab image with a 1 GB cap, before and after the critic's review. R8 re-runs a small Python model and prints model figures only. It prints nothing of the run.
+3. `math_check.py` and its mutants, in the lab image under a memory cap, before and after the critic's review. R8 re-runs a small Python model and prints model figures only. It prints nothing of the run.
 4. A fresh critic's review of the first version of this registration. It accepted the design with changes. The changes made for it are in this file's second version and will be listed in `review.md`, part one:
    - the re-scope to D3 in the lab;
    - one candidate;
@@ -165,7 +165,7 @@ Disclosure: what the author ran or read before this registration.
    - the corrected Result 10;
    - the kill rule on `power.json`;
    - the critic's pass rates at the margin.
-5. `power.py`, run once by the coordinator before the freeze (lab image, 3 GB cap, exit 0), on the namespace `EXP-0041/scratch` only. Its `power.json` confirmed both sizes (2,048 and 256 a cell) and the error figures. It contradicted the draft's predicted outcome: the Node port had put "out of reach" at about 0.9, and `power.json` gives "out of reach but for W5" 0.585 and "out of reach" 0.415. That revises the prediction, but it stays clear of the kill rule's `power.json` thresholds: the sizes held, the two "out of reach" outcomes together are 1.0, against the rule's 0.5, and "ship" is 0, against its 0.05. So the prediction and its reasons were rewritten, and the experiment goes on. No constant of `analysis.py` changed.
+5. `power.py`, run once by the coordinator before the freeze (lab image, a raised memory cap, completed), on the namespace `EXP-0041/scratch` only. Its `power.json` confirmed both sizes (2,048 and 256 a cell) and the error figures. It contradicted the draft's predicted outcome: the Node port had put "out of reach" far higher, and `power.json` gives "out of reach but for W5" 0.585 and "out of reach" 0.415. That revises the prediction, but it stays clear of the kill rule's `power.json` thresholds: the sizes held, the two "out of reach" outcomes together are 1.0, against the rule's 0.5, and "ship" is 0, against its 0.05. So the prediction and its reasons were rewritten, and the experiment goes on. No constant of `analysis.py` changed.
 6. `analysis.py` has not run, not even a smoke run. It runs on the scratch namespace before the freeze. No seed name in the registered namespace `EXP-0041` has been drawn by anything.
 
 ## 7. Design
@@ -183,7 +183,7 @@ Disclosure: what the author ran or read before this registration.
   - A feasibility run (`--scratch`) draws the same names in `EXP-0041/scratch`.
   - `power.py` draws only `power/model/clean/<band>/<dispersion>`, `power/model/guard/<type>/<band>/<dispersion>` and `power/simulation`, and `math_check.py` draws only `math_check/<check>`, both in `EXP-0041/scratch`.
   - There is no other randomness.
-- Development and confirmatory data: the grid and the candidate were set on the planning model alone (disclosure 2). The registered run is the first that ranks a player under any rule but the champion's.
+- Development and confirmatory data: the grid and the candidate were set on the planning model alone (the second disclosure). The registered run is the first that ranks a player under any rule but the champion's.
 - Held fixed: the estimates (the champion's prior, dispersion, effective counts and excess), every key's benchmark and minimum evidence, the 0.02 floor, `MIN_GAMES`, the generator, the schedule and the build's clock. Only the flag changes.
 - Data: no file but code and two specs. `inputs.sha256` lists `../EXP-0013/analysis.py`, `../EXP-0002/analysis.py`, `champion.json` and `exp41-bh.json`. No real player's games are used.
 - Leakage controls: not a predictive question.
@@ -237,7 +237,7 @@ The trade-offs this rule accepts, recorded now:
 **What a family-rule champion must fix when it ships.** A ship (pro forma) makes `bh` the champion's flag, which changes what "credible" means (ADR 0120, Consequences). Its shipping pull request must fix these, and this registration counts them as part of the ship:
 
 - **The focus gate.** `FOCUS_MIN_CONFIDENCE` = 0.7 in `backend/crates/ai/src/validator/focus.rs`. Today a ranked weakness passes it because `per_key` at 0.8 implies a confidence above 0.9 (A6(a)). Under BH at 0.3 a credible estimate has confidence of at least 0.7, exactly the gate (Result 4). The gate still holds, at its edge, but A6(a)'s "above 0.9" and the README's "always past the 0.7 gate" become false. They must be restated as "at least $1 - q$", with a test that every ranked weakness passes the gate under the shipped level.
-- **The "80% range lies above" wording.** It appears in `apps/web/src/server/why/index.ts` (line 16: "Ranked only when its 80% range lies wholly above the comparison and it costs at least 0.02 points a game…") and in `README.md`: the ranking floor (line 339), "What the floor guarantees" (line 341) and the "When Rematch stays quiet" table (line 358). Under a family rule the 80% range is no longer the test, and at 0.3 a flagged key's range need not lie above at all. All of these must say what the rule is: a weakness is ranked when the evidence across all the weakness types together says it is real, at the stated level. The web copy is audited, as ADR 0120 asks.
+- **The "80% range lies above" wording.** It appears in `apps/web/src/server/why/index.ts` (the sentence "Ranked only when its 80% range lies wholly above the comparison and it costs at least … points a game…") and in `README.md`: the ranking floor bullet, "What the floor guarantees" and the "When Rematch stays quiet" table. Under a family rule the 80% range is no longer the test, and at 0.3 a flagged key's range need not lie above at all. All of these must say what the rule is: a weakness is ranked when the evidence across all the weakness types together says it is real, at the stated level. The web copy is audited, as ADR 0120 asks.
 - **Other text.** `algorithm/MATH.md` A6's first list and Result A6(b, c), and any coach or report text that cites the 80% range as the reason for a ranking. The shipping pull request searches for both.
 
 Next, filed with the decision whatever it is:

@@ -1,0 +1,1632 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "D3 to 0.05 in",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "can reach 0.05 at",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "weakness at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 0.05 of",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "champion (rank-v2), 1,645 of",
+      "value": 1645,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "of EXP-0040's 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "flagged at 30 games,",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "30 games, 0.134, and",
+      "value": 0.134,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "W5 flagged 0.123. EXP-0038",
+      "value": 0.123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "recall at 2 at",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "2 at 80 games,",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "(`math.md`, Results 5 and",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "5 and 9).",
+      "value": 9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "level over 17 on",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "(`math.md`, Result 2): it",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "pays the 17-key divisor",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "need a 17-key generator",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "rule (Result 10).",
+      "value": 10,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "predicted below 0.01): the",
+      "value": 0.01,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "BH at 0.3, meets",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at one-sided 0.025, and",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "fall by 0.10. It",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 0.05 and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "loss under 0.10, over",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "rule reaches 0.05 within",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "loss at 0.05, each",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "(`math.md`, Result 9) is",
+      "value": 9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "(`math.md`, Result 8, from",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "measured champion: 0.1334 against",
+      "value": 0.1334,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.1334 against 0.1339 in",
+      "value": 0.1339,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "ratio of 1.0038. Each",
+      "value": 1.0038,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "is within 0.0025.",
+      "value": 0.0025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "`per_key` at 0.92 is",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share is 0.0498, just",
+      "value": 0.0498,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "just under 0.05. There",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "W5 loses 0.1568 of",
+      "value": 0.1568,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "recall at 2, and",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "W9b lose 0.0737 and",
+      "value": 0.0737,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.0737 and 0.0773.",
+      "value": 0.0773,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "BH at 0.3, flags",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.3, flags 0.0229 of",
+      "value": 0.0229,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "It loses 0.2754 on",
+      "value": 0.2754,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "and about 0.15 on",
+      "value": 0.15,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "for W5\" 0.585, \"out",
+      "value": 0.585,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "of reach\" 0.415, and",
+      "value": 0.415,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "a candidate\" 0. The",
+      "value": 0,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.92`'s measured",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "or under 0.05, which",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "W5\" about 0.55, \"out",
+      "value": 0.55,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "reach\" about 0.4, \"reachable,",
+      "value": 0.4,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "candidate\" about 0.05, and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "\"ship\" below 0.01. The",
+      "value": 0.01,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "0.01. The 0.05 is",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "or the 17-key generator",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": " - 32,256 profile",
+      "value": 32256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "profile calls: 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "players at 30 and",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "30 and 60 games,",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "games, and 7,680 flawed",
+      "value": 7680,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "players at 80.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": " - 364,032 rank",
+      "value": 364032,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "more at 60 games.",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "EXP-0040 spent 953.5 seconds",
+      "value": 953.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "core on 64,512 profile",
+      "value": 64512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "profile and 64,512 rank",
+      "value": 64512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "is under 100 minutes",
+      "value": 100,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "peak above 1 GB,",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "BH at 0.05 and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05 and 0.1 go",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "the champion's 30-game share",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "score: impact 3 ×",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": "× uncertainty 1 ÷",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": "÷ cost 1 =",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": "1 = 3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": " - Impact 3: D3",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": " - Uncertainty 1: no",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": " - Cost 1: about",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P8 the value score:"
+    },
+    {
+      "quote": "together) below 0.5 or",
+      "value": 0.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "\"ship\" above 0.05. Then",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "Compute budget: 32,256 `profile_calls`",
+      "value": 32256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`profile_calls` and 364,032 `rank_calls`;",
+      "value": 364032,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`rank_calls`; cap 150%",
+      "value": 150,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "often. At 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "has about 32 chances",
+      "value": 32,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "chances in 80 games,",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "on a 17-key generator.",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "players at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "less than 0.10 of",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "2 at 80 games.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "H0c: its 30-game clean",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "is above 0.05, or",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "recall at 2 falls",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "falls by 0.10 or",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "lab (Result 2). The",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "backbone (Result 1).",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "and Result 10 adds",
+      "value": 10,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "flag (Result 9).",
+      "value": 9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "`per_key` at 0.8, floor",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.8, floor 0.02 |",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "`bh` at 0.3, floor",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.3, floor 0.02 |",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "`per_key` at 0.85, 0.9,",
+      "value": 0.85,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at 0.85, 0.9, 0.92,",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.85, 0.9, 0.92, 0.94,",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.9, 0.92, 0.94, 0.95,",
+      "value": 0.94,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.92, 0.94, 0.95, 0.96,",
+      "value": 0.95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.94, 0.95, 0.96, 0.98,",
+      "value": 0.96,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.95, 0.96, 0.98, 0.99;",
+      "value": 0.98,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.96, 0.98, 0.99; `holm`",
+      "value": 0.99,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`holm` at 0.05, 0.1,",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at 0.05, 0.1, 0.2,",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05, 0.1, 0.2, 0.3;",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.1, 0.2, 0.3; `bh`",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`bh` at 0.05, 0.1,",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at 0.05, 0.1, 0.2",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05, 0.1, 0.2 |",
+      "value": 0.2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.8`, if",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.3`, or",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "BH, at 0.3.** There",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "$\\lambda/17$ (Result 2), so",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "selection (Result 3). Recall",
+      "value": 3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "Recall at 2 is",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": " 0.3: it",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "guarantees the 0.7 focus",
+      "value": 0.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "gate (Result 4), and",
+      "value": 4,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "fail (below 0.01). It",
+      "value": 0.01,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "of the 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "key at 30 games,",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "its two-sided 95% Clopper–Pearson",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "end, one-sided 0.025: at",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 0.05, that",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 566 of",
+      "value": 566,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "566 of 12,288 (`math.md`,",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "(`math.md`, Result 6).",
+      "value": 6,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "2 at 80 games",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "flaw types, 1,536 players",
+      "value": 1536,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "type's two-sided 95% Newcombe",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.10. The",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "level is 0.95 rather",
+      "value": 0.95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "the house's 0.90 because",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "approximate: at 0.95 its",
+      "value": 0.95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "margin is 0.022 to",
+      "value": 0.022,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.022 to 0.030 (Result",
+      "value": 0.03,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "`power.json`), within 0.05.",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "$\\rho = 1$), so",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "excess is 0.06 points",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "band (Result 7), and",
+      "value": 7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": " - the 60-game clean",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "in Result 8.",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": " D3: 0.05 at",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05 at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "excess of 0.06 points",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`math.md`, Result 5). All",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "Guard margin: 0.10 in",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "recall at 2 for",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share from 0.134 to",
+      "value": 0.134,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P3 EXP-0040's records:"
+    },
+    {
+      "quote": "0.134 to 0.05 means",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "arm's size: 2,048 a",
+      "value": 2048,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "a cell, 12,288 players.",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "smallest of 512 to",
+      "value": 512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "512 to 4,096 a",
+      "value": 4096,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "steps of 512, at",
+      "value": 512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "share is 0.04 meets",
+      "value": 0.04,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "at least 0.90, at",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "share of 0.05 has",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 0.002, which",
+      "value": 0.002,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": " At 2,048 the",
+      "value": 2048,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "count is 566. The",
+      "value": 566,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "with probability 0.9996 at",
+      "value": 0.9996,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "share of 0.04 and",
+      "value": 0.04,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "0.04 and 0.7236 at",
+      "value": 0.7236,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "0.7236 at 0.045, and",
+      "value": 0.045,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "error at 0.05 is",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05 is 0.0227. At",
+      "value": 0.0227,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "planning share, 0.0229, it",
+      "value": 0.0229,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "with probability 1. At",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "1. At 1,536 a",
+      "value": 1536,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "would be 0.00227.",
+      "value": 0.00227,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "guard's size: 256 a",
+      "value": 256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "and cell, 1,536 a",
+      "value": 1536,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "a type, 7,680 players.",
+      "value": 7680,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "smallest of 64, 128,",
+      "value": 64,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "of 64, 128, 192,",
+      "value": 128,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "64, 128, 192, 256,",
+      "value": 192,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "128, 192, 256, 384",
+      "value": 256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "192, 256, 384 and",
+      "value": 384,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "384 and 512 at",
+      "value": 512,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "at least 0.90 when",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "type loses 0.05 at",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "loss of 0.15 has",
+      "value": 0.15,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "at most 0.01.",
+      "value": 0.01,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "power is 0.9985 at",
+      "value": 0.9985,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.9985 at 128, so",
+      "value": 128,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "of exactly 0.10, the",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "guard passes 0.022 to",
+      "value": 0.022,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.022 to 0.030 of",
+      "value": 0.03,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "(at most 0.0295).",
+      "value": 0.0295,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:R6 the guard at a loss of exactly the margin passes at most"
+    },
+    {
+      "quote": "from Result 8.",
+      "value": 8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "candidate (one-sided 0.025).",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`per_key` at 0.92, and",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "moved to 0.05 to",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05 to 0.3. That",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "corrected Result 10;",
+      "value": 10,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "both sizes (2,048 and",
+      "value": 2048,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "(2,048 and 256 a",
+      "value": 256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "for W5\" 0.585 and",
+      "value": 0.585,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "of reach\" 0.415. That",
+      "value": 0.415,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "together are 1.0, against",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "the rule's 0.5, and",
+      "value": 0.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "\"ship\" is 0, against",
+      "value": 0,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "against its 0.05. So",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P6 the stated prediction:"
+    },
+    {
+      "quote": "A player's 30- and",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "30- and 60-game builds",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "$\\rho = 1$, bands",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "effect of 1.5 for",
+      "value": 1.5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "There are 2,048 players",
+      "value": 2048,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "a cell, 12,288 in",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "built at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "and at 60 under",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "W5), with 256 players",
+      "value": 256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "and cell, 7,680 in",
+      "value": 7680,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "peers' rate, 80 games,",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "built at 80.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "evidence, the 0.02 floor,",
+      "value": 0.02,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "tables at 80 games",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "with its 95% Clopper–Pearson",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "recall at 2 with",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "with its 95% Newcombe",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "with their 95% intervals;",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "test (Berger 1982), so",
+      "value": 1982,
+      "rounding": "exact",
+      "source": "literal:1982",
+      "note": "lab/experiments/EXP-0039/preregistration.md@\"Berger 1982\" (the intersection-union test)"
+    },
+    {
+      "quote": "most about 0.030 (Result",
+      "value": 0.03,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "in Result 9.",
+      "value": 9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "the candidate's 95% Clopper–Pearson",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "of its 30-game clean",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 0.05, and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "flaw type's 95% Newcombe",
+      "value": 95,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.10.",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "loss under 0.10 over",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "it (Result 9).",
+      "value": 9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "space (Result 5). Ties",
+      "value": 5,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "end equals 0.05;",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.10;",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "of exactly 0.05 as",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "of exactly 0.10 as",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "Errors (Result 6). A",
+      "value": 6,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "at least 0.05 passes",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at most 0.025; at",
+      "value": 0.025,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at exactly 0.05, at",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05, at 566 of",
+      "value": 566,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "566 of 12,288, it",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "it passes 0.0227 of",
+      "value": 0.0227,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P5 the primary's arithmetic:"
+    },
+    {
+      "quote": "at least 0.10 passes",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "probability about 0.022 to",
+      "value": 0.022,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "0.022 to 0.030.",
+      "value": 0.03,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P4 power.json:"
+    },
+    {
+      "quote": "type at 80 games.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "rule (Result 10), so",
+      "value": 10,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "`FOCUS_MIN_CONFIDENCE` = 0.7 in",
+      "value": 0.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "`per_key` at 0.8 implies",
+      "value": 0.8,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "confidence above 0.9 (A6(a)).",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "BH at 0.3 a",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "at least 0.7, exactly",
+      "value": 0.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "gate (Result 4). The",
+      "value": 4,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "A6(a)'s \"above 0.9\" and",
+      "value": 0.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "past the 0.7 gate\"",
+      "value": 0.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "\"at least $1",
+      "value": 1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": " **The \"80% range",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "when its 80% range",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "rule the 80% range",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "and at 0.3 a",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "cites the 80% range",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": " **A 17-key generator",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    }
+  ]
+}
