@@ -122,7 +122,7 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 - [0118. The maths is written, proved and checked](0118-the-maths-is-written-proved-and-checked.md)
 - [0119. What success means for the engine](0119-what-success-means-for-the-engine.md) (Amendment 1: the run record says what ran, where and on what; Amendment 2: the bench-history branch and `cli bench compare` on records)
 - [0120. The proving ground: pipelines, tournaments and the benchmark ladder](0120-the-proving-ground-pipelines-tournaments-and-the-ladder.md)
-- [0121. Claims are checked and changes reach main through gates](0121-claims-are-checked-and-changes-reach-main-through-gates.md)
+- [0121. Claims are checked and changes reach main through gates](0121-claims-are-checked-and-changes-reach-main-through-gates.md) (Amendment 1: freeze tags are create-only)
 - [0122. The dev-server e2e compiles its routes before the specs, and keeps them](0122-e2e-compiles-its-routes-before-the-specs.md)
 - [0123. The coach leads with the computed recommendation](0123-the-coach-leads-with-the-computed-recommendation.md)
 - [0124. The lab reads points lost per key, and builds the band reference from its own sides](0124-the-lab-reads-points-lost-per-key-and-builds-the-band-reference.md)

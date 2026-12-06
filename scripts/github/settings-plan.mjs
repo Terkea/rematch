@@ -10,6 +10,9 @@
 //        node scripts/github/settings-plan.mjs --live DIR --epic-numbers
 // prints the live numbers of the seeded epics, one per line, so the script can read their
 // sub-issues.
+//        node scripts/github/settings-plan.mjs --live DIR --ruleset-ids
+// prints the live id of each ruleset in .github/settings/rulesets that exists (matched by name),
+// one per line, so the script can save each one's full GET as ruleset-<id>.json.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +22,7 @@ import {
   planChanges,
   planSeedIssues,
   planSubIssues,
+  rulesetIds,
 } from "./settings-lib.mjs";
 
 const args = process.argv.slice(2);
@@ -31,10 +35,12 @@ const repo = opt("--repo");
 const out = opt("--out");
 const phase = opt("--phase") ?? "settings";
 const wantEpics = args.includes("--epic-numbers");
-if (!liveDir || (!wantEpics && (!repo || !out))) {
+const wantRulesetIds = args.includes("--ruleset-ids");
+if (!liveDir || (!wantEpics && !wantRulesetIds && (!repo || !out))) {
   console.error(
     "usage: settings-plan.mjs --live DIR --repo OWNER/REPO --out DIR [--prune] [--phase P]\n" +
-      "       settings-plan.mjs --live DIR --epic-numbers",
+      "       settings-plan.mjs --live DIR --epic-numbers\n" +
+      "       settings-plan.mjs --live DIR --ruleset-ids",
   );
   process.exit(2);
 }
@@ -78,16 +84,26 @@ if (wantEpics) {
   process.exit(0);
 }
 
+if (wantRulesetIds) {
+  for (const id of rulesetIds(settings.rulesets, readList("rulesets.jsonl"))) console.log(id);
+  process.exit(0);
+}
+
 let plan;
 if (phase === "settings") {
   const list = read("rulesets.jsonl", { lines: true });
   const live = {
     repo: read("repo.json"),
     labels: read("labels.jsonl", { lines: true }),
+    // apply-settings.sh saves the GET of each ruleset it manages as ruleset-<id>.json.
     rulesets: Array.isArray(list)
       ? {
           list,
-          detail: existsSync(join(liveDir, "ruleset.json")) ? read("ruleset.json") : undefined,
+          details: Object.fromEntries(
+            list
+              .filter((r) => existsSync(join(liveDir, `ruleset-${r.id}.json`)))
+              .map((r) => [r.id, read(`ruleset-${r.id}.json`)]),
+          ),
         }
       : list,
     vulnerabilityReporting: read("vulnerability-reporting.json"),
