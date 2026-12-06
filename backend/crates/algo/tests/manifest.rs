@@ -56,7 +56,7 @@ fn the_manifest_names_the_engine_settings_and_the_new_versions() {
         c["facts"]["stockfish"]["sha256"],
         "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f"
     );
-    assert_eq!(c["recommendation"]["ranking_version"], "rank-v1");
+    assert_eq!(c["recommendation"]["ranking_version"], "rank-v2");
     assert_eq!(c["recommendation"]["trainer_version"], "trainer-v1");
     assert_eq!(c["recommendation"]["focus_version"], "focus-v2");
     assert_eq!(c["facts"]["maia"]["package"], "maia2==0.11.0");

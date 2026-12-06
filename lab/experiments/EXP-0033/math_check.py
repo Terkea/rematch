@@ -388,7 +388,16 @@ def evidence() -> None:
     each version against the one before on the same 30 pilot players (6 a flaw, 4 intervals up to
     80 games). Which players' coverage flags changed, by flaw."""
     board = json.loads((REPO / "lab/leaderboard.json").read_text(encoding="utf-8"))
-    recs = {r["algorithm_id"]: r for r in board["records"] if r["experiment"] == "EXP-0001"}
+    # The evidence as it stood when EXP-0033 ran: the board up to algo-7.0.0. Later versions add
+    # records (algo-8.0.0 moved 3 no_convert players, W5's flaw) that section 7 never read.
+    def version(algorithm_id: str) -> tuple[int, ...]:
+        return tuple(int(x) for x in algorithm_id.split("+")[0].removeprefix("algo-").split("."))
+
+    recs = {
+        r["algorithm_id"]: r
+        for r in board["records"]
+        if r["experiment"] == "EXP-0001" and version(r["algorithm_id"]) <= (7, 0, 0)
+    }
     pairs = []
     for r in recs.values():
         a = recs.get(r["against"])

@@ -1616,7 +1616,7 @@
       "value": 183,
       "source": "literal:183",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:39 (WINDOW_DAYS)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:42 (WINDOW_DAYS)"
     },
     {
       "quote": "between 1 and 10",
@@ -1637,14 +1637,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:180 (no benchmark: Beta(1, 1))"
-    },
-    {
-      "quote": "flat $\\operatorname{Beta}(1, 1)$",
-      "value": 1,
-      "source": "literal:1",
-      "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (W5 keeps the flat Beta(1, 1))"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:183 (no benchmark: Beta(1, 1))"
     },
     {
       "quote": "W1 300, W2",
@@ -2126,7 +2119,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:116 ((MODEL_LOSS / e).min(1.0))"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:119 ((MODEL_LOSS / e).min(1.0))"
     },
     {
       "quote": "$e\\theta - 0.15$",
@@ -2139,20 +2132,6 @@
       "value": 0.15,
       "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
       "rounding": "exact"
-    },
-    {
-      "quote": "flat Beta(1, 1) (",
-      "value": 1,
-      "source": "literal:1",
-      "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (W5 keeps the flat Beta(1, 1))"
-    },
-    {
-      "quote": "flat Beta(1, 1) (",
-      "value": 1,
-      "source": "literal:1",
-      "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (W5 keeps the flat Beta(1, 1))"
     },
     {
       "quote": "$H = 1/200$",
@@ -2291,7 +2270,7 @@
       "value": 6,
       "source": "literal:6",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:38 (the 6-month window, WINDOW_DAYS)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:41 (the 6-month window, WINDOW_DAYS)"
     },
     {
       "quote": "allowance of 0.15)",
@@ -2448,7 +2427,7 @@
       "value": 183,
       "source": "literal:183",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:39 (WINDOW_DAYS = 183.0)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:42 (WINDOW_DAYS = 183.0)"
     },
     {
       "quote": "rated about 667–967",

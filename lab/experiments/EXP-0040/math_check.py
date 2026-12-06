@@ -172,6 +172,16 @@ def r0_design() -> None:
         "min_evidence_met: n_unweighted >= min_evidence(i.key),",
         "pub const MODEL_LOSS_PER_WINNING_EPISODE: f64 = (100.0 - T_WIN) / 100.0;",
     ]
+    # Since algo-8.0.0 (rank-v2) the product is the shipped candidate: W5's override is gone,
+    # `estimate_weakness_against_model` takes the rule's prior like `estimate_weakness`. Results 1
+    # and 2 read the run's product, so either the run's line or the shipped pair must be there.
+    shipped = [
+        '"rank-v2"',
+        "estimate_weakness_against_model_with(i, variant::current())",
+        "..estimate_with_prior(i, None, rule)",
+    ]
+    if lines[0] not in pri and all(x in pri for x in shipped):
+        lines = lines[1:]
     missing = [x for x in lines if x not in pri]
     check("R0 priority.rs has the lines Results 1 and 2 read", not missing, f"{missing}")
     post = source("backend/crates/profile-core/src/stats/posterior.rs")

@@ -2,6 +2,119 @@
   "schema": "claims-v1",
   "claims": [
     {
+      "quote": "forces the flat `Beta(1, 1)`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"instead of the flat `Beta(1, 1)` of `rank-v1`\" (algo-7's W5 prior)"
+    },
+    {
+      "quote": "forces the flat `Beta(1, 1)`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"instead of the flat `Beta(1, 1)` of `rank-v1`\" (algo-7's W5 prior)"
+    },
+    {
+      "quote": "W5 was ranked for 322 of",
+      "value": 322,
+      "source": "json:lab/experiments/EXP-0040/results.json#/clean/30/w5/reference/flagged",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of 12,288 simulated clean players",
+      "value": 12288,
+      "source": "json:lab/experiments/EXP-0040/results.json#/clean/30/w5/reference/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "clean players at 30 games;",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/clean_games/0",
+      "rounding": "exact"
+    },
+    {
+      "quote": "prior it was 154,",
+      "value": 154,
+      "source": "json:lab/experiments/EXP-0040/results.json#/clean/30/w5/candidate/flagged",
+      "rounding": "exact"
+    },
+    {
+      "quote": "of its interval, 0.0147,",
+      "value": 0.0147,
+      "source": "json:lab/experiments/EXP-0040/results.json#/w5_upper",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "EXP-0040's bar of 0.02",
+      "value": 0.02,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/bar",
+      "rounding": "exact"
+    },
+    {
+      "quote": "recall at 2 of a W5 flaw",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0040/analysis.py@\"KEY in r[:2] for r in guard\" (a hit is W5 in the top two)"
+    },
+    {
+      "quote": "flaw costing 0.06 points a game",
+      "value": 0.06,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/guard_excess",
+      "rounding": "exact"
+    },
+    {
+      "quote": "fell from 0.821 to",
+      "value": 0.821,
+      "source": "json:lab/experiments/EXP-0040/results.json#/guard/80/reference",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "to 0.736 at 80 games",
+      "value": 0.736,
+      "source": "json:lab/experiments/EXP-0040/results.json#/guard/80/candidate",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "to 0.736 at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/guard_games/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "All 32,256 of EXP-0040's builds",
+      "value": 32256,
+      "source": "json:lab/experiments/EXP-0040/dev/ship_check.json#/players",
+      "rounding": "exact"
+    },
+    {
+      "quote": "posterior mean falls from 0.2703",
+      "value": 0.2703,
+      "source": "literal:0.2703",
+      "rounding": "exact",
+      "note": "algorithm/MATH.md@\"under `algo-7`'s flat prior it was\" (lab-hangs' W5 mean before algo-8.0.0)"
+    },
+    {
+      "quote": "from 0.2703 to 0.2426",
+      "value": 0.2426,
+      "source": "json:lab/fixtures/golden/profile-response.json#/players/0/estimates/6/posterior/mean",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "its 80% range now reaches",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"and the estimate is `credible` (ADR 0101): its 80% interval\""
+    },
+    {
+      "quote": "below the baseline of 0.15",
+      "value": 0.15,
+      "source": "json:lab/fixtures/golden/profile-response.json#/players/0/estimates/6/bandMedian",
+      "rounding": "exact"
+    },
+    {
       "quote": "the first 12 hex characters",
       "value": 12,
       "source": "literal:12",

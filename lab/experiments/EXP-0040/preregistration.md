@@ -151,3 +151,5 @@ The trade-offs this rule accepts, recorded now:
 ## 11. Deviations
 
 None.
+
+- 2026-12-04, a later correction, not a deviation: the shipping pull request under #230 makes the candidate the champion (rank-v2), but EXP-0040 does not go live as `decision.md` and `summary.md` first said. Its frozen `analysis.py` checks that the reference arm's W5 posterior is the flat prior (the identity check, `_shapes(r, *FLAT)`), so it stops on any rank-v2 cli by design. `arena.py` is kept for the record, and `summary.md` stays `live: false`. W5's share of clean players' flags stays guarded on every pull request through EXP-0013's D3 measure, which counts a flag on any key.

@@ -78,7 +78,7 @@
         ]
       },
       "source_digest": {
-        "backend/crates/profile-core/src": "51836f302a3ca8f62575eb7d3333f894be499ef15a35ff05c8ff973bdb33733a",
+        "backend/crates/profile-core/src": "99acbbd609f47c0b5240e02ab95ddb2d2f07f23de5cce38ac064ebee7af99f97",
         "backend/crates/profile/src": "11c4390f279f39f93fc292852ec5b1e7b66e54608406d181edd47f0c8089409a"
       },
       "t_win": 85,
@@ -94,7 +94,7 @@
       "min_games": 30,
       "model_loss_per_winning_episode": 0.15,
       "rank_min_excess_per_game": 0.02,
-      "ranking_version": "rank-v1",
+      "ranking_version": "rank-v2",
       "source_digest": {
         "apps/web/src/server/focus/goal.ts": "4815b6cf41a14c2a3335140e44b3856f2e6b930b1e83417519ffa2b26d49e82f",
         "apps/web/src/server/profile/obvious-capture.ts": "54cf1a95d3ac7116732b50ec32c525a495c7a9aa872bee8fe4b7e4bd7aa95393",
@@ -106,6 +106,6 @@
       "weekly_input_version": "weekly-input-v1"
     }
   },
-  "id": "algo-7.1.1+1a3f62c8ec48",
-  "version": "7.1.1"
+  "id": "algo-8.0.0+74ffe6b4a7e2",
+  "version": "8.0.0"
 }
