@@ -1,0 +1,126 @@
+{
+  "schema_version": "lab-v1",
+  "algorithm_id": "ALGORITHM_ID",
+  "games": [
+    {
+      "id": "mate",
+      "error": null,
+      "sides": [
+        {
+          "color": "white",
+          "accuracy": 97.7641638186714,
+          "moves": 4,
+          "inaccuracies": 0,
+          "mistakes": 0,
+          "blunders": 0,
+          "keys": {
+            "W4.allowed": {
+              "events": 0,
+              "opportunities": 3
+            },
+            "W4.missed": {
+              "events": 0,
+              "opportunities": 1
+            },
+            "W7.prep": {
+              "events": 0,
+              "opportunities": 1
+            },
+            "W7.traps": {
+              "events": 0,
+              "opportunities": 1
+            },
+            "W9a": {
+              "events": 0,
+              "opportunities": 1
+            }
+          }
+        },
+        {
+          "color": "black",
+          "accuracy": 22.223078730816454,
+          "moves": 3,
+          "inaccuracies": 0,
+          "mistakes": 0,
+          "blunders": 1,
+          "keys": {
+            "W4.allowed": {
+              "events": 1,
+              "opportunities": 3
+            },
+            "W7.prep": {
+              "events": 1,
+              "opportunities": 1
+            },
+            "W7.traps": {
+              "events": 1,
+              "opportunities": 1
+            },
+            "W9a": {
+              "events": 0,
+              "opportunities": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "error": null,
+      "sides": [
+        {
+          "color": "white",
+          "accuracy": 100.0,
+          "moves": 3,
+          "inaccuracies": 0,
+          "mistakes": 0,
+          "blunders": 0,
+          "keys": {
+            "W4.allowed": {
+              "events": 0,
+              "opportunities": 3
+            },
+            "W7.prep": {
+              "events": 0,
+              "opportunities": 1
+            },
+            "W7.traps": {
+              "events": 0,
+              "opportunities": 1
+            },
+            "W9a": {
+              "events": 0,
+              "opportunities": 1
+            }
+          }
+        },
+        {
+          "color": "black",
+          "accuracy": 41.92093487294013,
+          "moves": 3,
+          "inaccuracies": 0,
+          "mistakes": 0,
+          "blunders": 1,
+          "keys": {
+            "W4.allowed": {
+              "events": 0,
+              "opportunities": 3
+            },
+            "W7.prep": {
+              "events": 1,
+              "opportunities": 1
+            },
+            "W7.traps": {
+              "events": 1,
+              "opportunities": 1
+            },
+            "W9a": {
+              "events": 0,
+              "opportunities": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,9 @@ from .models import (
     JudgeResponse,
     ObserveRequest,
     ObserveResponse,
+    ReferenceGameSide,
+    ReferenceRequest,
+    ReferenceResponse,
     MotifLine,
     PlayerFacts,
     PlayerProfile,
@@ -243,6 +246,16 @@ def observe(req: ObserveRequest) -> ObserveResponse:
     counts and the keys whose detectors need no enrichment input. Pure."""
     return ObserveResponse.model_validate(
         lab_call("observe", req, "ObserveRequest", "ObserveResponse")
+    )
+
+
+def reference(sides: ReferenceRequest | list[ReferenceGameSide]) -> ReferenceResponse:
+    """Production's band reference over observed sides (`profile::reference_aggregate`'s
+    `aggregate_band_reference_report`, every game once, T2, ADR 0124): per band, time class and
+    side, the sides pooled and the weakness rows. Pure."""
+    req = sides if isinstance(sides, ReferenceRequest) else ReferenceRequest(sides=sides)
+    return ReferenceResponse.model_validate(
+        lab_call("reference", req, "ReferenceRequest", "ReferenceResponse")
     )
 
 
