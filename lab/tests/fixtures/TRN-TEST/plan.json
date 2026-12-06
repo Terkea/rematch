@@ -17,6 +17,9 @@
     "spec_cpu_hours": 0.001
   },
   "dropped": [],
+  "inputs": [
+    "lab/fixtures/profile-request.json"
+  ],
   "kpis": [
     {
       "name": "flagged_any",

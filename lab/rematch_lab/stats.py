@@ -152,6 +152,10 @@ def paired_bootstrap_p(
     if n < 1:
         raise ValueError("a bootstrap needs at least one resample")
     d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    if not np.isfinite(np.asarray(a, dtype=float)).all() or not np.isfinite(
+        np.asarray(b, dtype=float)
+    ).all():
+        raise ValueError("a paired bootstrap needs finite values (no NaN or infinity)")
     observed = abs(float(d.mean()))
     centred = d - d.mean()
     rng = np.random.default_rng(seed)
@@ -183,6 +187,8 @@ def pareto_front(rows: list[dict[str, float]], senses: dict[str, str]) -> list[i
         raise ValueError(f"a sense is min or max: {', '.join(bad)}")
     sign = {k: (1.0 if s == "max" else -1.0) for k, s in senses.items()}
     scored = [{k: sign[k] * float(row[k]) for k in senses} for row in rows]
+    if any(not math.isfinite(v) for row in scored for v in row.values()):
+        raise ValueError("a Pareto front needs finite values (no NaN or infinity)")
 
     def dominates(x: dict[str, float], y: dict[str, float]) -> bool:
         return all(x[k] >= y[k] for k in senses) and any(x[k] > y[k] for k in senses)

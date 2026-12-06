@@ -6,8 +6,10 @@ optional `spec_id`, which leaves the arena's records as they were."""
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -38,6 +40,9 @@ def make_repo(tmp: Path, *, freeze: bool = True) -> Path:
     shutil.copy(FIXTURE / "plan.json", trn / "plan.json")
     shutil.copy(FIXTURE / "analysis.py", trn / "analysis.py")
     shutil.copytree(FIXTURE / "pipelines", tmp / "algorithm" / "pipelines")
+    # The plan's one input, the lab's committed profile fixture, at its path in the repository.
+    (tmp / "lab" / "fixtures").mkdir(parents=True)
+    shutil.copy(LAB / "fixtures" / "profile-request.json", tmp / "lab" / "fixtures")
     git(tmp, "init", "-q")
     git(tmp, "add", "-A")
     git(tmp, "commit", "-q", "-m", "plan TRN-TEST")
@@ -75,7 +80,9 @@ def test_the_dev_run_writes_results_with_a_pareto_front_and_shares_one_analysis(
     # One analysis and one profile for three specs: they share the facts and the prior.
     runs = json.loads(report_path.read_text(encoding="utf-8"))["runs"]
     ran = {s: sum(r["stages"][s] == "ran" for r in runs) for s in tournament.STAGES}
-    assert ran == {"analyse": 1, "profile": 1, "rank": 3}
+    # The profile reads the flag and the excess too (the flagging seam), so only the analysis
+    # is shared here.
+    assert ran == {"analyse": 1, "profile": 3, "rank": 3}
 
 
 def test_the_dev_run_is_deterministic(tmp_path: Path) -> None:
@@ -139,8 +146,8 @@ def test_promote_refuses_the_champion_and_strangers(tmp_path: Path) -> None:
 def test_the_sealed_namespace_does_not_run_without_a_logged_opening(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
     with pytest.raises(tournament.Refused):
-        tournament.check_opening(trn, "sealed:TRN-TEST", "0" * 64)
-    tournament.check_opening(trn, "TRN-TEST/dev", "0" * 64)  # the dev namespace is open
+        tournament.check_opening(trn, "sealed:TRN-TEST", "0" * 64, None)
+    tournament.check_opening(trn, "TRN-TEST/dev", "0" * 64, None)  # the dev namespace is open
 
 
 def test_a_plan_over_its_budget_is_refused_before_anything_runs(tmp_path: Path) -> None:
@@ -199,20 +206,195 @@ def test_a_plan_cannot_seal_the_dev_namespace(tmp_path: Path) -> None:
 
 def test_stage_keys_share_what_a_stage_does_not_read(tmp_path: Path) -> None:
     trn = make_repo(tmp_path, freeze=False)
+    plan = tournament.load_plan(trn)
     champ, _ = tournament.read_spec(trn, "algorithm/pipelines/champion.json")
     holm, _ = tournament.read_spec(trn, "algorithm/pipelines/holm-0.1.json")
-    a = tournament.stage_keys(trn, champ, "TRN-TEST/dev", "algo-x")
-    b = tournament.stage_keys(trn, holm, "TRN-TEST/dev", "algo-x")
-    assert a["analyse"] == b["analyse"] and a["profile"] == b["profile"]
-    assert a["rank"] != b["rank"]
-    # Another namespace, build or engine fact is another analysis.
-    assert tournament.stage_keys(trn, champ, "sealed:TRN-TEST", "algo-x")["analyse"] != a["analyse"]
-    assert tournament.stage_keys(trn, champ, "TRN-TEST/dev", "algo-y")["analyse"] != a["analyse"]
-    faster = {**champ, "facts": {"engine_nodes": 500000}}
-    assert tournament.stage_keys(trn, faster, "TRN-TEST/dev", "algo-x")["analyse"] != a["analyse"]
+
+    def keys(spec: dict, ns: str = "TRN-TEST/dev", build: str = "algo-x") -> dict:
+        return tournament.stage_keys(trn, plan, spec, ns, build)
+
+    a, b = keys(champ), keys(holm)
+    # The analysis reads none of name, prior, flag or excess; the profile reads the flag.
+    assert a["analyse"] == b["analyse"]
+    assert a["profile"] != b["profile"] and a["rank"] != b["rank"]
+    assert keys(champ, ns="sealed:TRN-TEST")["analyse"] != a["analyse"]
+    assert keys(champ, build="algo-y")["analyse"] != a["analyse"]
     reprior = {**champ, "prior": {**champ["prior"], "prior_games": 3}}
-    keys = tournament.stage_keys(trn, reprior, "TRN-TEST/dev", "algo-x")
-    assert keys["analyse"] == a["analyse"] and keys["profile"] != a["profile"]
+    assert keys(reprior)["analyse"] == a["analyse"] and keys(reprior)["profile"] != a["profile"]
+    reexcess = {**champ, "excess": {"rule": "gravity"}}
+    assert keys(reexcess)["profile"] != a["profile"]
+    # A field the harness does not know (a future stage) is the analysis's, never shared.
+    future = {**champ, "detectors": {"w2": "v2"}}
+    assert keys(future)["analyse"] != a["analyse"]
+    assert tournament.analyse_part(future) == {"detectors": {"w2": "v2"}}
+    assert tournament.analyse_part(champ) == {}
+
+
+def test_stage_keys_hold_the_library_and_the_plans_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    plan = tournament.load_plan(trn)
+    champ, _ = tournament.read_spec(trn, "algorithm/pipelines/champion.json")
+    before = tournament.stage_keys(trn, plan, champ, "TRN-TEST/dev", "algo-x")
+    data = tmp_path / "lab" / "fixtures" / "profile-request.json"
+    data.write_text(data.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    after = tournament.stage_keys(trn, plan, champ, "TRN-TEST/dev", "algo-x")
+    assert after["analyse"] != before["analyse"]
+    lib = tmp_path / "lib"
+    lib.mkdir()
+    (lib / "bridge.py").write_text("x = 1\n", encoding="utf-8")
+    monkeypatch.setattr(tournament, "LIBRARY", lib)
+    one = tournament.stage_keys(trn, plan, champ, "TRN-TEST/dev", "algo-x")
+    (lib / "bridge.py").write_text("x = 2\n", encoding="utf-8")
+    two = tournament.stage_keys(trn, plan, champ, "TRN-TEST/dev", "algo-x")
+    assert one["analyse"] != two["analyse"]
+
+
+def test_a_plan_input_that_is_missing_is_a_problem(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    plan = tournament.load_plan(trn)
+    plan["inputs"] = ["lab/fixtures/nowhere.json"]
+    assert any("nowhere.json" in p for p in tournament.plan_problems(trn, plan))
+
+
+# ---- the reviewer's findings (2026-12-06) -------------------------------------------------------
+
+
+def run_analysis(trn: Path, namespace: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
+    """analysis.py run by hand, as someone screening a spec outside the harness would."""
+    return subprocess.run(
+        [sys.executable, "-P", str(trn / "analysis.py"), "--out", str(trn.parent / "out"),
+         "--spec", "algorithm/pipelines/holm-0.1.json", "--name", "holm-0.1",
+         "--namespace", namespace, "--cache", str(trn.parent / "hand-cache")],
+        cwd=trn,
+        env={**clean_git_env(), "PYTHONPATH": str(LAB), **(env or {})},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_analysis_py_refuses_to_run_before_the_freeze(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    done = run_analysis(trn, "TRN-TEST/dev")
+    assert done.returncode != 0 and "not frozen" in done.stderr
+    assert not (trn.parent / "out" / "results.json").exists()
+
+
+def test_a_freeze_tag_moved_after_the_dev_run_is_refused(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    tagged = git(tmp_path, "rev-parse", "trn-test-freeze^{commit}").strip()
+    results = json.loads((trn / "results-dev.json").read_text(encoding="utf-8"))
+    assert results["freeze_commit"] == tagged
+    plan = json.loads((trn / "plan.json").read_text(encoding="utf-8"))
+    plan["alpha"] = 0.2
+    (trn / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    git(tmp_path, "commit", "-q", "-am", "a looser alpha, after seeing the results")
+    git(tmp_path, "tag", "-f", "trn-test-freeze")
+    assert run(trn) == 2
+    assert run(trn, "--promote", "holm-0.1") == 2
+    assert json.loads((trn / "results-dev.json").read_text(encoding="utf-8")) == results
+
+
+def test_a_freeze_tag_after_committed_results_is_refused(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    (trn / "results-dev.json").write_text("{}\n", encoding="utf-8")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "results before any freeze")
+    git(tmp_path, "rm", "-q", str(trn / "results-dev.json"))
+    git(tmp_path, "commit", "-q", "-m", "hide them")
+    git(tmp_path, "tag", "trn-test-freeze")
+    problems = tournament.frozen_problems(trn, tournament.load_plan(trn))
+    assert any("before the freeze" in p for p in problems)
+
+
+def test_an_opening_token_is_bound_to_its_namespace_and_used_once(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    assert run(trn, "--promote", "holm-0.1") == 0
+    # The logged opening's number is no key: the sealed set does not reopen by hand.
+    done = run_analysis(trn, "sealed:TRN-TEST", {tournament.OPENING_ENV: "TRN-TEST#1"})
+    assert done.returncode != 0 and "sealed" in done.stderr
+    _, sha = tournament.read_spec(trn, "algorithm/pipelines/holm-0.1.json")
+    entry = tournament.all_openings(trn)[0]
+    token = tournament.issue_token(trn, entry, sha)
+    with pytest.raises(tournament.Refused):
+        tournament.check_opening(trn, "TRN-TEST/other", sha, token)  # another namespace
+    tournament.check_opening(trn, "sealed:TRN-TEST", sha, token)
+    with pytest.raises(tournament.Refused):
+        tournament.check_opening(trn, "sealed:TRN-TEST", sha, token)  # used
+
+
+def test_a_promote_waits_for_no_one_holding_the_log(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    lock = trn.parent / tournament.LOCK
+    lock.write_text("", encoding="utf-8")
+    assert run(trn, "--promote", "holm-0.1") == 2
+    assert not (trn.parent / tournament.SEALED_LOG).exists() or not json.loads(
+        (trn.parent / tournament.SEALED_LOG).read_text(encoding="utf-8")
+    )
+    lock.unlink()
+    assert run(trn, "--promote", "holm-0.1") == 0
+    assert not lock.exists()
+
+
+def test_a_reset_sealed_log_does_not_reset_the_count(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    assert run(trn, "--promote", "holm-0.1") == 0
+    assert run(trn, "--promote", "bh-0.2") == 0
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "two openings")
+    log = trn.parent / tournament.SEALED_LOG
+    log.write_text("[]\n", encoding="utf-8")
+    assert run(trn, "--promote", "bh-0.2") == 2  # the git history still has both
+    (trn / "results-sealed.json").unlink()
+    git(tmp_path, "commit", "-q", "-am", "forget them")
+    assert run(trn, "--promote", "bh-0.2") == 2
+
+
+def test_results_sealed_count_without_a_committed_log(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    assert run(trn, "--promote", "holm-0.1") == 0
+    assert run(trn, "--promote", "bh-0.2") == 0
+    (trn.parent / tournament.SEALED_LOG).unlink()
+    assert run(trn, "--promote", "bh-0.2") == 2
+
+
+def test_m_follows_a_renamed_folder(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    plan = json.loads((trn / "plan.json").read_text(encoding="utf-8"))
+    plan["candidates"]["holm-0.05"] = "algorithm/pipelines/holm-0.1.json"
+    (trn / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    git(tmp_path, "commit", "-q", "-am", "a third candidate")
+    del plan["candidates"]["holm-0.05"]
+    (trn / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    git(tmp_path, "commit", "-q", "-am", "dropped")
+    new = trn.parent / "TRN-0002"
+    git(tmp_path, "mv", str(trn), str(new))
+    git(tmp_path, "commit", "-q", "-m", "a fresh start")
+    assert "holm-0.05" in tournament.candidates_ever(new, plan)
+
+
+def test_a_namespace_another_tournament_used_is_refused(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    other = trn.parent / "TRN-0002"
+    other.mkdir()
+    shutil.copy(trn / "analysis.py", other / "analysis.py")
+    plan = json.loads((trn / "plan.json").read_text(encoding="utf-8"))
+    plan["tournament"] = "TRN-0002"
+    plan["namespaces"]["sealed"] = "sealed:TRN-0002"  # but the dev namespace is TRN-TEST's
+    (other / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    problems = tournament.plan_problems(other, plan)
+    assert any("TRN-TEST/dev" in p and "TRN-TEST" in p for p in problems)
+    # Even once TRN-TEST's folder is gone, its committed plan remembers the namespace.
+    git(tmp_path, "rm", "-rq", str(trn))
+    git(tmp_path, "commit", "-q", "-m", "TRN-TEST removed")
+    assert any("TRN-TEST/dev" in p for p in tournament.plan_problems(other, plan))
 
 
 # ---- the leaderboard's spec_id ------------------------------------------------------------------

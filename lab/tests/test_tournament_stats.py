@@ -114,3 +114,13 @@ def test_pareto_front_of_nothing_and_bad_senses() -> None:
         stats.pareto_front([{"a": 1}], {"a": "up"})
     with pytest.raises(ValueError):
         stats.pareto_front([{"a": 1}], {})
+
+
+def test_non_finite_values_are_refused() -> None:
+    nan, inf = float("nan"), float("inf")
+    with pytest.raises(ValueError):
+        stats.paired_bootstrap_p([nan, 1], [0, 0], seed=1, n=100)
+    with pytest.raises(ValueError):
+        stats.paired_bootstrap_p([1, 1], [inf, 0], seed=1, n=100)
+    with pytest.raises(ValueError):
+        stats.pareto_front([{"a": 1}, {"a": nan}], {"a": "max"})

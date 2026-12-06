@@ -14,25 +14,42 @@ the experiment and the arena still decide what ships (ADRs 0106, 0109).
 
 The rules:
 
-1. **Frozen first.** Nothing runs (but `--dry-run`) until the tag `trn-nnnn-freeze` is on a commit
-   holding `plan.json` and `analysis.py` and no results, and `plan.json`, `analysis.py` and every
-   spec file it names are, in the working tree, what they were at the tag.
+1. **Frozen first.** Nothing runs (but `--dry-run`), through the harness or `analysis.py` by
+   hand, until the tag `trn-nnnn-freeze` is on a commit holding `plan.json` and `analysis.py` and
+   no results; no commit that ever added results (on any branch) comes before it; `plan.json`,
+   `analysis.py`, every spec file and every `inputs` file are, in the working tree, what they were
+   at the tag; and every result already written names the tag's commit (`freeze_commit`), so a
+   tag moved after seeing results is refused.
 2. **Every candidate counts.** m is every candidate name ever listed in any committed version of
-   `plan.json`, plus the working copy and its `dropped` list; the correction runs over m, the
-   untested ones as p = 1. A plan whose m is past `max_candidates` is refused.
+   `plan.json` on any branch, followed through renames, plus the working copy and its `dropped`
+   list; the correction runs over m, the untested ones as p = 1. A plan whose m is past
+   `max_candidates` is refused, and so is a dev or sealed namespace that any other tournament's
+   plan (in the working tree or the history) has used.
 3. **The dev run** runs the champion and every candidate on the dev namespace, one child process
    at a time (`experiments.run_measured`, so each run's peak memory is measured), and writes
    `results-dev.json`: each spec's KPI means, each candidate against the champion on the primary
    (the effect, a paired bootstrap p-value and the corrected verdict) and the Pareto front.
 4. **The sealed set.** `--promote NAME` runs that candidate and the champion on
-   `sealed:TRN-NNNN`, which no dev run may use. Each opening is appended to
-   `lab/tournaments/sealed-log.json` before anything runs; a third opening of one tournament is
-   refused. Each opening is tested at alpha / 2, Bonferroni over the two it may have.
-5. **Cached by stage.** A spec's run has three stages: `analyse` (keyed by the spec's `facts` and
-   `detectors`), `profile` (adds `prior`) and `rank` (the whole spec). A stage's key also holds
-   the namespace, the sha256 of `analysis.py` and of `inputs.sha256` (when there is one) and the
-   cli's own algorithm id, so specs that share the engine facts share one analysis, and profile
-   and ranking variants cost seconds. The cache is `TRN-NNNN/.cache/` (git-ignored).
+   `sealed:TRN-NNNN`, which no dev run may use. Under a lock (`sealed-log.json.lock`, created
+   with O_EXCL), each opening is appended to `lab/tournaments/sealed-log.json` before anything
+   runs. The openings are counted from that file, every version of it in the git history (all
+   branches) and every `results-sealed.json` of the tournament, now or in the history, so a
+   deleted or reverted log resets nothing; a third opening is refused. Each spec's run gets a
+   one-time token bound to the tournament, the opening, the namespace and the spec's sha256, and
+   spends it before it runs. Each opening is tested at alpha / 2, Bonferroni over the two.
+5. **Cached by stage.** A spec's run has three stages, each keyed by what it reads:
+   `analyse` by every spec field the harness does not know to be read only later (`name`,
+   `prior`, `flag` and `excess` are read after the analysis; today no other field exists, since
+   `PipelineSpec` refuses unknown ones, and any field it gains joins this key until it is listed
+   as later), `profile` by those plus `prior`, `flag` and `excess` (the estimates read all three,
+   `flag_family` and the excess rule included), and `rank` by the whole spec. The analysis stage
+   sees only its own part of the spec (`Context.spec`), so it cannot depend on anything else:
+   it runs the champion's analysis (no `pipeline` in the request). Every key also holds the
+   namespace, the sha256 of `analysis.py`, of `inputs.sha256` (when there is one), of every file
+   the plan lists in `inputs`, of the lab's own library (`rematch_lab/*.py`), and the cli's
+   algorithm id. Specs share one analysis; the cache is `TRN-NNNN/.cache/` (git-ignored). A
+   cached profile carries the algorithm id of the spec that computed it; the rank stamps each
+   spec's own.
 6. **Costed first.** The plan is costed from `cost.analyse_cpu_hours` (each analysis not cached)
    and `cost.spec_cpu_hours` (each spec), both measured, and refused when past `budget.cpu_hours`.
    It runs only in a container whose memory limit is at most `max_mem_mb` (`docker run
@@ -53,6 +70,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -65,6 +83,7 @@ from . import experiments as ex
 from . import stats
 
 LAB_ROOT = ex.LAB_ROOT
+LIBRARY = Path(__file__).resolve().parent
 TOURNAMENTS = LAB_ROOT / "tournaments"
 TRN_ID = re.compile(r"^TRN-(\d{4}|TEST)$")
 SEALED_LOG = "sealed-log.json"
@@ -72,9 +91,15 @@ MAX_OPENINGS = 2
 SEALED_PREFIX = "sealed:"
 CACHE = ".cache"
 OPENING_ENV = "REMATCH_SEALED_OPENING"
+LOCK = "sealed-log.json.lock"
+TOKENS = ".openings"
+TOKEN = re.compile(r"^[0-9a-f]{32}$")
 STAGES = ("analyse", "profile", "rank")
-# The spec fields each stage reads, on top of the stages before it; rank reads the whole spec.
-STAGE_FIELDS = {"analyse": ("facts", "detectors"), "profile": ("prior",)}
+# The PipelineSpec fields read only after the analysis (ADR 0120): the profile reads the prior,
+# the flagging rule (flag_family) and the excess rule; the name only stamps the algorithm id.
+# Every other field is the analysis's (rule 5).
+PROFILE_FIELDS = ("prior", "flag", "excess")
+AFTER_ANALYSIS = ("name", *PROFILE_FIELDS)
 CORRECTIONS = ("holm", "bh")
 PLAN_FIELDS = (
     "tournament",
@@ -178,6 +203,14 @@ def plan_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
     for name, rel in spec_files(plan).items():
         if not (root / rel).is_file():
             out.append(f"{name}'s spec {rel} is missing")
+    for rel in plan.get("inputs", []):
+        if not (root / rel).is_file():
+            out.append(f"the input {rel} is missing")
+    for ns, others in namespace_clashes(trn, plan).items():
+        out.append(
+            f"the namespace {ns} was used by {', '.join(sorted(others))}; a tournament draws "
+            "fresh seeds"
+        )
     m = len(candidates_ever(trn, plan))
     if m > plan["max_candidates"]:
         out.append(
@@ -196,39 +229,107 @@ def read_spec(trn: Path, rel: str) -> tuple[dict[str, Any], str]:
     return json.loads(raw), sha256(raw)
 
 
+def history(cwd: Path, path: str, *, follow: bool) -> list[tuple[str, str]]:
+    """(commit, path from the repository root) of every commit on any branch that touched `path`
+    (relative to `cwd`; a glob is allowed), followed through renames with `follow`."""
+    args = ["log", "--all", "--format=%x00%H", "--name-only"]
+    if follow:
+        args.append("--follow")
+    out = git(cwd, *args, "--", path, check=False)
+    found = []
+    for chunk in out.stdout.split("\x00") if out.returncode == 0 else []:
+        lines = [line.strip() for line in chunk.splitlines() if line.strip()]
+        if len(lines) >= 2:
+            found += [(lines[0], name) for name in lines[1:]]
+    return found
+
+
+def shown_json(cwd: Path, commit: str, path: str) -> Any:
+    shown = git(cwd, "show", f"{commit}:{path}", check=False)
+    if shown.returncode != 0:
+        return None
+    try:
+        return json.loads(shown.stdout)
+    except json.JSONDecodeError:
+        return None
+
+
+def plans_in_history(trn: Path) -> list[dict[str, Any]]:
+    """Every version of this tournament's plan.json: on any branch, through renames."""
+    plans = []
+    for commit, path in history(trn, "plan.json", follow=True):
+        plan = shown_json(trn, commit, path)
+        if isinstance(plan, dict):
+            plans.append(plan)
+    return plans
+
+
 def candidates_ever(trn: Path, plan: dict[str, Any] | None = None) -> list[str]:
-    """Every candidate name in any committed version of plan.json, the working copy and its
-    `dropped` list: the m of the correction (ADR 0120)."""
+    """Every candidate name in any committed version of plan.json (any branch, through renames),
+    the working copy and its `dropped` list: the m of the correction (ADR 0120)."""
     names: set[str] = set()
-    plans = [plan] if plan is not None else []
-    log = git(trn, "log", "--format=%H", "--", "plan.json", check=False)
-    for commit in log.stdout.split() if log.returncode == 0 else []:
-        shown = git(trn, "show", f"{commit}:./plan.json", check=False)
-        if shown.returncode == 0:
-            try:
-                plans.append(json.loads(shown.stdout))
-            except json.JSONDecodeError:
-                continue
-    for p in plans:
+    for p in ([plan] if plan is not None else []) + plans_in_history(trn):
         names |= set(p.get("candidates", {}))
         names |= set(p.get("dropped", []))
     names.discard("champion")
     return sorted(names)
 
 
+def namespace_clashes(trn: Path, plan: dict[str, Any]) -> dict[str, set[str]]:
+    """This plan's namespaces that another tournament's plan has used: any plan.json under the
+    tournaments folder, now or in any commit on any branch."""
+    mine = {v for v in plan.get("namespaces", {}).values() if v}
+    others: list[dict[str, Any]] = []
+    root = trn.parent
+    for path in sorted(root.glob("*/plan.json")):
+        try:
+            others.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, json.JSONDecodeError):
+            continue
+    for commit, path in history(root, "*/plan.json", follow=False):
+        other = shown_json(root, commit, path)
+        if isinstance(other, dict):
+            others.append(other)
+    out: dict[str, set[str]] = {}
+    for other in others:
+        tid = other.get("tournament")
+        if tid == trn.name or not isinstance(other.get("namespaces"), dict):
+            continue
+        for ns in mine & set(other["namespaces"].values()):
+            out.setdefault(ns, set()).add(str(tid))
+    return out
+
+
 def freeze_tag(trn: Path) -> str:
     return f"{trn.name.lower()}-freeze"
 
 
+def tag_commit(trn: Path) -> str | None:
+    found = git(trn, "rev-parse", "--verify", "-q", f"{freeze_tag(trn)}^{{commit}}", check=False)
+    return found.stdout.strip() if found.returncode == 0 else None
+
+
+def recorded_freezes(trn: Path) -> set[str]:
+    """The freeze commits that results already written name: results-dev.json, the openings."""
+    out = set()
+    path = trn / "results-dev.json"
+    if path.is_file():
+        try:
+            out.add(json.loads(path.read_text(encoding="utf-8")).get("freeze_commit"))
+        except json.JSONDecodeError:
+            out.add("unreadable results-dev.json")
+    out |= {e.get("freeze_commit") for e in all_openings(trn)}
+    return out
+
+
 def frozen_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
-    """Empty when the plan is frozen before any result (rule 1), as `frozen_before_results` does
-    for an experiment."""
+    """Empty when the plan is frozen before any result (rule 1), as `frozen_before_results` and
+    `history_problems` do for an experiment."""
     tag = freeze_tag(trn)
-    found = git(trn, "rev-parse", "--verify", "-q", f"{tag}^{{commit}}", check=False)
-    if found.returncode != 0:
+    commit = tag_commit(trn)
+    if commit is None:
         return [f"{trn.name}: the plan is not frozen (no tag {tag}); commit plan.json and "
                 f"analysis.py and tag the commit {tag} before any run"]
-    commit = found.stdout.strip()
     listed = git(trn, "ls-tree", "-r", "--name-only", commit, "--", ".").stdout.split()
     names = {line.rsplit("/", 1)[-1] for line in listed}
     out = []
@@ -236,9 +337,29 @@ def frozen_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
         out.append(f"{tag} does not hold plan.json and analysis.py")
     if names & set(RESULTS):
         out.append(f"{tag} already holds results; the plan was not frozen before them")
+    # No commit that added results, on any branch, may come before the freeze.
+    tag_time = int(git(trn, "show", "-s", "--format=%ct", commit).stdout.strip() or 0)
+    for result in RESULTS:
+        added = git(trn, "log", "--all", "--diff-filter=A", "--format=%H %ct", "--", result,
+                    check=False).stdout.split("\n")
+        for line in filter(None, (a.strip() for a in added)):
+            sha, when = line.split()
+            before = git(trn, "merge-base", "--is-ancestor", sha, commit, check=False)
+            if before.returncode == 0 or int(when) < tag_time:
+                out.append(
+                    f"{result} was committed in {sha[:12]}, before the freeze at {tag}; a plan is "
+                    "frozen before any result"
+                )
+    moved = recorded_freezes(trn) - {commit}
+    if moved:
+        out.append(
+            f"{tag} is on {commit[:12]}, but results were written under "
+            f"{', '.join(sorted(str(m)[:12] for m in moved))}: the freeze tag moved after results"
+        )
     root = repo_root(trn)
     paths = [str(trn / "plan.json"), str(trn / "analysis.py")]
     paths += [str(root / rel) for rel in spec_files(plan).values()]
+    paths += [str(root / rel) for rel in plan.get("inputs", [])]
     diff = git(trn, "diff", "--name-only", commit, "--", *paths, check=False)
     changed = [line for line in diff.stdout.splitlines() if line.strip()]
     untracked = git(trn, "ls-files", "--others", "--", *paths, check=False).stdout.split()
@@ -258,21 +379,51 @@ def inputs_hash(trn: Path) -> str | None:
     return sha256(path.read_bytes()) if path.is_file() else None
 
 
-def stage_keys(trn: Path, spec: dict[str, Any], namespace: str, build: str) -> dict[str, str]:
+def library_sha256() -> str:
+    """The lab's own code (`rematch_lab/*.py`): the bridge and the harness feed every stage."""
+    files = sorted(LIBRARY.glob("*.py"))
+    return key_of({f.name: sha256(f.read_bytes()) for f in files})
+
+
+def plan_inputs(trn: Path, plan: dict[str, Any]) -> dict[str, str | None]:
+    """Each data file the plan lists in `inputs` (from the repository root) and its sha256."""
+    root = repo_root(trn)
+    return {
+        rel: sha256((root / rel).read_bytes()) if (root / rel).is_file() else None
+        for rel in plan.get("inputs", [])
+    }
+
+
+def analyse_part(spec: dict[str, Any]) -> dict[str, Any]:
+    """The part of a spec the analysis may read: every field not known to be read later."""
+    return {k: v for k, v in spec.items() if k not in AFTER_ANALYSIS}
+
+
+def stage_view(spec: dict[str, Any], stage: str) -> dict[str, Any]:
+    if stage == "analyse":
+        return analyse_part(spec)
+    if stage == "profile":
+        return {**analyse_part(spec), **{f: spec.get(f) for f in PROFILE_FIELDS}}
+    return spec
+
+
+def stage_keys(
+    trn: Path, plan: dict[str, Any], spec: dict[str, Any], namespace: str, build: str
+) -> dict[str, str]:
     """Each stage's cache key: what that stage reads of the spec, on top of its parent's key."""
     parent = key_of(
         {
             "namespace": namespace,
             "analysis_sha256": ex.analysis_hash(trn),
             "inputs_sha256": inputs_hash(trn),
+            "inputs": plan_inputs(trn, plan),
+            "library": library_sha256(),
             "build": build,
         }
     )
     keys = {}
     for stage in STAGES:
-        fields = STAGE_FIELDS.get(stage)
-        part = spec if fields is None else {f: spec.get(f) for f in fields}
-        parent = key_of({"stage": stage, "parent": parent, "spec": part})
+        parent = key_of({"stage": stage, "parent": parent, "spec": stage_view(spec, stage)})
         keys[stage] = parent
     return keys
 
@@ -290,29 +441,68 @@ def build_id() -> str:
 
 @dataclass
 class Context:
-    """What a stage sees: the spec, the namespace and the seeds drawn from it."""
+    """What a stage sees: its view of the spec (the analysis sees only `analyse_part`), the
+    namespace and the seeds drawn from it, and the plan's input files."""
 
     trn: Path
     tournament: str
     spec: dict[str, Any]
     spec_name: str
     namespace: str
+    inputs: tuple[str, ...] = ()
 
     def seed(self, name: str) -> int:
         return ex.seed(self.namespace, name)
 
+    def input(self, rel: str) -> Path:
+        """A data file the plan lists in `inputs` (so it is in every key and frozen)."""
+        if rel not in self.inputs:
+            raise SystemExit(f"{rel} is not in the plan's inputs")
+        return repo_root(self.trn) / rel
 
-def check_opening(trn: Path, namespace: str, spec_sha: str) -> None:
-    """A run on the sealed namespace needs an opening logged for this spec (rule 4)."""
-    if not namespace.startswith(SEALED_PREFIX):
+
+def issue_token(trn: Path, entry: dict[str, Any], spec_sha: str) -> str:
+    """A one-time token for one spec's run of one logged opening (rule 4)."""
+    folder = trn / TOKENS
+    folder.mkdir(parents=True, exist_ok=True)
+    token = secrets.token_hex(16)
+    fd = os.open(folder / f"{token}.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(ex.canonical({
+            "tournament": trn.name,
+            "opening": entry["opening"],
+            "namespace": entry["namespace"],
+            "spec_sha256": spec_sha,
+        }))
+    return token
+
+
+def check_opening(trn: Path, namespace: str, spec_sha: str, token: str | None) -> None:
+    """A run on the sealed namespace spends a token issued for this tournament, opening,
+    namespace and spec, whose opening is logged (rule 4). A token is good for one run."""
+    if token is None:
+        if namespace.startswith(SEALED_PREFIX):
+            raise Refused(f"{namespace} is sealed: only --promote opens it, and logs the opening")
         return
-    token = os.environ.get(OPENING_ENV, "")
-    for entry in load_log(trn.parent / SEALED_LOG):
-        if entry["tournament"] != trn.name or f"{trn.name}#{entry['opening']}" != token:
-            continue
-        if spec_sha in (entry["spec_sha256"], entry["champion_sha256"]):
-            return
-    raise Refused(f"{namespace} is sealed: only --promote opens it, and logs the opening")
+    path = trn / TOKENS / f"{token}.json"
+    if not TOKEN.match(token) or not path.is_file():
+        raise Refused("the sealed set's token is unknown or spent: only --promote opens it")
+    grant = json.loads(path.read_text(encoding="utf-8"))
+    if (grant["tournament"], grant["namespace"], grant["spec_sha256"]) != (
+        trn.name, namespace, spec_sha
+    ):
+        raise Refused("the sealed set's token is for another tournament, namespace or spec")
+    logged = [
+        e for e in all_openings(trn)
+        if e["opening"] == grant["opening"] and e["namespace"] == namespace
+        and spec_sha in (e["spec_sha256"], e["champion_sha256"])
+    ]
+    if not logged:
+        raise Refused("the sealed set's token names no logged opening")
+    try:
+        path.unlink()
+    except FileNotFoundError as e:
+        raise Refused("the sealed set's token was spent by another run") from e
 
 
 def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
@@ -329,13 +519,23 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
     ap.add_argument("--build")
     args = ap.parse_args(argv)
     trn = Path(module.__file__).resolve().parent
-    spec, spec_sha = read_spec(trn, args.spec)
-    check_opening(trn, args.namespace, spec_sha)
+    try:
+        plan = load_plan(trn)
+        problems = plan_problems(trn, plan) + frozen_problems(trn, plan)
+        if problems:
+            raise Refused("; ".join(problems))
+        if args.spec not in spec_files(plan).values():
+            raise Refused(f"{args.spec} is not a spec of the plan")
+        spec, spec_sha = read_spec(trn, args.spec)
+        check_opening(trn, args.namespace, spec_sha, os.environ.get(OPENING_ENV) or None)
+    except Refused as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
     build = args.build or build_id()
-    keys = stage_keys(trn, spec, args.namespace, build)
+    keys = stage_keys(trn, plan, spec, args.namespace, build)
     cache = Path(args.cache)
     cache.mkdir(parents=True, exist_ok=True)
-    ctx = Context(trn, trn.name, spec, args.name, args.namespace)
+    inputs = tuple(plan.get("inputs", []))
     done: dict[str, Any] = {}
     cached: dict[str, bool] = {}
     for stage in STAGES:
@@ -345,11 +545,16 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
             cached[stage] = True
             continue
         fn = getattr(module, stage)
+        # The analysis sees only its part; the profile needs a whole spec for the cli, and its
+        # key leaves out only the name, which stamps the algorithm id and nothing else.
+        view = analyse_part(spec) if stage == "analyse" else spec
+        ctx = Context(trn, trn.name, view, args.name, args.namespace, inputs)
         done[stage] = fn(ctx) if stage == "analyse" else fn(ctx, done[STAGES[STAGES.index(stage) - 1]])
         cached[stage] = False
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(ex.canonical(done[stage]), encoding="utf-8")
         tmp.replace(path)
+    ctx = Context(trn, trn.name, spec, args.name, args.namespace, inputs)
     scored = module.score(ctx, done["analyse"], done["rank"])
     units = list(scored["units"])
     for name, values in scored["kpis"].items():
@@ -432,7 +637,7 @@ def run_all(
     cache: Path,
     build: str,
     *,
-    env: dict[str, str] | None = None,
+    env: Any = None,
     allow_uncapped: bool = False,
     max_cpu_hours: float | None = None,
 ) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]], float]:
@@ -442,7 +647,7 @@ def run_all(
     keys = {}
     for name in names:
         spec, _ = read_spec(trn, spec_files(plan)[name])
-        keys[name] = stage_keys(trn, spec, namespace, build)
+        keys[name] = stage_keys(trn, plan, spec, namespace, build)
     hours, analyses = plan_cost(plan, keys, cache)
     budget = plan["budget"]["cpu_hours"]
     if max_cpu_hours is not None:
@@ -459,12 +664,11 @@ def run_all(
         )
     results: dict[str, dict[str, Any]] = {}
     runs: list[dict[str, Any]] = []
-    left = analyses
     for name in names:
         fresh = not cache_file(cache, "analyse", keys[name]["analyse"]).is_file()
         share = plan["cost"]["spec_cpu_hours"] + (plan["cost"]["analyse_cpu_hours"] if fresh else 0)
-        left -= int(fresh)
-        out, peak = run_spec(trn, plan, name, namespace, cache, build, env or {}, share)
+        run_env = env(name) if callable(env) else (env or {})
+        out, peak = run_spec(trn, plan, name, namespace, cache, build, run_env, share)
         results[name] = out
         runs.append(
             {
@@ -552,8 +756,59 @@ def load_log(path: Path) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
 
 
+OPENING_KEY = ("tournament", "opening", "candidate", "spec_sha256", "namespace", "date")
+
+
+def all_openings(trn: Path) -> list[dict[str, Any]]:
+    """Every opening of this tournament's sealed set, from the log, every version of the log in
+    the git history (any branch) and every results-sealed.json, now or in the history: a deleted
+    or reverted file forgets none (rule 4)."""
+    found: list[dict[str, Any]] = []
+    root = trn.parent
+    found += load_log(root / SEALED_LOG)
+    for commit, path in history(root, SEALED_LOG, follow=False):
+        shown = shown_json(root, commit, path)
+        found += shown if isinstance(shown, list) else []
+    sealed = [trn / "results-sealed.json"]
+    docs = []
+    if sealed[0].is_file():
+        docs.append(json.loads(sealed[0].read_text(encoding="utf-8")))
+    for commit, path in history(trn, "results-sealed.json", follow=False):
+        shown = shown_json(trn, commit, path)
+        if isinstance(shown, dict):
+            docs.append(shown)
+    for doc in docs:
+        found += doc.get("openings", [])
+    out: dict[tuple[Any, ...], dict[str, Any]] = {}
+    for e in found:
+        if isinstance(e, dict) and e.get("tournament") == trn.name:
+            out.setdefault(tuple(e.get(k) for k in OPENING_KEY), e)
+    return sorted(out.values(), key=lambda e: (e["opening"], str(e.get("date"))))
+
+
 def openings(trn: Path) -> list[dict[str, Any]]:
-    return [e for e in load_log(trn.parent / SEALED_LOG) if e["tournament"] == trn.name]
+    return all_openings(trn)
+
+
+class Lock:
+    """The sealed log's lock: a file created with O_EXCL, so two promotes never both open."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+
+    def __enter__(self) -> Lock:
+        try:
+            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError as e:
+            raise Refused(
+                f"{self.path} exists: another promote is running (remove it only if none is)"
+            ) from e
+        with os.fdopen(fd, "w", encoding="ascii") as f:
+            f.write(f"{os.getpid()}\n")
+        return self
+
+    def __exit__(self, *_: Any) -> None:
+        self.path.unlink(missing_ok=True)
 
 
 # ---- the commands -------------------------------------------------------------------------------
@@ -580,7 +835,7 @@ def dev(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
         keys = {}
         for name in names:
             spec, _ = read_spec(trn, spec_files(plan)[name])
-            keys[name] = stage_keys(trn, spec, plan["namespaces"]["dev"], build)
+            keys[name] = stage_keys(trn, plan, spec, plan["namespaces"]["dev"], build)
         hours, analyses = plan_cost(plan, keys, cache)
         frozen = frozen_problems(trn, plan)
         return {**report, "cpu_hours": hours, "analyses": analyses, "frozen": not frozen,
@@ -598,6 +853,7 @@ def dev(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
         "namespace": plan["namespaces"]["dev"],
         "plan_sha256": sha256((trn / "plan.json").read_bytes()),
         "analysis_sha256": ex.analysis_hash(trn),
+        "freeze_commit": tag_commit(trn),
         "build": build,
         "m": len(ever),
         "candidates_ever": ever,
@@ -625,66 +881,73 @@ def promote(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
     dev_results = json.loads(dev_path.read_text(encoding="utf-8"))
     if dev_results.get("plan_sha256") != sha256((trn / "plan.json").read_bytes()):
         raise Refused(f"{trn.name}: results-dev.json is not of this plan")
-    log_path = trn.parent / SEALED_LOG
-    log = load_log(log_path)
-    done = [e for e in log if e["tournament"] == trn.name]
-    if len(done) >= MAX_OPENINGS:
-        raise Refused(f"{trn.name}'s sealed set was opened {len(done)} times, its most")
     namespace = plan["namespaces"]["sealed"]
     build = args.build or build_id()
     cache = args.cache or trn / CACHE
-    _, spec_sha = read_spec(trn, plan["candidates"][name])
-    _, champ_sha = read_spec(trn, plan["champion"])
-    entry = {
-        "tournament": trn.name,
-        "opening": len(done) + 1,
-        "candidate": name,
-        "spec_sha256": spec_sha,
-        "champion_sha256": champ_sha,
-        "namespace": namespace,
-        "plan_sha256": dev_results["plan_sha256"],
-        "date": args.date,
-    }
+    shas = {n: read_spec(trn, spec_files(plan)[n])[1] for n in ("champion", name)}
     # The budget and the memory cap are checked before the opening is logged, so a refused plan
     # spends no opening; once logged, an opening counts whatever the run does.
     keys = {}
     for n in ("champion", name):
         spec, _ = read_spec(trn, spec_files(plan)[n])
-        keys[n] = stage_keys(trn, spec, namespace, build)
+        keys[n] = stage_keys(trn, plan, spec, namespace, build)
     hours, _ = plan_cost(plan, keys, cache)
     if hours > plan["budget"]["cpu_hours"]:
         raise Refused(f"the opening needs {hours:g} CPU-hours, past the budget; nothing ran")
     limit = container_memory_mb()
     if not args.allow_uncapped and (limit is None or limit > plan["max_mem_mb"]):
         raise Refused(f"run it in a container capped at {plan['max_mem_mb']} MB")
+    log_path = trn.parent / SEALED_LOG
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    log_path.write_text(ex.canonical([*log, entry]), encoding="utf-8")
-    env = {OPENING_ENV: f"{trn.name}#{entry['opening']}"}
-    results, runs, hours = run_all(
-        trn, plan, ["champion", name], namespace, cache, build, env=env,
-        allow_uncapped=args.allow_uncapped,
-    )
-    paired(results)
-    summary = summarise(results, plan)
-    alpha = plan["alpha"] / MAX_OPENINGS
-    comparison = compare(results, plan, [name], stage=f"sealed/{entry['opening']}", alpha=alpha, m=1)
-    sealed_path = trn / "results-sealed.json"
-    sealed = (
-        json.loads(sealed_path.read_text(encoding="utf-8"))
-        if sealed_path.is_file()
-        else {"tournament": trn.name, "openings": []}
-    )
-    sealed["openings"].append(
-        {
-            **entry,
-            "alpha": alpha,
-            "primary": plan["primary"],
-            "specs": summary,
-            "comparison": comparison[name],
-            "passes": comparison[name]["passes"],
+    # One promote at a time holds the log, from counting the openings to writing the results.
+    with Lock(trn.parent / LOCK):
+        done = all_openings(trn)
+        if len(done) >= MAX_OPENINGS:
+            raise Refused(f"{trn.name}'s sealed set was opened {len(done)} times, its most")
+        entry = {
+            "tournament": trn.name,
+            "opening": len(done) + 1,
+            "candidate": name,
+            "spec_sha256": shas[name],
+            "champion_sha256": shas["champion"],
+            "namespace": namespace,
+            "plan_sha256": dev_results["plan_sha256"],
+            "freeze_commit": tag_commit(trn),
+            "date": args.date,
         }
-    )
-    sealed_path.write_text(ex.canonical(sealed), encoding="utf-8")
+        log_path.write_text(ex.canonical([*load_log(log_path), entry]), encoding="utf-8")
+        tokens = {n: issue_token(trn, entry, shas[n]) for n in ("champion", name)}
+        try:
+            results, runs, hours = run_all(
+                trn, plan, ["champion", name], namespace, cache, build,
+                env=lambda n: {OPENING_ENV: tokens[n]}, allow_uncapped=args.allow_uncapped,
+            )
+        finally:
+            for token in tokens.values():
+                (trn / TOKENS / f"{token}.json").unlink(missing_ok=True)
+        paired(results)
+        summary = summarise(results, plan)
+        alpha = plan["alpha"] / MAX_OPENINGS
+        comparison = compare(
+            results, plan, [name], stage=f"sealed/{entry['opening']}", alpha=alpha, m=1
+        )
+        sealed_path = trn / "results-sealed.json"
+        sealed = (
+            json.loads(sealed_path.read_text(encoding="utf-8"))
+            if sealed_path.is_file()
+            else {"tournament": trn.name, "openings": []}
+        )
+        sealed["openings"].append(
+            {
+                **entry,
+                "alpha": alpha,
+                "primary": plan["primary"],
+                "specs": summary,
+                "comparison": comparison[name],
+                "passes": comparison[name]["passes"],
+            }
+        )
+        sealed_path.write_text(ex.canonical(sealed), encoding="utf-8")
     return {"tournament": trn.name, "stage": "sealed", "opening": entry["opening"],
             "cpu_hours": hours, "runs": runs, "results": sealed["openings"][-1]}
 

@@ -41,3 +41,7 @@ apps/web/AGENTS.md
 
 # A tournament's stage cache (rematch_lab.tournament, ADR 0120): analyses shared across specs
 /lab/tournaments/*/.cache/
+
+# A tournament's one-time sealed-set tokens (rematch_lab.tournament)
+/lab/tournaments/*/.openings/
+/lab/tournaments/sealed-log.json.lock

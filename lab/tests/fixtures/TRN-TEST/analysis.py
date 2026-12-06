@@ -1,5 +1,5 @@
 """TRN-TEST, the toy tournament of lab/tests/test_tournament.py: three specs on the lab's
-committed profile fixture (lab/fixtures/profile-request.json), through the real `cli lab profile`
+committed profile fixture (lab/fixtures/profile-request.json, the plan's `inputs`), through the real `cli lab profile`
 and `cli lab rank` with each spec in the request's `pipeline`.
 
 The analyse stage reads the fixture's facts (a real tournament runs `cli lab analyse` or a
@@ -13,9 +13,8 @@ import sys
 from typing import Any
 
 from rematch_lab import bridge, tournament
-from rematch_lab.experiments import LAB_ROOT
 
-FIXTURE = LAB_ROOT / "fixtures" / "profile-request.json"
+FIXTURE = "lab/fixtures/profile-request.json"  # the plan's one input
 
 
 def call(step: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -26,7 +25,9 @@ def call(step: str, payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def analyse(ctx: tournament.Context) -> Any:
-    return json.loads(FIXTURE.read_text(encoding="utf-8"))["players"]
+    # The analysis sees no part of the spec today (tournament.analyse_part): facts are the
+    # champion's, shared by every spec.
+    return json.loads(ctx.input(FIXTURE).read_text(encoding="utf-8"))["players"]
 
 
 def profile(ctx: tournament.Context, facts: Any) -> Any:
