@@ -1,0 +1,39 @@
+{
+  "alpha": 0.05,
+  "bootstrap": {
+    "n": 999
+  },
+  "budget": {
+    "cpu_hours": 0.05
+  },
+  "candidates": {
+    "bh-0.2": "algorithm/pipelines/bh-0.2.json",
+    "holm-0.1": "algorithm/pipelines/holm-0.1.json"
+  },
+  "champion": "algorithm/pipelines/champion.json",
+  "correction": "holm",
+  "cost": {
+    "analyse_cpu_hours": 0.001,
+    "spec_cpu_hours": 0.001
+  },
+  "dropped": [],
+  "kpis": [
+    {
+      "name": "flagged_any",
+      "sense": "min"
+    },
+    {
+      "name": "shown",
+      "sense": "max"
+    }
+  ],
+  "max_candidates": 4,
+  "max_mem_mb": 2048,
+  "namespaces": {
+    "dev": "TRN-TEST/dev",
+    "sealed": "sealed:TRN-TEST"
+  },
+  "primary": "flagged_any",
+  "question": "A toy: do two family-wise flagging rules flag fewer of the fixture's players than the champion?",
+  "tournament": "TRN-TEST"
+}
