@@ -103,5 +103,33 @@
     "experiment": "EXP-0001",
     "path": "backend/crates/bench/src/run.rs",
     "reason": "RunOutput::stages and a timer around the calls run() already made (ADR 0119 Amendment 1, #57); the suite, the players, the harness and the scoring are untouched, so recall_at_2, coverage and the clean count are unchanged"
+  },
+  {
+    "adr": "docs/decisions/0120-the-proving-ground-pipelines-tournaments-and-the-ladder.md",
+    "blob": "846b0bd2092e2cc7ea3615ebdaf7caed905742e8",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/harness.rs",
+    "reason": "The harness takes the pipeline spec explicitly instead of setting the process-wide prior rule (ADR 0120, PR1): build() runs build_with(&self.pipeline), the side-by-side variant carries a PipelineSpec instead of a PriorRule, and ranked() passes the spec to the coaching input. The suite, the players, their games and the scoring are untouched; under the champion spec the replay goldens are byte-identical and a 4,000-family digest of flags and priorities is unchanged, so EXP-0001's players and recall_at_2 are the same."
+  },
+  {
+    "adr": "docs/decisions/0120-the-proving-ground-pipelines-tournaments-and-the-ladder.md",
+    "blob": "e4c89cf405d20ce3b87e8fe06c5926c7d41e341d",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/lab.rs",
+    "reason": "cli lab accepts a pipeline spec (--pipeline or the request's pipeline) and stamps its algorithm id (ADR 0120, PR1 and PR2's rank re-flag); the default is the champion spec, which reproduces the earlier output byte for byte. Player generation is untouched."
+  },
+  {
+    "adr": "docs/decisions/0120-the-proving-ground-pipelines-tournaments-and-the-ladder.md",
+    "blob": "1ca38ff98f56eecaa5cd45b66cb55efb1fc6bac2",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/lib.rs",
+    "reason": "Re-exports and the spec threaded to the harness (ADR 0120, PR1); no change to the suite or the players."
+  },
+  {
+    "adr": "docs/decisions/0120-the-proving-ground-pipelines-tournaments-and-the-ladder.md",
+    "blob": "33fa902668ca6e787772bf434d71b2e73ccce3d6",
+    "experiment": "EXP-0001",
+    "path": "backend/crates/bench/src/run.rs",
+    "reason": "run() passes the champion spec to the harness instead of relying on the process-wide rule (ADR 0120, PR1); the players, the games and the scoring are untouched."
   }
 ]

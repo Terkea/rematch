@@ -11,11 +11,15 @@ import {
   canonical,
   changelogVersions,
   check,
+  engineParams,
   idOf,
+  knownRecords,
   MANIFEST,
   MATH,
+  MEASURED,
   manifestFields,
   mathVersions,
+  measuredProblems,
   missingMath,
   proseProblems,
   readmeSection,
@@ -377,6 +381,116 @@ test("G12: the committed touch map covers every manifest field and every section
   for (const f of Object.keys(map.fields)) {
     assert.ok(manifestFields(head).includes(f), `${f} is not a manifest field`);
   }
+});
+
+// The engine-parameter guard (ADR 0120): every numeric fact is measured, fixed or open debt.
+const facts = (patch = {}) => ({
+  components: {
+    facts: {
+      engine_nodes: 1000000,
+      enrichment: { threat_nodes: 50000, protocol: "enr-v1" },
+      phase_metrics_version: 3,
+      ...patch,
+    },
+  },
+});
+const registry = (patch = {}) => ({
+  schema: "measured-v1",
+  parameters: {
+    "facts.engine_nodes": { value: 1000000, measured_by: "EXP-0008" },
+    "facts.enrichment.threat_nodes": { value: 50000, unmeasured: "never swept" },
+    ...patch,
+  },
+});
+const known = { experiments: { "EXP-0008": "decided", "EXP-0099": "draft" }, adrs: ["0113"] };
+
+test("measured: the pipeline spec's numbers are parameters too, its names and switches are not", () => {
+  const m = facts();
+  m.components.pipeline = {
+    name: "champion",
+    flag: { rule: "per_key", level: 0.8, min_excess: 0.02 },
+    prior: { prior_games: 2, dispersion: true },
+  };
+  assert.deepEqual(engineParams(m), {
+    "facts.engine_nodes": 1000000,
+    "facts.enrichment.threat_nodes": 50000,
+    "pipeline.flag.level": 0.8,
+    "pipeline.flag.min_excess": 0.02,
+    "pipeline.prior.prior_games": 2,
+  });
+});
+
+test("measured: every numeric fact has an entry that matches, and versions are labels", () => {
+  assert.deepEqual(engineParams(facts()), {
+    "facts.engine_nodes": 1000000,
+    "facts.enrichment.threat_nodes": 50000,
+  });
+  assert.deepEqual(
+    measuredProblems({ head: facts(), base: facts(), registry: registry(), ...known }),
+    [],
+  );
+});
+
+test("measured: a new parameter without an entry, or a stale entry, fails", () => {
+  const head = facts({ enrichment: { threat_nodes: 50000, multipv: 3 } });
+  assert.match(
+    measuredProblems({ head, base: facts(), registry: registry(), ...known }).join("\n"),
+    /facts\.enrichment\.multipv has no entry/,
+  );
+  const stale = registry({ "facts.gone": { value: 1, fixed_by: "ADR 0113" } });
+  assert.match(
+    measuredProblems({ head: facts(), base: facts(), registry: stale, ...known }).join("\n"),
+    /facts\.gone is not in the manifest/,
+  );
+});
+
+test("measured: a changed value must be recorded, and an unmeasured one cannot change", () => {
+  const head = facts({ enrichment: { threat_nodes: 100000, protocol: "enr-v1" } });
+  assert.match(
+    measuredProblems({ head, base: facts(), registry: registry(), ...known }).join("\n"),
+    /threat_nodes is 100000 but algorithm\/measured\.json records 50000/,
+  );
+  const moved = registry({ "facts.enrichment.threat_nodes": { value: 100000, unmeasured: "x" } });
+  assert.match(
+    measuredProblems({ head, base: facts(), registry: moved, ...known }).join("\n"),
+    /threat_nodes changed from 50000 to 100000 while unmeasured/,
+  );
+  const ok = registry({
+    "facts.enrichment.threat_nodes": { value: 100000, measured_by: "EXP-0008" },
+  });
+  assert.deepEqual(measuredProblems({ head, base: facts(), registry: ok, ...known }), []);
+});
+
+test("measured: each entry has one status, naming a decided experiment or an existing ADR", () => {
+  const cases = [
+    [{ value: 1000000 }, /exactly one of measured_by, fixed_by or unmeasured/],
+    [{ value: 1000000, measured_by: "EXP-0008", fixed_by: "ADR 0113" }, /exactly one/],
+    [{ value: 1000000, measured_by: "EXP-0099" }, /EXP-0099 is not a decided experiment/],
+    [{ value: 1000000, measured_by: "EXP-0100" }, /EXP-0100 is not a decided experiment/],
+    [{ value: 1000000, fixed_by: "ADR 0999" }, /ADR 0999 does not exist/],
+    [{ value: 1000000, unmeasured: "" }, /unmeasured needs a reason/],
+  ];
+  for (const [entry, want] of cases) {
+    const r = registry({ "facts.engine_nodes": entry });
+    assert.match(
+      measuredProblems({ head: facts(), base: facts(), registry: r, ...known }).join("\n"),
+      want,
+    );
+  }
+  const fixed = registry({ "facts.engine_nodes": { value: 1000000, fixed_by: "ADR 0113" } });
+  assert.deepEqual(
+    measuredProblems({ head: facts(), base: facts(), registry: fixed, ...known }),
+    [],
+  );
+});
+
+test("measured: the committed registry covers the committed manifest", () => {
+  const head = JSON.parse(readFileSync(join(root, MANIFEST), "utf8"));
+  const reg = JSON.parse(readFileSync(join(root, MEASURED), "utf8"));
+  assert.deepEqual(
+    measuredProblems({ head, base: null, registry: reg, ...knownRecords(root) }),
+    [],
+  );
 });
 
 console.log(`${passed} passed`);
