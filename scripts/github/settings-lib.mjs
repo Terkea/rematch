@@ -1,16 +1,26 @@
 // Shared logic for the repository settings kept as code in .github/settings (ADR 0095).
 // Used by apply-settings.sh (through settings-plan.mjs), the drift workflow (check-drift.mjs)
 // and test-settings.mjs. No dependencies: it runs on a bare Node 22.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** The GitHub Actions app. Pinning required checks to it means no other app can satisfy them. */
 export const ACTIONS_APP_ID = 15368;
 
+/**
+ * The settings files. `rulesets` holds every `rulesets/*.json`, main.json first, then the others
+ * by file name; `ruleset` is main.json's (the branch ruleset the CI gates read).
+ */
 export function loadSettings(root) {
   const read = (p) => JSON.parse(readFileSync(join(root, ".github", "settings", p), "utf8"));
+  const files = readdirSync(join(root, ".github", "settings", "rulesets"))
+    .filter((f) => f.endsWith(".json"))
+    .sort((a, b) => (a === "main.json" ? -1 : b === "main.json" ? 1 : a.localeCompare(b)));
+  if (files[0] !== "main.json") fail("rulesets/main.json is missing");
+  const rulesets = files.map((f) => read(`rulesets/${f}`));
   return {
-    ruleset: read("rulesets/main.json"),
+    ruleset: rulesets[0],
+    rulesets,
     repo: read("repo.json"),
     labels: read("labels.json"),
     milestones: read("milestones.json"),
@@ -39,6 +49,17 @@ const RULE_PARAMS = {
     "required_status_checks",
     "strict_required_status_checks_policy",
   ],
+};
+
+/**
+ * The rules a tag ruleset takes. `update` (a force-move) may carry its one parameter, which only
+ * means something for branches; the others take none.
+ */
+const TAG_RULE_PARAMS = {
+  creation: null,
+  update: ["update_allows_fetch_and_merge"],
+  deletion: null,
+  required_signatures: null,
 };
 
 const REPO_KEYS = new Set([
@@ -72,11 +93,17 @@ function onlyKeys(obj, allowed, where) {
 export function validateRuleset(r) {
   onlyKeys(r, ["name", "target", "enforcement", "conditions", "bypass_actors", "rules"], "ruleset");
   if (typeof r.name !== "string" || r.name === "") fail("ruleset.name must be a string");
-  if (r.target !== "branch") fail('ruleset.target must be "branch"');
+  if (!["branch", "tag"].includes(r.target)) fail('ruleset.target must be "branch" or "tag"');
   if (!["active", "evaluate", "disabled"].includes(r.enforcement)) fail("ruleset.enforcement");
+  onlyKeys(r.conditions ?? {}, ["ref_name"], "ruleset.conditions");
   const ref = r.conditions?.ref_name;
   if (!Array.isArray(ref?.include) || !Array.isArray(ref?.exclude)) {
     fail("ruleset.conditions.ref_name needs include and exclude arrays");
+  }
+  onlyKeys(ref, ["include", "exclude"], "ruleset.conditions.ref_name");
+  if (r.target === "tag") return validateTagRuleset(r);
+  for (const p of [...ref.include, ...ref.exclude]) {
+    if (p.startsWith("refs/tags/")) fail(`branch ruleset "${r.name}": "${p}" is a tag pattern`);
   }
   if (!Array.isArray(r.bypass_actors)) fail("ruleset.bypass_actors must be an array");
   for (const a of r.bypass_actors) {
@@ -105,6 +132,57 @@ export function validateRuleset(r) {
   for (const c of checks?.parameters.required_status_checks ?? []) {
     onlyKeys(c, ["context", "integration_id"], "required_status_checks[]");
     if (typeof c.context !== "string" || c.context === "") fail("a check needs a context");
+  }
+}
+
+/**
+ * A tag ruleset (ADR 0121 Amendment 1): tag patterns only, tag rules only, and no
+ * `pull_request` bypass, which GitHub takes on branch rulesets only.
+ */
+function validateTagRuleset(r) {
+  const where = `tag ruleset "${r.name}"`;
+  const ref = r.conditions.ref_name;
+  if (ref.include.length === 0) fail(`${where}: ref_name.include is empty`);
+  for (const p of [...ref.include, ...ref.exclude]) {
+    if (typeof p !== "string" || !/^refs\/tags\/\S+$/.test(p)) {
+      fail(`${where}: "${p}" must be a refs/tags/ pattern`);
+    }
+  }
+  if (!Array.isArray(r.bypass_actors)) fail(`${where}: bypass_actors must be an array`);
+  for (const a of r.bypass_actors) {
+    onlyKeys(a, ["actor_id", "actor_type", "bypass_mode"], "bypass_actors[]");
+    if (!Number.isInteger(a.actor_id)) fail("bypass_actors[].actor_id must be an integer");
+    if (!["RepositoryRole", "Team", "Integration", "OrganizationAdmin"].includes(a.actor_type)) {
+      fail(`bypass_actors[].actor_type "${a.actor_type}"`);
+    }
+    if (!["always", "exempt"].includes(a.bypass_mode)) {
+      fail(`${where}: bypass_mode "${a.bypass_mode}" (pull_request applies to branches only)`);
+    }
+  }
+  if (!Array.isArray(r.rules) || r.rules.length === 0) fail(`${where}: rules must be non-empty`);
+  const seen = new Set();
+  for (const rule of r.rules) {
+    if (!(rule.type in TAG_RULE_PARAMS))
+      fail(`${where}: rule "${rule.type}" is not a tag ruleset rule`);
+    if (seen.has(rule.type)) fail(`rule "${rule.type}" appears twice`);
+    seen.add(rule.type);
+    const params = TAG_RULE_PARAMS[rule.type];
+    if (params === null) {
+      onlyKeys(rule, ["type"], `rule ${rule.type}`);
+    } else {
+      onlyKeys(rule, ["type", "parameters"], `rule ${rule.type}`);
+      if (rule.parameters !== undefined) onlyKeys(rule.parameters, params, rule.type);
+    }
+  }
+}
+
+/** Every ruleset file: each one valid, and no two with the same name (they are matched by name). */
+export function validateRulesets(rulesets) {
+  const names = new Set();
+  for (const r of rulesets) {
+    validateRuleset(r);
+    if (names.has(r.name)) fail(`ruleset "${r.name}" appears twice`);
+    names.add(r.name);
   }
 }
 
@@ -336,6 +414,11 @@ export function findRuleset(list, name) {
   return list.find((r) => r.name === name && r.source_type === "Repository");
 }
 
+/** The live ids of the repository's own rulesets that `rulesets` names, in file order. */
+export function rulesetIds(rulesets, list) {
+  return rulesets.map((r) => findRuleset(list, r.name)?.id).filter((id) => id !== undefined);
+}
+
 export function diffLabels(desired, live) {
   const byName = new Map(live.map((l) => [l.name.toLowerCase(), l]));
   const create = [];
@@ -383,18 +466,20 @@ export function planChanges(settings, live, repo, opts = {}) {
     call("PUT", "/topics", { names: settings.repo.topics });
   }
 
-  // The ruleset, found by name.
-  const name = settings.ruleset.name;
-  const existing = live.rulesets?.list ? findRuleset(live.rulesets.list, name) : undefined;
-  if (!existing) {
-    const why = live.rulesets?.error ? ` (listing rulesets failed: ${live.rulesets.error})` : "";
-    lines.push(`+ ruleset "${name}" (create)${why}`);
-    call("POST", "/rulesets", settings.ruleset);
-  } else {
-    const d = diffSubset(settings.ruleset, live.rulesets.detail ?? {});
-    if (d.length > 0) {
-      lines.push(`~ ruleset "${name}" (id ${existing.id})`, ...d.map((l) => `    ${l}`));
-      call("PUT", `/rulesets/${existing.id}`, settings.ruleset);
+  // Each ruleset, found by name; `live.rulesets.details` maps a live id to its GET.
+  for (const ruleset of settings.rulesets ?? [settings.ruleset]) {
+    const name = ruleset.name;
+    const existing = live.rulesets?.list ? findRuleset(live.rulesets.list, name) : undefined;
+    if (!existing) {
+      const why = live.rulesets?.error ? ` (listing rulesets failed: ${live.rulesets.error})` : "";
+      lines.push(`+ ruleset "${name}" (create)${why}`);
+      call("POST", "/rulesets", ruleset);
+    } else {
+      const d = diffSubset(ruleset, live.rulesets.details?.[existing.id] ?? {});
+      if (d.length > 0) {
+        lines.push(`~ ruleset "${name}" (id ${existing.id})`, ...d.map((l) => `    ${l}`));
+        call("PUT", `/rulesets/${existing.id}`, ruleset);
+      }
     }
   }
 
@@ -533,21 +618,23 @@ export function driftReport(settings, live) {
     notices.push(`Rulesets are not readable with this token (${live.rulesets.error}).`);
     return { drift, notices };
   }
-  const found = findRuleset(live.rulesets.list, settings.ruleset.name);
-  if (!found) {
-    drift.push(`ruleset "${settings.ruleset.name}" does not exist`);
-    return { drift, notices };
+  for (const ruleset of settings.rulesets ?? [settings.ruleset]) {
+    const found = findRuleset(live.rulesets.list, ruleset.name);
+    if (!found) {
+      drift.push(`ruleset "${ruleset.name}" does not exist`);
+      continue;
+    }
+    const detail = { ...live.rulesets.details?.[found.id] };
+    const desired = { ...ruleset };
+    if (!Array.isArray(detail.bypass_actors) || detail.bypass_actors.length === 0) {
+      // GitHub shows the bypass list only to those who can edit the ruleset.
+      delete desired.bypass_actors;
+      const notice =
+        "The bypass list is not visible to this token; apply-settings.sh --dry-run compares it.";
+      if (ruleset.bypass_actors.length > 0 && !notices.includes(notice)) notices.push(notice);
+    }
+    drift.push(...diffSubset(desired, detail).map((l) => `ruleset "${ruleset.name}" ${l}`));
   }
-  const detail = { ...live.rulesets.detail };
-  const desired = { ...settings.ruleset };
-  if (!Array.isArray(detail.bypass_actors) || detail.bypass_actors.length === 0) {
-    // GitHub shows the bypass list only to those who can edit the ruleset.
-    delete desired.bypass_actors;
-    notices.push(
-      "The bypass list is not visible to this token; apply-settings.sh --dry-run compares it.",
-    );
-  }
-  drift.push(...diffSubset(desired, detail).map((l) => `ruleset ${l}`));
   return { drift, notices };
 }
 

@@ -55,11 +55,12 @@ if (!Array.isArray(labels)) {
 }
 let rulesets = await getAll(`repos/${repo}/rulesets`);
 if (Array.isArray(rulesets)) {
-  const found = findRuleset(rulesets, settings.ruleset.name);
-  rulesets = {
-    list: rulesets,
-    detail: found ? await get(`repos/${repo}/rulesets/${found.id}`) : undefined,
-  };
+  const details = {};
+  for (const r of settings.rulesets) {
+    const found = findRuleset(rulesets, r.name);
+    if (found) details[found.id] = await get(`repos/${repo}/rulesets/${found.id}`);
+  }
+  rulesets = { list: rulesets, details };
 }
 
 const { drift, notices } = driftReport(settings, { repo: repoInfo, labels, rulesets });
