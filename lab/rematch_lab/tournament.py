@@ -80,7 +80,7 @@ from types import ModuleType
 from typing import Any
 
 from . import experiments as ex
-from . import stats
+from . import gates, stats
 
 LAB_ROOT = ex.LAB_ROOT
 LIBRARY = Path(__file__).resolve().parent
@@ -338,18 +338,7 @@ def frozen_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
     if names & set(RESULTS):
         out.append(f"{tag} already holds results; the plan was not frozen before them")
     # No commit that added results, on any branch, may come before the freeze.
-    tag_time = int(git(trn, "show", "-s", "--format=%ct", commit).stdout.strip() or 0)
-    for result in RESULTS:
-        added = git(trn, "log", "--all", "--diff-filter=A", "--format=%H %ct", "--", result,
-                    check=False).stdout.split("\n")
-        for line in filter(None, (a.strip() for a in added)):
-            sha, when = line.split()
-            before = git(trn, "merge-base", "--is-ancestor", sha, commit, check=False)
-            if before.returncode == 0 or int(when) < tag_time:
-                out.append(
-                    f"{result} was committed in {sha[:12]}, before the freeze at {tag}; a plan is "
-                    "frozen before any result"
-                )
+    out += gates.results_before_freeze(trn, commit)
     moved = recorded_freezes(trn) - {commit}
     if moved:
         out.append(
@@ -369,6 +358,31 @@ def frozen_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
             "does not change (start a new tournament)"
         )
     return out
+
+
+def fetch_origin(trn: Path) -> None:
+    done = git(trn, "fetch", "-q", "--tags", "origin", check=False)
+    if done.returncode != 0:
+        raise Refused(f"origin is unreachable ({done.stderr.strip()[:160]}); origin is the record")
+
+
+def origin_problems(trn: Path) -> list[str]:
+    """Origin is the record (as experiments' pushed freeze tags are): the freeze tag is on origin,
+    at the commit it is on here."""
+    tag = freeze_tag(trn)
+    done = git(trn, "ls-remote", "--tags", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}",
+               check=False)
+    if done.returncode != 0:
+        return [f"origin is unreachable ({done.stderr.strip()[:160]}); origin is the record"]
+    refs = dict(reversed(line.split("\t", 1)) for line in done.stdout.splitlines() if "\t" in line)
+    remote = refs.get(f"refs/tags/{tag}^{{}}") or refs.get(f"refs/tags/{tag}")
+    local = tag_commit(trn)
+    if remote is None:
+        return [f"{tag} is not on origin; push it (git push origin {tag}) before any run"]
+    if remote != local:
+        return [f"{tag} is on {str(local)[:12]} here but on {remote[:12]} on origin: the freeze "
+                "moved; origin's is the record"]
+    return []
 
 
 # ---- the stages ---------------------------------------------------------------------------------
@@ -477,9 +491,12 @@ def issue_token(trn: Path, entry: dict[str, Any], spec_sha: str) -> str:
     return token
 
 
-def check_opening(trn: Path, namespace: str, spec_sha: str, token: str | None) -> None:
+def check_opening(
+    trn: Path, namespace: str, spec_sha: str, token: str | None, build: str | None = None
+) -> None:
     """A run on the sealed namespace spends a token issued for this tournament, opening,
-    namespace and spec, whose opening is logged (rule 4). A token is good for one run."""
+    namespace and spec, whose opening is logged (rule 4), with the lab library and the cli build
+    the opening logged. A token is good for one run."""
     if token is None:
         if namespace.startswith(SEALED_PREFIX):
             raise Refused(f"{namespace} is sealed: only --promote opens it, and logs the opening")
@@ -499,6 +516,10 @@ def check_opening(trn: Path, namespace: str, spec_sha: str, token: str | None) -
     ]
     if not logged:
         raise Refused("the sealed set's token names no logged opening")
+    if logged[0].get("library_sha256") != library_sha256() or logged[0].get("build") != build:
+        raise Refused(
+            "the sealed set runs only with the lab library and the cli its opening logged"
+        )
     try:
         path.unlink()
     except FileNotFoundError as e:
@@ -522,16 +543,17 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
     try:
         plan = load_plan(trn)
         problems = plan_problems(trn, plan) + frozen_problems(trn, plan)
+        problems = problems or origin_problems(trn)
         if problems:
             raise Refused("; ".join(problems))
         if args.spec not in spec_files(plan).values():
             raise Refused(f"{args.spec} is not a spec of the plan")
         spec, spec_sha = read_spec(trn, args.spec)
-        check_opening(trn, args.namespace, spec_sha, os.environ.get(OPENING_ENV) or None)
+        build = args.build or build_id()
+        check_opening(trn, args.namespace, spec_sha, os.environ.get(OPENING_ENV) or None, build)
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
-    build = args.build or build_id()
     keys = stage_keys(trn, plan, spec, args.namespace, build)
     cache = Path(args.cache)
     cache.mkdir(parents=True, exist_ok=True)
@@ -756,38 +778,52 @@ def load_log(path: Path) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
 
 
-OPENING_KEY = ("tournament", "opening", "candidate", "spec_sha256", "namespace", "date")
-
-
 def all_openings(trn: Path) -> list[dict[str, Any]]:
-    """Every opening of this tournament's sealed set, from the log, every version of the log in
-    the git history (any branch) and every results-sealed.json, now or in the history: a deleted
-    or reverted file forgets none (rule 4)."""
-    found: list[dict[str, Any]] = []
-    root = trn.parent
-    found += load_log(root / SEALED_LOG)
-    for commit, path in history(root, SEALED_LOG, follow=False):
-        shown = shown_json(root, commit, path)
-        found += shown if isinstance(shown, list) else []
-    sealed = [trn / "results-sealed.json"]
-    docs = []
-    if sealed[0].is_file():
-        docs.append(json.loads(sealed[0].read_text(encoding="utf-8")))
-    for commit, path in history(trn, "results-sealed.json", follow=False):
-        shown = shown_json(trn, commit, path)
-        if isinstance(shown, dict):
-            docs.append(shown)
-    for doc in docs:
-        found += doc.get("openings", [])
-    out: dict[tuple[Any, ...], dict[str, Any]] = {}
-    for e in found:
-        if isinstance(e, dict) and e.get("tournament") == trn.name:
-            out.setdefault(tuple(e.get(k) for k in OPENING_KEY), e)
-    return sorted(out.values(), key=lambda e: (e["opening"], str(e.get("date"))))
+    """Every opening of this tournament's sealed set, from the log and every results-sealed.json,
+    in the working tree and every commit on any branch, origin's included once fetched: a
+    deleted or reverted file forgets none (rule 4, `gates.tournament_openings`)."""
+    return gates.tournament_openings(trn.parent).get(trn.name, [])
 
 
 def openings(trn: Path) -> list[dict[str, Any]]:
     return all_openings(trn)
+
+
+def sealed_openings(trn: Path) -> list[dict[str, Any]]:
+    """The openings that have run: in results-sealed.json here or in any commit on any branch."""
+    path = trn / "results-sealed.json"
+    docs = [json.loads(path.read_text(encoding="utf-8"))] if path.is_file() else []
+    for commit, rel in gates.path_versions(trn, "results-sealed.json"):
+        docs.append(gates.shown_json(trn, commit, rel))
+    return [o for d in docs if isinstance(d, dict) for o in d.get("openings", [])]
+
+
+def same_opening(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    return all(a.get(k) == b.get(k) for k in gates.OPENING_KEY)
+
+
+def commit_log(trn: Path, entry: dict[str, Any]) -> None:
+    """Commits the sealed log (that file only) when it differs from HEAD."""
+    root = trn.parent
+    clean = git(root, "diff", "--quiet", "HEAD", "--", SEALED_LOG, check=False).returncode == 0
+    tracked = git(root, "ls-files", "--error-unmatch", SEALED_LOG, check=False).returncode == 0
+    if clean and tracked:
+        return
+    git(root, "add", "--", SEALED_LOG)
+    done = git(root, "commit", "-q", "-m",
+               f"chore(lab): open {trn.name}'s sealed set, opening {entry['opening']} "
+               f"({entry['candidate']})", "--", SEALED_LOG, check=False)
+    if done.returncode != 0:
+        raise Refused(f"the opening could not be committed: {done.stderr.strip()[:200]}")
+
+
+def on_origin(trn: Path, entry: dict[str, Any]) -> bool:
+    """The opening is in some version of the sealed log on origin's branches (fetched)."""
+    for commit, path in gates.path_versions(trn.parent, SEALED_LOG, ("--remotes=origin",)):
+        shown = gates.shown_json(trn.parent, commit, path)
+        if isinstance(shown, list) and any(same_opening(e, entry) for e in shown):
+            return True
+    return False
 
 
 class Lock:
@@ -840,6 +876,9 @@ def dev(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
         frozen = frozen_problems(trn, plan)
         return {**report, "cpu_hours": hours, "analyses": analyses, "frozen": not frozen,
                 "problems": frozen, "candidates_ever": ever}
+    problems = origin_problems(trn)
+    if problems:
+        raise Refused("; ".join(problems))
     results, runs, hours = run_all(
         trn, plan, names, plan["namespaces"]["dev"], cache, build,
         allow_uncapped=args.allow_uncapped, max_cpu_hours=args.max_cpu_hours,
@@ -897,25 +936,46 @@ def promote(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
     limit = container_memory_mb()
     if not args.allow_uncapped and (limit is None or limit > plan["max_mem_mb"]):
         raise Refused(f"run it in a container capped at {plan['max_mem_mb']} MB")
+    problems = origin_problems(trn)
+    if problems:
+        raise Refused("; ".join(problems))
     log_path = trn.parent / SEALED_LOG
     log_path.parent.mkdir(parents=True, exist_ok=True)
     # One promote at a time holds the log, from counting the openings to writing the results.
     with Lock(trn.parent / LOCK):
+        fetch_origin(trn)
         done = all_openings(trn)
-        if len(done) >= MAX_OPENINGS:
-            raise Refused(f"{trn.name}'s sealed set was opened {len(done)} times, its most")
-        entry = {
-            "tournament": trn.name,
-            "opening": len(done) + 1,
-            "candidate": name,
-            "spec_sha256": shas[name],
-            "champion_sha256": shas["champion"],
-            "namespace": namespace,
-            "plan_sha256": dev_results["plan_sha256"],
-            "freeze_commit": tag_commit(trn),
-            "date": args.date,
-        }
-        log_path.write_text(ex.canonical([*load_log(log_path), entry]), encoding="utf-8")
+        # Run: in results-sealed.json here or in any commit, so deleting it reruns nothing.
+        ran = {o["opening"] for o in sealed_openings(trn)}
+        pending = [e for e in done if e["candidate"] == name and e["opening"] not in ran]
+        if pending:
+            # Logged before (here or in another checkout) and not yet run: the same opening.
+            entry = pending[0]
+        else:
+            if len(done) >= MAX_OPENINGS:
+                raise Refused(f"{trn.name}'s sealed set was opened {len(done)} times, its most")
+            entry = {
+                "tournament": trn.name,
+                "opening": len(done) + 1,
+                "candidate": name,
+                "spec_sha256": shas[name],
+                "champion_sha256": shas["champion"],
+                "namespace": namespace,
+                "plan_sha256": dev_results["plan_sha256"],
+                "freeze_commit": tag_commit(trn),
+                "library_sha256": library_sha256(),
+                "build": build,
+                "date": args.date,
+            }
+        if not any(same_opening(e, entry) for e in load_log(log_path)):
+            log_path.write_text(ex.canonical([*load_log(log_path), entry]), encoding="utf-8")
+        commit_log(trn, entry)
+        fetch_origin(trn)
+        if not on_origin(trn, entry):
+            raise Refused(
+                f"opening {entry['opening']} of {trn.name} is committed to {SEALED_LOG}; push it "
+                "to origin, then run --promote again (origin is the record of every opening)"
+            )
         tokens = {n: issue_token(trn, entry, shas[n]) for n in ("champion", name)}
         try:
             results, runs, hours = run_all(

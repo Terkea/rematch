@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from conftest import clean_git_env
 
-from rematch_lab import arena, tournament
+from rematch_lab import arena, gates, tournament
 
 HERE = Path(__file__).resolve().parent
 FIXTURE = HERE / "fixtures" / "TRN-TEST"
@@ -33,8 +33,21 @@ def git(cwd: Path, *args: str) -> str:
     ).stdout
 
 
+@pytest.fixture(autouse=True)
+def identity(monkeypatch: pytest.MonkeyPatch) -> None:
+    """promote commits its opening, as the operator."""
+    for who in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{who}_NAME", "lab")
+        monkeypatch.setenv(f"GIT_{who}_EMAIL", "lab@example.invalid")
+
+
+def push(tmp: Path) -> None:
+    git(tmp, "push", "-q", "origin", "HEAD:refs/heads/main")
+
+
 def make_repo(tmp: Path, *, freeze: bool = True) -> Path:
-    """A repository holding TRN-TEST and its three specs, committed and, by default, frozen."""
+    """A repository holding TRN-TEST and its three specs, committed with an origin and, by
+    default, frozen with the tag pushed."""
     trn = tmp / "lab" / "tournaments" / "TRN-TEST"
     trn.mkdir(parents=True)
     shutil.copy(FIXTURE / "plan.json", trn / "plan.json")
@@ -46,9 +59,25 @@ def make_repo(tmp: Path, *, freeze: bool = True) -> Path:
     git(tmp, "init", "-q")
     git(tmp, "add", "-A")
     git(tmp, "commit", "-q", "-m", "plan TRN-TEST")
+    origin = tmp.parent / f"{tmp.name}-origin.git"
+    git(tmp.parent, "init", "-q", "--bare", str(origin))
+    git(tmp, "remote", "add", "origin", str(origin))
+    push(tmp)
     if freeze:
         git(tmp, "tag", "trn-test-freeze")
+        git(tmp, "push", "-q", "origin", "trn-test-freeze")
     return trn
+
+
+def promote(trn: Path, name: str, *extra: str) -> int:
+    """--promote as the operator does it: it commits the opening and stops until the opening is
+    on origin; the operator pushes and runs it again."""
+    first = run(trn, "--promote", name, *extra)
+    if first != 2:
+        return first
+    repo = Path(git(trn, "rev-parse", "--show-toplevel").strip())
+    push(repo)
+    return run(trn, "--promote", name, *extra)
 
 
 def run(trn: Path, *extra: str, report: Path | None = None) -> int:
@@ -124,9 +153,9 @@ def test_the_sealed_set_opens_twice_and_never_a_third_time(tmp_path: Path) -> No
     # Promotion follows the dev run.
     assert run(trn, "--promote", "holm-0.1") == 2
     assert run(trn) == 0
-    assert run(trn, "--promote", "holm-0.1") == 0
-    assert run(trn, "--promote", "bh-0.2", "--date", "2026-12-07") == 0
-    assert run(trn, "--promote", "bh-0.2") == 2
+    assert promote(trn, "holm-0.1") == 0
+    assert promote(trn, "bh-0.2", "--date", "2026-12-07") == 0
+    assert promote(trn, "bh-0.2") == 2
     log = json.loads((trn.parent / tournament.SEALED_LOG).read_text(encoding="utf-8"))
     assert [(e["opening"], e["candidate"]) for e in log] == [(1, "holm-0.1"), (2, "bh-0.2")]
     assert all(e["namespace"] == "sealed:TRN-TEST" for e in log)
@@ -313,7 +342,7 @@ def test_a_freeze_tag_after_committed_results_is_refused(tmp_path: Path) -> None
 def test_an_opening_token_is_bound_to_its_namespace_and_used_once(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
     assert run(trn) == 0
-    assert run(trn, "--promote", "holm-0.1") == 0
+    assert promote(trn, "holm-0.1") == 0
     # The logged opening's number is no key: the sealed set does not reopen by hand.
     done = run_analysis(trn, "sealed:TRN-TEST", {tournament.OPENING_ENV: "TRN-TEST#1"})
     assert done.returncode != 0 and "sealed" in done.stderr
@@ -321,10 +350,31 @@ def test_an_opening_token_is_bound_to_its_namespace_and_used_once(tmp_path: Path
     entry = tournament.all_openings(trn)[0]
     token = tournament.issue_token(trn, entry, sha)
     with pytest.raises(tournament.Refused):
-        tournament.check_opening(trn, "TRN-TEST/other", sha, token)  # another namespace
-    tournament.check_opening(trn, "sealed:TRN-TEST", sha, token)
+        tournament.check_opening(trn, "TRN-TEST/other", sha, token, entry["build"])
+    tournament.check_opening(trn, "sealed:TRN-TEST", sha, token, entry["build"])
     with pytest.raises(tournament.Refused):
-        tournament.check_opening(trn, "sealed:TRN-TEST", sha, token)  # used
+        tournament.check_opening(trn, "sealed:TRN-TEST", sha, token, entry["build"])  # used
+
+
+def test_a_sealed_rerun_with_other_code_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    assert promote(trn, "holm-0.1") == 0
+    _, sha = tournament.read_spec(trn, "algorithm/pipelines/holm-0.1.json")
+    entry = tournament.all_openings(trn)[0]
+    assert entry["library_sha256"] == tournament.library_sha256()
+    token = tournament.issue_token(trn, entry, sha)
+    with pytest.raises(tournament.Refused):
+        tournament.check_opening(trn, "sealed:TRN-TEST", sha, token, "algo-9.9.9+000000000000")
+    lib = tmp_path / "lib"
+    lib.mkdir()
+    (lib / "bridge.py").write_text("edited = True\n", encoding="utf-8")
+    monkeypatch.setattr(tournament, "LIBRARY", lib)
+    token = tournament.issue_token(trn, entry, sha)
+    with pytest.raises(tournament.Refused):
+        tournament.check_opening(trn, "sealed:TRN-TEST", sha, token, entry["build"])
 
 
 def test_a_promote_waits_for_no_one_holding_the_log(tmp_path: Path) -> None:
@@ -337,32 +387,32 @@ def test_a_promote_waits_for_no_one_holding_the_log(tmp_path: Path) -> None:
         (trn.parent / tournament.SEALED_LOG).read_text(encoding="utf-8")
     )
     lock.unlink()
-    assert run(trn, "--promote", "holm-0.1") == 0
+    assert promote(trn, "holm-0.1") == 0
     assert not lock.exists()
 
 
 def test_a_reset_sealed_log_does_not_reset_the_count(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
     assert run(trn) == 0
-    assert run(trn, "--promote", "holm-0.1") == 0
-    assert run(trn, "--promote", "bh-0.2") == 0
+    assert promote(trn, "holm-0.1") == 0
+    assert promote(trn, "bh-0.2") == 0
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-q", "-m", "two openings")
     log = trn.parent / tournament.SEALED_LOG
     log.write_text("[]\n", encoding="utf-8")
-    assert run(trn, "--promote", "bh-0.2") == 2  # the git history still has both
+    assert promote(trn, "bh-0.2") == 2  # the git history still has both
     (trn / "results-sealed.json").unlink()
     git(tmp_path, "commit", "-q", "-am", "forget them")
-    assert run(trn, "--promote", "bh-0.2") == 2
+    assert promote(trn, "bh-0.2") == 2
 
 
 def test_results_sealed_count_without_a_committed_log(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
     assert run(trn) == 0
-    assert run(trn, "--promote", "holm-0.1") == 0
-    assert run(trn, "--promote", "bh-0.2") == 0
+    assert promote(trn, "holm-0.1") == 0
+    assert promote(trn, "bh-0.2") == 0
     (trn.parent / tournament.SEALED_LOG).unlink()
-    assert run(trn, "--promote", "bh-0.2") == 2
+    assert promote(trn, "bh-0.2") == 2
 
 
 def test_m_follows_a_renamed_folder(tmp_path: Path) -> None:
@@ -395,6 +445,121 @@ def test_a_namespace_another_tournament_used_is_refused(tmp_path: Path) -> None:
     git(tmp_path, "rm", "-rq", str(trn))
     git(tmp_path, "commit", "-q", "-m", "TRN-TEST removed")
     assert any("TRN-TEST/dev" in p for p in tournament.plan_problems(other, plan))
+
+
+# ---- origin is the record (the re-review, 2026-12-06) ----------------------------------------
+
+
+def test_a_freeze_moved_after_dev_results_were_deleted_is_refused(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    (trn / "results-dev.json").unlink()
+    plan = json.loads((trn / "plan.json").read_text(encoding="utf-8"))
+    plan["alpha"] = 0.2
+    (trn / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    git(tmp_path, "commit", "-q", "-am", "a looser alpha, results hidden")
+    git(tmp_path, "tag", "-f", "trn-test-freeze")
+    assert run(trn) == 2  # origin's tag is on the first commit
+    assert not (trn / "results-dev.json").exists()
+
+
+def test_a_freeze_not_on_origin_is_refused(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    git(tmp_path, "tag", "trn-test-freeze")
+    assert run(trn) == 2
+    git(tmp_path, "push", "-q", "origin", "trn-test-freeze")
+    assert run(trn) == 0
+    results = json.loads((trn / "results-dev.json").read_text(encoding="utf-8"))
+    assert results["freeze_commit"] == git(tmp_path, "rev-parse", "HEAD").strip()
+
+
+def test_an_unreachable_origin_refuses_the_run(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    git(tmp_path, "remote", "set-url", "origin", str(tmp_path / "nowhere.git"))
+    assert run(trn) == 2
+
+
+def test_an_opening_runs_only_once_it_is_on_origin(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    assert run(trn, "--promote", "holm-0.1") == 2
+    assert not (trn / "results-sealed.json").exists()
+    # The opening is committed, not pushed; a second try reuses it, and does not open another.
+    assert "TRN-TEST" in git(tmp_path, "show", "HEAD:lab/tournaments/sealed-log.json")
+    assert run(trn, "--promote", "holm-0.1") == 2
+    assert len(tournament.all_openings(trn)) == 1
+    push(tmp_path)
+    assert run(trn, "--promote", "holm-0.1") == 0
+    assert len(tournament.all_openings(trn)) == 1
+
+
+def test_a_fresh_clone_cannot_open_the_sealed_set_again(tmp_path: Path) -> None:
+    repo = tmp_path / "a"
+    repo.mkdir()
+    trn = make_repo(repo)
+    assert run(trn) == 0
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "the dev results")
+    push(repo)
+    assert promote(trn, "holm-0.1") == 0
+    assert promote(trn, "bh-0.2") == 0
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "the sealed results")
+    push(repo)
+    clone = tmp_path / "b"
+    git(tmp_path, "clone", "-q", "-b", "main", str(tmp_path / "a-origin.git"), str(clone))
+    other = clone / "lab" / "tournaments" / "TRN-TEST"
+    assert run(other, "--promote", "bh-0.2") == 2
+    assert len(tournament.all_openings(other)) == 2
+
+
+# ---- the CI gates -------------------------------------------------------------------------------
+
+
+def test_the_gate_passes_committed_results_under_their_freeze(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    assert promote(trn, "holm-0.1") == 0
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "results")
+    assert gates.tournament_problems(tmp_path) == []
+
+
+def test_the_gate_catches_a_moved_freeze_tag(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 0
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "results")
+    git(tmp_path, "tag", "-f", "trn-test-freeze")
+    problems = gates.tournament_problems(tmp_path)
+    assert any("TRN-TEST" in p and "freeze" in p for p in problems)
+
+
+def test_the_gate_catches_results_committed_before_the_freeze(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path, freeze=False)
+    (trn / "results-dev.json").write_text('{"freeze_commit": null}\n', encoding="utf-8")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "results first")
+    git(tmp_path, "tag", "trn-test-freeze")
+    assert any("before the freeze" in p for p in gates.tournament_problems(tmp_path))
+
+
+def test_the_gate_catches_a_third_opening_anywhere_in_history(tmp_path: Path) -> None:
+    make_repo(tmp_path)
+    log = tmp_path / "lab" / "tournaments" / tournament.SEALED_LOG
+    entries = [
+        {"tournament": "TRN-TEST", "opening": n, "candidate": c, "spec_sha256": "0" * 64,
+         "namespace": "sealed:TRN-TEST", "date": "2026-12-06"}
+        for n, c in ((1, "holm-0.1"), (2, "bh-0.2"))
+    ]
+    log.write_text(json.dumps(entries), encoding="utf-8")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "two openings")
+    assert not any("openings" in p for p in gates.tournament_problems(tmp_path))
+    third = {**entries[1], "opening": 2, "candidate": "holm-0.1", "date": "2026-12-07"}
+    log.write_text(json.dumps([third]), encoding="utf-8")  # a reset log with another opening
+    git(tmp_path, "commit", "-q", "-am", "reset")
+    assert any("3 openings" in p for p in gates.tournament_problems(tmp_path))
 
 
 # ---- the leaderboard's spec_id ------------------------------------------------------------------

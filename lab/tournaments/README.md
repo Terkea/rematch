@@ -24,7 +24,7 @@ python -m rematch_lab.tournament TRN-0001 --promote holm-0.1     # open the seal
 
 Run it in the lab image, one run at a time, with the container capped at the plan's `max_mem_mb` (`docker run --memory=2g ...`). The harness refuses to run in a container with no cap or a larger one.
 
-1. **Write the plan and the benchmark, then freeze them.** Commit `plan.json`, `analysis.py`, the spec files and the inputs, and tag that commit `trn-nnnn-freeze`. Nothing runs, through the harness or by running `analysis.py` by hand, until the tag is on a commit with no results and no commit that added results on any branch comes before it. Nothing runs once the plan, the benchmark, a spec file or an input differs from the tag. Every result records the tag's commit (`freeze_commit`), so moving the tag after seeing results is refused. A changed plan is a new tournament.
+1. **Write the plan and the benchmark, then freeze them.** Commit `plan.json`, `analysis.py`, the spec files and the inputs, and tag that commit `trn-nnnn-freeze`. Nothing runs, through the harness or by running `analysis.py` by hand, until the tag is on a commit with no results and no commit that added results on any branch comes before it. Nothing runs once the plan, the benchmark, a spec file or an input differs from the tag. Push the tag: origin is the record. A run (and `analysis.py` by hand) is refused unless the tag is on origin at the same commit as here, and refused when origin can't be reached. Every result records the tag's commit (`freeze_commit`), so moving the tag after seeing results is refused, and the `freezes` gate in CI (`gates.py`) checks every tournament with committed results: the recorded commit is the tag's, and no commit that added results comes before the tag. A changed plan is a new tournament.
 2. **The cost comes first.** The plan is costed from its measured `cost`: one `analyse_cpu_hours` for each analysis not already cached, plus one `spec_cpu_hours` for each spec. It's refused before anything runs when that goes past `budget.cpu_hours`.
 3. **The dev run** runs the champion and every candidate on the dev namespace, each spec in its own process, so its peak memory is measured. `results-dev.json` has each spec's KPI means, each candidate against the champion on the primary (the effect, a paired bootstrap p-value, and the verdict after the correction), the Pareto front across every KPI, and `screened_in`: the candidates that are clearly better on the primary after the correction.
 
@@ -36,11 +36,21 @@ m is every candidate name that was ever in any committed version of `plan.json`,
 
 The sealed namespace `sealed:TRN-NNNN` is for seeds that no candidate saw while it was being chosen.
 
+- Origin is the record of every opening. `--promote` fetches origin, logs the opening in `sealed-log.json` and commits that file alone, then stops: push the commit and run `--promote` again. It runs only once the opening is on origin, and is refused when origin can't be reached. A second worktree or a fresh clone sees every pushed opening. An opening logged but not yet run (no `results-sealed.json` here or in any commit has it) is run, not opened again.
 - Only `--promote` opens it, after a dev run of the same plan. Each of its two runs (the champion and the candidate) gets a one-time token bound to the tournament, the opening, the namespace and the spec, and spends it before it runs. A run on that namespace without one is refused.
 - One promote at a time: it holds `sealed-log.json.lock`, created exclusively, from counting the openings to writing the results.
 - Each opening is added to `lab/tournaments/sealed-log.json` before anything runs: the tournament, the opening's number, the candidate and the sha256 of its spec, the champion's spec, the plan, the freeze commit and the date. An opening counts whatever happens to its run.
 - A tournament can be opened twice at most, and the third opening is refused. Openings are counted from the log, every version of it in the git history on any branch, and every `results-sealed.json`, so deleting or reverting the log gives nothing back. Each opening is tested at alpha / 2.
-- The log is only ever added to. Don't edit or remove an entry.
+- The log is only ever added to. Don't edit or remove an entry. The `freezes` gate in CI fails when any tournament has more than two openings across every version of the log and every `results-sealed.json`.
+- An opening logs the lab library's sha256 and the cli build; its runs are refused with any other.
+
+## What the seal does and doesn't guarantee
+
+The seal binds honest operators. The guards and the CI gates make a breach visible; they don't make it impossible.
+
+- The sealed seeds are deterministic (`seed("sealed:TRN-NNNN", name)`), so anyone who reads the code can draw them, and the sealed analysis is cached on the machine that ran it (`.cache/`).
+- A token is a file in `TRN-NNNN/.openings/`. Someone who writes one by hand for an opening already logged can rerun that opening's spec. The library and build check means the rerun uses the same code and gives the same results, so it can't change what was screened; it can still read the sealed set again before a later decision.
+- Code outside the freeze and the library (the cli binary given by `--build`, Python packages in the image) is trusted as the lab image pins it.
 
 ## The cache
 

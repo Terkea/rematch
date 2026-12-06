@@ -40,6 +40,12 @@ G11, no infeasible follow-ups. A `## Next` item of a `decision.md` that names a 
 feasibility result in the parent's maths, `math.md#Result N`, and that result exists. Items
 in `next` of the baseline warn. These are `[math]` problems, under REMATCH_MATH_RULE.
 
+Tournaments (ADR 0120), run with `freezes`: origin is the record. For every tournament with
+results committed, the `freeze_commit` its results and openings record is the commit of its tag
+`trn-nnnn-freeze`, and no commit that added results (on any branch) comes before that tag. No
+tournament has more than two openings of its sealed set, counted over every version of
+`lab/tournaments/sealed-log.json` and every `results-sealed.json` in the history.
+
 This module imports nothing from the lab package at load time, so the claims job can run it
 with a bare Python.
 """
@@ -441,6 +447,134 @@ def freeze_claims_problems(
     return problems, warnings
 
 
+# ---- Tournaments (ADR 0120): the freeze and the sealed set, as committed ---------------------
+
+TOURNAMENT = re.compile(r"^TRN-(\d{4}|TEST)$")
+TRN_RESULTS = ("results-dev.json", "results-sealed.json")
+SEALED_LOG = "sealed-log.json"
+MAX_OPENINGS = 2
+#: What makes two logged openings the same opening.
+OPENING_KEY = ("tournament", "opening", "candidate", "spec_sha256", "namespace", "date")
+
+
+def path_versions(cwd: Path, path: str, refs: tuple[str, ...] = ("--all",)) -> list[tuple[str, str]]:
+    """(commit, path from the repository root) of every commit in `refs` that touched `path`
+    (relative to `cwd`; a glob is allowed)."""
+    done = _git("log", *refs, "--format=%x00%H", "--name-only", "--", path, cwd=cwd)
+    found = []
+    for chunk in done.stdout.split("\x00") if done.returncode == 0 else []:
+        lines = [line.strip() for line in chunk.splitlines() if line.strip()]
+        found += [(lines[0], name) for name in lines[1:]]
+    return found
+
+
+def shown_json(cwd: Path, commit: str, path: str) -> Any:
+    data = _show(cwd, commit, path)
+    if data is None:
+        return None
+    try:
+        return json.loads(data)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return None
+
+
+def tournament_openings(
+    tournaments: Path, refs: tuple[str, ...] = ("--all",), *, working: bool = True
+) -> dict[str, list[dict[str, Any]]]:
+    """Every opening of every tournament's sealed set, by tournament: from the sealed log and
+    every `results-sealed.json`, in every commit of `refs` and (with `working`) the working tree.
+    A deleted or reverted file forgets none."""
+    found: list[Any] = []
+    if not tournaments.is_dir():
+        return {}
+    log = tournaments / SEALED_LOG
+    if working and log.is_file():
+        try:
+            found += json.loads(log.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
+    for commit, path in path_versions(tournaments, SEALED_LOG, refs):
+        shown = shown_json(tournaments, commit, path)
+        found += shown if isinstance(shown, list) else []
+    docs: list[Any] = []
+    if working:
+        for path in sorted(tournaments.glob("*/results-sealed.json")):
+            try:
+                docs.append(json.loads(path.read_text(encoding="utf-8")))
+            except json.JSONDecodeError:
+                continue
+    for commit, path in path_versions(tournaments, "*/results-sealed.json", refs):
+        docs.append(shown_json(tournaments, commit, path))
+    for doc in docs:
+        if isinstance(doc, dict):
+            found += doc.get("openings", [])
+    out: dict[str, dict[tuple[Any, ...], dict[str, Any]]] = {}
+    for e in found:
+        if isinstance(e, dict) and isinstance(e.get("tournament"), str):
+            key = tuple(e.get(k) for k in OPENING_KEY)
+            out.setdefault(e["tournament"], {}).setdefault(key, e)
+    return {
+        t: sorted(es.values(), key=lambda e: (e.get("opening") or 0, str(e.get("date"))))
+        for t, es in out.items()
+    }
+
+
+def results_before_freeze(trn: Path, commit: str) -> list[str]:
+    """Each commit, on any branch, that added a tournament's results before its freeze commit:
+    an ancestor of it (or it), or one made earlier."""
+    tag_time = int(_git("show", "-s", "--format=%ct", commit, cwd=trn).stdout.strip() or 0)
+    out = []
+    for result in TRN_RESULTS:
+        added = _git("log", "--all", "--diff-filter=A", "--format=%H %ct", "--", result, cwd=trn)
+        for line in filter(None, (a.strip() for a in added.stdout.splitlines())):
+            sha, when = line.split()
+            before = _git("merge-base", "--is-ancestor", sha, commit, cwd=trn).returncode == 0
+            if before or int(when) < tag_time:
+                out.append(
+                    f"{result} was committed in {sha[:12]}, before the freeze at "
+                    f"{commit[:12]}; a plan is frozen before any result"
+                )
+    return out
+
+
+def tournament_problems(repo: Path = REPO) -> list[str]:
+    """The tournaments' freezes and sealed sets, as committed (ADR 0120)."""
+    tournaments = repo / "lab" / "tournaments"
+    if not tournaments.is_dir():
+        return []
+    problems = []
+    openings = tournament_openings(tournaments, working=False)
+    for trn in sorted(p for p in tournaments.iterdir() if p.is_dir() and TOURNAMENT.match(p.name)):
+        committed = _git("ls-files", "--", *TRN_RESULTS, cwd=trn).stdout.split()
+        if not committed:
+            continue
+        tag = f"{trn.name.lower()}-freeze"
+        found = _git("rev-parse", "--verify", "-q", f"{tag}^{{commit}}", cwd=trn)
+        if found.returncode != 0:
+            problems.append(f"{trn.name}: results are committed but there is no tag {tag}")
+            continue
+        commit = found.stdout.strip()
+        problems += [f"{trn.name}: {p}" for p in results_before_freeze(trn, commit)]
+        recorded = []
+        dev = shown_json(trn, "HEAD", "./results-dev.json")
+        if isinstance(dev, dict):
+            recorded.append(dev.get("freeze_commit"))
+        recorded += [e.get("freeze_commit") for e in openings.get(trn.name, [])]
+        moved = sorted({str(r) for r in recorded if r != commit})
+        if moved:
+            problems.append(
+                f"{trn.name}: results were written under the freeze {', '.join(moved)}, but "
+                f"{tag} is on {commit[:12]}: the freeze moved"
+            )
+    for tid, entries in sorted(openings.items()):
+        if len(entries) > MAX_OPENINGS:
+            problems.append(
+                f"{tid}: {len(entries)} openings of its sealed set in the history, past "
+                f"{MAX_OPENINGS}"
+            )
+    return problems
+
+
 # ---- G11: no infeasible follow-ups ------------------------------------------------------------
 
 NEXT = re.compile(r"^## Next[^\n]*\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
@@ -515,11 +649,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args[:1] == ["freezes"]:
         problems, warnings = freeze_claims_problems(only=args[1:] or None)
+        trn = tournament_problems() if not args[1:] else []
+        problems += trn
         for w in warnings:
             print(f"warning: {w}")
         for p in problems:
             print(p, file=sys.stderr)
-        print(f"checked {len(freeze_tags())} freeze tag(s), {len(problems)} problem(s)")
+        print(
+            f"checked {len(freeze_tags())} freeze tag(s) and the tournaments, "
+            f"{len(problems)} problem(s)"
+        )
         return 1 if problems else 0
     print("usage: gates.py freezes [EXP-NNNN ...] | gates.py equivalence DIR", file=sys.stderr)
     return 2
