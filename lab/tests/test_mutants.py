@@ -109,6 +109,48 @@ def test_a_crash_is_not_a_kill(tmp_path: Path) -> None:
     assert len(found) == 1 and "survived in the rate" in found[0] and "NameError" in found[0]
 
 
+#: Replaces the rate's formula: the mutant flushes the rate's FAIL line, then is SIGKILLed, as the
+#: OOM killer does to one of several parallel mutants in a memory-capped container.
+KILLED_AFTER = (
+    "rate = (wins + 1) / n\n"
+    "check('the rate', round(rate, 4) == 0.53)\n"
+    "import os, signal\n"
+    "sys.stdout.flush()\n"
+    "os.kill(os.getpid(), signal.SIGKILL)\n"
+)
+#: The same, SIGKILLed before the rate's check prints, and only on its first run (a marker file
+#: at {once} records it): judged on that run the mutant would seem to survive.
+KILLED_ONCE = (
+    "import os, signal\n"
+    "if not os.path.exists({once!r}):\n"
+    "    open({once!r}, 'w').close()\n"
+    "    os.kill(os.getpid(), signal.SIGKILL)\n"
+    "rate = (wins + 1) / n\n"
+)
+posix = pytest.mark.skipif(not hasattr(__import__("signal"), "SIGKILL"), reason="POSIX signals")
+
+
+@posix
+def test_a_run_killed_by_a_signal_is_neither_a_kill_nor_a_survival(tmp_path: Path) -> None:
+    # Its output already holds the FAIL line it must print, but a run cut short by a signal
+    # proves nothing either way: judged as it stands, the verdict would depend on where the
+    # signal fell. Killed again when run alone, it is a problem of its own.
+    killed = [*GOOD[1:], {**GOOD[0], "replace": KILLED_AFTER}]
+    found = problems(folder(tmp_path, killed))
+    assert found == ["mutant rate-off-by-one was killed by signal 9 (out of memory?), "
+                     "so its output proves nothing"]
+
+
+@posix
+def test_a_mutant_killed_by_a_signal_is_run_again_alone(tmp_path: Path) -> None:
+    marker = tmp_path / "killed-once"
+    killed = [*GOOD[1:], {**GOOD[0], "replace": KILLED_ONCE.format(once=str(marker))}]
+    d = folder(tmp_path, killed)
+    assert problems(d) == []
+    assert marker.is_file()
+    assert leftovers(d) == []
+
+
 @pytest.mark.parametrize(("find", "times"), [("rate = wins / nobody", 0), ("variance", 3)])
 def test_a_find_that_does_not_occur_exactly_once_is_a_problem(
     tmp_path: Path, find: str, times: int
