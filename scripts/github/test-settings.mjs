@@ -33,12 +33,14 @@ import {
   planSeedIssues,
   planSubIssues,
   resolveMilestones,
+  rulesetIds,
+  validateActions,
   validateLabels,
   validateMilestones,
-  validateActions,
   validateRepo,
   validateRoadmapIssues,
   validateRuleset,
+  validateRulesets,
 } from "./settings-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -97,6 +99,82 @@ check("only a repository admin bypasses the ruleset, and only by merging a pull 
   assert.deepEqual(settings.ruleset.bypass_actors, [
     { actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "pull_request" },
   ]);
+});
+
+check("rulesets/*.json: every file is loaded, main first, names unique", () => {
+  const files = readdirSync(join(settingsDir, "rulesets")).filter((f) => f.endsWith(".json"));
+  assert.equal(settings.rulesets.length, files.length);
+  assert.equal(settings.rulesets[0], settings.ruleset);
+  assert.equal(settings.ruleset.name, "main");
+  validateRulesets(settings.rulesets);
+  const dup = [settings.ruleset, { ...settings.ruleset }];
+  assert.throws(() => validateRulesets(dup), /appears twice/);
+});
+
+const freeze = () => settings.rulesets.find((r) => r.name === "freeze tags");
+
+check("rulesets/freeze-tags.json: freeze tags are create-only (ADR 0121 Amendment 1)", () => {
+  const r = freeze();
+  assert.ok(r, 'no ruleset named "freeze tags"');
+  validateRuleset(r);
+  assert.equal(r.target, "tag");
+  assert.equal(r.enforcement, "active");
+  assert.deepEqual(r.conditions.ref_name, {
+    include: ["refs/tags/exp-*-freeze", "refs/tags/trn-*-freeze"],
+    exclude: [],
+  });
+  // Update (a force-move) and deletion are refused; creation is not a rule, so it stays open.
+  assert.deepEqual(r.rules.map((x) => x.type).sort(), ["deletion", "update"]);
+  // No bypass: GitHub takes pull_request bypass only on branch rulesets, and "always" would let
+  // the admin, who pushes every freeze tag, move one.
+  assert.deepEqual(r.bypass_actors, []);
+});
+
+check("validateRuleset: a tag ruleset is held to tag refs, tag rules and no PR bypass", () => {
+  const base = structuredClone(freeze());
+  validateRuleset(base);
+  const bad = (mutate, re) => {
+    const r = structuredClone(base);
+    mutate(r);
+    assert.throws(() => validateRuleset(r), re);
+  };
+  bad((r) => {
+    r.target = "push";
+  }, /target/);
+  bad((r) => {
+    r.conditions.ref_name.include = ["~DEFAULT_BRANCH"];
+  }, /refs\/tags\//);
+  bad((r) => {
+    r.conditions.ref_name.include = [];
+  }, /include/);
+  bad((r) => {
+    r.rules.push({ type: "pull_request", parameters: {} });
+  }, /tag ruleset/);
+  bad((r) => {
+    r.rules.push({ type: "required_status_checks", parameters: {} });
+  }, /tag ruleset/);
+  bad((r) => {
+    r.rules.find((x) => x.type === "update").parameters = { nope: true };
+  }, /unknown key "nope"/);
+  bad((r) => {
+    r.rules.find((x) => x.type === "deletion").parameters = {};
+  }, /unknown key "parameters"/);
+  bad((r) => {
+    r.bypass_actors = [{ actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "pull_request" }];
+  }, /pull_request/);
+  bad((r) => {
+    r.extra = 1;
+  }, /unknown key "extra"/);
+  // update with its one parameter is accepted.
+  const withParam = structuredClone(base);
+  withParam.rules.find((x) => x.type === "update").parameters = {
+    update_allows_fetch_and_merge: false,
+  };
+  validateRuleset(withParam);
+  // A branch ruleset still refuses refs/tags patterns and a tag-only rule set is not a branch one.
+  const branch = structuredClone(settings.ruleset);
+  branch.conditions.ref_name.include = ["refs/tags/v*"];
+  assert.throws(() => validateRuleset(branch), /branch ruleset/);
 });
 
 check("repo.json: squash merges only, titled by the PR, and the public fields", () => {
@@ -333,6 +411,17 @@ check("findRuleset: by name, repository-owned only", () => {
   assert.equal(findRuleset(list, "none"), undefined);
 });
 
+check("rulesetIds: the live ids of our rulesets, by name, repository-owned only", () => {
+  const list = [
+    { id: 9, name: "freeze tags", source_type: "Repository" },
+    { id: 4, name: "main", source_type: "Organization" },
+    { id: 3, name: "main", source_type: "Repository" },
+    { id: 5, name: "someone else's", source_type: "Repository" },
+  ];
+  assert.deepEqual(rulesetIds(settings.rulesets, list), [3, 9]);
+  assert.deepEqual(rulesetIds(settings.rulesets, []), []);
+});
+
 check("diffLabels: creates, updates, and keeps extras unless pruning", () => {
   const desired = [
     { name: "good first issue", color: "7057ff", description: "A friendly start" },
@@ -395,16 +484,59 @@ check("planChanges: a fresh repo gets every write; a matching repo gets none", (
 
 check("planChanges: an existing ruleset is updated in place by id", () => {
   const live = matching(settings);
-  live.rulesets = {
-    list: [{ id: 42, name: settings.ruleset.name, source_type: "Repository" }],
-    detail: { ...settings.ruleset, id: 42, enforcement: "evaluate" },
-  };
+  live.rulesets.list[0].id = 42;
+  live.rulesets.details = { ...live.rulesets.details, 42: { ...settings.ruleset, id: 42 } };
+  live.rulesets.details[42].enforcement = "evaluate";
   const plan = planChanges(settings, live, "o/r");
   assert.deepEqual(
     plan.calls.map((c) => `${c.method} ${c.path}`),
     ["PUT repos/o/r/rulesets/42"],
   );
   assert.ok(plan.lines.some((l) => l.includes('enforcement: "evaluate" -> "active"')));
+});
+
+check("planChanges: every ruleset is created or updated by name, each by its own id", () => {
+  const f = freeze();
+  // Only main exists: the freeze tags ruleset is created, main is left alone.
+  const live = matching(settings);
+  live.rulesets.list = live.rulesets.list.filter((r) => r.name === "main");
+  const create = planChanges(settings, live, "o/r");
+  assert.deepEqual(
+    create.calls.map((c) => `${c.method} ${c.path}`),
+    ["POST repos/o/r/rulesets"],
+  );
+  assert.deepEqual(create.calls[0].body, f);
+  assert.ok(create.lines.includes('+ ruleset "freeze tags" (create)'), create.lines.join("\n"));
+
+  // Both exist; the freeze one lost its deletion rule: only it is PUT, by its id.
+  const drifted = matching(settings);
+  const id = drifted.rulesets.list.find((r) => r.name === "freeze tags").id;
+  drifted.rulesets.details[id].rules = [{ type: "update" }];
+  const put = planChanges(settings, drifted, "o/r");
+  assert.deepEqual(
+    put.calls.map((c) => `${c.method} ${c.path}`),
+    [`PUT repos/o/r/rulesets/${id}`],
+  );
+  assert.deepEqual(put.calls[0].body, f);
+
+  // A ruleset of the same name from an organisation is not ours.
+  const org = matching(settings);
+  org.rulesets.list.find((r) => r.name === "freeze tags").source_type = "Organization";
+  assert.deepEqual(
+    planChanges(settings, org, "o/r").calls.map((c) => c.method),
+    ["POST"],
+  );
+
+  // Unreadable rulesets (a private repo on the free plan): one create per ruleset.
+  const none = planChanges(
+    settings,
+    { ...matching(settings), rulesets: { error: "HTTP 403" } },
+    "o/r",
+  );
+  assert.equal(
+    none.calls.filter((c) => c.path === "repos/o/r/rulesets").length,
+    settings.rulesets.length,
+  );
 });
 
 check("driftReport: a private repo only notices; a public one compares what it can see", () => {
@@ -427,7 +559,12 @@ check("driftReport: a private repo only notices; a public one compares what it c
   const readOnly = {
     ...live,
     repo: publicFields,
-    rulesets: { ...live.rulesets, detail: { ...live.rulesets.detail, bypass_actors: [] } },
+    rulesets: {
+      ...live.rulesets,
+      details: Object.fromEntries(
+        Object.entries(live.rulesets.details).map(([id, d]) => [id, { ...d, bypass_actors: [] }]),
+      ),
+    },
   };
   const clean = driftReport(settings, readOnly);
   assert.deepEqual(clean.drift, []);
@@ -435,14 +572,24 @@ check("driftReport: a private repo only notices; a public one compares what it c
 
   const loosened = structuredClone(readOnly);
   loosened.repo.has_wiki = true;
-  loosened.rulesets.detail.rules = loosened.rulesets.detail.rules.filter(
+  loosened.rulesets.details[7].rules = loosened.rulesets.details[7].rules.filter(
     (r) => r.type !== "deletion",
   );
   loosened.labels = loosened.labels.filter((l) => l.name !== "needs-triage");
   assert.deepEqual(driftReport(settings, loosened).drift, [
     "repo has_wiki: true -> false",
     'label "needs-triage" is missing',
-    "ruleset rules[deletion]: (missing) -> present",
+    'ruleset "main" rules[deletion]: (missing) -> present',
+  ]);
+
+  // The freeze tags ruleset is compared too, and a missing one is drift.
+  const gone = structuredClone(readOnly);
+  gone.rulesets.list = gone.rulesets.list.filter((r) => r.name !== "freeze tags");
+  assert.deepEqual(driftReport(settings, gone).drift, ['ruleset "freeze tags" does not exist']);
+  const moved = structuredClone(readOnly);
+  moved.rulesets.details[8].rules = [{ type: "deletion" }];
+  assert.deepEqual(driftReport(settings, moved).drift, [
+    'ruleset "freeze tags" rules[update]: (missing) -> present',
   ]);
 
   const unreadable = driftReport(settings, { ...readOnly, rulesets: { error: "HTTP 403" } });
@@ -1033,8 +1180,10 @@ function matching(s) {
     topics: { names: s.repo.topics },
     labels: s.labels.map((l) => ({ ...l, id: 1 })),
     rulesets: {
-      list: [{ id: 7, name: s.ruleset.name, source_type: "Repository" }],
-      detail: { ...s.ruleset, id: 7, source: "o/r" },
+      list: s.rulesets.map((r, i) => ({ id: 7 + i, name: r.name, source_type: "Repository" })),
+      details: Object.fromEntries(
+        s.rulesets.map((r, i) => [7 + i, { ...structuredClone(r), id: 7 + i, source: "o/r" }]),
+      ),
     },
     vulnerabilityReporting: { enabled: true },
     pages: { build_type: s.repo.pages.build_type },

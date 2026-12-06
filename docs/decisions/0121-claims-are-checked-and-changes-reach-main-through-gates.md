@@ -104,7 +104,7 @@ Twice an experiment's power simulation decided with its own copy of section 9's 
 
 ## G10, no loose numbers at the freeze (2026-11-29, lane `g9`)
 
-G1's `--prereg EXP-NNNN` checks sections 0 to 10 against `preregistration.md.freeze.claims.json`, but nothing called it. GitHub has no tag ruleset here, so nothing stops a freeze tag being pushed without the check.
+G1's `--prereg EXP-NNNN` checks sections 0 to 10 against `preregistration.md.freeze.claims.json`, but nothing called it. Nothing on GitHub stops a freeze tag being pushed without the check. Since Amendment 1 a tag ruleset stops one being moved or deleted once it is pushed.
 
 - **The rule.** For each `exp-nnnn-freeze` tag, `gates.py` writes the tagged commit's pre-registration, its freeze sidecar, the files the sidecar's sources read, and the ruleset, catalogue and workflows to a temporary folder, and runs this checkout's `check.mjs --prereg` on it. A failure is a `[freeze]` problem. What counts is the text at the tag, not a later fix.
 - **Where it runs.** In `experiments check` with no ids, and as a step of the `claims` job, which runs on every pull request and push with no path filter. A tag changes no path, so the lab job alone would only see it on the next lab change. `gates.py` imports nothing from the lab package, so the runner's own `python3` runs it with no image.
@@ -191,3 +191,11 @@ G6 listed the arena's verdicts in `lab` as waived until EXP-0034, then EXP-0037.
 - G6 gains a fourth kind, `blocking`: an unproven gate the maintainer keeps blocking on purpose. Its entry says why and names, in `measured_by`, the experiment that will measure its false-alarm rate. `gate-liveness` fails a `blocking` entry with no experiment or no reason, and fails it once that experiment has a `decision.md`, so it must then be proven, waived or dropped. While the experiment is open, it warns, so it is not forgotten. `--waived` never lists it.
 - The arena part of `lab` is `blocking`, measured by EXP-0037. Nothing in CI changes: a worse verdict fails `lab` as before.
 - The rule stands that an `unproven` entry fails. An unproven gate may block only when the maintainer says so, and the record must say that it blocks.
+
+## Amendment 1, freeze tags are create-only (2026-12-06, the owner's approval)
+
+A freeze tag (`exp-nnnn-freeze`, `trn-nnnn-freeze`) says a pre-registration was fixed before any result existed. Until now that rested on trust: the repository had no tag ruleset, so a tag could be force-moved on origin, or deleted and pushed again, after the results were seen, and G10 would then check the new commit as if it were the frozen one. The owner approved closing this on 2026-12-06.
+
+- **The ruleset** (`.github/settings/rulesets/freeze-tags.json`, named `freeze tags`, target `tag`, active). It matches `refs/tags/exp-*-freeze` and `refs/tags/trn-*-freeze` and has two rules, `update` and `deletion`. Creation is not a rule, so pushing a new freeze tag works as before.
+- **No bypass.** The main ruleset lets the admin bypass by pull request only. GitHub takes the `pull_request` bypass mode on branch rulesets only, and `always` would let the admin, who pushes every freeze tag, move one, which is the thing to stop. So the list is empty. A tag pushed in error stays, and the fix is a new pre-registration with a new tag. Moving one would mean switching the ruleset off in the repository settings, which GitHub records.
+- **Settings as code.** `settings-lib.mjs` loads every `rulesets/*.json` (main first) and validates a tag ruleset strictly: `refs/tags/` patterns only, the tag rules only (`creation`, `update`, `deletion`, `required_signatures`), and no `pull_request` bypass. `apply-settings.sh` creates or updates each ruleset in place by name, and the drift check compares each one. The coordinator applies it after this merges.
