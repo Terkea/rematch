@@ -137,6 +137,10 @@ const bySemver = (a, b) => {
  * the last `max` of them. A lab-only version (one experiment's candidate) is left out. With
  * `upTo` (a version on the board, the champion), the window ends there: a later version on the
  * board never pushes the champion's own history out of the scorecard.
+ * @param {any} board lab/leaderboard.json
+ * @param {number} [max]
+ * @param {string | null} [upTo]
+ * @returns {string[]}
  */
 export function arenaVersions(board, max = 7, upTo = null) {
   const per = new Map();
