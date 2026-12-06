@@ -20,16 +20,16 @@
   - **"out of reach but for W5"**: no rule reaches 0.05 within the margin over all five types, but one does over the four without W5. W5 alone flips the verdict. Nothing ships. The owner gets one question: accept W5's measured loss at that rule (reported with its interval), keep D3 unmet in the lab, or wait for a per-key level by key, which lets W5 keep the champion's test while the others tighten. That last is a spec stage the seam does not have yet; it is filed as a Next issue.
   - **"out of reach"**: not even without W5. We stop moving flagging thresholds, and D3's lab target goes back to the owner with the measured frontier, its least share within the margin and its least loss at 0.05, each with its interval.
   - In every outcome, a frontier flagged **too close to call** (`math.md`, Result 9) is worded "on the point estimates, too close to call at <rules>". Those rules are the ones the owner or the follow-up confirms on new seeds.
-- Predicted outcome (`math.md`, Result 8; a planning model, provisional until `power.json`).
-  - The model reproduces EXP-0040's measured champion: 0.1338 against 0.1339 in all, and each of W1, W9b, W5 and W4.missed within 0.002.
-  - `per_key` reaches 0.050 at level 0.92. There W5 loses 0.153 of its recall at 2 (0.168 on this repository's own model), and W1 and W9b lose 0.075.
-  - The candidate, BH at 0.3, flags 0.023 at a W5 loss of 0.27 and a W1 loss of 0.15. It fails the guard.
-  - So the model's outcome is "out of reach" or "out of reach but for W5": without W5, `per_key-0.92` sits at 0.050 against 0.075, on the edge. It is likely to be flagged too close to call.
-  - Our stated probabilities: "out of reach but for W5" about 0.5, "out of reach" about 0.4, "reachable, not by a candidate" about 0.1, and "ship" below 0.01. The split between the two "out of reach" outcomes turns on whether `per_key-0.92`'s share falls at or under 0.05, about an even chance at the model's 0.0502. The 0.1 is our allowance for model error of the size the sensitivity shows: if W5's loss is 40% smaller than modelled, the five-type frontier is in reach 0.38 of the time.
-  - `power.py` replaces these with simulated figures before the freeze.
+- Predicted outcome (`math.md`, Result 8, from `power.json`).
+  - The planning model reproduces EXP-0040's measured champion: 0.1334 against 0.1339 in all, a ratio of 1.0038. Each of W1, W9b, W5 and W4.missed is within 0.0025.
+  - `per_key` at 0.92 is the rule that decides. Its planning share is 0.0498, just under 0.05. There W5 loses 0.1568 of its recall at 2, and W1 and W9b lose 0.0737 and 0.0773.
+  - The candidate, BH at 0.3, flags 0.0229 of clean players. It loses 0.2754 on W5 and about 0.15 on W1 and W9b, so it fails the guard.
+  - Simulated through `decide` at the registered sizes, the outcomes are "out of reach but for W5" 0.585, "out of reach" 0.415, and "ship" and "reachable, not by a candidate" 0. The split between the two turns on whether `per_key-0.92`'s measured share falls at or under 0.05, which is within one standard error of it. The frontier is therefore likely to be flagged too close to call.
+  - Our stated probabilities: "out of reach but for W5" about 0.55, "out of reach" about 0.4, "reachable, not by a candidate" about 0.05, and "ship" below 0.01. The 0.05 is our allowance for model error. It is not simulated.
+  - So the likelier outcome is that W5 alone keeps D3 out of reach in the lab. That sharpens the follow-up: either a W5-specific change, a per-key level by key that leaves W5 at the champion's test, or W5's own evidence, or the 17-key generator that can judge family rules as they would run in production (section 9, Next).
 - Why run it when the model predicts it.
   - The decision goes to the owner, and it should rest on the product's frontier, not a transcription. The lab forbids deciding on a re-implementation, and EXP-0040's planning model was off by a quarter in one calibration.
-  - The without-W5 reading sits on the edge, and only the run can say which side.
+  - The model puts the outcome on a knife edge between "out of reach" and "but for W5", and only the product's measured frontier can say which side. The owner's question differs between the two.
   - The race costs two rank calls a player, and it is the first run of `--pipeline` end to end with no edited data, as ADR 0120 asks.
 - Expected cost: no engine, no database, no AI tokens.
   - 32,256 profile calls: 12,288 clean players at 30 and 60 games, and 7,680 flawed players at 80.
@@ -40,7 +40,7 @@
 - If it goes live (decided with the decision, ADR 0121 G16), it runs at `rerun: release`. The frontier moves only when an estimate or the flagging seam changes, and EXP-0013 guards the champion's 30-game share on every pull request.
 - Value score: impact 3 × uncertainty 1 ÷ cost 1 = 3
   - Impact 3: D3 is a release KPI no lever has met, and the outcome either names a threshold that meets it in the lab or sends its target back to the owner with the price.
-  - Uncertainty 1: the model predicts the frontier's side with little doubt; the run measures it on the product.
+  - Uncertainty 1: no threshold is expected to meet D3 over all five types. Which "out of reach" outcome, and so which question goes to the owner, is close to even; the run settles it on the product.
   - Cost 1: about a CPU-hour.
 - Cheaper alternative? None that decides.
   - The planning model is a re-implementation, which the lab forbids deciding on.
@@ -103,7 +103,7 @@ Before a ship merges, the product pull request's cli runs this `analysis.py` on 
   - For the candidate, it decides through the interval's upper end, one-sided 0.025: at most 0.05, that is at most 566 of 12,288 (`math.md`, Result 6).
   - Over the grid, it is the frontier's horizontal axis, read as a point estimate with its interval.
 - Guarded KPI (non-inferiority, ADR 0104): recall at 2 at 80 games for each of EXP-0001's five flaw types, 1,536 players each, paired player by player against the champion.
-  - For the candidate, each type's two-sided 95% Newcombe lower end must lie above −0.10. The level is 0.95 rather than the house's 0.90 because Newcombe is approximate: at 0.95 its pass rate at the margin is 0.018 to 0.031 (Result 6b), within 0.05.
+  - For the candidate, each type's two-sided 95% Newcombe lower end must lie above −0.10. The level is 0.95 rather than the house's 0.90 because Newcombe is approximate: at 0.95 its pass rate at the margin is 0.022 to 0.030 (Result 6b, `power.json`), within 0.05.
   - Over the grid, the worst type's point loss is the frontier's vertical axis, with its interval.
 - Ground truth:
   - A clean player has every key at the peers' rate (EXP-0002 at $\rho = 1$), so any ranked key is false.
@@ -137,25 +137,25 @@ Before a ship merges, the product pull request's cli runs this `analysis.py` on 
   - a rule whose true share is 0.04 meets the primary with probability at least 0.90, at that size and every larger one;
   - a share of 0.05 has a standard error of at most 0.002, which is the frontier's precision at D3.
 
-  At 2,048 the critical count is 566. The primary holds with probability 0.9996 at a true share of 0.04 and 0.7236 at 0.045, and its error at 0.05 is 0.0227. At 1,536 a cell the standard error would be 0.00227.
+  At 2,048 the critical count is 566. The primary holds with probability 0.9996 at a true share of 0.04 and 0.7236 at 0.045, and its error at 0.05 is 0.0227. At the candidate's planning share, 0.0229, it holds with probability 1. At 1,536 a cell the standard error would be 0.00227.
 - The guard's size: 256 a type and cell, 1,536 a type, 7,680 players. It is the smallest of 64, 128, 192, 256, 384 and 512 at which both of these hold:
   - the guard passes with probability at least 0.90 when every type loses 0.05 at once from the model's champion recall;
   - a loss of 0.15 has a standard error of at most 0.01.
 
-  Its power is 0.9985 at 128, so the frontier's precision sets the size. With one type at a loss of exactly 0.10, the guard passes 0.018 to 0.031 of the time, by the critic's simulation; `math_check` R6 gives at most 0.0295.
+  Its power is 0.9985 at 128, so the frontier's precision sets the size. With one type at a loss of exactly 0.10, the guard passes 0.022 to 0.030 of the time (W5 highest). The critic's independent simulation gave 0.018 to 0.031, and `math_check` R6 gives at most 0.0295.
 - The predicted outcome: section 0, from Result 8.
-- **Provisional.** These figures come from a Node port of `power.py`'s model and rule, run outside the repository with its own random numbers (disclosure 2), and from the critic's simulation where it says so. On 2026-12-06 this machine's memory was held by other runs, and the lab container was allowed only `math_check.py`. The coordinator runs `power.py` before the freeze, and its `power.json` replaces every provisional figure here and in `math.md`. If it contradicts the registered sizes or the predicted outcome, the kill rule of section 0 applies.
+- **Source.** Every figure in this section and in section 0 is from `power.json`, except where it names the critic or `math_check`. The coordinator ran `power.py` before the freeze, in the lab image with a 3 GB cap, with exit 0 (disclosure 5).
 
 Disclosure: what the author ran or read before this registration.
 
 1. EXP-0040's, EXP-0039's, EXP-0013's and EXP-0001's committed records. They show only the champion's flags. No share under any other flagging rule was in them.
-2. A planning sketch in Node, outside the repository, with its own seeded generator and no algorithm call. It ported `power.py`'s model of the five keys' estimates, `select_by_rank`, and the rule's arithmetic, and it ran four times:
+2. A planning sketch in Node, now retired, outside the repository, with its own seeded generator and no algorithm call. It ported `power.py`'s model of the five keys' estimates, `select_by_rank`, and the rule's arithmetic, and it ran four times:
    - first on a 15-rule grid, with 2,000 clean players and 300 flawed players a type and cell;
    - then on the registered 17-rule grid, with 20,000 and 2,000;
    - then the sizes and the predicted outcome;
    - then the primary's arithmetic again, after the re-scope to one candidate (one-sided 0.025).
 
-   After the first run showed every family rule overshooting D3 by far, the grid was made dense around `per_key` at 0.92, and the family levels and the candidates were moved to 0.05 to 0.3. That choice was made on the model, not on the cli's output.
+   None of its figures remain in this registration or in `math.md`. After the first run showed every family rule overshooting D3 by far, the grid was made dense around `per_key` at 0.92, and the family levels and the candidates were moved to 0.05 to 0.3. That choice was made on the model, not on the cli's output.
 3. `math_check.py` and its mutants, in the lab image with a 1 GB cap, before and after the critic's review. R8 re-runs a small Python model and prints model figures only. It prints nothing of the run.
 4. A fresh critic's review of the first version of this registration. It accepted the design with changes. The changes made for it are in this file's second version and will be listed in `review.md`, part one:
    - the re-scope to D3 in the lab;
@@ -165,7 +165,8 @@ Disclosure: what the author ran or read before this registration.
    - the corrected Result 10;
    - the kill rule on `power.json`;
    - the critic's pass rates at the margin.
-5. `analysis.py` has not run, not even a smoke run. It runs on the scratch namespace before the freeze. No seed name in the registered namespace `EXP-0041` has been drawn by anything.
+5. `power.py`, run once by the coordinator before the freeze (lab image, 3 GB cap, exit 0), on the namespace `EXP-0041/scratch` only. Its `power.json` confirmed both sizes (2,048 and 256 a cell) and the error figures. It contradicted the draft's predicted outcome: the Node port had put "out of reach" at about 0.9, and `power.json` gives "out of reach but for W5" 0.585 and "out of reach" 0.415. That is the kill rule's `power.json` condition, and it was answered by revising the prediction and its reasons, not by closing the experiment. The sizes held, and the two "out of reach" outcomes together are 1.0, above the rule's 0.5. No constant of `analysis.py` changed.
+6. `analysis.py` has not run, not even a smoke run. It runs on the scratch namespace before the freeze. No seed name in the registered namespace `EXP-0041` has been drawn by anything.
 
 ## 7. Design
 
@@ -198,7 +199,7 @@ Disclosure: what the author ran or read before this registration.
   - For the candidate: the clean share with its 95% Clopper–Pearson interval, which decides, and its Wilson interval, which is reported; and per type, the paired difference in recall at 2 with its 95% Newcombe interval, which decides.
   - For each grid rule: the point clean share and worst loss, with their 95% intervals; and $x^\dagger$ and $y^\dagger$ with their rules' intervals.
 - Multiple comparisons.
-  - One candidate. Its primary and its five guard tests form an intersection–union test (Berger 1982), so it ships while failing a standard with probability at most about 0.031 (Result 6c).
+  - One candidate. Its primary and its five guard tests form an intersection–union test (Berger 1982), so it ships while failing a standard with probability at most about 0.030 (Result 6c).
   - The fifteen frontier-only rules ship nothing.
   - The frontier's verdicts are point classifications that hand a question to the owner or to a follow-up, never a change. Their precision and the close-call flag are in Result 9.
 - Diagnostics: the run stops if an `algorithm_id` changes between calls, if the champion's rank id is not the build's, if a response is out of order, or if a spec fails `analysis.specs`. It aborts at the budget's cap.
@@ -224,7 +225,7 @@ A ship is always in reach, and the four outcomes partition the sample space (Res
 - the guard holds only when a lower end is strictly above −0.10;
 - the frontier counts a share of exactly 0.05 as reaching D3, and a loss of exactly 0.10 as not within the margin.
 
-Errors (Result 6). A candidate whose true clean share is at least 0.05 passes the primary with probability at most 0.025; at exactly 0.05, at 566 of 12,288, it passes 0.0227 of the time. A candidate with some type losing at least 0.10 passes the guard with probability about 0.018 to 0.031.
+Errors (Result 6). A candidate whose true clean share is at least 0.05 passes the primary with probability at most 0.025; at exactly 0.05, at 566 of 12,288, it passes 0.0227 of the time. A candidate with some type losing at least 0.10 passes the guard with probability about 0.022 to 0.030.
 
 The trade-offs this rule accepts, recorded now:
 

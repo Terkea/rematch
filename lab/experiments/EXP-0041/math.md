@@ -126,9 +126,9 @@ P(\text{upper}_{0.95} \le D) = P_\pi(X \le x^*) \le P_D(X \le x^*) \le 0.025 ,
 
 where $x^* = \max\{x : P_D(X \le x) \le 0.025\}$. That is the Clopper–Pearson duality, and $P_\pi(X \le x)$ falls in $\pi$. At $N = 12{,}288$, $x^* = 566$ and $P_{0.05}(X \le 566) = 0.0227$.
 
-(b) The guard. Newcombe's interval is approximate. The critic's simulation puts the pass rate at $M = 1{,}536$ at 0.018 to 0.031 across types, with one type at a pure loss of exactly $\delta$ and the others at none, against the nominal 0.025. W5 is highest, at its reference recall of about 0.73; `math_check.py`'s own simulation gives at most 0.0295. These figures stand until `power.py`'s are in. The guard is an intersection over types (Berger 1982), so a candidate with any type at a loss of at least $\delta$ passes no more often than that type's test.
+(b) The guard. Newcombe's interval is approximate. With one type at a pure loss of exactly $\delta$ and the others at none, `power.json` puts the pass rate at $M = 1{,}536$ at 0.022 to 0.030 across types, against the nominal 0.025. W5 is highest, at its reference recall of about 0.73. The critic's independent simulation gave 0.018 to 0.031, and `math_check.py`'s gives at most 0.0295. The guard is an intersection over types (Berger 1982), so a candidate with any type at a loss of at least $\delta$ passes no more often than that type's test.
 
-(c) Overall. The candidate ships while failing either standard with probability at most $\max(0.025, 0.031) = 0.031$. There is one candidate, so there is no Bonferroni.
+(c) Overall. The candidate ships while failing either standard with probability at most $\max(0.025, 0.030) = 0.030$. There is one candidate, so there is no Bonferroni.
 
 (d) The frontier's verdict is a point classification with no error control. It moves no algorithm. Each of its outcomes hands a question to the owner or to a follow-up, and Result 9 gives its precision and its close-call flag.
 
@@ -141,44 +141,50 @@ So $\theta - \nu$ is 0.003774, 0.018868, 0.2, 0.2 and 0.15. In B2, $\theta$ is 0
 
 *Proof.* Solve $(\theta-\nu)\bar c\,\text{epl} = e$. $\blacksquare$
 
-**Result 8 (the planning model's predictions; provisional until `power.json`).**
+**Result 8 (the planning model's predictions, from `power.json`).**
 
-**Sources.** These figures come from a Node port of (M1): 120,000 clean players, and 2,000 flawed players a type and cell, with its own draws, run outside the repository. `math_check.py`'s R8 re-runs a smaller Python model with this repository's code. It gives W5 losses of 0.168, 0.292 and 0.282 at `per_key-0.92`, `holm-0.3` and `bh-0.3`, against the port's 0.153, 0.282 and 0.270. The final figures come from `power.py`.
+**Sources.** `power.py`, run by the coordinator before the freeze in the lab image. It used 120,000 clean players at 30 games and 2,000 flawed players a type and cell at 80, all drawn in `EXP-0041/scratch`. `math_check.py`'s R8 re-runs a smaller model with the same code: it gives W5 losses of 0.168, 0.292 and 0.282 at `per_key-0.92`, `holm-0.3` and `bh-0.3`, against `power.json`'s 0.157, 0.287 and 0.275. A Node port used in drafting is retired, and none of its figures remain here.
 
-**Calibration.** The model's champion share is 0.1338, against EXP-0040's measured 1,645 of 12,288 (0.1339). Per key the model gives W1 0.0623 (measured 0.0634), W9b 0.0613 (0.0610), W5 0.0121 (0.0125), W4.missed 0.0037 (0.0038) and W7.traps 0 (0).
+**Calibration.** The model's champion share is 0.1334, against EXP-0040's measured 1,645 of 12,288 (0.1339): a ratio of 1.0038, which is applied. Per key the model gives W1 0.061 (measured 0.0634), W9b 0.0622 (0.061), W5 0.0123 (0.0125), W4.missed 0.0035 (0.0038) and W7.traps 0 (0).
 
-**Clean shares at 30 games.**
+**Clean shares at 30 games** (the model, before calibration).
 
 | Rule | Level | Share |
 |---|---|---|
-| `per_key` | 0.85 | 0.099 |
-| `per_key` | 0.9 | 0.063 |
-| `per_key` | 0.92 | 0.050 |
-| `per_key` | 0.94 | 0.037 |
-| `per_key` | 0.96 | 0.024 |
-| `per_key` | 0.99 | 0.005 |
-| `holm` | 0.05 | 0.003 |
-| `holm` | 0.1 | 0.006 |
-| `holm` | 0.2 | 0.013 |
-| `holm` | 0.3 | 0.021 |
-| `bh` | 0.05 | 0.003 |
-| `bh` | 0.1 | 0.007 |
-| `bh` | 0.2 | 0.014 |
-| `bh` | 0.3 | 0.023 |
+| `per_key` | 0.85 | 0.0984 |
+| `per_key` | 0.9 | 0.0622 |
+| `per_key` | 0.92 | 0.0496 |
+| `per_key` | 0.94 | 0.0364 |
+| `per_key` | 0.96 | 0.0243 |
+| `per_key` | 0.99 | 0.0057 |
+| `holm` | 0.05 | 0.0034 |
+| `holm` | 0.1 | 0.0067 |
+| `holm` | 0.2 | 0.0137 |
+| `holm` | 0.3 | 0.0212 |
+| `bh` | 0.05 | 0.0034 |
+| `bh` | 0.1 | 0.0069 |
+| `bh` | 0.2 | 0.0143 |
+| `bh` | 0.3 | 0.0228 |
 
-**Worst losses at 80 games**, all on W5:
+**Losses at 80 games.** The worst loss is on W5 at every rule shown.
 
-| Rule | Worst loss (W5) | W1 | W9b |
+| Rule | W5 (worst) | W1 | W9b |
 |---|---|---|---|
-| `per_key-0.85` | 0.048 | | |
-| `per_key-0.9` | 0.115 | 0.057 | 0.054 |
-| `per_key-0.92` | 0.153 | 0.075 | 0.075 |
-| `per_key-0.94` | 0.202 | 0.102 | 0.104 |
-| `bh-0.3` | 0.270 | 0.148 | 0.154 |
+| `per_key-0.85` | 0.0499 | 0.0208 | 0.0187 |
+| `per_key-0.9` | 0.1187 | 0.0546 | 0.0556 |
+| `per_key-0.92` | 0.1568 | 0.0737 | 0.0773 |
+| `per_key-0.94` | 0.2051 | 0.1027 | 0.106 |
+| `bh-0.3` | 0.2754 | 0.1529 | 0.1513 |
 
-The champion's model recalls are W1 0.927, W9b 0.922, W4.missed 0.983, W7.traps 0.988 and W5 0.733 (EXP-0040 measured W5 at 0.736).
+The champion's model recalls are W1 0.9313, W9b 0.9211, W4.missed 0.9833, W7.traps 0.9858 and W5 0.7313 (EXP-0040 measured W5 at 0.736).
 
-**The model's frontier.** Over all five types, $x^\dagger \approx 0.099$ (`per_key-0.85`), and $y^\dagger \approx 0.15$ (`per_key-0.92`, at 0.0502, just above $D$; `per_key-0.94` gives 0.20). Without W5, `per_key-0.92` sits at 0.050 against 0.075, on the edge. W5 alone would flip the verdict, so the model's outcome is "out of reach" or "out of reach but for W5", and its share of 0.0502 against $D$ is likely to be flagged too close to call.
+**The model's frontier.**
+
+- Over all five types, $x^dagger approx 0.098$ (`per_key-0.85`) and $y^dagger approx 0.157$ (`per_key-0.92`).
+- `per_key-0.92` is also the rule that decides the outcome. Its planning share is 0.0498, just under $D$. Without W5 its worst loss is 0.0773, within the margin.
+- So the model's outcome turns on one number: whether `per_key-0.92`'s share falls at or under 0.05.
+- Simulated through `decide` at the registered sizes with the calibrated shares: "out of reach but for W5" 0.585, "out of reach" 0.415, and "ship" and "reachable" 0. At the uncalibrated shares the split is 0.5715 and 0.4285.
+- The rule's share sits within one standard error (0.002) of $D$, so the frontier is likely to be flagged too close to call (Result 9).
 
 **Result 9 (the frontier's precision, its intervals and the close call).**
 
@@ -215,7 +221,7 @@ With the decision.
 
 With the decision. Named now, so the run is read against them:
 
-- **The planning model's W5 loss.** If it is 40% too large, "out of reach" over five types falls from about 1.0 to 0.62.
+- **The planning model's W5 loss and `per_key-0.92`'s share.** The outcome turns on a share 0.0002 under $D$, so a small bias in either moves the split between the two "out of reach" outcomes (Result 8).
 - **Newcombe's approximation** at a reference recall near 0.73 (Result 6b).
 - **The surrogate's validity** (A6(d)).
 - **The lab's five live keys** against production's seventeen (Results 2 and 10). Nothing here says how family rules behave in production.
