@@ -5,6 +5,41 @@
   "description": "The JSON of `cli lab analyse|profile|rank|tag-motifs|trajectory|timeline|positions|evaluate|judge|observe` (ADR 0106) and of the web's Node step `lab-bridge focus-target|focus-progress|trainer-sources` (ADR 0115). Validate one message with {\"$ref\": \"#/$defs/<Message>\"} next to these $defs. The envelope and the lab's own objects are snake_case; the algorithm's own types (WeaknessEstimate, BandReferenceStat, RankedWeakness, the CoachingInput's Trajectory, the web's Target and Progress) keep their camelCase serialisation.",
   "$defs": {
     "SchemaVersion": { "const": "lab-v1" },
+    "PipelineSpec": {
+      "description": "A pipeline spec (ADR 0120): one choice per stage. algorithm/pipelines/champion.json is the champion's. In a profile, rank or analyse request it wins over `cli lab --pipeline`, and the response stamps its own algorithm id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "prior", "flag", "excess"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "prior": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["effective_counts", "dispersion"],
+          "properties": {
+            "prior_games": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "effective_counts": { "type": "boolean" },
+            "dispersion": { "type": "boolean" }
+          }
+        },
+        "flag": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule", "level", "min_excess"],
+          "properties": {
+            "rule": { "const": "per_key" },
+            "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+            "min_excess": { "type": "number", "minimum": 0 }
+          }
+        },
+        "excess": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule"],
+          "properties": { "rule": { "const": "per_type_epl" } }
+        }
+      }
+    },
     "AlgorithmId": {
       "description": "algo-<major>.<minor>.<patch>+<12 hex>, the manifest id (ADRs 0104 and 0105).",
       "type": "string",
@@ -300,6 +335,7 @@
         "schema_version": { "$ref": "#/$defs/SchemaVersion" },
         "nodes": { "type": ["integer", "null"], "minimum": 1 },
         "engines": { "type": ["integer", "null"], "minimum": 1 },
+        "pipeline": { "$ref": "#/$defs/PipelineSpec" },
         "players": {
           "type": "array",
           "items": {
@@ -334,6 +370,7 @@
       "properties": {
         "schema_version": { "$ref": "#/$defs/SchemaVersion" },
         "algorithm_id": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/AlgorithmId" }] },
+        "pipeline": { "$ref": "#/$defs/PipelineSpec" },
         "players": { "type": "array", "items": { "$ref": "#/$defs/PlayerFacts" } }
       }
     },
@@ -355,6 +392,7 @@
         "schema_version": { "$ref": "#/$defs/SchemaVersion" },
         "algorithm_id": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/AlgorithmId" }] },
         "first_report": { "type": "boolean" },
+        "pipeline": { "$ref": "#/$defs/PipelineSpec" },
         "players": { "type": "array", "items": { "$ref": "#/$defs/PlayerProfile" } }
       }
     },

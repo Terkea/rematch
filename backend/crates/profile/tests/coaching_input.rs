@@ -54,6 +54,7 @@ async fn run_build(pool: &PgPool, account_id: Uuid) {
         queue: Queue::new(own.clone()),
         now: seed_now,
         benchmark: profile::peer_benchmark::BenchmarkSource::LichessBands,
+        pipeline: profile::build_profile::PipelineSpec::champion(),
     };
     within(
         "build-profile",
@@ -1121,17 +1122,29 @@ async fn report_carries_the_snapshot_time_and_now(pool: PgPool) {
     .fetch_one(&pool)
     .await
     .unwrap();
-    let r = build_coaching_input_report(&pool, f.account_id, TimeClass::Blitz, SEED_NOW)
-        .await
-        .unwrap();
+    let r = build_coaching_input_report(
+        &pool,
+        f.account_id,
+        TimeClass::Blitz,
+        SEED_NOW,
+        &profile::build_profile::PipelineSpec::champion(),
+    )
+    .await
+    .unwrap();
     assert_eq!(r.input.generated_at, SEED_NOW);
     assert_eq!(r.snapshots_computed_at, Some(latest));
     assert_eq!(r.skipped_exemplars, 0);
 
     let fresh = testkit::insert_account(&pool, "lichess", "nosnapshots").await;
-    let r = build_coaching_input_report(&pool, fresh, TimeClass::Blitz, SEED_NOW)
-        .await
-        .unwrap();
+    let r = build_coaching_input_report(
+        &pool,
+        fresh,
+        TimeClass::Blitz,
+        SEED_NOW,
+        &profile::build_profile::PipelineSpec::champion(),
+    )
+    .await
+    .unwrap();
     assert_eq!(r.snapshots_computed_at, None, "no snapshot used");
 }
 
@@ -1146,9 +1159,15 @@ async fn undecodable_exemplar_is_skipped_and_counted(pool: PgPool) {
         .await
         .unwrap();
     run_build(&pool, f.account_id).await;
-    let r = build_coaching_input_report(&pool, f.account_id, TimeClass::Blitz, SEED_NOW)
-        .await
-        .unwrap();
+    let r = build_coaching_input_report(
+        &pool,
+        f.account_id,
+        TimeClass::Blitz,
+        SEED_NOW,
+        &profile::build_profile::PipelineSpec::champion(),
+    )
+    .await
+    .unwrap();
     let w1 = r.input.weaknesses.iter().find(|w| w.id == "W1").unwrap();
     assert_eq!(w1.exemplars.len(), 2, "the other two, nothing invented");
     assert!(w1.exemplars.iter().all(|e| e.played.san == "Bc4"));
@@ -1272,9 +1291,15 @@ async fn a_skipped_row_counts_once(pool: PgPool) {
         .unwrap();
     run_build(&pool, f.account_id).await;
     // Tried by the W1 weakness and by the opening line's examples.
-    let r = build_coaching_input_report(&pool, f.account_id, TimeClass::Blitz, SEED_NOW)
-        .await
-        .unwrap();
+    let r = build_coaching_input_report(
+        &pool,
+        f.account_id,
+        TimeClass::Blitz,
+        SEED_NOW,
+        &profile::build_profile::PipelineSpec::champion(),
+    )
+    .await
+    .unwrap();
     assert_eq!(r.skipped_exemplars, 1);
 }
 

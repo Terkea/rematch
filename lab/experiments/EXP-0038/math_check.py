@@ -104,6 +104,41 @@ def r0_design() -> None:
         analysis.BUDGET == {"profile_calls": 46716, "rank_calls": 46716},
     )
     pri = source("backend/crates/profile-core/src/stats/priority.rs")
+    # Since algo-8.0.1 (ADR 0120) the estimate reads its floor, interval and prior rule from a
+    # pipeline spec passed in, and the champion's spec is these constants. A line the proof reads
+    # is there as the run had it, or in its spec form with the champion's values.
+    spec_src = REPO / "backend/crates/profile-core/src/pipeline.rs"
+    spec_text = source(str(spec_src.relative_to(REPO))) if spec_src.exists() else ""
+    champion_spec = (
+        "level: INTERVAL_LEVEL," in spec_text
+        and "min_excess: RANK_MIN_EXCESS_PER_GAME," in spec_text
+        and "prior: PriorRule::CHAMPION," in spec_text
+        and "let FlagRule::PerKey { level, min_excess } = spec.flag;" in pri
+    )
+    spec_lines = source("backend/crates/profile-core/src/stats/posterior.rs") + spec_text + pri
+    spec_form = {
+        "let credible = reason == EstimateReason::Ok && above && excess >= RANK_MIN_EXCESS_PER_GAME;": [
+            "let credible = reason == EstimateReason::Ok && above && excess >= min_excess;"
+        ],
+        "post.interval.low > r.median,": [
+            "lower_bound(&post, level) > r.median,",
+            "    if level == INTERVAL_LEVEL {\n        return p.interval.low;\n    }",
+        ],
+        "estimate_with_prior(i, None, variant::current())": [
+            "estimate_weakness_by(i, &PipelineSpec::champion())",
+            "estimate_with_prior(i, None, spec)",
+        ],
+        "estimate_weakness_against_model_with(i, variant::current())": [
+            "estimate_weakness_against_model_by(i, &PipelineSpec::champion())"
+        ],
+        "..estimate_with_prior(i, None, rule)": ["..estimate_with_prior(i, None, spec)"],
+    }
+
+    def has(line: str) -> bool:
+        return line in pri or (
+            champion_spec and line in spec_form and all(x in spec_lines for x in spec_form[line])
+        )
+
     lines = [
         "pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;",
         "let excess = (post.mean - r.median).max(0.0) * per_game * epl;",
@@ -111,7 +146,7 @@ def r0_design() -> None:
         "excess * train * confidence * (1.0 - fatigue)",
         ".filter(|e| (0.0..=MAX_EPL_PER_EVENT).contains(e))?;",
     ]
-    check("R0 priority.rs has the lines Result 1 reads", all(x in pri for x in lines))
+    check("R0 priority.rs has the lines Result 1 reads", all(has(x) for x in lines))
     body = pri[pri.index("fn estimate_with_prior(") : pri.index("pub fn rank_weaknesses")]
     code = "\n".join(line.split("//")[0] for line in body.splitlines())
     check(

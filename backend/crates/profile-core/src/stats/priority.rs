@@ -3,7 +3,7 @@
 //! `estimate_weakness` turns a weakness series into a shrunk posterior against the band
 //! reference and scores it:
 //! - only points at most [`WINDOW_DAYS`] old count, recency-weighted with a 60-day half-life,
-//!   counted by the process's [`PriorRule`] (production: their effective sample size divided by
+//!   counted by the pipeline's [`PriorRule`] (production: their effective sample size divided by
 //!   their game-to-game dispersion, EXP-0006 and ADR 0110);
 //! - the prior is `{pooled_rate, N0[key]}`, capped by the rule at two of the player's own games,
 //!   or `Beta(1, 1)` without a benchmark;
@@ -21,13 +21,19 @@
 //! - with no in-window event, confidence is 0 and the percentile is `None`: we never express
 //!   certainty about a weakness that was never observed;
 //! - invalid points are skipped and counted, so no NaN or infinity reaches the output.
+//!
+//! Every stage comes from a [`PipelineSpec`] (ADR 0120), and the rules above are the champion's
+//! (its [`FlagRule`] is the 80% interval and the floor). The `_by` functions take a spec,
+//! [`estimate_weakness`] and [`estimate_weakness_against_model`] run the champion, and the `_with`
+//! functions the champion with another prior rule.
 
 use serde::{Deserialize, Serialize};
 
 use crate::constants::{RANKABLE, min_evidence, n0, trainability};
-use crate::stats::posterior::{BetaPosterior, posterior, prob_above};
+use crate::pipeline::{ExcessRule, FlagRule, PipelineSpec};
+use crate::stats::posterior::{BetaPosterior, lower_bound, posterior, prob_above};
 use crate::stats::quantiles::{QuartileRef, percentile_from_quartiles};
-use crate::stats::variant::{self, MAX_DISPERSION, PriorRule};
+use crate::stats::variant::{MAX_DISPERSION, PriorRule};
 use crate::stats::weights::{HALF_LIFE_DAYS, recency_weight, weighted_counts};
 use crate::types::{Band, BandReferenceStat, MetricId, WeaknessKey};
 use crate::weakness::observe_game::T_WIN;
@@ -187,32 +193,55 @@ fn valid_point(&(e, o, epl, age): &(f64, f64, f64, f64)) -> bool {
 /// Invalid points (see `valid_point`: non-finite or negative values, events above
 /// opportunities, implausibly large counts, a non-finite age) are skipped and counted in
 /// `invalid_points`. Valid points older than [`WINDOW_DAYS`] are ignored, not invalid.
+///
+/// This is the champion's estimate ([`PipelineSpec::champion`]); [`estimate_weakness_by`] runs
+/// any spec.
 pub fn estimate_weakness(i: &EstimateInput) -> WeaknessEstimate {
-    estimate_with_prior(i, None, variant::current())
+    estimate_weakness_by(i, &PipelineSpec::champion())
 }
 
-/// [`estimate_weakness`] under an explicit prior rule instead of the process's
-/// ([`variant::current`], the champion in production).
+/// [`estimate_weakness`] under the champion with another prior rule.
 pub fn estimate_weakness_with(i: &EstimateInput, rule: PriorRule) -> WeaknessEstimate {
-    estimate_with_prior(i, None, rule)
+    estimate_weakness_by(i, &with_prior(rule))
+}
+
+/// [`estimate_weakness`] under `spec`'s stages.
+pub fn estimate_weakness_by(i: &EstimateInput, spec: &PipelineSpec) -> WeaknessEstimate {
+    estimate_with_prior(i, None, spec)
+}
+
+fn with_prior(rule: PriorRule) -> PipelineSpec {
+    PipelineSpec {
+        prior: rule,
+        ..PipelineSpec::champion()
+    }
 }
 
 /// [`estimate_weakness`] against a [`model_baseline`] row (ADR 0101): the row sets the
 /// comparison (median, excess, the ranking floor), and since `rank-v2` (EXP-0040, ADR 0101
 /// Amendment 1) also the prior, by the same rule as a peer row: `{rate, min(N0, 2 n / games)}`.
 /// The estimate is marked `model_baseline`.
+/// The champion's; [`estimate_weakness_against_model_by`] runs any spec.
 pub fn estimate_weakness_against_model(i: &EstimateInput) -> WeaknessEstimate {
-    estimate_weakness_against_model_with(i, variant::current())
+    estimate_weakness_against_model_by(i, &PipelineSpec::champion())
 }
 
-/// [`estimate_weakness_against_model`] under an explicit prior rule.
+/// [`estimate_weakness_against_model`] under the champion with another prior rule.
 pub fn estimate_weakness_against_model_with(
     i: &EstimateInput,
     rule: PriorRule,
 ) -> WeaknessEstimate {
+    estimate_weakness_against_model_by(i, &with_prior(rule))
+}
+
+/// [`estimate_weakness_against_model`] under `spec`'s stages.
+pub fn estimate_weakness_against_model_by(
+    i: &EstimateInput,
+    spec: &PipelineSpec,
+) -> WeaknessEstimate {
     WeaknessEstimate {
         model_baseline: true,
-        ..estimate_with_prior(i, None, rule)
+        ..estimate_with_prior(i, None, spec)
     }
 }
 
@@ -276,8 +305,12 @@ fn prior_strength(key: WeaknessKey, n: f64, games_in_window: u32, rule: PriorRul
 fn estimate_with_prior(
     i: &EstimateInput,
     prior: Option<(f64, f64)>,
-    rule: PriorRule,
+    spec: &PipelineSpec,
 ) -> WeaknessEstimate {
+    let rule = spec.prior;
+    let FlagRule::PerKey { level, min_excess } = spec.flag;
+    // The champion's excess is the only rule so far (ADR 0120): a second rule makes this a match.
+    let ExcessRule::PerTypeEpl = spec.excess;
     let valid: Vec<_> = i.points.iter().filter(|p| valid_point(p)).collect();
     let invalid_points = u32::try_from(i.points.len() - valid.len()).unwrap_or(u32::MAX);
     let in_window: Vec<_> = valid
@@ -335,7 +368,7 @@ fn estimate_with_prior(
                 prob_above(&post, r.median),
                 excess,
                 width <= PRECISE_REL_WIDTH * r.median,
-                post.interval.low > r.median,
+                lower_bound(&post, level) > r.median,
             )
         }
         None => (None, None, None, 0.0, 0.0, false, false),
@@ -357,7 +390,7 @@ fn estimate_with_prior(
     } else {
         EstimateReason::Ok
     };
-    let credible = reason == EstimateReason::Ok && above && excess >= RANK_MIN_EXCESS_PER_GAME;
+    let credible = reason == EstimateReason::Ok && above && excess >= min_excess;
     let priority = if credible {
         excess * train * confidence * (1.0 - fatigue)
     } else {

@@ -158,6 +158,41 @@ def r0_design() -> None:
         and not any(n.startswith(("power/", "math_check/")) for n in names),
     )
     pri = source("backend/crates/profile-core/src/stats/priority.rs")
+    # Since algo-8.0.1 (ADR 0120) the estimate reads its floor, interval and prior rule from a
+    # pipeline spec passed in, and the champion's spec is these constants. A line the proof reads
+    # is there as the run had it, or in its spec form with the champion's values.
+    spec_src = REPO / "backend/crates/profile-core/src/pipeline.rs"
+    spec_text = source(str(spec_src.relative_to(REPO))) if spec_src.exists() else ""
+    champion_spec = (
+        "level: INTERVAL_LEVEL," in spec_text
+        and "min_excess: RANK_MIN_EXCESS_PER_GAME," in spec_text
+        and "prior: PriorRule::CHAMPION," in spec_text
+        and "let FlagRule::PerKey { level, min_excess } = spec.flag;" in pri
+    )
+    spec_lines = source("backend/crates/profile-core/src/stats/posterior.rs") + spec_text + pri
+    spec_form = {
+        "let credible = reason == EstimateReason::Ok && above && excess >= RANK_MIN_EXCESS_PER_GAME;": [
+            "let credible = reason == EstimateReason::Ok && above && excess >= min_excess;"
+        ],
+        "post.interval.low > r.median,": [
+            "lower_bound(&post, level) > r.median,",
+            "    if level == INTERVAL_LEVEL {\n        return p.interval.low;\n    }",
+        ],
+        "estimate_with_prior(i, None, variant::current())": [
+            "estimate_weakness_by(i, &PipelineSpec::champion())",
+            "estimate_with_prior(i, None, spec)",
+        ],
+        "estimate_weakness_against_model_with(i, variant::current())": [
+            "estimate_weakness_against_model_by(i, &PipelineSpec::champion())"
+        ],
+        "..estimate_with_prior(i, None, rule)": ["..estimate_with_prior(i, None, spec)"],
+    }
+
+    def has(line: str) -> bool:
+        return line in pri or (
+            champion_spec and line in spec_form and all(x in spec_lines for x in spec_form[line])
+        )
+
     lines = [
         "..estimate_with_prior(i, Some((0.5, 2.0)), variant::current())",
         "estimate_with_prior(i, None, variant::current())",
@@ -180,9 +215,9 @@ def r0_design() -> None:
         "estimate_weakness_against_model_with(i, variant::current())",
         "..estimate_with_prior(i, None, rule)",
     ]
-    if lines[0] not in pri and all(x in pri for x in shipped):
+    if lines[0] not in pri and all(has(x) for x in shipped):
         lines = lines[1:]
-    missing = [x for x in lines if x not in pri]
+    missing = [x for x in lines if not has(x)]
     check("R0 priority.rs has the lines Results 1 and 2 read", not missing, f"{missing}")
     post = source("backend/crates/profile-core/src/stats/posterior.rs")
     check(
@@ -210,8 +245,8 @@ def r0_design() -> None:
         and re.search(r"let modelled = peer\s*\.is_none\(\)", est) is not None
         and "reference: peer.or(modelled)," in est
         and re.search(
-            r"if modelled\.is_some\(\) \{\s*estimate_weakness_against_model\(&input\)\s*\} else "
-            r"\{\s*estimate_weakness\(&input\)",
+            r"if modelled\.is_some\(\) \{\s*estimate_weakness_against_model(_by)?\(&input(, spec)?\)"
+            r"\s*\} else \{\s*estimate_weakness(_by)?\(&input(, spec)?\)",
             est,
         )
         is not None,

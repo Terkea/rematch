@@ -98,6 +98,8 @@ use sqlx::{PgConnection, PgPool};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+pub use profile_core::pipeline::PipelineSpec;
+
 use crate::analyse_features::parse_time_class;
 use crate::estimates::{
     compute_estimates, estimate_row, games_in_window, model_baselines, with_model_baselines,
@@ -139,6 +141,8 @@ pub struct BuildProfileDeps {
     pub now: fn() -> OffsetDateTime,
     /// What the build compares with (ADR 0080): the peer benchmark by default.
     pub benchmark: BenchmarkSource,
+    /// The stages every estimate runs (ADR 0120): [`PipelineSpec::champion`] in production.
+    pub pipeline: PipelineSpec,
 }
 
 /// What a build wrote.
@@ -425,13 +429,16 @@ fn side_estimates(
     l: &Loaded,
     reference: Option<&BandReference>,
     started_at: OffsetDateTime,
+    spec: &PipelineSpec,
 ) -> Vec<WeaknessEstimate> {
     let games = l.games.iter().filter(|(c, _)| side.covers(c.player_color));
     let in_window = games_in_window(games.clone().map(|(c, _)| c.played_at), started_at);
     if side == Side::Both {
         // ADR 0101: the evaluation baselines apply to the all-games side only.
         let model = model_baselines(&l.games, started_at);
-        return compute_estimates(&l.series, in_window, l.band, reference, &model, started_at);
+        return compute_estimates(
+            &l.series, in_window, l.band, reference, &model, started_at, spec,
+        );
     }
     let ids: HashSet<Uuid> = games.map(|(c, _)| c.game_id).collect();
     let series = side_series(&l.series, &ids);
@@ -442,6 +449,7 @@ fn side_estimates(
         reference,
         &BTreeMap::new(),
         started_at,
+        spec,
     )
 }
 
@@ -468,12 +476,20 @@ fn side_benchmarks(
     }
 }
 
-fn compute(tc: TimeClass, l: &Loaded, started_at: OffsetDateTime) -> Computed {
+fn compute(tc: TimeClass, l: &Loaded, started_at: OffsetDateTime, spec: &PipelineSpec) -> Computed {
     let t = Instant::now();
     let (peers, references) = side_benchmarks(l, started_at);
     let estimates: Vec<Vec<WeaknessEstimate>> = Side::ALL
         .iter()
-        .map(|side| side_estimates(*side, l, references[side_index(*side)].as_ref(), started_at))
+        .map(|side| {
+            side_estimates(
+                *side,
+                l,
+                references[side_index(*side)].as_ref(),
+                started_at,
+                spec,
+            )
+        })
         .collect();
     let estimates_ms = ms(t);
 
@@ -610,8 +626,9 @@ async fn run_build(
     stages.insert("load_ms".into(), ms(t));
 
     // 3-6. The CPU-heavy part, off the async executor.
+    let spec = deps.pipeline.clone();
     let (l, c) = tokio::task::spawn_blocking(move || {
-        let c = compute(tc, &l, started_at);
+        let c = compute(tc, &l, started_at, &spec);
         (l, c)
     })
     .await

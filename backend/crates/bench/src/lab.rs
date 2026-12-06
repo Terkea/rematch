@@ -21,6 +21,11 @@
 //! [`analyse`] checks its own facts: it runs [`profile`] on them and compares the result with the
 //! `weakness_estimates` rows the build stored (`checks`).
 //!
+//! The pipeline (ADR 0120): [`profile`] and [`analyse`] run the [`PipelineSpec`] the caller
+//! passes, which is the champion unless `cli lab … --pipeline` or the request's `pipeline` names
+//! another; [`rank`] reads the flags the estimates carry. The caller resolves the spec and stamps
+//! its algorithm id.
+//!
 //! Every step is deterministic: no wall clock (the build's clock is the request's `now`), no
 //! unseeded randomness, keys in sorted order. The `algorithm_id` is passed in by the caller.
 //!
@@ -37,6 +42,7 @@ use profile::coaching::mapping::ranked_weakness;
 use profile::estimates::{compute_estimates, games_in_window, model_baselines};
 use profile::load::{load_analysed_games, load_series_points};
 use profile::peer_benchmark::load_account_benchmark;
+use profile_core::pipeline::PipelineSpec;
 use profile_core::stats::priority::{WeaknessEstimate, rank_weaknesses};
 use profile_core::timeline::series::SeriesPoint;
 use profile_core::types::{
@@ -118,6 +124,9 @@ pub struct ProfileRequest {
     /// The algorithm that produced the facts, when they came from `analyse` (informational).
     #[serde(default)]
     pub algorithm_id: Option<String>,
+    /// The pipeline to run (ADR 0120); it wins over `cli lab --pipeline`. `None`: the cli's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pipeline: Option<PipelineSpec>,
     pub players: Vec<PlayerFacts>,
 }
 
@@ -175,8 +184,9 @@ fn series_of(f: &PlayerFacts) -> anyhow::Result<BTreeMap<SeriesKey, Vec<SeriesPo
     Ok(out)
 }
 
-/// The estimates of one player's facts (`compute_estimates`, the build's own function).
-pub fn profile_player(f: &PlayerFacts) -> anyhow::Result<PlayerProfile> {
+/// The estimates of one player's facts (`compute_estimates`, the build's own function) under
+/// `spec`.
+pub fn profile_player(f: &PlayerFacts, spec: &PipelineSpec) -> anyhow::Result<PlayerProfile> {
     let series = series_of(f)?;
     let estimates = compute_estimates(
         &series,
@@ -185,6 +195,7 @@ pub fn profile_player(f: &PlayerFacts) -> anyhow::Result<PlayerProfile> {
         f.reference.as_ref(),
         &f.model_reference,
         f.now,
+        spec,
     );
     Ok(PlayerProfile {
         id: f.id.clone(),
@@ -196,8 +207,12 @@ pub fn profile_player(f: &PlayerFacts) -> anyhow::Result<PlayerProfile> {
     })
 }
 
-/// `cli lab profile`.
-pub fn profile(req: &ProfileRequest, algorithm_id: &str) -> anyhow::Result<ProfileResponse> {
+/// `cli lab profile` under `spec` (the caller has resolved the request's own `pipeline`).
+pub fn profile(
+    req: &ProfileRequest,
+    spec: &PipelineSpec,
+    algorithm_id: &str,
+) -> anyhow::Result<ProfileResponse> {
     check_version(&req.schema_version)?;
     Ok(ProfileResponse {
         schema_version: SCHEMA_VERSION.to_owned(),
@@ -205,7 +220,7 @@ pub fn profile(req: &ProfileRequest, algorithm_id: &str) -> anyhow::Result<Profi
         players: req
             .players
             .iter()
-            .map(profile_player)
+            .map(|f| profile_player(f, spec))
             .collect::<anyhow::Result<_>>()?,
     })
 }
@@ -221,6 +236,9 @@ pub struct RankRequest {
     /// The first report allows 2 focuses, later ones 3 (`select_focuses`).
     #[serde(default)]
     pub first_report: bool,
+    /// The pipeline to run (ADR 0120); it wins over `cli lab --pipeline`. `None`: the cli's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pipeline: Option<PipelineSpec>,
     pub players: Vec<PlayerProfile>,
 }
 
@@ -356,6 +374,9 @@ pub struct AnalyseRequest {
     /// Stockfish processes; default [`DEFAULT_ENGINES`]. It changes the speed, never the facts.
     #[serde(default)]
     pub engines: Option<usize>,
+    /// The pipeline to run (ADR 0120); it wins over `cli lab --pipeline`. `None`: the cli's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pipeline: Option<PipelineSpec>,
     pub players: Vec<AnalysePlayer>,
 }
 
@@ -419,6 +440,7 @@ async fn facts_of(
     id: &str,
     account: Uuid,
     now: OffsetDateTime,
+    spec: &PipelineSpec,
 ) -> anyhow::Result<(PlayerFacts, PlayerCheck)> {
     let games = load_analysed_games(pool, account, TIME_CLASS)
         .await
@@ -443,7 +465,7 @@ async fn facts_of(
         })
         .collect();
     let reference = load_account_benchmark(pool, account, TIME_CLASS).await?;
-    let band = build_coaching_input_report(pool, account, TIME_CLASS, now)
+    let band = build_coaching_input_report(pool, account, TIME_CLASS, now, spec)
         .await
         .map_err(|e| anyhow::anyhow!("coaching input: {e}"))?
         .input
@@ -468,7 +490,7 @@ async fn facts_of(
         outcomes,
     };
     // The facts are complete only if the profile they give is the one the build stored.
-    let recomputed = profile_player(&facts)?;
+    let recomputed = profile_player(&facts, spec)?;
     let mut mismatches = Vec::new();
     for e in &recomputed.estimates {
         let row = rows.iter().find(|r| r.0 == e.key.as_str());
@@ -494,10 +516,11 @@ async fn facts_of(
 
 /// `cli lab analyse`: the games through the production analysis and build, in a throwaway
 /// database next to `DATABASE_URL`'s, which is dropped afterwards. Platform chess.com and time
-/// class rapid only, as the benchmark harness runs them.
+/// class rapid only, as the benchmark harness runs them. The build and the check run `spec`.
 pub async fn analyse(
     req: &AnalyseRequest,
     o: &AnalyseOptions,
+    spec: &PipelineSpec,
     algorithm_id: &str,
     log: Box<dyn Fn(&str) + Send + Sync>,
 ) -> anyhow::Result<AnalyseResponse> {
@@ -522,6 +545,7 @@ pub async fn analyse(
             memo,
             engines,
             log,
+            pipeline: spec.clone(),
             variant: None,
         };
         profile::hook_impl::warm_openings().await;
@@ -548,7 +572,7 @@ pub async fn analyse(
                 set_now(now);
                 harness.build(account).await?;
                 (harness.log)(&format!("{}: {} games analysed and built", p.id, ids.len()));
-                let (facts, check) = facts_of(&db.pool, &p.id, account, now).await?;
+                let (facts, check) = facts_of(&db.pool, &p.id, account, now, spec).await?;
                 players.push(facts);
                 checks.push(check);
             }

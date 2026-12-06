@@ -6,7 +6,11 @@
 //! as sha256 digests of the files that hold them. [`Manifest::id`] is
 //! `algo-<version>+<first 12 hex of the sha256 of the canonical JSON>`.
 //!
-//! `cli algo manifest --write` writes it to `algorithm/manifest.json`; the tests in
+//! `components.pipeline` is the champion's pipeline spec (ADR 0120); [`with_spec`] puts another
+//! spec there, so every spec has its own id with no rebuild.
+//!
+//! `cli algo manifest --write` writes it to `algorithm/manifest.json`, and the champion's spec to
+//! `algorithm/pipelines/champion.json`; the tests in
 //! `tests/manifest.rs` fail when the committed file differs. Writers read the committed id from
 //! `common::algorithm`, never from this crate.
 
@@ -16,17 +20,22 @@ pub mod diff;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use anyhow::{Context, bail};
+use anyhow::{Context, anyhow, bail};
+use profile_core::pipeline::PipelineSpec;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 /// The algorithm's version, for people (the hash is the proof). Bump it by the policy in
 /// `algorithm/CHANGELOG.md`: major when layer 1 to 3 output can change, minor when only the
 /// language layer changes, patch when nothing a replay can see changes.
-pub const VERSION: &str = "8.0.0";
+pub const VERSION: &str = "8.0.1";
 
 /// The manifest's path in the repository.
 pub const MANIFEST_PATH: &str = "algorithm/manifest.json";
+
+/// The champion's pipeline spec in the repository: the manifest's `components.pipeline`, written
+/// by `cli algo manifest --write` and checked by `scripts/algorithm/check.mjs`.
+pub const CHAMPION_PIPELINE_PATH: &str = "algorithm/pipelines/champion.json";
 
 /// The repository root this crate was compiled in (`backend/crates/algo/../../..`).
 pub fn repo_root() -> PathBuf {
@@ -337,6 +346,7 @@ pub fn build(root: &Path) -> anyhow::Result<Manifest> {
             "profile": profile,
             "recommendation": recommendation,
             "language": language,
+            "pipeline": serde_json::to_value(PipelineSpec::champion())?,
         })),
     })
 }
@@ -354,6 +364,36 @@ pub fn integral(v: Value) -> Value {
         },
         other => other,
     }
+}
+
+/// A spec as the manifest holds it: serde's JSON with whole numbers as integers ([`integral`]).
+pub fn pipeline_value(spec: &PipelineSpec) -> anyhow::Result<Value> {
+    Ok(integral(serde_json::to_value(spec)?))
+}
+
+/// A spec's file form: two-space pretty JSON with sorted keys and a final newline, as
+/// `algorithm/pipelines/champion.json` is written.
+pub fn pipeline_pretty(spec: &PipelineSpec) -> anyhow::Result<String> {
+    let mut s = serde_json::to_string_pretty(&pipeline_value(spec)?)?;
+    s.push('\n');
+    Ok(s)
+}
+
+/// `m` with `spec` as its `components.pipeline`: the manifest of the same code running `spec`, so
+/// its id is the spec's algorithm id (ADR 0120). The champion's gives `m` back. A spec the
+/// estimate cannot run is refused.
+pub fn with_spec(m: &Manifest, spec: &PipelineSpec) -> anyhow::Result<Manifest> {
+    spec.validate()
+        .map_err(|e| anyhow!("pipeline {:?}: {e}", spec.name))?;
+    let mut components = m.components.clone();
+    components
+        .as_object_mut()
+        .context("manifest components are not an object")?
+        .insert("pipeline".to_owned(), pipeline_value(spec)?);
+    Ok(Manifest {
+        version: m.version.clone(),
+        components,
+    })
 }
 
 /// Reads a manifest file.

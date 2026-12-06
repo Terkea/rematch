@@ -52,6 +52,7 @@ fn deps(pool: &PgPool) -> BuildProfileDeps {
         queue: Queue::new(pool.clone()),
         now: seed_now,
         benchmark: profile::peer_benchmark::BenchmarkSource::LichessBands,
+        pipeline: profile::build_profile::PipelineSpec::champion(),
     }
 }
 

@@ -73,3 +73,84 @@ fn the_changelog_has_an_entry_for_the_committed_id() {
         m.id()
     );
 }
+
+/// ADR 0120: the manifest embeds the champion's pipeline spec, in the same form as the committed
+/// `algorithm/pipelines/champion.json`.
+#[test]
+fn the_manifest_embeds_the_champion_pipeline() {
+    use algo::{CHAMPION_PIPELINE_PATH, pipeline_pretty, pipeline_value};
+    use profile_core::pipeline::PipelineSpec;
+    let built = build(&repo_root()).expect("manifest builds");
+    let champion = PipelineSpec::champion();
+    assert_eq!(
+        built.components["pipeline"],
+        pipeline_value(&champion).unwrap()
+    );
+    let file = std::fs::read_to_string(repo_root().join(CHAMPION_PIPELINE_PATH))
+        .expect("algorithm/pipelines/champion.json");
+    assert_eq!(
+        file,
+        pipeline_pretty(&champion).unwrap(),
+        "champion.json differs; run `cargo run -p cli -- algo manifest --write`"
+    );
+    let parsed: PipelineSpec = serde_json::from_str(&file).unwrap();
+    assert_eq!(parsed, champion);
+}
+
+/// `with_spec` gives each spec its own id, and the champion the build's own.
+#[test]
+fn with_spec_gives_each_spec_its_own_id() {
+    use algo::with_spec;
+    use profile_core::pipeline::{FlagRule, PipelineSpec};
+    use profile_core::stats::variant::PriorRule;
+    let built = build(&repo_root()).expect("manifest builds");
+    let champion = with_spec(&built, &PipelineSpec::champion()).unwrap();
+    assert_eq!(champion, built);
+    assert_eq!(champion.id(), built.id());
+    let algo1 = PipelineSpec {
+        name: "algo-1".to_owned(),
+        prior: PriorRule::ALGO_1,
+        ..PipelineSpec::champion()
+    };
+    let stricter = PipelineSpec {
+        flag: FlagRule::PerKey {
+            level: 0.9,
+            min_excess: 0.02,
+        },
+        ..PipelineSpec::champion()
+    };
+    let ids = [
+        built.id(),
+        with_spec(&built, &algo1).unwrap().id(),
+        with_spec(&built, &stricter).unwrap().id(),
+    ];
+    assert_eq!(
+        ids.iter().collect::<std::collections::BTreeSet<_>>().len(),
+        3,
+        "{ids:?}"
+    );
+    // Same version, same everything else: only the pipeline moved.
+    let other = with_spec(&built, &algo1).unwrap();
+    assert_eq!(other.version, built.version);
+    let changes = algo::diff::diff(&built.to_value(), &other.to_value());
+    assert!(
+        changes
+            .iter()
+            .all(|c| c.path.starts_with("components.pipeline.") || c.path == "id"),
+        "{:?}",
+        diff::render(&changes)
+    );
+    // The id is a pure function of the spec.
+    assert_eq!(
+        with_spec(&built, &algo1).unwrap().id(),
+        with_spec(&built, &algo1).unwrap().id()
+    );
+    let bad = PipelineSpec {
+        flag: FlagRule::PerKey {
+            level: 1.5,
+            min_excess: 0.02,
+        },
+        ..PipelineSpec::champion()
+    };
+    assert!(with_spec(&built, &bad).is_err());
+}

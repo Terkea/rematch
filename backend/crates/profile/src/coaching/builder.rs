@@ -49,6 +49,7 @@ use profile_core::kpi::catalogue::kpi_catalogue;
 use profile_core::kpi::snapshots::{KpiValue, Window, WindowKind};
 use profile_core::openings::lines::LineSummary;
 use profile_core::openings::repertoire::MAX_REPERTOIRE_PLIES;
+use profile_core::pipeline::PipelineSpec;
 use profile_core::stats::priority::{
     EstimateReason, WINDOW_DAYS, WeaknessEstimate, rank_weaknesses,
 };
@@ -782,6 +783,7 @@ async fn changes(
 
 /// v2 `byColor` (ADR 0085, [`super::colors`]): each colour from its own games, snapshot rows,
 /// series points and benchmark rows.
+#[allow(clippy::too_many_arguments)]
 async fn by_color(
     pool: &PgPool,
     account_id: Uuid,
@@ -790,6 +792,7 @@ async fn by_color(
     series: &BTreeMap<SeriesKey, Vec<profile_core::timeline::series::SeriesPoint>>,
     band: profile_core::types::Band,
     now: OffsetDateTime,
+    spec: &PipelineSpec,
 ) -> Result<ByColor, BuildError> {
     let mut out = Vec::with_capacity(2);
     for side in [Side::White, Side::Black] {
@@ -821,6 +824,7 @@ async fn by_color(
             reference.as_ref(),
             &BTreeMap::new(),
             now,
+            spec,
         );
         let snapshots = if side_games.is_empty() {
             Vec::new()
@@ -897,24 +901,29 @@ pub struct BuildReport {
     pub skipped_exemplars: u32,
 }
 
-/// Builds and validates the account × time class `CoachingInput` (module docs).
+/// Builds and validates the account × time class `CoachingInput` (module docs), under the
+/// champion's pipeline: what the worker and the coach read.
 pub async fn build_coaching_input(
     pool: &PgPool,
     account_id: Uuid,
     tc: TimeClass,
     now: OffsetDateTime,
 ) -> Result<CoachingInput, BuildError> {
-    Ok(build_coaching_input_report(pool, account_id, tc, now)
-        .await?
-        .input)
+    Ok(
+        build_coaching_input_report(pool, account_id, tc, now, &PipelineSpec::champion())
+            .await?
+            .input,
+    )
 }
 
-/// [`build_coaching_input`] with the [`BuildReport`] extras.
+/// [`build_coaching_input`] with the [`BuildReport`] extras, its estimates under `spec`'s
+/// stages (ADR 0120).
 pub async fn build_coaching_input_report(
     pool: &PgPool,
     account_id: Uuid,
     tc: TimeClass,
     now: OffsetDateTime,
+    spec: &PipelineSpec,
 ) -> Result<BuildReport, BuildError> {
     let platform: String =
         sqlx::query_scalar("SELECT platform::text FROM linked_accounts WHERE id = $1")
@@ -971,7 +980,15 @@ pub async fn build_coaching_input_report(
     // Estimates and states at `now`, as build-profile computes them.
     let in_window = games_in_window(games.iter().map(|(c, _)| c.played_at), now);
     let model = model_baselines(&games, now);
-    let estimates = compute_estimates(&series, in_window, band, reference.as_ref(), &model, now);
+    let estimates = compute_estimates(
+        &series,
+        in_window,
+        band,
+        reference.as_ref(),
+        &model,
+        now,
+        spec,
+    );
     let outcomes = evaluate_all(
         &series,
         with_model_baselines(reference.as_ref(), &model).as_ref(),
@@ -1056,7 +1073,7 @@ pub async fn build_coaching_input_report(
     )
     .await?;
 
-    let by_color = by_color(pool, account_id, tc, &games, &series, band, now).await?;
+    let by_color = by_color(pool, account_id, tc, &games, &series, band, now, spec).await?;
     let benchmark = stored_benchmark(pool, account_id, tc).await?;
     let trajectory = load_trajectory(
         pool,

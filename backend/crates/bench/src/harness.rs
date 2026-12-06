@@ -30,8 +30,8 @@ use profile::build_profile::{BuildProfileDeps, handle_build_profile};
 use profile::coaching::build_coaching_input_report;
 use profile::hook_impl::{ProfileHook, into_hook, warm_openings};
 use profile::peer_benchmark::BenchmarkSource;
+use profile_core::pipeline::PipelineSpec;
 use profile_core::stats::rng::Rng;
-use profile_core::stats::variant::{self, PriorRule};
 use queue::queue::Queue;
 use queue::{AnalyseGamePayload, BuildProfilePayload, Job, KIND_ANALYSE};
 use sqlx::PgPool;
@@ -70,10 +70,12 @@ pub struct Harness {
     /// Games generated or analysed at once.
     pub engines: usize,
     pub log: Box<dyn Fn(&str) + Send + Sync>,
+    /// The pipeline every build runs (ADR 0120): the champion, unless a lab call selects another.
+    pub pipeline: PipelineSpec,
     /// A variant run side by side (`ALGO_VARIANT`, the evaluation spec section 5): every player's
-    /// games also go into a second account, whose profiles are built under the variant's prior
-    /// rule, so the two versions see the same games. `None`: the process's rule only.
-    pub variant: Option<(String, PriorRule)>,
+    /// games also go into a second account, whose profiles are built under the variant's spec,
+    /// so the two versions see the same games. `None`: [`Self::pipeline`] only.
+    pub variant: Option<(String, PipelineSpec)>,
 }
 
 /// A chess.com account named `username` (the importer's shape).
@@ -205,13 +207,20 @@ impl Harness {
         Ok(())
     }
 
-    /// The production `build-profile` of `account` (rapid) against the peer benchmark.
+    /// The production `build-profile` of `account` (rapid) against the peer benchmark, under
+    /// [`Self::pipeline`].
     pub async fn build(&self, account: Uuid) -> anyhow::Result<()> {
+        self.build_with(&self.pipeline, account).await
+    }
+
+    /// [`Self::build`] under `spec`.
+    pub async fn build_with(&self, spec: &PipelineSpec, account: Uuid) -> anyhow::Result<()> {
         let deps = BuildProfileDeps {
             pool: self.pool.clone(),
             queue: Queue::new(self.pool.clone()),
             now: bench_now,
             benchmark: BenchmarkSource::Peers,
+            pipeline: spec.clone(),
         };
         handle_build_profile(
             &deps,
@@ -253,10 +262,15 @@ impl Harness {
             .collect())
     }
 
-    async fn ranked(&self, account: Uuid) -> anyhow::Result<(Vec<RankedItem>, String)> {
-        let report = build_coaching_input_report(&self.pool, account, TIME_CLASS, bench_now())
-            .await
-            .map_err(|e| anyhow::anyhow!("coaching input: {e}"))?;
+    async fn ranked(
+        &self,
+        spec: &PipelineSpec,
+        account: Uuid,
+    ) -> anyhow::Result<(Vec<RankedItem>, String)> {
+        let report =
+            build_coaching_input_report(&self.pool, account, TIME_CLASS, bench_now(), spec)
+                .await
+                .map_err(|e| anyhow::anyhow!("coaching input: {e}"))?;
         let ranked = report
             .input
             .weaknesses
@@ -300,22 +314,19 @@ impl Harness {
         .flatten())
     }
 
-    /// [`Self::checkpoint`] under `rule`, with the process's rule restored afterwards. Nothing else
-    /// builds a profile meanwhile: the players and their checkpoints run one after another.
+    /// [`Self::checkpoint`] under the side-by-side variant's `spec`, with its own determinism
+    /// fingerprint.
     async fn checkpoint_under(
         &self,
-        rule: PriorRule,
+        spec: &PipelineSpec,
         account: Uuid,
         games: usize,
     ) -> anyhow::Result<(Checkpoint, String)> {
-        let before = variant::current();
-        variant::set(rule);
-        let out = self.checkpoint(account, games).await;
+        let out = self.checkpoint(spec, account, games).await;
         let again = match &out {
-            Ok(_) => Some(self.ranked(account).await),
+            Ok(_) => Some(self.ranked(spec, account).await),
             Err(_) => None,
         };
-        variant::set(before);
         let (c, f) = out?;
         // The determinism fingerprint is the second build of the same rows, under the same rule.
         let f = match again {
@@ -329,11 +340,12 @@ impl Harness {
 
     async fn checkpoint(
         &self,
+        spec: &PipelineSpec,
         account: Uuid,
         games: usize,
     ) -> anyhow::Result<(Checkpoint, String)> {
-        self.build(account).await?;
-        let (ranked, fingerprint) = self.ranked(account).await?;
+        self.build_with(spec, account).await?;
+        let (ranked, fingerprint) = self.ranked(spec, account).await?;
         Ok((
             Checkpoint {
                 games,
@@ -380,13 +392,13 @@ impl Harness {
             ids.push(insert_game(&self.pool, account, g, "").await?);
         }
         let side = match &self.variant {
-            Some((name, rule)) => {
+            Some((name, spec)) => {
                 let acct = insert_account(&self.pool, &format!("{}-v", p.name)).await?;
                 let mut vids = Vec::new();
                 for g in &games {
                     vids.push(insert_game(&self.pool, acct, g, "-v").await?);
                 }
-                Some((name.clone(), *rule, acct, vids))
+                Some((name.clone(), spec, acct, vids))
             }
             None => None,
         };
@@ -406,8 +418,8 @@ impl Harness {
             }
             done = cp;
             set_now(games[cp - 1].played_at + time::Duration::hours(1));
-            if let Some((name, rule, acct, _)) = &side {
-                let (c, f) = self.checkpoint_under(*rule, *acct, cp).await?;
+            if let Some((name, spec, acct, _)) = &side {
+                let (c, f) = self.checkpoint_under(spec, *acct, cp).await?;
                 variant_deterministic &= !f.is_empty();
                 (self.log)(&format!(
                     "{}: {} games, variant {name} top {:?}",
@@ -421,7 +433,7 @@ impl Harness {
                 ));
                 variant_checkpoints.push(c);
             }
-            let (c, f) = self.checkpoint(account, cp).await?;
+            let (c, f) = self.checkpoint(&self.pipeline, account, cp).await?;
             (self.log)(&format!(
                 "{}: {} games, top {:?}",
                 p.name,
@@ -436,7 +448,7 @@ impl Harness {
             last_fingerprint = f;
         }
         // Determinism: the same rows and clock give the same CoachingInput weaknesses.
-        let (_, again) = self.ranked(account).await?;
+        let (_, again) = self.ranked(&self.pipeline, account).await?;
         let deterministic = again == last_fingerprint;
 
         let perturbed = if suite.perturb {
@@ -454,16 +466,16 @@ impl Harness {
             if let Some(last) = kept.last() {
                 set_now(last.played_at + time::Duration::hours(1));
             }
-            let (c, _) = self.checkpoint(acct, kept.len()).await?;
+            let (c, _) = self.checkpoint(&self.pipeline, acct, kept.len()).await?;
             let variant_perturbed = match &side {
-                Some((_, rule, _, _)) => {
+                Some((_, spec, _, _)) => {
                     let vacct = insert_account(&self.pool, &format!("{}-pv", p.name)).await?;
                     let mut vids = Vec::new();
                     for g in &kept {
                         vids.push(insert_game(&self.pool, vacct, g, "-pv").await?);
                     }
                     self.analyse(&deps, &vids).await?;
-                    let (vc, _) = self.checkpoint_under(*rule, vacct, kept.len()).await?;
+                    let (vc, _) = self.checkpoint_under(spec, vacct, kept.len()).await?;
                     Some(vc)
                 }
                 None => None,

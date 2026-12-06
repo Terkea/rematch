@@ -49,6 +49,7 @@ async fn run_build(pool: &PgPool, account_id: Uuid) {
         queue: Queue::new(own.clone()),
         now: seed_now,
         benchmark: profile::peer_benchmark::BenchmarkSource::LichessBands,
+        pipeline: profile::build_profile::PipelineSpec::champion(),
     };
     within(
         "build-profile",

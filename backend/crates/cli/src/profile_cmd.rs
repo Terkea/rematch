@@ -187,7 +187,14 @@ pub async fn run_profile(
         let Some(account) = find_account(pool, &w).await? else {
             return Ok(Err(not_found(&w)));
         };
-        let report = build_coaching_input_report(pool, account, tc, now).await?;
+        let report = build_coaching_input_report(
+            pool,
+            account,
+            tc,
+            now,
+            &profile::build_profile::PipelineSpec::champion(),
+        )
+        .await?;
         if json {
             return Ok(Ok(vec![serde_json::to_string_pretty(&report.input)?]));
         }

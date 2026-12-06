@@ -2,7 +2,8 @@
 //!
 //! - `cli algo manifest [--write] [--root DIR]` builds the manifest from the code in a checkout
 //!   (default: the one this binary was built in) and prints it, or writes
-//!   `algorithm/manifest.json`.
+//!   `algorithm/manifest.json` and the champion's pipeline spec,
+//!   `algorithm/pipelines/champion.json`.
 //! - `cli algo show [ID|FILE] [--json]` prints a manifest: this build's (no argument), one in
 //!   `algorithm_versions` (an id, needs `DATABASE_URL`), or a file.
 //! - `cli algo diff A B` prints the components that differ. Each side is `current`, an id in the
@@ -113,6 +114,15 @@ fn manifest(rest: &[&str], print: &dyn Fn(&str)) -> anyhow::Result<i32> {
         let path = root.join(algo::MANIFEST_PATH);
         std::fs::write(&path, m.to_pretty())?;
         print(&format!("wrote {} ({})", algo::MANIFEST_PATH, m.id()));
+        let champion = root.join(algo::CHAMPION_PIPELINE_PATH);
+        if let Some(dir) = champion.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        std::fs::write(
+            &champion,
+            algo::pipeline_pretty(&bench::pipeline::PipelineSpec::champion())?,
+        )?;
+        print(&format!("wrote {}", algo::CHAMPION_PIPELINE_PATH));
     } else {
         print(m.to_pretty().trim_end());
     }

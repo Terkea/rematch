@@ -615,6 +615,7 @@ async fn build_rapid(pool: &PgPool, account: Uuid) {
         queue: Queue::new(own.clone()),
         now: seed_now,
         benchmark: BenchmarkSource::Peers,
+        pipeline: profile::build_profile::PipelineSpec::champion(),
     };
     handle_build_profile(
         &deps,

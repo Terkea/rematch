@@ -26,8 +26,9 @@ pub struct RunOptions {
     pub out_dir: PathBuf,
     /// Keep the benchmark database after the run (for inspection).
     pub keep_db: bool,
-    /// A variant run side by side (`ALGO_VARIANT`): its name and prior rule.
-    pub variant: Option<(String, profile_core::stats::variant::PriorRule)>,
+    /// A variant run side by side (`ALGO_VARIANT`): its name and its spec, the champion with the
+    /// variant's prior rule.
+    pub variant: Option<(String, profile_core::pipeline::PipelineSpec)>,
 }
 
 /// `bench-results.json`: the scorecard and every player's raw results.
@@ -182,6 +183,7 @@ pub async fn run(
             memo: memo.clone(),
             engines: o.engines.max(1),
             log,
+            pipeline: profile_core::pipeline::PipelineSpec::champion(),
             variant: o.variant.clone(),
         };
         let players = harness.run(suite).await;
