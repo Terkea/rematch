@@ -12,6 +12,8 @@ The harness is `rematch_lab/tournament.py`; its statistics (Holm, Benjamini-Hoch
 - `analysis.py`: the benchmark. It defines `analyse`, `profile`, `rank` and `score`, and hands them to `tournament.evaluate_main`. `score` returns one value per unit (a player, say) for each KPI, so every spec is compared with the champion unit by unit.
 - `results-dev.json` and `results-sealed.json`, which only the harness writes.
 
+**KPIs the harness computes.** A plan may name a KPI from `tournament.KPI_HOOKS` and leave it out of `score`; the harness then computes it from the analysis and the ranking, on the score's units, and refuses it with a sense other than its own. Today: `ns2` and `ns2_coverage` (sense `max`), T2's NS-2 on real Lichess games, whose analysis returns `ns2-facts-v1` (`lab/benchmarks/ns2/DESIGN.md`, `rematch_lab/ns2.py`).
+
 `lab/tests/fixtures/TRN-TEST/` is a toy with three specs on the lab's profile fixture.
 
 ## Running one

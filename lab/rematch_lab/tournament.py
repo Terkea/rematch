@@ -83,7 +83,7 @@ from types import ModuleType
 from typing import Any
 
 from . import experiments as ex
-from . import gates, stats
+from . import gates, ns2, stats
 
 LAB_ROOT = ex.LAB_ROOT
 LIBRARY = Path(__file__).resolve().parent
@@ -122,6 +122,13 @@ PLAN_FIELDS = (
     "bootstrap",
 )
 RESULTS = ("results-dev.json", "results-sealed.json")
+# KPIs the harness computes itself from a spec's analysis and ranking, for a plan that names them
+# and a `score` that leaves them out: name -> (sense, hook(facts, ranked, units) -> one value a
+# unit). `ns2` is T2's (lab/benchmarks/ns2/DESIGN.md): the analysis returns `ns2-facts-v1`.
+KPI_HOOKS = {
+    ns2.KPI: (ns2.SENSE, ns2.kpi),
+    ns2.COVERAGE_KPI: ("max", ns2.coverage_kpi),
+}
 
 
 class Refused(RuntimeError):
@@ -189,6 +196,7 @@ def plan_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
         out.append("every KPI has a sense, min or max")
     if plan["primary"] not in kpis:
         out.append(f"the primary {plan['primary']} is not a KPI")
+    out += hook_problems(plan)
     ns = plan["namespaces"]
     if ns.get("sealed") != f"{SEALED_PREFIX}{tid}":
         out.append(f"the sealed namespace is {SEALED_PREFIX}{tid}")
@@ -222,6 +230,31 @@ def plan_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
             f"{m} candidates were ever listed, past max_candidates {plan['max_candidates']}"
         )
     return out
+
+
+def hook_problems(plan: dict[str, Any]) -> list[str]:
+    """A KPI the harness computes (`KPI_HOOKS`) keeps its own sense."""
+    return [
+        f"the KPI {name} is the harness's, and its sense is {KPI_HOOKS[name][0]}"
+        for name, sense in senses(plan).items()
+        if name in KPI_HOOKS and sense != KPI_HOOKS[name][0]
+    ]
+
+
+def hooked_kpis(
+    plan: dict[str, Any], scored: dict[str, Any], facts: Any, ranked: Any
+) -> dict[str, list[float]]:
+    """The score's KPIs, plus each hooked KPI the plan names and the score left out, computed
+    on the score's units in their order. Every KPI of the plan then has a value a unit."""
+    kpis = dict(scored["kpis"])
+    units = list(scored["units"])
+    for name in senses(plan):
+        if name not in kpis and name in KPI_HOOKS:
+            kpis[name] = KPI_HOOKS[name][1](facts, ranked, units)
+    missing = [name for name in senses(plan) if name not in kpis]
+    if missing:
+        raise SystemExit(f"the score gives no values for the plan's KPIs {', '.join(missing)}")
+    return kpis
 
 
 def spec_files(plan: dict[str, Any]) -> dict[str, str]:
@@ -592,7 +625,8 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
     ctx = Context(trn, trn.name, spec, args.name, args.namespace, inputs)
     scored = module.score(ctx, done["analyse"], done["rank"])
     units = list(scored["units"])
-    for name, values in scored["kpis"].items():
+    kpis = hooked_kpis(plan, scored, done["analyse"], done["rank"])
+    for name, values in kpis.items():
         if len(values) != len(units):
             raise SystemExit(f"{name}: {len(values)} values for {len(units)} units")
     ex.write_results(
@@ -605,7 +639,7 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
             "build": build,
             "algorithm_id": scored.get("algorithm_id"),
             "units": units,
-            "kpis": scored["kpis"],
+            "kpis": kpis,
             "stages": {s: {"key": keys[s], "cached": cached[s]} for s in STAGES},
         },
     )
