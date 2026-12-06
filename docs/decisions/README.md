@@ -126,6 +126,7 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 - [0122. The dev-server e2e compiles its routes before the specs, and keeps them](0122-e2e-compiles-its-routes-before-the-specs.md)
 - [0123. The coach leads with the computed recommendation](0123-the-coach-leads-with-the-computed-recommendation.md)
 - [0124. The lab reads points lost per key, and builds the band reference from its own sides](0124-the-lab-reads-points-lost-per-key-and-builds-the-band-reference.md)
+- [0125. Enrich the opponent's moves, so W2, W3, W8 and W10 can be compared and ranked](0125-enrich-the-opponents-moves-to-compare-w2-w3-w8-and-w10.md) (proposed)
 
 ## Records with placeholder numbers
 
