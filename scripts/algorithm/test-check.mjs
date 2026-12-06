@@ -404,6 +404,22 @@ const registry = (patch = {}) => ({
 });
 const known = { experiments: { "EXP-0008": "decided", "EXP-0099": "draft" }, adrs: ["0113"] };
 
+test("measured: the pipeline spec's numbers are parameters too, its names and switches are not", () => {
+  const m = facts();
+  m.components.pipeline = {
+    name: "champion",
+    flag: { rule: "per_key", level: 0.8, min_excess: 0.02 },
+    prior: { prior_games: 2, dispersion: true },
+  };
+  assert.deepEqual(engineParams(m), {
+    "facts.engine_nodes": 1000000,
+    "facts.enrichment.threat_nodes": 50000,
+    "pipeline.flag.level": 0.8,
+    "pipeline.flag.min_excess": 0.02,
+    "pipeline.prior.prior_games": 2,
+  });
+});
+
 test("measured: every numeric fact has an entry that matches, and versions are labels", () => {
   assert.deepEqual(engineParams(facts()), {
     "facts.engine_nodes": 1000000,

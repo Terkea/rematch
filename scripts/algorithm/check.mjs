@@ -279,7 +279,10 @@ export function proseProblems({ base, head, touchMap, readmeBase, readmeHead, ch
 //                change: change it only by measuring it.
 export const MEASURED = "algorithm/measured.json";
 
-/** The numeric facts by dotted path, `*_version` fields excluded. */
+/**
+ * The numeric parameters by dotted path: the engine facts and the pipeline spec's (ADR 0120).
+ * `*_version` fields are labels; a spec's names and switches are not numbers.
+ */
 export function engineParams(manifest) {
   const out = {};
   const walk = (o, path) => {
@@ -290,6 +293,7 @@ export function engineParams(manifest) {
     }
   };
   walk(manifest.components?.facts ?? {}, "facts");
+  walk(manifest.components?.pipeline ?? {}, "pipeline");
   return out;
 }
 
