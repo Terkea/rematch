@@ -777,7 +777,15 @@
       "description": "One observed side of one game for reference (T2, ADR 0124): the player's pseudonym, band, time class, colour, both ratings and the side's binomial key counts (observe's keys).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["player", "band", "time_class", "color", "player_rating", "opponent_rating", "keys"],
+      "required": [
+        "player",
+        "band",
+        "time_class",
+        "color",
+        "player_rating",
+        "opponent_rating",
+        "keys"
+      ],
       "properties": {
         "player": { "type": "string", "minLength": 1 },
         "band": { "$ref": "#/$defs/Band" },
