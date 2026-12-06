@@ -245,6 +245,13 @@
       "source": "literal:1",
       "rounding": "exact",
       "note": ".github/settings/roadmap-issues.json@\"\\\"title\\\": \\\"Epic: what 1.0 means\\\"\" (the epic's title)"
+    },
+    {
+      "quote": "bring D3 to 0.05 in the lab",
+      "value": 0.05,
+      "source": "literal:0.05",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0041/summary.md@\"title: can any flagging threshold bring D3 to 0.05 in the lab\" (the lab strip shows the experiment's title; D3's target, ADR 0119)"
     }
   ]
 }
