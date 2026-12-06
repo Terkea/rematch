@@ -1,0 +1,3274 @@
+{
+  "algorithm_id": "algo-8.0.1+f5133b5aceb1",
+  "algorithm_ids": {
+    "bh-0.05": "algo-8.0.1+0d2f0a167a1b",
+    "bh-0.1": "algo-8.0.1+e99dfa357586",
+    "bh-0.2": "algo-8.0.1+5d698feacda0",
+    "bh-0.3": "algo-8.0.1+fc8a8148d965",
+    "holm-0.05": "algo-8.0.1+d58b837c7b5c",
+    "holm-0.1": "algo-8.0.1+e65edac3c1d4",
+    "holm-0.2": "algo-8.0.1+356f2154d449",
+    "holm-0.3": "algo-8.0.1+627f58034c4b",
+    "per_key-0.8": "algo-8.0.1+f5133b5aceb1",
+    "per_key-0.85": "algo-8.0.1+f96c86355690",
+    "per_key-0.9": "algo-8.0.1+6354b8d8665c",
+    "per_key-0.92": "algo-8.0.1+74d64ab19e33",
+    "per_key-0.94": "algo-8.0.1+5420066d8e2a",
+    "per_key-0.95": "algo-8.0.1+98d43e4f631b",
+    "per_key-0.96": "algo-8.0.1+bb94060f3caa",
+    "per_key-0.98": "algo-8.0.1+af3a8511651f",
+    "per_key-0.99": "algo-8.0.1+57964395667b"
+  },
+  "candidates": {
+    "bh-0.3": {
+      "guard": false,
+      "intervals": {
+        "W1": [
+          -0.155599,
+          -0.174273,
+          -0.137736
+        ],
+        "W4.missed": [
+          -0.054036,
+          -0.066455,
+          -0.043228
+        ],
+        "W5": [
+          -0.273438,
+          -0.295435,
+          -0.250894
+        ],
+        "W7.traps": [
+          0.001302,
+          -0.004541,
+          0.007318
+        ],
+        "W9b": [
+          -0.150391,
+          -0.168706,
+          -0.132851
+        ]
+      },
+      "primary": true,
+      "upper": 0.025065
+    }
+  },
+  "compute": {
+    "actual": {
+      "profile_calls": 32256,
+      "rank_calls": 364032
+    },
+    "budget": {
+      "profile_calls": 32256,
+      "rank_calls": 364032
+    },
+    "cap": 1.5
+  },
+  "decision": "out of reach",
+  "design": {
+    "bands": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "candidates": {
+      "bh-0.3": "exp41-bh.json"
+    },
+    "champion": "per_key-0.8",
+    "clean_per_cell": 2048,
+    "d3": 0.05,
+    "dispersions": [
+      "none",
+      "de1.5"
+    ],
+    "grid": [
+      "per_key-0.8",
+      "per_key-0.85",
+      "per_key-0.9",
+      "per_key-0.92",
+      "per_key-0.94",
+      "per_key-0.95",
+      "per_key-0.96",
+      "per_key-0.98",
+      "per_key-0.99",
+      "holm-0.05",
+      "holm-0.1",
+      "holm-0.2",
+      "holm-0.3",
+      "bh-0.05",
+      "bh-0.1",
+      "bh-0.2",
+      "bh-0.3"
+    ],
+    "guard_excess": 0.06,
+    "guard_games": 80,
+    "guard_level": 0.95,
+    "guard_per_cell": 256,
+    "guard_theta": {
+      "W1": {
+        "B1": 0.008769,
+        "B2": 0.007774,
+        "B3": 0.006976
+      },
+      "W4.missed": {
+        "B1": 0.548837,
+        "B2": 0.5,
+        "B3": 0.455319
+      },
+      "W5": {
+        "B1": 0.3,
+        "B2": 0.3,
+        "B3": 0.3
+      },
+      "W7.traps": {
+        "B1": 0.321951,
+        "B2": 0.3,
+        "B3": 0.281633
+      },
+      "W9b": {
+        "B1": 0.043744,
+        "B2": 0.038868,
+        "B3": 0.034932
+      }
+    },
+    "guard_types": [
+      "W1",
+      "W9b",
+      "W4.missed",
+      "W7.traps",
+      "W5"
+    ],
+    "keys": [
+      "W1",
+      "W4.missed",
+      "W7.traps",
+      "W9b",
+      "W5"
+    ],
+    "margin": 0.1,
+    "primary_level": 0.95,
+    "schedule": "spread",
+    "seed_names": [
+      "players/B1/1.0/none",
+      "players/B1/1.0/de1.5",
+      "players/B2/1.0/none",
+      "players/B2/1.0/de1.5",
+      "players/B3/1.0/none",
+      "players/B3/1.0/de1.5",
+      "guard/W1/B1/none",
+      "guard/W1/B1/de1.5",
+      "guard/W1/B2/none",
+      "guard/W1/B2/de1.5",
+      "guard/W1/B3/none",
+      "guard/W1/B3/de1.5",
+      "guard/W9b/B1/none",
+      "guard/W9b/B1/de1.5",
+      "guard/W9b/B2/none",
+      "guard/W9b/B2/de1.5",
+      "guard/W9b/B3/none",
+      "guard/W9b/B3/de1.5",
+      "guard/W4.missed/B1/none",
+      "guard/W4.missed/B1/de1.5",
+      "guard/W4.missed/B2/none",
+      "guard/W4.missed/B2/de1.5",
+      "guard/W4.missed/B3/none",
+      "guard/W4.missed/B3/de1.5",
+      "guard/W7.traps/B1/none",
+      "guard/W7.traps/B1/de1.5",
+      "guard/W7.traps/B2/none",
+      "guard/W7.traps/B2/de1.5",
+      "guard/W7.traps/B3/none",
+      "guard/W7.traps/B3/de1.5",
+      "guard/W5/B1/none",
+      "guard/W5/B1/de1.5",
+      "guard/W5/B2/none",
+      "guard/W5/B2/de1.5",
+      "guard/W5/B3/none",
+      "guard/W5/B3/de1.5"
+    ],
+    "seed_namespace": "EXP-0041",
+    "specs": {
+      "bh-0.05": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "min_excess": 0.02,
+          "q": 0.05,
+          "rule": "bh"
+        },
+        "name": "exp41-bh-0.05",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "bh-0.1": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "min_excess": 0.02,
+          "q": 0.1,
+          "rule": "bh"
+        },
+        "name": "exp41-bh-0.1",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "bh-0.2": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "min_excess": 0.02,
+          "q": 0.2,
+          "rule": "bh"
+        },
+        "name": "exp41-bh-0.2",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "bh-0.3": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "min_excess": 0.02,
+          "q": 0.3,
+          "rule": "bh"
+        },
+        "name": "exp41-bh",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "holm-0.05": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "alpha": 0.05,
+          "min_excess": 0.02,
+          "rule": "holm"
+        },
+        "name": "exp41-holm-0.05",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "holm-0.1": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "alpha": 0.1,
+          "min_excess": 0.02,
+          "rule": "holm"
+        },
+        "name": "exp41-holm-0.1",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "holm-0.2": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "alpha": 0.2,
+          "min_excess": 0.02,
+          "rule": "holm"
+        },
+        "name": "exp41-holm-0.2",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "holm-0.3": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "alpha": 0.3,
+          "min_excess": 0.02,
+          "rule": "holm"
+        },
+        "name": "exp41-holm-0.3",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.8": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.8,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "champion",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.85": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.85,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.85",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.9": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.9,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.9",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.92": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.92,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.92",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.94": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.94,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.94",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.95": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.95,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.95",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.96": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.96,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.96",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.98": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.98,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.98",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "per_key-0.99": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.99,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "exp41-per_key-0.99",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      }
+    }
+  },
+  "experiment": "EXP-0041",
+  "frontier": {
+    "close_rules": [],
+    "in_reach": false,
+    "intervals": {
+      "bh-0.05": [
+        [
+          0.002603,
+          0.004804
+        ],
+        [
+          0.484701,
+          0.53466
+        ]
+      ],
+      "bh-0.1": [
+        [
+          0.00604,
+          0.009174
+        ],
+        [
+          0.417281,
+          0.466914
+        ]
+      ],
+      "bh-0.2": [
+        [
+          0.01275,
+          0.017106
+        ],
+        [
+          0.322803,
+          0.370366
+        ]
+      ],
+      "bh-0.3": [
+        [
+          0.01976,
+          0.025065
+        ],
+        [
+          0.250894,
+          0.295435
+        ]
+      ],
+      "holm-0.05": [
+        [
+          0.002603,
+          0.004804
+        ],
+        [
+          0.486653,
+          0.536608
+        ]
+      ],
+      "holm-0.1": [
+        [
+          0.005894,
+          0.008995
+        ],
+        [
+          0.419865,
+          0.469528
+        ]
+      ],
+      "holm-0.2": [
+        [
+          0.012146,
+          0.016409
+        ],
+        [
+          0.332398,
+          0.380264
+        ]
+      ],
+      "holm-0.3": [
+        [
+          0.018381,
+          0.023516
+        ],
+        [
+          0.262937,
+          0.308083
+        ]
+      ],
+      "per_key-0.8": [
+        [
+          0.131169,
+          0.143417
+        ],
+        [
+          -0.00116,
+          0.002433
+        ]
+      ],
+      "per_key-0.85": [
+        [
+          0.096196,
+          0.106956
+        ],
+        [
+          0.03634,
+          0.057556
+        ]
+      ],
+      "per_key-0.9": [
+        [
+          0.060332,
+          0.069107
+        ],
+        [
+          0.099269,
+          0.131214
+        ]
+      ],
+      "per_key-0.92": [
+        [
+          0.048299,
+          0.056244
+        ],
+        [
+          0.132473,
+          0.168216
+        ]
+      ],
+      "per_key-0.94": [
+        [
+          0.036407,
+          0.043403
+        ],
+        [
+          0.172876,
+          0.212302
+        ]
+      ],
+      "per_key-0.95": [
+        [
+          0.02902,
+          0.035332
+        ],
+        [
+          0.201692,
+          0.243272
+        ]
+      ],
+      "per_key-0.96": [
+        [
+          0.022296,
+          0.027899
+        ],
+        [
+          0.237609,
+          0.28143
+        ]
+      ],
+      "per_key-0.98": [
+        [
+          0.010041,
+          0.013958
+        ],
+        [
+          0.351619,
+          0.400026
+        ]
+      ],
+      "per_key-0.99": [
+        [
+          0.004948,
+          0.007826
+        ],
+        [
+          0.43927,
+          0.489111
+        ]
+      ]
+    },
+    "least_loss_at_d3": {
+      "interval": [
+        0.172876,
+        0.212302
+      ],
+      "loss": 0.192708,
+      "rule": "per_key-0.94"
+    },
+    "least_share_within_margin": {
+      "interval": [
+        0.096196,
+        0.106956
+      ],
+      "rule": "per_key-0.85",
+      "share": 0.101481
+    },
+    "pareto": [
+      "bh-0.05",
+      "bh-0.1",
+      "bh-0.2",
+      "bh-0.3",
+      "holm-0.1",
+      "holm-0.2",
+      "holm-0.3",
+      "per_key-0.8",
+      "per_key-0.85",
+      "per_key-0.9",
+      "per_key-0.92",
+      "per_key-0.94",
+      "per_key-0.95",
+      "per_key-0.96",
+      "per_key-0.98",
+      "per_key-0.99"
+    ],
+    "points": {
+      "bh-0.05": [
+        0.003581,
+        0.510417
+      ],
+      "bh-0.1": [
+        0.007487,
+        0.442708
+      ],
+      "bh-0.2": [
+        0.014811,
+        0.347005
+      ],
+      "bh-0.3": [
+        0.022298,
+        0.273438
+      ],
+      "holm-0.05": [
+        0.003581,
+        0.51237
+      ],
+      "holm-0.1": [
+        0.007324,
+        0.445312
+      ],
+      "holm-0.2": [
+        0.01416,
+        0.356771
+      ],
+      "holm-0.3": [
+        0.020833,
+        0.285807
+      ],
+      "per_key-0.8": [
+        0.137207,
+        0.0
+      ],
+      "per_key-0.85": [
+        0.101481,
+        0.046875
+      ],
+      "per_key-0.9": [
+        0.064616,
+        0.115234
+      ],
+      "per_key-0.92": [
+        0.052165,
+        0.150391
+      ],
+      "per_key-0.94": [
+        0.039795,
+        0.192708
+      ],
+      "per_key-0.95": [
+        0.032064,
+        0.222656
+      ],
+      "per_key-0.96": [
+        0.024984,
+        0.259766
+      ],
+      "per_key-0.98": [
+        0.011882,
+        0.376302
+      ],
+      "per_key-0.99": [
+        0.006266,
+        0.464844
+      ]
+    },
+    "reaching": [],
+    "too_close_to_call": false
+  },
+  "frontier_without_w5": {
+    "close_rules": [
+      "per_key-0.92",
+      "per_key-0.94"
+    ],
+    "in_reach": false,
+    "intervals": {
+      "bh-0.05": [
+        [
+          0.002603,
+          0.004804
+        ],
+        [
+          0.340422,
+          0.388575
+        ]
+      ],
+      "bh-0.1": [
+        [
+          0.00604,
+          0.009174
+        ],
+        [
+          0.255679,
+          0.30052
+        ]
+      ],
+      "bh-0.2": [
+        [
+          0.01275,
+          0.017106
+        ],
+        [
+          0.183253,
+          0.223558
+        ]
+      ],
+      "bh-0.3": [
+        [
+          0.01976,
+          0.025065
+        ],
+        [
+          0.137736,
+          0.174273
+        ]
+      ],
+      "holm-0.05": [
+        [
+          0.002603,
+          0.004804
+        ],
+        [
+          0.342343,
+          0.39055
+        ]
+      ],
+      "holm-0.1": [
+        [
+          0.005894,
+          0.008995
+        ],
+        [
+          0.256313,
+          0.301185
+        ]
+      ],
+      "holm-0.2": [
+        [
+          0.012146,
+          0.016409
+        ],
+        [
+          0.186383,
+          0.226924
+        ]
+      ],
+      "holm-0.3": [
+        [
+          0.018381,
+          0.023516
+        ],
+        [
+          0.143314,
+          0.180391
+        ]
+      ],
+      "per_key-0.8": [
+        [
+          0.131169,
+          0.143417
+        ],
+        [
+          -0.002102,
+          0.002433
+        ]
+      ],
+      "per_key-0.85": [
+        [
+          0.096196,
+          0.106956
+        ],
+        [
+          0.014903,
+          0.030137
+        ]
+      ],
+      "per_key-0.9": [
+        [
+          0.060332,
+          0.069107
+        ],
+        [
+          0.041147,
+          0.063951
+        ]
+      ],
+      "per_key-0.92": [
+        [
+          0.048299,
+          0.056244
+        ],
+        [
+          0.064383,
+          0.091583
+        ]
+      ],
+      "per_key-0.94": [
+        [
+          0.036407,
+          0.043403
+        ],
+        [
+          0.08927,
+          0.119983
+        ]
+      ],
+      "per_key-0.95": [
+        [
+          0.02902,
+          0.035332
+        ],
+        [
+          0.106987,
+          0.139975
+        ]
+      ],
+      "per_key-0.96": [
+        [
+          0.022296,
+          0.027899
+        ],
+        [
+          0.13093,
+          0.166783
+        ]
+      ],
+      "per_key-0.98": [
+        [
+          0.010041,
+          0.013958
+        ],
+        [
+          0.201462,
+          0.243088
+        ]
+      ],
+      "per_key-0.99": [
+        [
+          0.004948,
+          0.007826
+        ],
+        [
+          0.280454,
+          0.326462
+        ]
+      ]
+    },
+    "least_loss_at_d3": {
+      "interval": [
+        0.08927,
+        0.119983
+      ],
+      "loss": 0.104167,
+      "rule": "per_key-0.94"
+    },
+    "least_share_within_margin": {
+      "interval": [
+        0.048299,
+        0.056244
+      ],
+      "rule": "per_key-0.92",
+      "share": 0.052165
+    },
+    "pareto": [
+      "bh-0.05",
+      "bh-0.1",
+      "bh-0.2",
+      "bh-0.3",
+      "holm-0.1",
+      "holm-0.2",
+      "holm-0.3",
+      "per_key-0.8",
+      "per_key-0.85",
+      "per_key-0.9",
+      "per_key-0.92",
+      "per_key-0.94",
+      "per_key-0.95",
+      "per_key-0.96",
+      "per_key-0.98",
+      "per_key-0.99"
+    ],
+    "points": {
+      "bh-0.05": [
+        0.003581,
+        0.364583
+      ],
+      "bh-0.1": [
+        0.007487,
+        0.277995
+      ],
+      "bh-0.2": [
+        0.014811,
+        0.203125
+      ],
+      "bh-0.3": [
+        0.022298,
+        0.155599
+      ],
+      "holm-0.05": [
+        0.003581,
+        0.366536
+      ],
+      "holm-0.1": [
+        0.007324,
+        0.278646
+      ],
+      "holm-0.2": [
+        0.01416,
+        0.20638
+      ],
+      "holm-0.3": [
+        0.020833,
+        0.161458
+      ],
+      "per_key-0.8": [
+        0.137207,
+        0.0
+      ],
+      "per_key-0.85": [
+        0.101481,
+        0.022135
+      ],
+      "per_key-0.9": [
+        0.064616,
+        0.052083
+      ],
+      "per_key-0.92": [
+        0.052165,
+        0.077474
+      ],
+      "per_key-0.94": [
+        0.039795,
+        0.104167
+      ],
+      "per_key-0.95": [
+        0.032064,
+        0.123047
+      ],
+      "per_key-0.96": [
+        0.024984,
+        0.148438
+      ],
+      "per_key-0.98": [
+        0.011882,
+        0.222005
+      ],
+      "per_key-0.99": [
+        0.006266,
+        0.303385
+      ]
+    },
+    "reaching": [],
+    "too_close_to_call": true
+  },
+  "rules": {
+    "bh-0.05": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.002603,
+          0.004804
+        ],
+        "flagged": 44,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.003581,
+        "wilson95": [
+          0.002669,
+          0.004803
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 22,
+        "W4.missed": 1,
+        "W5": 3,
+        "W7.traps": 0,
+        "W9b": 18
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.133626,
+        "level": 0.95,
+        "newcombe": [
+          -0.139753,
+          -0.127715
+        ],
+        "rule": 0.003581,
+        "table": [
+          44,
+          0,
+          1642,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.364583,
+          "level": 0.95,
+          "newcombe": [
+            -0.388575,
+            -0.340422
+          ],
+          "rule": 0.565104,
+          "table": [
+            868,
+            0,
+            560,
+            108
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.191406,
+          "level": 0.95,
+          "newcombe": [
+            -0.211917,
+            -0.171976
+          ],
+          "rule": 0.78776,
+          "table": [
+            1207,
+            3,
+            297,
+            29
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.510417,
+          "level": 0.95,
+          "newcombe": [
+            -0.53466,
+            -0.484701
+          ],
+          "rule": 0.222005,
+          "table": [
+            341,
+            0,
+            784,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.029948,
+          "level": 0.95,
+          "newcombe": [
+            -0.041149,
+            -0.019857
+          ],
+          "rule": 0.957682,
+          "table": [
+            1460,
+            11,
+            57,
+            8
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.352214,
+          "level": 0.95,
+          "newcombe": [
+            -0.376024,
+            -0.328238
+          ],
+          "rule": 0.56901,
+          "table": [
+            874,
+            0,
+            541,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.565104,
+        "W4.missed": 0.78776,
+        "W5": 0.222005,
+        "W7.traps": 0.958333,
+        "W9b": 0.56901
+      },
+      "guard_80_pooled_loss": 0.289714,
+      "guard_80_pooled_recall": 0.620313
+    },
+    "bh-0.1": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.00604,
+          0.009174
+        ],
+        "flagged": 92,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.007487,
+        "wilson95": [
+          0.006109,
+          0.009173
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 46,
+        "W4.missed": 2,
+        "W5": 7,
+        "W7.traps": 0,
+        "W9b": 38
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.12972,
+        "level": 0.95,
+        "newcombe": [
+          -0.135768,
+          -0.12388
+        ],
+        "rule": 0.007487,
+        "table": [
+          92,
+          0,
+          1594,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.270182,
+          "level": 0.95,
+          "newcombe": [
+            -0.292631,
+            -0.248033
+          ],
+          "rule": 0.659505,
+          "table": [
+            1012,
+            1,
+            416,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.136719,
+          "level": 0.95,
+          "newcombe": [
+            -0.154836,
+            -0.119953
+          ],
+          "rule": 0.842448,
+          "table": [
+            1292,
+            2,
+            212,
+            30
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.442708,
+          "level": 0.95,
+          "newcombe": [
+            -0.466914,
+            -0.417281
+          ],
+          "rule": 0.289714,
+          "table": [
+            445,
+            0,
+            680,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.016927,
+          "level": 0.95,
+          "newcombe": [
+            -0.026468,
+            -0.008282
+          ],
+          "rule": 0.970703,
+          "table": [
+            1480,
+            11,
+            37,
+            8
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.277995,
+          "level": 0.95,
+          "newcombe": [
+            -0.30052,
+            -0.255679
+          ],
+          "rule": 0.643229,
+          "table": [
+            988,
+            0,
+            427,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.659505,
+        "W4.missed": 0.843099,
+        "W5": 0.289714,
+        "W7.traps": 0.972005,
+        "W9b": 0.643229
+      },
+      "guard_80_pooled_loss": 0.228906,
+      "guard_80_pooled_recall": 0.68112
+    },
+    "bh-0.2": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.01275,
+          0.017106
+        ],
+        "flagged": 182,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.014811,
+        "wilson95": [
+          0.012822,
+          0.017104
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 89,
+        "W4.missed": 5,
+        "W5": 9,
+        "W7.traps": 0,
+        "W9b": 83
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.122396,
+        "level": 0.95,
+        "newcombe": [
+          -0.128293,
+          -0.116697
+        ],
+        "rule": 0.014811,
+        "table": [
+          182,
+          0,
+          1504,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.199219,
+          "level": 0.95,
+          "newcombe": [
+            -0.219626,
+            -0.179443
+          ],
+          "rule": 0.730469,
+          "table": [
+            1121,
+            1,
+            307,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.082031,
+          "level": 0.95,
+          "newcombe": [
+            -0.096778,
+            -0.06886
+          ],
+          "rule": 0.897135,
+          "table": [
+            1377,
+            1,
+            127,
+            31
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.347005,
+          "level": 0.95,
+          "newcombe": [
+            -0.370366,
+            -0.322803
+          ],
+          "rule": 0.385417,
+          "table": [
+            592,
+            0,
+            533,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.003255,
+          "level": 0.95,
+          "newcombe": [
+            -0.010454,
+            0.003643
+          ],
+          "rule": 0.984375,
+          "table": [
+            1501,
+            11,
+            16,
+            8
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.203125,
+          "level": 0.95,
+          "newcombe": [
+            -0.223558,
+            -0.183253
+          ],
+          "rule": 0.718099,
+          "table": [
+            1103,
+            0,
+            312,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.730469,
+        "W4.missed": 0.898438,
+        "W5": 0.385417,
+        "W7.traps": 0.986979,
+        "W9b": 0.718099
+      },
+      "guard_80_pooled_loss": 0.166927,
+      "guard_80_pooled_recall": 0.743099
+    },
+    "bh-0.3": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.01976,
+          0.025065
+        ],
+        "flagged": 274,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.022298,
+        "wilson95": [
+          0.019833,
+          0.025062
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 126,
+        "W4.missed": 9,
+        "W5": 17,
+        "W7.traps": 0,
+        "W9b": 130
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.114909,
+        "level": 0.95,
+        "newcombe": [
+          -0.120645,
+          -0.109361
+        ],
+        "rule": 0.022298,
+        "table": [
+          274,
+          0,
+          1412,
+          10602
+        ]
+      },
+      "clean_60": {
+        "clopper_pearson": [
+          0.058992,
+          0.067681
+        ],
+        "flagged": 777,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.063232,
+        "wilson95": [
+          0.059064,
+          0.067674
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.155599,
+          "level": 0.95,
+          "newcombe": [
+            -0.174273,
+            -0.137736
+          ],
+          "rule": 0.774089,
+          "table": [
+            1188,
+            1,
+            240,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.054036,
+          "level": 0.95,
+          "newcombe": [
+            -0.066455,
+            -0.043228
+          ],
+          "rule": 0.92513,
+          "table": [
+            1420,
+            1,
+            84,
+            31
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.273438,
+          "level": 0.95,
+          "newcombe": [
+            -0.295435,
+            -0.250894
+          ],
+          "rule": 0.458984,
+          "table": [
+            705,
+            0,
+            420,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.001302,
+          "level": 0.95,
+          "newcombe": [
+            -0.004541,
+            0.007318
+          ],
+          "rule": 0.988932,
+          "table": [
+            1509,
+            10,
+            8,
+            9
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.150391,
+          "level": 0.95,
+          "newcombe": [
+            -0.168706,
+            -0.132851
+          ],
+          "rule": 0.770833,
+          "table": [
+            1184,
+            0,
+            231,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.77474,
+        "W4.missed": 0.926432,
+        "W5": 0.458984,
+        "W7.traps": 0.992839,
+        "W9b": 0.770833
+      },
+      "guard_80_pooled_loss": 0.126432,
+      "guard_80_pooled_recall": 0.783594
+    },
+    "holm-0.05": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.002603,
+          0.004804
+        ],
+        "flagged": 44,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.003581,
+        "wilson95": [
+          0.002669,
+          0.004803
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 22,
+        "W4.missed": 1,
+        "W5": 3,
+        "W7.traps": 0,
+        "W9b": 18
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.133626,
+        "level": 0.95,
+        "newcombe": [
+          -0.139753,
+          -0.127715
+        ],
+        "rule": 0.003581,
+        "table": [
+          44,
+          0,
+          1642,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.366536,
+          "level": 0.95,
+          "newcombe": [
+            -0.39055,
+            -0.342343
+          ],
+          "rule": 0.563151,
+          "table": [
+            865,
+            0,
+            563,
+            108
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.192057,
+          "level": 0.95,
+          "newcombe": [
+            -0.212591,
+            -0.1726
+          ],
+          "rule": 0.787109,
+          "table": [
+            1206,
+            3,
+            298,
+            29
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.51237,
+          "level": 0.95,
+          "newcombe": [
+            -0.536608,
+            -0.486653
+          ],
+          "rule": 0.220052,
+          "table": [
+            338,
+            0,
+            787,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.029948,
+          "level": 0.95,
+          "newcombe": [
+            -0.041149,
+            -0.019857
+          ],
+          "rule": 0.957682,
+          "table": [
+            1460,
+            11,
+            57,
+            8
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.353516,
+          "level": 0.95,
+          "newcombe": [
+            -0.377343,
+            -0.329517
+          ],
+          "rule": 0.567708,
+          "table": [
+            872,
+            0,
+            543,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.563151,
+        "W4.missed": 0.787109,
+        "W5": 0.220052,
+        "W7.traps": 0.958333,
+        "W9b": 0.567708
+      },
+      "guard_80_pooled_loss": 0.290885,
+      "guard_80_pooled_recall": 0.619141
+    },
+    "holm-0.1": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.005894,
+          0.008995
+        ],
+        "flagged": 90,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.007324,
+        "wilson95": [
+          0.005963,
+          0.008993
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 45,
+        "W4.missed": 2,
+        "W5": 6,
+        "W7.traps": 0,
+        "W9b": 37
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.129883,
+        "level": 0.95,
+        "newcombe": [
+          -0.135934,
+          -0.12404
+        ],
+        "rule": 0.007324,
+        "table": [
+          90,
+          0,
+          1596,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.275391,
+          "level": 0.95,
+          "newcombe": [
+            -0.29789,
+            -0.253175
+          ],
+          "rule": 0.654297,
+          "table": [
+            1005,
+            0,
+            423,
+            108
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.136719,
+          "level": 0.95,
+          "newcombe": [
+            -0.154916,
+            -0.119844
+          ],
+          "rule": 0.842448,
+          "table": [
+            1291,
+            3,
+            213,
+            29
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.445312,
+          "level": 0.95,
+          "newcombe": [
+            -0.469528,
+            -0.419865
+          ],
+          "rule": 0.287109,
+          "table": [
+            441,
+            0,
+            684,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.016276,
+          "level": 0.95,
+          "newcombe": [
+            -0.025881,
+            -0.007506
+          ],
+          "rule": 0.971354,
+          "table": [
+            1480,
+            12,
+            37,
+            7
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.278646,
+          "level": 0.95,
+          "newcombe": [
+            -0.301185,
+            -0.256313
+          ],
+          "rule": 0.642578,
+          "table": [
+            987,
+            0,
+            428,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.654297,
+        "W4.missed": 0.842448,
+        "W5": 0.287109,
+        "W7.traps": 0.972005,
+        "W9b": 0.642578
+      },
+      "guard_80_pooled_loss": 0.230469,
+      "guard_80_pooled_recall": 0.679557
+    },
+    "holm-0.2": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.012146,
+          0.016409
+        ],
+        "flagged": 174,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.01416,
+        "wilson95": [
+          0.012218,
+          0.016406
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 84,
+        "W4.missed": 4,
+        "W5": 8,
+        "W7.traps": 0,
+        "W9b": 79
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.123047,
+        "level": 0.95,
+        "newcombe": [
+          -0.128958,
+          -0.117335
+        ],
+        "rule": 0.01416,
+        "table": [
+          174,
+          0,
+          1512,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.204427,
+          "level": 0.95,
+          "newcombe": [
+            -0.225014,
+            -0.184448
+          ],
+          "rule": 0.72526,
+          "table": [
+            1113,
+            1,
+            315,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.082031,
+          "level": 0.95,
+          "newcombe": [
+            -0.096975,
+            -0.06859
+          ],
+          "rule": 0.897135,
+          "table": [
+            1375,
+            3,
+            129,
+            29
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.356771,
+          "level": 0.95,
+          "newcombe": [
+            -0.380264,
+            -0.332398
+          ],
+          "rule": 0.375651,
+          "table": [
+            577,
+            0,
+            548,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.002604,
+          "level": 0.95,
+          "newcombe": [
+            -0.0101,
+            0.004676
+          ],
+          "rule": 0.985026,
+          "table": [
+            1500,
+            13,
+            17,
+            6
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.20638,
+          "level": 0.95,
+          "newcombe": [
+            -0.226924,
+            -0.186383
+          ],
+          "rule": 0.714844,
+          "table": [
+            1098,
+            0,
+            317,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.72526,
+        "W4.missed": 0.897135,
+        "W5": 0.375651,
+        "W7.traps": 0.985677,
+        "W9b": 0.714844
+      },
+      "guard_80_pooled_loss": 0.170443,
+      "guard_80_pooled_recall": 0.739583
+    },
+    "holm-0.3": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.018381,
+          0.023516
+        ],
+        "flagged": 256,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.020833,
+        "wilson95": [
+          0.018454,
+          0.023512
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 116,
+        "W4.missed": 7,
+        "W5": 16,
+        "W7.traps": 0,
+        "W9b": 121
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.116374,
+        "level": 0.95,
+        "newcombe": [
+          -0.122142,
+          -0.110795
+        ],
+        "rule": 0.020833,
+        "table": [
+          256,
+          0,
+          1430,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.161458,
+          "level": 0.95,
+          "newcombe": [
+            -0.180391,
+            -0.143314
+          ],
+          "rule": 0.768229,
+          "table": [
+            1179,
+            1,
+            249,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.056641,
+          "level": 0.95,
+          "newcombe": [
+            -0.069421,
+            -0.045428
+          ],
+          "rule": 0.922526,
+          "table": [
+            1415,
+            2,
+            89,
+            30
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.285807,
+          "level": 0.95,
+          "newcombe": [
+            -0.308083,
+            -0.262937
+          ],
+          "rule": 0.446615,
+          "table": [
+            686,
+            0,
+            439,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.003255,
+          "level": 0.95,
+          "newcombe": [
+            -0.002876,
+            0.009772
+          ],
+          "rule": 0.990885,
+          "table": [
+            1509,
+            13,
+            8,
+            6
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.15625,
+          "level": 0.95,
+          "newcombe": [
+            -0.174834,
+            -0.13842
+          ],
+          "rule": 0.764974,
+          "table": [
+            1175,
+            0,
+            240,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.768229,
+        "W4.missed": 0.923177,
+        "W5": 0.446615,
+        "W7.traps": 0.992188,
+        "W9b": 0.764974
+      },
+      "guard_80_pooled_loss": 0.13138,
+      "guard_80_pooled_recall": 0.778646
+    },
+    "per_key-0.8": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.131169,
+          0.143417
+        ],
+        "flagged": 1686,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.137207,
+        "wilson95": [
+          0.131237,
+          0.143404
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 805,
+        "W4.missed": 40,
+        "W5": 154,
+        "W7.traps": 0,
+        "W9b": 751
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": 0.0,
+        "level": 0.95,
+        "newcombe": [
+          -0.000227,
+          0.000227
+        ],
+        "rule": 0.137207,
+        "table": [
+          1686,
+          0,
+          0,
+          10602
+        ]
+      },
+      "clean_60": {
+        "clopper_pearson": [
+          0.295344,
+          0.311682
+        ],
+        "flagged": 3729,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.303467,
+        "wilson95": [
+          0.2954,
+          0.311656
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": 0.0,
+          "level": 0.95,
+          "newcombe": [
+            -0.002144,
+            0.002144
+          ],
+          "rule": 0.929688,
+          "table": [
+            1428,
+            0,
+            0,
+            108
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": 0.0,
+          "level": 0.95,
+          "newcombe": [
+            -0.002391,
+            0.002391
+          ],
+          "rule": 0.979167,
+          "table": [
+            1504,
+            0,
+            0,
+            32
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": 0.0,
+          "level": 0.95,
+          "newcombe": [
+            -0.00116,
+            0.00116
+          ],
+          "rule": 0.732422,
+          "table": [
+            1125,
+            0,
+            0,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.0,
+          "level": 0.95,
+          "newcombe": [
+            -0.002433,
+            0.002433
+          ],
+          "rule": 0.98763,
+          "table": [
+            1517,
+            0,
+            0,
+            19
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": 0.0,
+          "level": 0.95,
+          "newcombe": [
+            -0.002102,
+            0.002102
+          ],
+          "rule": 0.921224,
+          "table": [
+            1415,
+            0,
+            0,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.931641,
+        "W4.missed": 0.981771,
+        "W5": 0.732422,
+        "W7.traps": 0.998047,
+        "W9b": 0.921875
+      },
+      "guard_80_pooled_loss": 0.0,
+      "guard_80_pooled_recall": 0.910026
+    },
+    "per_key-0.85": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.096196,
+          0.106956
+        ],
+        "flagged": 1247,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.101481,
+        "wilson95": [
+          0.096266,
+          0.106945
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 593,
+        "W4.missed": 32,
+        "W5": 115,
+        "W7.traps": 0,
+        "W9b": 542
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.035726,
+        "level": 0.95,
+        "newcombe": [
+          -0.039062,
+          -0.032483
+        ],
+        "rule": 0.101481,
+        "table": [
+          1247,
+          0,
+          439,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.018229,
+          "level": 0.95,
+          "newcombe": [
+            -0.025823,
+            -0.011382
+          ],
+          "rule": 0.911458,
+          "table": [
+            1399,
+            1,
+            29,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.003906,
+          "level": 0.95,
+          "newcombe": [
+            -0.008168,
+            -0.000361
+          ],
+          "rule": 0.97526,
+          "table": [
+            1498,
+            0,
+            6,
+            32
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.046875,
+          "level": 0.95,
+          "newcombe": [
+            -0.057556,
+            -0.03634
+          ],
+          "rule": 0.685547,
+          "table": [
+            1053,
+            0,
+            72,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.002604,
+          "level": 0.95,
+          "newcombe": [
+            -0.00051,
+            0.006494
+          ],
+          "rule": 0.990234,
+          "table": [
+            1517,
+            4,
+            0,
+            15
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.022135,
+          "level": 0.95,
+          "newcombe": [
+            -0.030137,
+            -0.014903
+          ],
+          "rule": 0.899089,
+          "table": [
+            1381,
+            0,
+            34,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.912109,
+        "W4.missed": 0.977214,
+        "W5": 0.685547,
+        "W7.traps": 0.998047,
+        "W9b": 0.89974
+      },
+      "guard_80_pooled_loss": 0.017708,
+      "guard_80_pooled_recall": 0.892318
+    },
+    "per_key-0.9": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.060332,
+          0.069107
+        ],
+        "flagged": 794,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.064616,
+        "wilson95": [
+          0.060404,
+          0.0691
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 386,
+        "W4.missed": 19,
+        "W5": 62,
+        "W7.traps": 0,
+        "W9b": 342
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.072591,
+        "level": 0.95,
+        "newcombe": [
+          -0.077253,
+          -0.068068
+        ],
+        "rule": 0.064616,
+        "table": [
+          794,
+          0,
+          892,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.050781,
+          "level": 0.95,
+          "newcombe": [
+            -0.062561,
+            -0.040001
+          ],
+          "rule": 0.878906,
+          "table": [
+            1349,
+            1,
+            79,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.01237,
+          "level": 0.95,
+          "newcombe": [
+            -0.019193,
+            -0.006722
+          ],
+          "rule": 0.966797,
+          "table": [
+            1484,
+            1,
+            20,
+            31
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.115234,
+          "level": 0.95,
+          "newcombe": [
+            -0.131214,
+            -0.099269
+          ],
+          "rule": 0.617188,
+          "table": [
+            948,
+            0,
+            177,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.00651,
+          "level": 0.95,
+          "newcombe": [
+            0.002606,
+            0.011872
+          ],
+          "rule": 0.994141,
+          "table": [
+            1517,
+            10,
+            0,
+            9
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.052083,
+          "level": 0.95,
+          "newcombe": [
+            -0.063951,
+            -0.041147
+          ],
+          "rule": 0.869141,
+          "table": [
+            1334,
+            1,
+            81,
+            120
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.879557,
+        "W4.missed": 0.968099,
+        "W5": 0.617188,
+        "W7.traps": 0.998047,
+        "W9b": 0.869141
+      },
+      "guard_80_pooled_loss": 0.044792,
+      "guard_80_pooled_recall": 0.865234
+    },
+    "per_key-0.92": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.048299,
+          0.056244
+        ],
+        "flagged": 641,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.052165,
+        "wilson95": [
+          0.048371,
+          0.056238
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 323,
+        "W4.missed": 15,
+        "W5": 50,
+        "W7.traps": 0,
+        "W9b": 264
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.085042,
+        "level": 0.95,
+        "newcombe": [
+          -0.090056,
+          -0.080182
+        ],
+        "rule": 0.052165,
+        "table": [
+          641,
+          0,
+          1045,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.077474,
+          "level": 0.95,
+          "newcombe": [
+            -0.091583,
+            -0.064383
+          ],
+          "rule": 0.852214,
+          "table": [
+            1308,
+            1,
+            120,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.020833,
+          "level": 0.95,
+          "newcombe": [
+            -0.029213,
+            -0.013852
+          ],
+          "rule": 0.958333,
+          "table": [
+            1471,
+            1,
+            33,
+            31
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.150391,
+          "level": 0.95,
+          "newcombe": [
+            -0.168216,
+            -0.132473
+          ],
+          "rule": 0.582031,
+          "table": [
+            894,
+            0,
+            231,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.007812,
+          "level": 0.95,
+          "newcombe": [
+            0.003682,
+            0.013574
+          ],
+          "rule": 0.995443,
+          "table": [
+            1517,
+            12,
+            0,
+            7
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.077474,
+          "level": 0.95,
+          "newcombe": [
+            -0.091543,
+            -0.064351
+          ],
+          "rule": 0.84375,
+          "table": [
+            1295,
+            1,
+            120,
+            120
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.852865,
+        "W4.missed": 0.959635,
+        "W5": 0.582031,
+        "W7.traps": 0.998047,
+        "W9b": 0.84375
+      },
+      "guard_80_pooled_loss": 0.063672,
+      "guard_80_pooled_recall": 0.846354
+    },
+    "per_key-0.94": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.036407,
+          0.043403
+        ],
+        "flagged": 489,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.039795,
+        "wilson95": [
+          0.03648,
+          0.043397
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 230,
+        "W4.missed": 13,
+        "W5": 45,
+        "W7.traps": 0,
+        "W9b": 206
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.097412,
+        "level": 0.95,
+        "newcombe": [
+          -0.102743,
+          -0.092249
+        ],
+        "rule": 0.039795,
+        "table": [
+          489,
+          0,
+          1197,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.099609,
+          "level": 0.95,
+          "newcombe": [
+            -0.115274,
+            -0.084931
+          ],
+          "rule": 0.830078,
+          "table": [
+            1274,
+            1,
+            154,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.031901,
+          "level": 0.95,
+          "newcombe": [
+            -0.04203,
+            -0.023254
+          ],
+          "rule": 0.947266,
+          "table": [
+            1453,
+            2,
+            51,
+            30
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.192708,
+          "level": 0.95,
+          "newcombe": [
+            -0.212302,
+            -0.172876
+          ],
+          "rule": 0.539714,
+          "table": [
+            829,
+            0,
+            296,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.008464,
+          "level": 0.95,
+          "newcombe": [
+            0.003794,
+            0.01464
+          ],
+          "rule": 0.996094,
+          "table": [
+            1516,
+            14,
+            1,
+            5
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.104167,
+          "level": 0.95,
+          "newcombe": [
+            -0.119983,
+            -0.08927
+          ],
+          "rule": 0.817057,
+          "table": [
+            1255,
+            0,
+            160,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.830078,
+        "W4.missed": 0.947917,
+        "W5": 0.539714,
+        "W7.traps": 0.997396,
+        "W9b": 0.817057
+      },
+      "guard_80_pooled_loss": 0.083984,
+      "guard_80_pooled_recall": 0.826042
+    },
+    "per_key-0.95": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.02902,
+          0.035332
+        ],
+        "flagged": 394,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.032064,
+        "wilson95": [
+          0.029092,
+          0.035328
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 188,
+        "W4.missed": 9,
+        "W5": 32,
+        "W7.traps": 0,
+        "W9b": 169
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.105143,
+        "level": 0.95,
+        "newcombe": [
+          -0.110659,
+          -0.099804
+        ],
+        "rule": 0.032064,
+        "table": [
+          394,
+          0,
+          1292,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.119141,
+          "level": 0.95,
+          "newcombe": [
+            -0.135981,
+            -0.103236
+          ],
+          "rule": 0.810547,
+          "table": [
+            1244,
+            1,
+            184,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.039062,
+          "level": 0.95,
+          "newcombe": [
+            -0.050053,
+            -0.029601
+          ],
+          "rule": 0.940104,
+          "table": [
+            1442,
+            2,
+            62,
+            30
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.222656,
+          "level": 0.95,
+          "newcombe": [
+            -0.243272,
+            -0.201692
+          ],
+          "rule": 0.509766,
+          "table": [
+            783,
+            0,
+            342,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.007161,
+          "level": 0.95,
+          "newcombe": [
+            0.002317,
+            0.013224
+          ],
+          "rule": 0.994792,
+          "table": [
+            1515,
+            13,
+            2,
+            6
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.123047,
+          "level": 0.95,
+          "newcombe": [
+            -0.139975,
+            -0.106987
+          ],
+          "rule": 0.798177,
+          "table": [
+            1226,
+            0,
+            189,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.810547,
+        "W4.missed": 0.940755,
+        "W5": 0.509766,
+        "W7.traps": 0.996094,
+        "W9b": 0.798177
+      },
+      "guard_80_pooled_loss": 0.099349,
+      "guard_80_pooled_recall": 0.810677
+    },
+    "per_key-0.96": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.022296,
+          0.027899
+        ],
+        "flagged": 307,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.024984,
+        "wilson95": [
+          0.022369,
+          0.027895
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 150,
+        "W4.missed": 8,
+        "W5": 21,
+        "W7.traps": 0,
+        "W9b": 132
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.112223,
+        "level": 0.95,
+        "newcombe": [
+          -0.1179,
+          -0.106731
+        ],
+        "rule": 0.024984,
+        "table": [
+          307,
+          0,
+          1379,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.148438,
+          "level": 0.95,
+          "newcombe": [
+            -0.166783,
+            -0.13093
+          ],
+          "rule": 0.78125,
+          "table": [
+            1199,
+            1,
+            229,
+            107
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.050781,
+          "level": 0.95,
+          "newcombe": [
+            -0.063007,
+            -0.040119
+          ],
+          "rule": 0.928385,
+          "table": [
+            1424,
+            2,
+            80,
+            30
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.259766,
+          "level": 0.95,
+          "newcombe": [
+            -0.28143,
+            -0.237609
+          ],
+          "rule": 0.472656,
+          "table": [
+            726,
+            0,
+            399,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": 0.005208,
+          "level": 0.95,
+          "newcombe": [
+            -0.000343,
+            0.011485
+          ],
+          "rule": 0.992839,
+          "table": [
+            1512,
+            13,
+            5,
+            6
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.14388,
+          "level": 0.95,
+          "newcombe": [
+            -0.161887,
+            -0.126673
+          ],
+          "rule": 0.777344,
+          "table": [
+            1194,
+            0,
+            221,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.78125,
+        "W4.missed": 0.929036,
+        "W5": 0.472656,
+        "W7.traps": 0.994141,
+        "W9b": 0.777344
+      },
+      "guard_80_pooled_loss": 0.119531,
+      "guard_80_pooled_recall": 0.790495
+    },
+    "per_key-0.98": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.010041,
+          0.013958
+        ],
+        "flagged": 146,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.011882,
+        "wilson95": [
+          0.010113,
+          0.013956
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 70,
+        "W4.missed": 4,
+        "W5": 7,
+        "W7.traps": 0,
+        "W9b": 65
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.125326,
+        "level": 0.95,
+        "newcombe": [
+          -0.131284,
+          -0.119569
+        ],
+        "rule": 0.011882,
+        "table": [
+          146,
+          0,
+          1540,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.222005,
+          "level": 0.95,
+          "newcombe": [
+            -0.243088,
+            -0.201462
+          ],
+          "rule": 0.707682,
+          "table": [
+            1087,
+            0,
+            341,
+            108
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.093099,
+          "level": 0.95,
+          "newcombe": [
+            -0.108806,
+            -0.078867
+          ],
+          "rule": 0.886068,
+          "table": [
+            1358,
+            3,
+            146,
+            29
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.376302,
+          "level": 0.95,
+          "newcombe": [
+            -0.400026,
+            -0.351619
+          ],
+          "rule": 0.35612,
+          "table": [
+            547,
+            0,
+            578,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.00651,
+          "level": 0.95,
+          "newcombe": [
+            -0.014553,
+            0.001052
+          ],
+          "rule": 0.98112,
+          "table": [
+            1495,
+            12,
+            22,
+            7
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.221354,
+          "level": 0.95,
+          "newcombe": [
+            -0.242383,
+            -0.200804
+          ],
+          "rule": 0.69987,
+          "table": [
+            1075,
+            0,
+            340,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.707682,
+        "W4.missed": 0.886068,
+        "W5": 0.35612,
+        "W7.traps": 0.981771,
+        "W9b": 0.69987
+      },
+      "guard_80_pooled_loss": 0.183854,
+      "guard_80_pooled_recall": 0.726172
+    },
+    "per_key-0.99": {
+      "clean_30": {
+        "clopper_pearson": [
+          0.004948,
+          0.007826
+        ],
+        "flagged": 77,
+        "level": 0.95,
+        "players": 12288,
+        "share": 0.006266,
+        "wilson95": [
+          0.005017,
+          0.007824
+        ]
+      },
+      "clean_30_by_key": {
+        "W1": 40,
+        "W4.missed": 2,
+        "W5": 5,
+        "W7.traps": 0,
+        "W9b": 30
+      },
+      "clean_30_paired": {
+        "champion": 0.137207,
+        "difference": -0.130941,
+        "level": 0.95,
+        "newcombe": [
+          -0.137014,
+          -0.125079
+        ],
+        "rule": 0.006266,
+        "table": [
+          77,
+          0,
+          1609,
+          10602
+        ]
+      },
+      "guard_80": {
+        "W1": {
+          "champion": 0.929688,
+          "difference": -0.303385,
+          "level": 0.95,
+          "newcombe": [
+            -0.326462,
+            -0.280454
+          ],
+          "rule": 0.626302,
+          "table": [
+            962,
+            0,
+            466,
+            108
+          ]
+        },
+        "W4.missed": {
+          "champion": 0.979167,
+          "difference": -0.14974,
+          "level": 0.95,
+          "newcombe": [
+            -0.168556,
+            -0.132191
+          ],
+          "rule": 0.829427,
+          "table": [
+            1271,
+            3,
+            233,
+            29
+          ]
+        },
+        "W5": {
+          "champion": 0.732422,
+          "difference": -0.464844,
+          "level": 0.95,
+          "newcombe": [
+            -0.489111,
+            -0.43927
+          ],
+          "rule": 0.267578,
+          "table": [
+            411,
+            0,
+            714,
+            411
+          ]
+        },
+        "W7.traps": {
+          "champion": 0.98763,
+          "difference": -0.01888,
+          "level": 0.95,
+          "newcombe": [
+            -0.028846,
+            -0.009808
+          ],
+          "rule": 0.96875,
+          "table": [
+            1476,
+            12,
+            41,
+            7
+          ]
+        },
+        "W9b": {
+          "champion": 0.921224,
+          "difference": -0.29362,
+          "level": 0.95,
+          "newcombe": [
+            -0.316474,
+            -0.270898
+          ],
+          "rule": 0.627604,
+          "table": [
+            964,
+            0,
+            451,
+            121
+          ]
+        }
+      },
+      "guard_80_flagged": {
+        "W1": 0.626302,
+        "W4.missed": 0.829427,
+        "W5": 0.267578,
+        "W7.traps": 0.969401,
+        "W9b": 0.627604
+      },
+      "guard_80_pooled_loss": 0.246094,
+      "guard_80_pooled_recall": 0.663932
+    }
+  },
+  "ship": null
+}
