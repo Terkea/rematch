@@ -221,11 +221,11 @@ The tournament's `analysis.py` provides the stages:
 
 ### Before the first real run
 
-The first real run needs these, in order. None is in this PR.
+The first real run needs these, in order. Item 1 is in this PR; the rest are not.
 
-1. **Rust (a coordinator lane):**
-   - `cli lab observe` returns each key's `epl`: today `ObservedSide.keys` has events and opportunities only. This touches `bench/src/observe.rs`, which is under EXP-0009's `SOURCE_PATHS`, so it needs a `source-reviews.json` entry: the added field changes none of EXP-0009's reads.
-   - `cli lab reference`: the production band-reference aggregation over supplied per-player key counts, so the pre-month reference isn't re-implemented in Python.
+1. **Rust (ADR 0124), done:**
+   - `cli lab observe` returns each key's `epl` (`KeyCount.epl`, production's attribution). `bench/src` is EXP-0001's `SOURCE_PATHS` and EXP-0009 reads `observe`, so `source-reviews.json` reviews the change for both: with the `epl` lines removed, the response is the pre-change golden file byte for byte.
+   - `cli lab reference`: `aggregate_band_reference_report` over supplied per-game sides (pseudonym, band, time class, colour, ratings, key counts), so the pre-month reference isn't re-implemented in Python. Each cell also returns the sides it pooled: a row's points lost per game of the cell is `pooled_rate × opps_per_game × epl_per_event × n_games / games`.
 2. **The table builder** (Python, the lab): it streams `games.jsonl` under 2 GB and writes the tables. Its tests run on a tiny fixture.
 3. **The owner's approval of the first run.**
    - Data: the dev and sealed month files already on disk; no download unless the count says the pool is short.

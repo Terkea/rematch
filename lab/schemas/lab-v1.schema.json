@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Terkea/rematch/lab/schemas/lab-v1.schema.json",
   "title": "Rematch lab bridge, lab-v1",
-  "description": "The JSON of `cli lab analyse|profile|rank|tag-motifs|trajectory|timeline|positions|evaluate|judge|observe` (ADR 0106) and of the web's Node step `lab-bridge focus-target|focus-progress|trainer-sources` (ADR 0115). Validate one message with {\"$ref\": \"#/$defs/<Message>\"} next to these $defs. The envelope and the lab's own objects are snake_case; the algorithm's own types (WeaknessEstimate, BandReferenceStat, RankedWeakness, the CoachingInput's Trajectory, the web's Target and Progress) keep their camelCase serialisation.",
+  "description": "The JSON of `cli lab analyse|profile|rank|tag-motifs|trajectory|timeline|positions|evaluate|judge|observe|reference` (ADR 0106) and of the web's Node step `lab-bridge focus-target|focus-progress|trainer-sources` (ADR 0115). Validate one message with {\"$ref\": \"#/$defs/<Message>\"} next to these $defs. The envelope and the lab's own objects are snake_case; the algorithm's own types (WeaknessEstimate, BandReferenceStat, RankedWeakness, the CoachingInput's Trajectory, the web's Target and Progress) keep their camelCase serialisation.",
   "$defs": {
     "SchemaVersion": { "const": "lab-v1" },
     "PipelineSpec": {
@@ -722,12 +722,14 @@
       }
     },
     "KeyCount": {
+      "description": "One key's evidence in one game: observe_game's events and opportunities, and epl, the expected points the production attribution gives the key (EPL_PRECEDENCE, ADR 0124).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["events", "opportunities"],
+      "required": ["events", "opportunities", "epl"],
       "properties": {
         "events": { "$ref": "#/$defs/Count" },
-        "opportunities": { "$ref": "#/$defs/Count" }
+        "opportunities": { "$ref": "#/$defs/Count" },
+        "epl": { "type": "number", "minimum": 0 }
       }
     },
     "ObservedSide": {
@@ -769,6 +771,53 @@
         "schema_version": { "$ref": "#/$defs/SchemaVersion" },
         "algorithm_id": { "$ref": "#/$defs/AlgorithmId" },
         "games": { "type": "array", "items": { "$ref": "#/$defs/ObservedGame" } }
+      }
+    },
+    "ReferenceGameSide": {
+      "description": "One observed side of one game for reference (T2, ADR 0124): the player's pseudonym, band, time class, colour, both ratings and the side's binomial key counts (observe's keys).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player", "band", "time_class", "color", "player_rating", "opponent_rating", "keys"],
+      "properties": {
+        "player": { "type": "string", "minLength": 1 },
+        "band": { "$ref": "#/$defs/Band" },
+        "time_class": { "enum": ["bullet", "blitz", "rapid", "classical", "daily"] },
+        "color": { "enum": ["white", "black"] },
+        "player_rating": { "type": "integer" },
+        "opponent_rating": { "type": "integer" },
+        "keys": { "type": "object", "additionalProperties": { "$ref": "#/$defs/KeyCount" } }
+      }
+    },
+    "ReferenceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "sides"],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "sides": { "type": "array", "items": { "$ref": "#/$defs/ReferenceGameSide" } }
+      }
+    },
+    "ReferenceCell": {
+      "description": "One band x time class x side cell of the band reference: the sides it pooled (games) and the weakness rows profile::reference_aggregate::aggregate_band_reference_report gives it, in catalogue order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "time_class", "side", "games", "stats"],
+      "properties": {
+        "band": { "$ref": "#/$defs/Band" },
+        "time_class": { "enum": ["bullet", "blitz", "rapid", "classical", "daily"] },
+        "side": { "enum": ["both", "white", "black"] },
+        "games": { "$ref": "#/$defs/Count" },
+        "stats": { "type": "array", "items": { "$ref": "#/$defs/BandReferenceStat" } }
+      }
+    },
+    "ReferenceResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "algorithm_id", "cells"],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "algorithm_id": { "$ref": "#/$defs/AlgorithmId" },
+        "cells": { "type": "array", "items": { "$ref": "#/$defs/ReferenceCell" } }
       }
     },
     "GameResult": { "enum": ["win", "draw", "loss", "unfinished"] },

@@ -227,12 +227,16 @@ async fn each_key_carries_the_points_lost_by_the_production_attribution() {
     let black = &out["games"][1]["sides"][1];
     let w = |cp: i32| chess_core::score::win_percent(EngineScore::Cp(cp));
     let drop = (w(400) - w(20)) / 100.0;
-    let traps = black["keys"]["W7.traps"]["epl"].as_f64().expect("W7.traps epl");
+    let traps = black["keys"]["W7.traps"]["epl"]
+        .as_f64()
+        .expect("W7.traps epl");
     assert!((traps - drop).abs() < 1e-9, "{traps} != {drop}");
     // 3...Nf6 allows mate: W4.allowed comes before W7.traps in the precedence, so the ply's ΔW
     // is W4.allowed's and W7.traps keeps none of it.
     let black = &out["games"][0]["sides"][1];
-    let allowed = black["keys"]["W4.allowed"]["epl"].as_f64().expect("W4.allowed epl");
+    let allowed = black["keys"]["W4.allowed"]["epl"]
+        .as_f64()
+        .expect("W4.allowed epl");
     assert!(allowed > 0.0, "the mate allowed costs points");
     if let Some(t) = black["keys"].get("W7.traps") {
         assert_eq!(t["epl"].as_f64(), Some(0.0), "claimed by W4.allowed first");

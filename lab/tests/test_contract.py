@@ -204,8 +204,33 @@ def test_observe_counts_the_eval_only_keys_from_lichess_evaluations() -> None:
     out = rematch_lab.observe(req)
     black = out.games[0].sides[0]
     assert (black.blunders, black.keys["W7.traps"].events) == (1, 1)
+    assert black.keys["W7.traps"].epl > 0
     assert "W1" not in black.keys
     assert out.games[1].error is not None and out.games[1].sides == []
+
+
+def test_reference_pools_observed_sides_through_the_production_aggregation() -> None:
+    def side(
+        player: str, color: str, keys: dict[str, models.KeyCount]
+    ) -> models.ReferenceGameSide:
+        return models.ReferenceGameSide(
+            player=player, band="B1", time_class="rapid", color=color,
+            player_rating=1500, opponent_rating=1500, keys=keys,
+        )
+
+    out = rematch_lab.reference([
+        side("a", "white", {"W4.missed": models.KeyCount(events=1, opportunities=2, epl=0.3)}),
+        side("a", "white", {"W4.missed": models.KeyCount(events=0, opportunities=1, epl=0.0)}),
+        side("b", "black", {"W4.missed": models.KeyCount(events=1, opportunities=1, epl=0.5)}),
+        side("b", "black", {"W6": models.KeyCount(events=1, opportunities=1, epl=0.25)}),
+    ])
+    assert [(c.side, c.games) for c in out.cells] == [("both", 4), ("white", 2), ("black", 2)]
+    w4 = next(s for s in out.cells[0].stats if s.metric == "weakness:W4.missed")
+    assert w4.pooled_rate == 0.5
+    assert w4.epl_per_event == pytest.approx(0.4)
+    assert (w4.n_players, w4.n_games) == (2, 3)
+    with pytest.raises(ValueError):  # refused by the model, before the cli
+        models.KeyCount(events=0, opportunities=1, epl=-1.0)
 
 
 def test_an_engine_score_is_exactly_one_of_cp_or_mate() -> None:

@@ -1,7 +1,7 @@
 //! `cli lab analyse|profile|rank|tag-motifs|trajectory|timeline|...` (ADR 0106): the lab bridge.
 //! Each reads one JSON request on stdin and writes one JSON response on stdout (`lab/schemas/`);
-//! logs go to stderr. `profile`, `rank`, `tag-motifs`, `trajectory` and `timeline` are pure
-//! functions of their input. `analyse` needs `DATABASE_URL` (a throwaway database is created next
+//! logs go to stderr. `profile`, `rank`, `tag-motifs`, `trajectory`, `timeline` and `reference`
+//! (the band reference over supplied key counts, ADR 0124) are pure functions of their input. `analyse` needs `DATABASE_URL` (a throwaway database is created next
 //! to it and dropped) and `STOCKFISH_PATH`. Exit codes: 0 done, 1 usage, input or run error.
 //!
 //! The pipeline (ADR 0120): `--pipeline <file>` runs that spec, and a `pipeline` field in a
@@ -18,9 +18,11 @@ use bench::lab::{AnalyseOptions, AnalyseRequest, ProfileRequest, RankRequest, Ta
 use bench::lab_rules::{TimelineRequest, TrajectoryRequest};
 use bench::observe::ObserveRequest;
 use bench::pipeline::PipelineSpec;
+use bench::reference::ReferenceRequest;
 
 pub const LAB_USAGE: &str = "usage: cli lab analyse|profile|rank|tag-motifs|trajectory|timeline|\
-     positions|evaluate|judge|observe [--pipeline spec.json] < request.json > response.json";
+     positions|evaluate|judge|observe|reference [--pipeline spec.json] < request.json > \
+     response.json";
 
 /// The id of the algorithm that answers: this build's manifest id (ADR 0105), the same one every
 /// writer stamps on its rows. `cli algo show --json` prints the whole manifest.
@@ -125,8 +127,8 @@ fn parse<T: serde::de::DeserializeOwned>(input: &str) -> anyhow::Result<T> {
     Ok(serde_json::from_str(input)?)
 }
 
-/// `profile`, `rank`, `tag-motifs`, `trajectory` or `timeline` on a request string (no I/O): what
-/// the tests and the golden files use. The champion, unless the request names a pipeline.
+/// `profile`, `rank`, `tag-motifs`, `trajectory`, `timeline` or `reference` on a request string
+/// (no I/O): what the tests and the golden files use. The champion, unless the request names a pipeline.
 pub fn run_pure(cmd: &str, input: &str) -> anyhow::Result<String> {
     run_pure_with(cmd, input, &Selected::champion())
 }
@@ -155,6 +157,10 @@ pub fn run_pure_with(cmd: &str, input: &str, sel: &Selected) -> anyhow::Result<S
         )?),
         "timeline" => to_output(&bench::lab_rules::timeline(
             &parse::<TimelineRequest>(input)?,
+            id,
+        )?),
+        "reference" => to_output(&bench::reference::reference(
+            &parse::<ReferenceRequest>(input)?,
             id,
         )?),
         _ => anyhow::bail!("{LAB_USAGE}"),
@@ -207,6 +213,7 @@ pub async fn run_lab(
             | "evaluate"
             | "judge"
             | "observe"
+            | "reference"
     ) {
         print_error(LAB_USAGE);
         return 1;

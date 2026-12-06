@@ -13,6 +13,7 @@ pub mod lab_rules;
 pub mod memo;
 pub mod observe;
 pub mod policy;
+pub mod reference;
 pub mod results;
 pub mod run;
 pub mod suite;

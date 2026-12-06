@@ -433,8 +433,12 @@ class ObserveRequest(Snake):
 
 
 class KeyCount(Snake):
+    """One key's evidence in one game: `observe_game`'s events and opportunities, and the
+    expected points lost the production attribution gives the key (`epl`, ADR 0124)."""
+
     events: int
     opportunities: int
+    epl: float = Field(ge=0)
 
 
 class ObservedSide(Snake):
@@ -457,6 +461,41 @@ class ObserveResponse(Snake):
     schema_version: Literal["lab-v1"]
     algorithm_id: str
     games: list[ObservedGame]
+
+
+class ReferenceGameSide(Snake):
+    """One observed side of one game for `reference` (T2, ADR 0124): the player's pseudonym,
+    band, time class, colour, both ratings and the side's key counts (`observe`'s keys)."""
+
+    player: str
+    band: Band
+    time_class: Literal["bullet", "blitz", "rapid", "classical", "daily"]
+    color: Literal["white", "black"]
+    player_rating: int
+    opponent_rating: int
+    keys: dict[str, KeyCount]
+
+
+class ReferenceRequest(Snake):
+    schema_version: Literal["lab-v1"] = SCHEMA_VERSION
+    sides: list[ReferenceGameSide]
+
+
+class ReferenceCell(Snake):
+    """One band x time class x side cell of the band reference: its games (observed sides) and
+    the weakness rows `aggregate_band_reference_report` gives it."""
+
+    band: Band
+    time_class: Literal["bullet", "blitz", "rapid", "classical", "daily"]
+    side: Literal["both", "white", "black"]
+    games: int
+    stats: list[BandReferenceStat]
+
+
+class ReferenceResponse(Snake):
+    schema_version: Literal["lab-v1"]
+    algorithm_id: str
+    cells: list[ReferenceCell]
 
 
 # ---- lab-v2: the trajectory and the timeline (cli lab, #125) -----------------------------------
@@ -821,6 +860,8 @@ MESSAGES: dict[str, type[BaseModel]] = {
     "JudgeResponse": JudgeResponse,
     "ObserveRequest": ObserveRequest,
     "ObserveResponse": ObserveResponse,
+    "ReferenceRequest": ReferenceRequest,
+    "ReferenceResponse": ReferenceResponse,
     "TrajectoryRequest": TrajectoryRequest,
     "TrajectoryResponse": TrajectoryResponse,
     "TimelineRequest": TimelineRequest,
@@ -859,6 +900,8 @@ OBJECTS: dict[str, type[BaseModel]] = {
     "KeyCount": KeyCount,
     "ObservedSide": ObservedSide,
     "ObservedGame": ObservedGame,
+    "ReferenceGameSide": ReferenceGameSide,
+    "ReferenceCell": ReferenceCell,
     "RatedGame": RatedGame,
     "GamePoint": GamePoint,
     "LabPrior": LabPrior,

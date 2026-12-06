@@ -16,6 +16,11 @@
 //! non-decisive move as an opportunity even without a refutation line, so without the enrichment
 //! it would see opportunities and never an event. Returning them would be wrong, not just thin.
 //!
+//! Each key carries its events, its opportunities and its `epl`, the expected points it lost by
+//! production's attribution (T2, ADR 0124). The attribution runs over every detector
+//! `observe_game` runs, as in production, so a key's `epl` is the one the product would store
+//! for the same inputs.
+//!
 //! A game that cannot be observed (an illegal PGN, a position neither Lichess nor the given
 //! searches score, an evaluation list whose length is not the number of plies) gets an `error`
 //! and no sides; the batch goes on.
@@ -91,9 +96,15 @@ pub struct ObserveRequest {
 
 /// One key's evidence in one game, as `observe_game` counts it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct KeyCount {
     pub events: u32,
     pub opportunities: u32,
+    /// The expected points the key lost in the game: `GameObservation.binomial[k].epl`, so each
+    /// move's ΔW goes to the first key of `EPL_PRECEDENCE` that claims it, and a key outside
+    /// that list keeps its own events' ΔW or its game-level cost (T2, ADR 0124). Serialised
+    /// last, so the fields before it are the bytes they were.
+    pub epl: f64,
 }
 
 /// One side of one game.
@@ -107,7 +118,8 @@ pub struct ObservedSide {
     pub inaccuracies: u32,
     pub mistakes: u32,
     pub blunders: u32,
-    /// The keys of [`EVAL_ONLY_KEYS`] with at least one opportunity, by their wire name.
+    /// The keys of [`EVAL_ONLY_KEYS`] with at least one opportunity, by their wire name, with
+    /// their points lost.
     pub keys: BTreeMap<String, KeyCount>,
 }
 
@@ -245,6 +257,7 @@ async fn observe_one(g: &ObserveGame, given: &Given<'_>) -> Result<Vec<ObservedS
                         KeyCount {
                             events: b.events,
                             opportunities: b.opportunities,
+                            epl: b.epl,
                         },
                     )
                 })
