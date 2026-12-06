@@ -180,7 +180,7 @@ The champion's model recalls are W1 0.9313, W9b 0.9211, W4.missed 0.9833, W7.tra
 
 **The model's frontier.**
 
-- Over all five types, $x^dagger approx 0.098$ (`per_key-0.85`) and $y^dagger approx 0.157$ (`per_key-0.92`).
+- Over all five types, $x^\dagger \approx 0.098$ (`per_key-0.85`) and $y^\dagger \approx 0.157$ (`per_key-0.92`).
 - `per_key-0.92` is also the rule that decides the outcome. Its planning share is 0.0498, just under $D$. Without W5 its worst loss is 0.0773, within the margin.
 - So the model's outcome turns on one number: whether `per_key-0.92`'s share falls at or under 0.05.
 - Simulated through `decide` at the registered sizes with the calibrated shares: "out of reach but for W5" 0.585, "out of reach" 0.415, and "ship" and "reachable" 0. At the uncalibrated shares the split is 0.5715 and 0.4285.
