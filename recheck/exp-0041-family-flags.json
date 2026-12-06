@@ -1,6 +1,6 @@
 {
   "schema": "recheck-v1",
-  "hash": "38e6533bb27d4b36c0ce3aee3acf3ca0c882a4fdcd337d86a068eb96c409bbb5",
+  "hash": "18ff592c1a15ed496126d562fc683d6e3a789ec97e6f57774cb8c2359cf058f0",
   "claims": [
     {
       "path": "lab/experiments/EXP-0041/decision.md",
@@ -1659,6 +1659,13 @@
       "quote": "flaw worth 0.06 points",
       "value": 0.06,
       "source": "math_check:EXP-0041:P2 the design:",
+      "rounding": "exact"
+    },
+    {
+      "path": "site:index.html",
+      "quote": "bring D3 to 0.05 in the lab",
+      "value": 0.05,
+      "source": "literal:0.05",
       "rounding": "exact"
     }
   ],
