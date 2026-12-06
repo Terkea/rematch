@@ -18,6 +18,12 @@ unmutated script; a line `<name>: <detail>` names `<name>` too.
 A mutant that survives, a `find` that matches 0 or more than 1 time, an unknown check name, a
 mutant that times out, or a sidecar with fewer than MIN_MUTANTS mutants is a problem.
 
+A run killed by a signal (a negative exit code: the kernel's OOM killer when parallel mutants
+share a container's memory cap) is neither a kill nor a survival, since its output stops
+wherever the signal fell: judging it would make the verdict depend on timing. Such a mutant is
+run again, alone, after the parallel pool; if that run is killed by a signal too, it is a
+problem of its own.
+
     python -m rematch_lab.mutants lab/experiments/EXP-0001 ../algorithm   # run them by hand
 """
 
@@ -150,20 +156,32 @@ def _form_problems(m: object) -> list[str]:
     return bad
 
 
-def run_mutant(folder: Path, source: str, m: dict, timeout: float = TIMEOUT) -> list[str]:
-    """Runs one mutant (its `find` already checked to occur once); the problems, empty when it
-    is killed."""
+def signalled(run: Run) -> bool:
+    """The run was killed by a signal (POSIX: a negative exit code), so its output is cut short
+    at an arbitrary point and says nothing about the mutant."""
+    return run.returncode is not None and run.returncode < 0
+
+
+def mutant_run(folder: Path, source: str, m: dict, timeout: float = TIMEOUT) -> Run:
+    """Runs one mutant (its `find` already checked to occur once) from a temporary dot-file."""
     mutated = source.replace(m["find"], m["replace"], 1)
     fd, name = tempfile.mkstemp(prefix=TEMP_PREFIX, suffix=".py", dir=folder)
     path = Path(name)
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
             f.write(mutated)
-        run = run_script(folder, path.name, timeout)
+        return run_script(folder, path.name, timeout)
     finally:
         path.unlink(missing_ok=True)
+
+
+def judge(m: dict, run: Run, timeout: float) -> list[str]:
+    """The problems with one mutant's run; empty when the mutant is killed."""
     if run.returncode is None:
         return [f"mutant {m['id']} ran past {timeout} s"]
+    if signalled(run):
+        return [f"mutant {m['id']} was killed by signal {-run.returncode} (out of memory?), "
+                "so its output proves nothing"]
     if run.returncode == 0:
         return [f"mutant {m['id']} survived: the script exits 0 ({m['why']})"]
     missed = [n for n in m["must_fail"] if "FAIL" not in statuses(run.stdout, n)]
@@ -202,8 +220,13 @@ def mutant_problems(
     if workers is None:
         workers = max(1, min(4, os.cpu_count() or 1))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for found in pool.map(lambda m: run_mutant(folder, source, m, timeout), runnable):
-            problems += found
+        runs = list(pool.map(lambda m: mutant_run(folder, source, m, timeout), runnable))
+    for m, run in zip(runnable, runs, strict=True):
+        if signalled(run):
+            # Killed by a signal, most likely for memory its parallel siblings held: run it
+            # again alone, so the verdict never depends on which run the kernel picked.
+            run = mutant_run(folder, source, m, timeout)
+        problems += judge(m, run, timeout)
     return problems
 
 

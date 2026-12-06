@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Apply the repository settings kept as code in .github/settings (ADR 0095) to this repository:
-# the "main" ruleset (created, or updated in place by name), the repository settings and topics,
+# each ruleset in rulesets/ (created, or updated in place by name), the repository settings and topics,
 # private vulnerability reporting, Pages built by Actions, the Actions settings (every outside
 # contributor's fork pull request waits for approval, a read-only default GITHUB_TOKEN; ADR 0108),
 # the labels, and the roadmap milestones (milestones.json, matched by title, renamed through
@@ -120,18 +120,16 @@ phase() {
   done <"$calls"
 }
 
-ruleset_name=$(node -p "JSON.parse(require('fs').readFileSync('$root/.github/settings/rulesets/main.json','utf8')).name")
-
 echo "Repository: $repo"
 get repo.json "repos/$repo"
 get labels.jsonl "repos/$repo/labels" --paginate -q '.[]'
 get rulesets.jsonl "repos/$repo/rulesets" --paginate -q '.[]'
 if [ -f "$work/live/rulesets.jsonl" ]; then
-  id=$(gh api "repos/$repo/rulesets" --paginate \
-    -q ".[] | select(.name == \"$ruleset_name\" and .source_type == \"Repository\") | .id" | head -n 1)
-  if [ -n "$id" ]; then
-    get ruleset.json "repos/$repo/rulesets/$id"
-  fi
+  # The full GET of each ruleset in .github/settings/rulesets that exists, found by name, saved
+  # as ruleset-<id>.json for the plan. One that does not exist yet is created by the plan.
+  for id in $(node "$root/scripts/github/settings-plan.mjs" --live "$work/live" --ruleset-ids); do
+    get "ruleset-$id.json" "repos/$repo/rulesets/$id"
+  done
 fi
 get vulnerability-reporting.json "repos/$repo/private-vulnerability-reporting"
 get pages.json "repos/$repo/pages"
