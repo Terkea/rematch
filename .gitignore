@@ -45,3 +45,4 @@ apps/web/AGENTS.md
 # A tournament's one-time sealed-set tokens (rematch_lab.tournament)
 /lab/tournaments/*/.openings/
 /lab/tournaments/sealed-log.json.lock
+/lab/tournaments/*/dev-log.json.lock

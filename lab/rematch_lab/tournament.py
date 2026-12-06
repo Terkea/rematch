@@ -95,6 +95,8 @@ SEALED_PREFIX = "sealed:"
 CACHE = ".cache"
 OPENING_ENV = "REMATCH_SEALED_OPENING"
 LOCK = "sealed-log.json.lock"
+DEV_LOG = gates.DEV_LOG
+DEV_LOCK = "dev-log.json.lock"
 TOKENS = ".openings"
 TOKEN = re.compile(r"^[0-9a-f]{32}$")
 STAGES = ("analyse", "profile", "rank")
@@ -322,7 +324,16 @@ def recorded_freezes(trn: Path) -> set[str]:
         except json.JSONDecodeError:
             out.add("unreadable results-dev.json")
     out |= {e.get("freeze_commit") for e in all_openings(trn)}
+    out |= {e.get("freeze_commit") for e in dev_entries(trn)}
+    log = trn / DEV_LOG
+    if log.is_file():
+        out |= {e.get("freeze_commit") for e in json.loads(log.read_text(encoding="utf-8"))}
     return out
+
+
+def dev_entries(trn: Path) -> list[dict[str, Any]]:
+    """Every dev-log entry of this tournament in any commit on any branch (origin's, fetched)."""
+    return gates.dev_log_entries(trn.parent).get(trn.name, [])
 
 
 def frozen_problems(trn: Path, plan: dict[str, Any]) -> list[str]:
@@ -540,7 +551,6 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
     ap.add_argument("--name", required=True)
     ap.add_argument("--namespace", required=True)
     ap.add_argument("--cache", required=True)
-    ap.add_argument("--build")
     args = ap.parse_args(argv)
     trn = Path(module.__file__).resolve().parent
     try:
@@ -552,7 +562,7 @@ def evaluate_main(module: ModuleType, argv: list[str] | None = None) -> int:
         if args.spec not in spec_files(plan).values():
             raise Refused(f"{args.spec} is not a spec of the plan")
         spec, spec_sha = read_spec(trn, args.spec)
-        build = args.build or build_id()
+        build = build_id()  # from the cli itself, never a flag
         check_opening(trn, args.namespace, spec_sha, os.environ.get(OPENING_ENV) or None, build)
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)
@@ -642,7 +652,7 @@ def run_spec(
     slowdown = float(os.environ.get("ARENA_SLOWDOWN", "1"))
     timeout = max(120.0, hours * 3600 * ex.DEFAULT_CAP * slowdown)
     flags = ["--spec", spec_files(plan)[name], "--name", name, "--namespace", namespace,
-             "--cache", str(cache), "--build", build]
+             "--cache", str(cache)]
     with tempfile.TemporaryDirectory() as out:
         try:
             raw, peak = ex.run_measured(trn, Path(out), flags, env, timeout)
@@ -805,19 +815,50 @@ def same_opening(a: dict[str, Any], b: dict[str, Any]) -> bool:
     return all(a.get(k) == b.get(k) for k in gates.OPENING_KEY)
 
 
-def commit_log(trn: Path, entry: dict[str, Any]) -> None:
-    """Commits the sealed log (that file only) when it differs from HEAD."""
-    root = trn.parent
-    clean = git(root, "diff", "--quiet", "HEAD", "--", SEALED_LOG, check=False).returncode == 0
-    tracked = git(root, "ls-files", "--error-unmatch", SEALED_LOG, check=False).returncode == 0
+def commit_file(cwd: Path, name: str, message: str) -> None:
+    """Commits `name` (that file only, relative to `cwd`) when it differs from HEAD."""
+    clean = git(cwd, "diff", "--quiet", "HEAD", "--", name, check=False).returncode == 0
+    tracked = git(cwd, "ls-files", "--error-unmatch", name, check=False).returncode == 0
     if clean and tracked:
         return
-    git(root, "add", "--", SEALED_LOG)
-    done = git(root, "commit", "-q", "-m",
-               f"chore(lab): open {trn.name}'s sealed set, opening {entry['opening']} "
-               f"({entry['candidate']})", "--", SEALED_LOG, check=False)
+    git(cwd, "add", "--", name)
+    done = git(cwd, "commit", "-q", "-m", message, "--", name, check=False)
     if done.returncode != 0:
-        raise Refused(f"the opening could not be committed: {done.stderr.strip()[:200]}")
+        raise Refused(f"{name} could not be committed: {done.stderr.strip()[:200]}")
+
+
+def commit_log(trn: Path, entry: dict[str, Any]) -> None:
+    commit_file(trn.parent, SEALED_LOG, f"chore(lab): open {trn.name}'s sealed set, opening "
+                f"{entry['opening']} ({entry['candidate']})")
+
+
+def log_dev_run(trn: Path, build: str, date: str) -> None:
+    """The dev-run ledger (origin is the record): a dev run under this freeze, library and build
+    is in `TRN-NNNN/dev-log.json` on origin before it runs. The first run of each commits its
+    entry and stops until the operator pushes it."""
+    freeze = tag_commit(trn)
+    want = {"freeze_commit": freeze, "library_sha256": library_sha256(), "build": build}
+
+    def same(e: dict[str, Any]) -> bool:
+        return all(e.get(k) == v for k, v in want.items())
+
+    with Lock(trn / DEV_LOCK):
+        fetch_origin(trn)
+        for commit, path in gates.path_versions(trn, DEV_LOG, ("--remotes=origin",)):
+            shown = gates.shown_json(trn, commit, path)
+            if isinstance(shown, list) and any(same(e) for e in shown if isinstance(e, dict)):
+                return
+        path = trn / DEV_LOG
+        log = load_log(path)
+        if not any(same(e) for e in log):
+            runs = max([e.get("run", 0) for e in log + dev_entries(trn)] or [0])
+            log.append({"tournament": trn.name, "run": runs + 1, **want, "date": date})
+            path.write_text(ex.canonical(log), encoding="utf-8")
+        commit_file(trn, DEV_LOG, f"chore(lab): log a dev run of {trn.name}")
+    raise Refused(
+        f"the dev run is logged in {trn.name}/{DEV_LOG} and committed; push it to origin, then "
+        "run again (origin is the record of the freeze every dev run ran under)"
+    )
 
 
 def on_origin(trn: Path, entry: dict[str, Any]) -> bool:
@@ -866,7 +907,7 @@ def preflight(trn: Path, *, need_frozen: bool) -> dict[str, Any]:
 def dev(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
     plan = preflight(trn, need_frozen=not args.dry_run)
     cache = args.cache or trn / CACHE
-    build = args.build or build_id()
+    build = build_id()
     names = list(spec_files(plan))
     ever = candidates_ever(trn, plan)
     report: dict[str, Any] = {"tournament": trn.name, "stage": "dev", "m": len(ever)}
@@ -882,6 +923,7 @@ def dev(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
     problems = origin_problems(trn)
     if problems:
         raise Refused("; ".join(problems))
+    log_dev_run(trn, build, args.date)
     results, runs, hours = run_all(
         trn, plan, names, plan["namespaces"]["dev"], cache, build,
         allow_uncapped=args.allow_uncapped, max_cpu_hours=args.max_cpu_hours,
@@ -924,7 +966,7 @@ def promote(trn: Path, args: argparse.Namespace) -> dict[str, Any]:
     if dev_results.get("plan_sha256") != sha256((trn / "plan.json").read_bytes()):
         raise Refused(f"{trn.name}: results-dev.json is not of this plan")
     namespace = plan["namespaces"]["sealed"]
-    build = args.build or build_id()
+    build = build_id()
     cache = args.cache or trn / CACHE
     shas = {n: read_spec(trn, spec_files(plan)[n])[1] for n in ("champion", name)}
     # The budget and the memory cap are checked before the opening is logged, so a refused plan
@@ -1046,7 +1088,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="m, the freeze and the cost; run nothing")
     ap.add_argument("--promote", metavar="CANDIDATE", help="open the sealed set for this candidate")
     ap.add_argument("--cache", type=Path, help="the stage cache (default TRN-NNNN/.cache)")
-    ap.add_argument("--build", help="the cli's algorithm id (default: cli algo show --json)")
     ap.add_argument("--max-cpu-hours", type=float, help="a budget below the plan's")
     ap.add_argument("--allow-uncapped", action="store_true", help="run without a memory cap")
     ap.add_argument("--date", default=dt.datetime.now(dt.UTC).date().isoformat())

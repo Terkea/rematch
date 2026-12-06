@@ -26,7 +26,8 @@ Run it in the lab image, one run at a time, with the container capped at the pla
 
 1. **Write the plan and the benchmark, then freeze them.** Commit `plan.json`, `analysis.py`, the spec files and the inputs, and tag that commit `trn-nnnn-freeze`. Nothing runs, through the harness or by running `analysis.py` by hand, until the tag is on a commit with no results and no commit that added results on any branch comes before it. Nothing runs once the plan, the benchmark, a spec file or an input differs from the tag. Push the tag: origin is the record. A run (and `analysis.py` by hand) is refused unless the tag is on origin at the same commit as here, and refused when origin can't be reached. Every result records the tag's commit (`freeze_commit`), so moving the tag after seeing results is refused, and the `freezes` gate in CI (`gates.py`) checks every tournament with committed results: the recorded commit is the tag's, and no commit that added results comes before the tag. A changed plan is a new tournament.
 2. **The cost comes first.** The plan is costed from its measured `cost`: one `analyse_cpu_hours` for each analysis not already cached, plus one `spec_cpu_hours` for each spec. It's refused before anything runs when that goes past `budget.cpu_hours`.
-3. **The dev run** runs the champion and every candidate on the dev namespace, each spec in its own process, so its peak memory is measured. `results-dev.json` has each spec's KPI means, each candidate against the champion on the primary (the effect, a paired bootstrap p-value, and the verdict after the correction), the Pareto front across every KPI, and `screened_in`: the candidates that are clearly better on the primary after the correction.
+3. **The dev run is logged on origin first.** Its first run under a freeze, a library and a cli build adds an entry to `TRN-NNNN/dev-log.json` (the freeze commit, the library's sha256, the build), commits that file alone and stops: push it and run again. Every entry of the dev log in all history must name the same freeze commit, the tag's now; the harness and the `freezes` gate refuse otherwise, so a tag moved and force-pushed after a dev run contradicts its own pushed record. The build is read from the cli (`cli algo show --json`), never from a flag.
+4. **The dev run** runs the champion and every candidate on the dev namespace, each spec in its own process, so its peak memory is measured. `results-dev.json` has each spec's KPI means, each candidate against the champion on the primary (the effect, a paired bootstrap p-value, and the verdict after the correction), the Pareto front across every KPI, and `screened_in`: the candidates that are clearly better on the primary after the correction.
 
 ## What counts towards the correction
 
@@ -49,8 +50,9 @@ The sealed namespace `sealed:TRN-NNNN` is for seeds that no candidate saw while 
 The seal binds honest operators. The guards and the CI gates make a breach visible; they don't make it impossible.
 
 - The sealed seeds are deterministic (`seed("sealed:TRN-NNNN", name)`), so anyone who reads the code can draw them, and the sealed analysis is cached on the machine that ran it (`.cache/`).
+- Deleting an uncommitted `results-sealed.json` lets a logged opening run again. The rerun is the same opening with the same frozen code, library and build, so it reproduces the same results; it can't open a new one.
 - A token is a file in `TRN-NNNN/.openings/`. Someone who writes one by hand for an opening already logged can rerun that opening's spec. The library and build check means the rerun uses the same code and gives the same results, so it can't change what was screened; it can still read the sealed set again before a later decision.
-- Code outside the freeze and the library (the cli binary given by `--build`, Python packages in the image) is trusted as the lab image pins it.
+- Code outside the freeze and the library (the cli binary, whose build is read from itself, and the Python packages in the image) is trusted as the lab image pins it.
 
 ## The cache
 

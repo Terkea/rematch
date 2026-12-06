@@ -44,7 +44,9 @@ Tournaments (ADR 0120), run with `freezes`: origin is the record. For every tour
 results committed, the `freeze_commit` its results and openings record is the commit of its tag
 `trn-nnnn-freeze`, and no commit that added results (on any branch) comes before that tag. No
 tournament has more than two openings of its sealed set, counted over every version of
-`lab/tournaments/sealed-log.json` and every `results-sealed.json` in the history.
+`lab/tournaments/sealed-log.json` and every `results-sealed.json` in the history. Every entry of
+a tournament's pushed dev log (`TRN-NNNN/dev-log.json`), in all history, names one and the same
+`freeze_commit`, the tag's commit now: a tag moved and force-pushed contradicts its own record.
 
 This module imports nothing from the lab package at load time, so the claims job can run it
 with a bare Python.
@@ -452,6 +454,7 @@ def freeze_claims_problems(
 TOURNAMENT = re.compile(r"^TRN-(\d{4}|TEST)$")
 TRN_RESULTS = ("results-dev.json", "results-sealed.json")
 SEALED_LOG = "sealed-log.json"
+DEV_LOG = "dev-log.json"
 MAX_OPENINGS = 2
 #: What makes two logged openings the same opening.
 OPENING_KEY = ("tournament", "opening", "candidate", "spec_sha256", "namespace", "date")
@@ -519,6 +522,20 @@ def tournament_openings(
     }
 
 
+def dev_log_entries(tournaments: Path) -> dict[str, list[dict[str, Any]]]:
+    """Every entry of every tournament's dev log (`TRN-NNNN/dev-log.json`) in any commit on any
+    branch, by tournament: the pushed record of the freeze each dev run ran under."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    if not tournaments.is_dir():
+        return out
+    for commit, path in path_versions(tournaments, f"*/{DEV_LOG}"):
+        shown = shown_json(tournaments, commit, path)
+        for e in shown if isinstance(shown, list) else []:
+            if isinstance(e, dict) and isinstance(e.get("tournament"), str):
+                out.setdefault(e["tournament"], []).append(e)
+    return out
+
+
 def results_before_freeze(trn: Path, commit: str) -> list[str]:
     """Each commit, on any branch, that added a tournament's results before its freeze commit:
     an ancestor of it (or it), or one made earlier."""
@@ -544,26 +561,45 @@ def tournament_problems(repo: Path = REPO) -> list[str]:
         return []
     problems = []
     openings = tournament_openings(tournaments, working=False)
-    for trn in sorted(p for p in tournaments.iterdir() if p.is_dir() and TOURNAMENT.match(p.name)):
-        committed = _git("ls-files", "--", *TRN_RESULTS, cwd=trn).stdout.split()
-        if not committed:
+    devs = dev_log_entries(tournaments)
+    folders = {p.name for p in tournaments.iterdir() if p.is_dir() and TOURNAMENT.match(p.name)}
+    for tid in sorted(folders | set(devs)):
+        trn = tournaments / tid
+        committed = _git("ls-files", "--", *TRN_RESULTS, cwd=trn).stdout.split() if trn.is_dir() else []
+        if not committed and tid not in devs:
             continue
-        tag = f"{trn.name.lower()}-freeze"
-        found = _git("rev-parse", "--verify", "-q", f"{tag}^{{commit}}", cwd=trn)
+        tag = f"{tid.lower()}-freeze"
+        found = _git("rev-parse", "--verify", "-q", f"{tag}^{{commit}}", cwd=repo)
         if found.returncode != 0:
-            problems.append(f"{trn.name}: results are committed but there is no tag {tag}")
+            problems.append(f"{tid}: results or a dev-log are committed but there is no tag {tag}")
             continue
         commit = found.stdout.strip()
-        problems += [f"{trn.name}: {p}" for p in results_before_freeze(trn, commit)]
+        # The pushed dev log is the record of the freeze: one commit, the tag's, in all history.
+        logged = sorted({str(e.get("freeze_commit")) for e in devs.get(tid, [])})
+        if len(logged) > 1:
+            problems.append(
+                f"{tid}: its dev-log names {len(logged)} freeze commits in the history "
+                f"({', '.join(c[:12] for c in logged)}): the freeze moved"
+            )
+        elif logged and logged[0] != commit:
+            problems.append(
+                f"{tid}: its dev-log names the freeze {logged[0][:12]}, but {tag} is on "
+                f"{commit[:12]}: the freeze moved"
+            )
+        if committed and not logged:
+            problems.append(f"{tid}: results are committed but no dev-log entry records a run")
+        if not committed:
+            continue
+        problems += [f"{tid}: {p}" for p in results_before_freeze(trn, commit)]
         recorded = []
         dev = shown_json(trn, "HEAD", "./results-dev.json")
         if isinstance(dev, dict):
             recorded.append(dev.get("freeze_commit"))
-        recorded += [e.get("freeze_commit") for e in openings.get(trn.name, [])]
+        recorded += [e.get("freeze_commit") for e in openings.get(tid, [])]
         moved = sorted({str(r) for r in recorded if r != commit})
         if moved:
             problems.append(
-                f"{trn.name}: results were written under the freeze {', '.join(moved)}, but "
+                f"{tid}: results were written under the freeze {', '.join(moved)}, but "
                 f"{tag} is on {commit[:12]}: the freeze moved"
             )
     for tid, entries in sorted(openings.items()):

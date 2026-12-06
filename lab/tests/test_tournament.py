@@ -69,6 +69,17 @@ def make_repo(tmp: Path, *, freeze: bool = True) -> Path:
     return trn
 
 
+def dev(trn: Path, *extra: str, report: Path | None = None) -> int:
+    """The dev run as the operator does it: a first run under a new freeze, library or build
+    commits its dev-log entry and stops until origin has it; the operator pushes and runs again."""
+    first = run(trn, *extra, report=report)
+    if first != 2:
+        return first
+    repo = Path(git(trn, "rev-parse", "--show-toplevel").strip())
+    push(repo)
+    return run(trn, *extra, report=report)
+
+
 def promote(trn: Path, name: str, *extra: str) -> int:
     """--promote as the operator does it: it commits the opening and stops until the opening is
     on origin; the operator pushes and runs it again."""
@@ -95,7 +106,7 @@ def test_the_dev_run_writes_results_with_a_pareto_front_and_shares_one_analysis(
 ) -> None:
     trn = make_repo(tmp_path)
     report_path = tmp_path / "report.json"
-    assert run(trn, report=report_path) == 0
+    assert dev(trn, report=report_path) == 0
     results = json.loads((trn / "results-dev.json").read_text(encoding="utf-8"))
     assert set(results["specs"]) == {"champion", "holm-0.1", "bh-0.2"}
     assert set(results["comparisons"]) == {"holm-0.1", "bh-0.2"}
@@ -116,9 +127,9 @@ def test_the_dev_run_writes_results_with_a_pareto_front_and_shares_one_analysis(
 
 def test_the_dev_run_is_deterministic(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     first = (trn / "results-dev.json").read_bytes()
-    assert run(trn, "--cache", str(tmp_path / "cold")) == 0
+    assert dev(trn, "--cache", str(tmp_path / "cold")) == 0
     assert (trn / "results-dev.json").read_bytes() == first
 
 
@@ -152,7 +163,7 @@ def test_the_sealed_set_opens_twice_and_never_a_third_time(tmp_path: Path) -> No
     trn = make_repo(tmp_path)
     # Promotion follows the dev run.
     assert run(trn, "--promote", "holm-0.1") == 2
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert promote(trn, "holm-0.1") == 0
     assert promote(trn, "bh-0.2", "--date", "2026-12-07") == 0
     assert promote(trn, "bh-0.2") == 2
@@ -166,7 +177,7 @@ def test_the_sealed_set_opens_twice_and_never_a_third_time(tmp_path: Path) -> No
 
 def test_promote_refuses_the_champion_and_strangers(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert run(trn, "--promote", "champion") == 2
     assert run(trn, "--promote", "nobody") == 2
     assert not (trn.parent / tournament.SEALED_LOG).exists()
@@ -313,7 +324,7 @@ def test_analysis_py_refuses_to_run_before_the_freeze(tmp_path: Path) -> None:
 
 def test_a_freeze_tag_moved_after_the_dev_run_is_refused(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     tagged = git(tmp_path, "rev-parse", "trn-test-freeze^{commit}").strip()
     results = json.loads((trn / "results-dev.json").read_text(encoding="utf-8"))
     assert results["freeze_commit"] == tagged
@@ -341,7 +352,7 @@ def test_a_freeze_tag_after_committed_results_is_refused(tmp_path: Path) -> None
 
 def test_an_opening_token_is_bound_to_its_namespace_and_used_once(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert promote(trn, "holm-0.1") == 0
     # The logged opening's number is no key: the sealed set does not reopen by hand.
     done = run_analysis(trn, "sealed:TRN-TEST", {tournament.OPENING_ENV: "TRN-TEST#1"})
@@ -360,7 +371,7 @@ def test_a_sealed_rerun_with_other_code_is_refused(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert promote(trn, "holm-0.1") == 0
     _, sha = tournament.read_spec(trn, "algorithm/pipelines/holm-0.1.json")
     entry = tournament.all_openings(trn)[0]
@@ -379,7 +390,7 @@ def test_a_sealed_rerun_with_other_code_is_refused(
 
 def test_a_promote_waits_for_no_one_holding_the_log(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     lock = trn.parent / tournament.LOCK
     lock.write_text("", encoding="utf-8")
     assert run(trn, "--promote", "holm-0.1") == 2
@@ -393,7 +404,7 @@ def test_a_promote_waits_for_no_one_holding_the_log(tmp_path: Path) -> None:
 
 def test_a_reset_sealed_log_does_not_reset_the_count(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert promote(trn, "holm-0.1") == 0
     assert promote(trn, "bh-0.2") == 0
     git(tmp_path, "add", "-A")
@@ -408,7 +419,7 @@ def test_a_reset_sealed_log_does_not_reset_the_count(tmp_path: Path) -> None:
 
 def test_results_sealed_count_without_a_committed_log(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert promote(trn, "holm-0.1") == 0
     assert promote(trn, "bh-0.2") == 0
     (trn.parent / tournament.SEALED_LOG).unlink()
@@ -452,7 +463,7 @@ def test_a_namespace_another_tournament_used_is_refused(tmp_path: Path) -> None:
 
 def test_a_freeze_moved_after_dev_results_were_deleted_is_refused(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     (trn / "results-dev.json").unlink()
     plan = json.loads((trn / "plan.json").read_text(encoding="utf-8"))
     plan["alpha"] = 0.2
@@ -468,9 +479,9 @@ def test_a_freeze_not_on_origin_is_refused(tmp_path: Path) -> None:
     git(tmp_path, "tag", "trn-test-freeze")
     assert run(trn) == 2
     git(tmp_path, "push", "-q", "origin", "trn-test-freeze")
-    assert run(trn) == 0
+    assert dev(trn) == 0
     results = json.loads((trn / "results-dev.json").read_text(encoding="utf-8"))
-    assert results["freeze_commit"] == git(tmp_path, "rev-parse", "HEAD").strip()
+    assert results["freeze_commit"] == git(tmp_path, "rev-parse", "trn-test-freeze^{commit}").strip()
 
 
 def test_an_unreachable_origin_refuses_the_run(tmp_path: Path) -> None:
@@ -481,7 +492,7 @@ def test_an_unreachable_origin_refuses_the_run(tmp_path: Path) -> None:
 
 def test_an_opening_runs_only_once_it_is_on_origin(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert run(trn, "--promote", "holm-0.1") == 2
     assert not (trn / "results-sealed.json").exists()
     # The opening is committed, not pushed; a second try reuses it, and does not open another.
@@ -497,7 +508,7 @@ def test_a_fresh_clone_cannot_open_the_sealed_set_again(tmp_path: Path) -> None:
     repo = tmp_path / "a"
     repo.mkdir()
     trn = make_repo(repo)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", "the dev results")
     push(repo)
@@ -513,12 +524,48 @@ def test_a_fresh_clone_cannot_open_the_sealed_set_again(tmp_path: Path) -> None:
     assert len(tournament.all_openings(other)) == 2
 
 
+def test_a_dev_run_is_logged_on_origin_before_it_runs(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert run(trn) == 2  # the entry is committed, not pushed
+    assert not (trn / "results-dev.json").exists()
+    entry = json.loads(git(tmp_path, "show", "HEAD:lab/tournaments/TRN-TEST/dev-log.json"))[0]
+    tagged = git(tmp_path, "rev-parse", "trn-test-freeze^{commit}").strip()
+    assert entry["freeze_commit"] == tagged and entry["run"] == 1
+    assert entry["library_sha256"] == tournament.library_sha256()
+    push(tmp_path)
+    assert run(trn) == 0
+    assert run(trn) == 0  # the same freeze, library and build: no new entry
+    assert len(json.loads((trn / "dev-log.json").read_text(encoding="utf-8"))) == 1
+
+
+def test_a_tag_moved_and_force_pushed_after_a_logged_dev_run_is_caught(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    assert dev(trn) == 0
+    (trn / "results-dev.json").unlink()  # never committed
+    plan = json.loads((trn / "plan.json").read_text(encoding="utf-8"))
+    plan["alpha"] = 0.2
+    (trn / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    git(tmp_path, "commit", "-q", "-am", "a looser alpha")
+    git(tmp_path, "tag", "-f", "trn-test-freeze")
+    git(tmp_path, "push", "-q", "-f", "origin", "trn-test-freeze")
+    push(tmp_path)
+    assert run(trn) == 2  # the pushed dev log names the first freeze
+    problems = gates.tournament_problems(tmp_path)
+    assert any("TRN-TEST" in p and "dev-log" in p for p in problems)
+
+
+def test_the_build_is_read_from_the_cli_not_a_flag(tmp_path: Path) -> None:
+    trn = make_repo(tmp_path)
+    with pytest.raises(SystemExit):
+        tournament.main([str(trn), "--allow-uncapped", "--build", "algo-9.9.9+000000000000"])
+
+
 # ---- the CI gates -------------------------------------------------------------------------------
 
 
 def test_the_gate_passes_committed_results_under_their_freeze(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     assert promote(trn, "holm-0.1") == 0
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-q", "-m", "results")
@@ -527,7 +574,7 @@ def test_the_gate_passes_committed_results_under_their_freeze(tmp_path: Path) ->
 
 def test_the_gate_catches_a_moved_freeze_tag(tmp_path: Path) -> None:
     trn = make_repo(tmp_path)
-    assert run(trn) == 0
+    assert dev(trn) == 0
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-q", "-m", "results")
     git(tmp_path, "tag", "-f", "trn-test-freeze")
