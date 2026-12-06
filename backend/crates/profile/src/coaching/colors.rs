@@ -377,6 +377,7 @@ mod tests {
             excess: 0.1,
             trainability: 1.0,
             priority,
+            fatigue: 0.0,
             precise: false,
             min_evidence_met: true,
             reason,

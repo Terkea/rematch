@@ -52,7 +52,7 @@ fn the_champion_serialises_stably() {
 fn a_spec_refuses_unknown_fields_and_rules() {
     for bad in [
         r#"{"name":"x","prior":{"prior_games":2,"effective_counts":true,"dispersion":true},"flag":{"rule":"per_key","level":0.8,"min_excess":0.02},"excess":{"rule":"per_type_epl"},"extra":1}"#,
-        r#"{"name":"x","prior":{"prior_games":2,"effective_counts":true,"dispersion":true},"flag":{"rule":"holm","alpha":0.05},"excess":{"rule":"per_type_epl"}}"#,
+        r#"{"name":"x","prior":{"prior_games":2,"effective_counts":true,"dispersion":true},"flag":{"rule":"hierarchical","tau":0.5},"excess":{"rule":"per_type_epl"}}"#,
         r#"{"name":"x","prior":{"prior_games":2,"effective_counts":true,"dispersion":true,"fast":true},"flag":{"rule":"per_key","level":0.8,"min_excess":0.02},"excess":{"rule":"per_type_epl"}}"#,
         r#"{"name":"x","prior":{"prior_games":2,"effective_counts":true,"dispersion":true},"flag":{"rule":"per_key","level":0.8,"min_excess":0.02}}"#,
     ] {

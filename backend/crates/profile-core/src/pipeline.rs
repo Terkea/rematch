@@ -21,13 +21,36 @@ use crate::stats::variant::{self, PriorRule};
 /// The name of production's spec.
 pub const CHAMPION_NAME: &str = "champion";
 
-/// Which estimates are flagged (`credible`, ADR 0101), so ranked.
+/// Which estimates are flagged (`credible`, ADR 0101), so ranked. The decision is taken by
+/// [`crate::stats::priority::flag_family`] once every key of a profile is estimated, so a rule
+/// may decide across the keys together. Under every rule only an `ok` estimate whose excess is
+/// at least `min_excess` points a game is flagged.
+///
+/// The family rules read a per-key p-value surrogate, `p = 1 - confidence`, the posterior chance
+/// that the true rate is at or below the benchmark's median (`algorithm/MATH.md`, A6). The family
+/// is the profile's rankable estimates; one that is not `ok` counts with `p = 1`.
+/// Not yet: a hierarchical rule that pools the keys' rates (`Hierarchical { tau }`, ADR 0120).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "rule", rename_all = "snake_case", deny_unknown_fields)]
 pub enum FlagRule {
     /// Each key on its own: its `level` equal-tailed interval lies above the benchmark's median
     /// and its excess is at least `min_excess` points a game. The champion is `{0.8, 0.02}`.
     PerKey { level: f64, min_excess: f64 },
+    /// Holm's step-down procedure at family-wise level `alpha` over the family's p-values.
+    Holm { alpha: f64, min_excess: f64 },
+    /// Benjamini-Hochberg's step-up procedure at false discovery rate `q`.
+    Bh { q: f64, min_excess: f64 },
+}
+
+impl FlagRule {
+    /// The ranking floor: the least excess, in points a game, a flagged estimate has.
+    pub fn min_excess(&self) -> f64 {
+        match *self {
+            FlagRule::PerKey { min_excess, .. }
+            | FlagRule::Holm { min_excess, .. }
+            | FlagRule::Bh { min_excess, .. } => min_excess,
+        }
+    }
 }
 
 /// The points a flagged weakness costs a game beyond its benchmark (the ranking's excess).
@@ -102,17 +125,19 @@ impl PipelineSpec {
         if p.dispersion && !p.effective_counts {
             return Err("prior.dispersion needs prior.effective_counts".to_owned());
         }
-        match self.flag {
-            FlagRule::PerKey { level, min_excess } => {
-                if !(level > 0.0 && level < 1.0) {
-                    return Err(format!("flag.level must be in (0, 1), not {level}"));
-                }
-                if !(min_excess.is_finite() && min_excess >= 0.0) {
-                    return Err(format!(
-                        "flag.min_excess must be finite and at least 0, not {min_excess}"
-                    ));
-                }
-            }
+        let (name, value) = match self.flag {
+            FlagRule::PerKey { level, .. } => ("level", level),
+            FlagRule::Holm { alpha, .. } => ("alpha", alpha),
+            FlagRule::Bh { q, .. } => ("q", q),
+        };
+        if !(value > 0.0 && value < 1.0) {
+            return Err(format!("flag.{name} must be in (0, 1), not {value}"));
+        }
+        let min_excess = self.flag.min_excess();
+        if !(min_excess.is_finite() && min_excess >= 0.0) {
+            return Err(format!(
+                "flag.min_excess must be finite and at least 0, not {min_excess}"
+            ));
         }
         match self.excess {
             ExcessRule::PerTypeEpl => {}

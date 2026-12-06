@@ -23,8 +23,9 @@
 //!
 //! The pipeline (ADR 0120): [`profile`] and [`analyse`] run the [`PipelineSpec`] the caller
 //! passes, which is the champion unless `cli lab … --pipeline` or the request's `pipeline` names
-//! another; [`rank`] reads the flags the estimates carry. The caller resolves the spec and stamps
-//! its algorithm id.
+//! another; [`rank`] flags the estimates again under the spec's flagging rule
+//! (`flag_family`), so a profile can be ranked under any rule. The caller resolves the spec and
+//! stamps its algorithm id.
 //!
 //! Every step is deterministic: no wall clock (the build's clock is the request's `now`), no
 //! unseeded randomness, keys in sorted order. The `algorithm_id` is passed in by the caller.
@@ -43,7 +44,8 @@ use profile::estimates::{compute_estimates, games_in_window, model_baselines};
 use profile::load::{load_analysed_games, load_series_points};
 use profile::peer_benchmark::load_account_benchmark;
 use profile_core::pipeline::PipelineSpec;
-use profile_core::stats::priority::{WeaknessEstimate, rank_weaknesses};
+use profile_core::pipeline::FlagRule;
+use profile_core::stats::priority::{WeaknessEstimate, flag_family, rank_weaknesses};
 use profile_core::timeline::series::SeriesPoint;
 use profile_core::types::{
     Band, BandReference, BandReferenceStat, SeriesKey, WeaknessKey, WeaknessState,
@@ -268,10 +270,12 @@ fn drill_names(d: Vec<ai::output::drills::DrillType>) -> Vec<String> {
     d.into_iter().map(|d| d.as_str().to_owned()).collect()
 }
 
-/// The recommendation of one profile.
-pub fn rank_player(p: &PlayerProfile, first_report: bool) -> PlayerRanking {
+/// The recommendation of one profile, its estimates flagged by `flag` (`flag_family`).
+pub fn rank_player(p: &PlayerProfile, first_report: bool, flag: &FlagRule) -> PlayerRanking {
     let mut ranked: Vec<RankedWeakness> = Vec::new();
-    for e in rank_weaknesses(p.estimates.clone()) {
+    let mut estimates = p.estimates.clone();
+    flag_family(&mut estimates, flag);
+    for e in rank_weaknesses(estimates) {
         if ranked.len() >= LIMITS.weaknesses {
             break;
         }
@@ -315,8 +319,13 @@ pub fn rank_player(p: &PlayerProfile, first_report: bool) -> PlayerRanking {
     }
 }
 
-/// `cli lab rank`.
-pub fn rank(req: &RankRequest, algorithm_id: &str) -> anyhow::Result<RankResponse> {
+/// `cli lab rank` under `spec`'s flagging rule (the caller has resolved the request's own
+/// `pipeline`).
+pub fn rank(
+    req: &RankRequest,
+    spec: &PipelineSpec,
+    algorithm_id: &str,
+) -> anyhow::Result<RankResponse> {
     check_version(&req.schema_version)?;
     Ok(RankResponse {
         schema_version: SCHEMA_VERSION.to_owned(),
@@ -324,7 +333,7 @@ pub fn rank(req: &RankRequest, algorithm_id: &str) -> anyhow::Result<RankRespons
         players: req
             .players
             .iter()
-            .map(|p| rank_player(p, req.first_report))
+            .map(|p| rank_player(p, req.first_report, &spec.flag))
             .collect(),
     })
 }

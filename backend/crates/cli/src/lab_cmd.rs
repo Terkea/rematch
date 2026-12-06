@@ -143,7 +143,7 @@ pub fn run_pure_with(cmd: &str, input: &str, sel: &Selected) -> anyhow::Result<S
         "rank" => {
             let req = parse::<RankRequest>(input)?;
             let sel = sel.or_request(req.pipeline.as_ref())?;
-            to_output(&bench::lab::rank(&req, &sel.algorithm_id)?)
+            to_output(&bench::lab::rank(&req, &sel.spec, &sel.algorithm_id)?)
         }
         "tag-motifs" => to_output(&bench::lab::tag_motifs(
             &parse::<TagMotifsRequest>(input)?,
