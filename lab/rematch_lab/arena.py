@@ -257,6 +257,55 @@ def committed_record(
     return make_record(live, raw)
 
 
+# A leaderboard record's fields (leaderboard-v1). `spec_id` is optional: a record of one pipeline
+# spec run under a version (ADR 0120) names it; the arena's own records never carry one.
+RECORD_REQUIRED = {
+    "experiment": str,
+    "algorithm_id": str,
+    "seed_namespace": (str, type(None)),
+    "analysis_sha256": str,
+    "inputs_sha256": (str, type(None)),
+    "results_sha256": str,
+    "measures": dict,
+    "metrics": dict,
+    "date": str,
+    "against": (str, type(None)),
+    "comparison": (dict, type(None)),
+    "verdict": (str, type(None)),
+}
+RECORD_OPTIONAL = {"rule_sha256": str, "spec_id": str}
+SPEC_ID = re.compile(r"^[a-z0-9][a-z0-9._-]*@[0-9a-f]{12}$")
+
+
+def spec_id(name: str, spec_sha256: str) -> str:
+    """A pipeline spec's id on the leaderboard: its name and the start of its file's sha256."""
+    out = f"{name}@{spec_sha256[:12]}"
+    if not SPEC_ID.match(out):
+        raise ValueError(f"{out!r} is not a spec id (name@sha256[:12])")
+    return out
+
+
+def record_problems(record: dict[str, Any]) -> list[str]:
+    """What makes `record` not a leaderboard-v1 record: a missing or mistyped field, an unknown
+    one, or a `spec_id` that is not `name@sha256[:12]`."""
+    out = []
+    for field, kind in RECORD_REQUIRED.items():
+        if field not in record:
+            out.append(f"no {field}")
+        elif not isinstance(record[field], kind):
+            out.append(f"{field} has the wrong type")
+    for field, kind in RECORD_OPTIONAL.items():
+        if field in record and not isinstance(record[field], kind):
+            out.append(f"{field} has the wrong type")
+    extra = set(record) - set(RECORD_REQUIRED) - set(RECORD_OPTIONAL)
+    if extra:
+        out.append(f"unknown field(s) {', '.join(sorted(extra))}")
+    sid = record.get("spec_id")
+    if isinstance(sid, str) and not SPEC_ID.match(sid):
+        out.append(f"spec_id {sid!r} is not name@sha256[:12]")
+    return out
+
+
 def parse_board(text: str | bytes | None, where: str) -> dict[str, Any]:
     if text is None:
         return {"schema": SCHEMA, "specs": {}, "records": []}
@@ -284,18 +333,21 @@ def find_record(board: dict[str, Any], live: Live, algorithm_id: str) -> dict[st
         and r["analysis_sha256"] == analysis
         and r["inputs_sha256"] == inputs
         and r.get("rule_sha256") == rule
+        # A record of a pipeline spec (ADR 0120) is that spec's, never the version's own.
+        and r.get("spec_id") is None
     ]
     return found[-1] if found else None
 
 
+def record_key(r: dict[str, Any]) -> tuple[Any, ...]:
+    return (r["experiment"], r["algorithm_id"], r["seed_namespace"], r["against"], r.get("spec_id"))
+
+
 def upsert(board: dict[str, Any], record: dict[str, Any]) -> None:
-    """One record per experiment, version and champion it was compared with; a re-run replaces."""
-    key = (record["experiment"], record["algorithm_id"], record["seed_namespace"], record["against"])
-    board["records"] = [
-        r
-        for r in board["records"]
-        if (r["experiment"], r["algorithm_id"], r["seed_namespace"], r["against"]) != key
-    ] + [record]
+    """One record per experiment, version, champion it was compared with and pipeline spec (none
+    for the version's own); a re-run replaces."""
+    key = record_key(record)
+    board["records"] = [r for r in board["records"] if record_key(r) != key] + [record]
     board["records"].sort(key=lambda r: (r["experiment"], r["date"], r["algorithm_id"]))
 
 

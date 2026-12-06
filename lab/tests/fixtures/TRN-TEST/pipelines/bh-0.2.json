@@ -1,0 +1,16 @@
+{
+  "excess": {
+    "rule": "per_type_epl"
+  },
+  "flag": {
+    "min_excess": 0.02,
+    "q": 0.2,
+    "rule": "bh"
+  },
+  "name": "trn-test-bh-0.2",
+  "prior": {
+    "dispersion": true,
+    "effective_counts": true,
+    "prior_games": 2
+  }
+}
