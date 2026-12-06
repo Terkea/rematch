@@ -4,11 +4,12 @@
 //! the band prior is worth at most two of the player's own games, and the recency-weighted data
 //! count at their effective sample size, divided by their game-to-game dispersion. The rule of
 //! `algo-1.x` (ADR-R2-5: the weighted sums as counts and the prior `{pooled_rate, n0[key]}`) is
-//! [`PriorRule::ALGO_1`]. A tool can select another rule
-//! for the whole process with [`set`] (the `cli` does it for `ALGO_VARIANT`, in `lab` and `bench`
-//! only); nothing in the worker or the web calls it, so their output never depends on it.
-//! [`crate::stats::priority::estimate_weakness_with`] takes the rule explicitly, which is what
-//! the tests use.
+//! [`PriorRule::ALGO_1`]. The rule is the `prior` stage of a [`crate::pipeline::PipelineSpec`],
+//! which every estimate takes explicitly (ADR 0120); there is no process-wide rule. The `cli`
+//! turns `ALGO_VARIANT` into the champion's spec with that prior
+//! ([`crate::pipeline::PipelineSpec::from_variant`]), in `lab` and `bench` only.
+//! [`crate::stats::priority::estimate_weakness_with`] takes the rule alone, which is what the
+//! tests use.
 //!
 //! The variants (`parse`):
 //! - `champion`: the production rule;
@@ -18,7 +19,7 @@
 //!   of the player's own games), `ess` (effective counts) and `disp` (the dispersion of the
 //!   per-game counts), comma-separated, e.g. `dev:games=2,ess`.
 
-use std::sync::RwLock;
+use serde::{Deserialize, Serialize};
 
 /// Largest dispersion factor the rule divides the effective counts by. A game-to-game spread ten
 /// times the binomial one is far past anything seen (design effects of 1.3 to 2,
@@ -26,8 +27,10 @@ use std::sync::RwLock;
 /// an interval useless.
 pub const MAX_DISPERSION: f64 = 10.0;
 
-/// How the estimate counts the data and weighs the band prior.
-#[derive(Clone, Copy, Debug, PartialEq)]
+/// How the estimate counts the data and weighs the band prior. Its JSON is the `prior` of a
+/// pipeline spec.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PriorRule {
     /// The prior's strength is at most this many of the player's own games, counted as the data
     /// are: `n0 = min(n0[key], games * n / games_in_window)`. `None`: `n0[key]` alone.
@@ -60,24 +63,6 @@ impl PriorRule {
 
     /// The production rule: EXP-0006's challenger, shipped as `algo-2.0.0` (ADR 0110).
     pub const CHAMPION: PriorRule = PriorRule::CHALLENGER;
-}
-
-static CURRENT: RwLock<PriorRule> = RwLock::new(PriorRule::CHAMPION);
-
-/// The rule every [`crate::stats::priority::estimate_weakness`] in this process uses.
-pub fn current() -> PriorRule {
-    match CURRENT.read() {
-        Ok(r) => *r,
-        Err(poisoned) => *poisoned.into_inner(),
-    }
-}
-
-/// Selects the rule for the whole process (a lab or bench tool only).
-pub fn set(rule: PriorRule) {
-    match CURRENT.write() {
-        Ok(mut r) => *r = rule,
-        Err(poisoned) => *poisoned.into_inner() = rule,
-    }
 }
 
 /// The rule of a variant name: `champion`, `challenger`, `algo-1` or `dev:<options>`.
@@ -143,11 +128,5 @@ mod tests {
         assert!(parse("dev:disp").is_err());
         assert!(parse("dev:fast").is_err());
         assert!(parse("lighter").is_err());
-    }
-
-    #[test]
-    fn production_is_the_champion() {
-        // No test in this crate calls `set`, so the process default is visible here.
-        assert_eq!(current(), PriorRule::CHAMPION);
     }
 }

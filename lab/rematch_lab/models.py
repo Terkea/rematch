@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from uuid import UUID
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 from pydantic.alias_generators import to_camel
@@ -108,6 +108,7 @@ class AnalyseRequest(Snake):
     schema_version: Literal["lab-v1"] = SCHEMA_VERSION
     nodes: int | None = None
     engines: int | None = None
+    pipeline: dict[str, Any] | None = None  # a PipelineSpec (ADR 0120); None runs the champion
     players: list[AnalysePlayer]
 
 
@@ -122,6 +123,7 @@ class AnalyseResponse(Snake):
 class ProfileRequest(Snake):
     schema_version: Literal["lab-v1"] = SCHEMA_VERSION
     algorithm_id: str | None = None
+    pipeline: dict[str, Any] | None = None  # a PipelineSpec (ADR 0120); None runs the champion
     players: list[PlayerFacts]
 
 
@@ -160,6 +162,15 @@ class WeaknessEstimate(Camel):
     credible: bool
     model_baseline: bool
     invalid_points: int
+    fatigue: float = 0.0  # written by the cli only when it is not 0
+
+    @model_serializer(mode="wrap")
+    def _fatigue_only_when_set(self, handler: Any) -> dict[str, Any]:
+        # The cli leaves fatigue out when it is 0 (ADR 0120); the typed form writes the same bytes.
+        out = handler(self)
+        if not out.get("fatigue"):
+            out.pop("fatigue", None)
+        return out
 
 
 class PlayerProfile(Snake):
@@ -180,6 +191,7 @@ class ProfileResponse(Snake):
 class RankRequest(Snake):
     schema_version: Literal["lab-v1"] = SCHEMA_VERSION
     algorithm_id: str | None = None
+    pipeline: dict[str, Any] | None = None  # a PipelineSpec (ADR 0120); None runs the champion
     first_report: bool = False
     players: list[PlayerProfile]
 

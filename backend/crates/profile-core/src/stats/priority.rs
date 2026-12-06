@@ -3,7 +3,7 @@
 //! `estimate_weakness` turns a weakness series into a shrunk posterior against the band
 //! reference and scores it:
 //! - only points at most [`WINDOW_DAYS`] old count, recency-weighted with a 60-day half-life,
-//!   counted by the process's [`PriorRule`] (production: their effective sample size divided by
+//!   counted by the pipeline's [`PriorRule`] (production: their effective sample size divided by
 //!   their game-to-game dispersion, EXP-0006 and ADR 0110);
 //! - the prior is `{pooled_rate, N0[key]}`, capped by the rule at two of the player's own games,
 //!   or `Beta(1, 1)` without a benchmark;
@@ -14,6 +14,10 @@
 //!   and the estimate is `credible` (ADR 0101): its 80% interval lies above the median and its
 //!   excess is at least [`RANK_MIN_EXCESS_PER_GAME`]. Below that floor the excess and the
 //!   confidence are still reported, but nothing is ranked: "not enough evidence yet";
+//! - that is the champion's [`FlagRule`]. [`flag_family`] (ADR 0120) sets `credible` and the
+//!   priority once a profile's keys are all estimated, so a rule may decide across the keys
+//!   (Holm, Benjamini-Hochberg). The `_unflagged_by` functions leave them unset (`false`, 0);
+//!   the others flag their one estimate as a family of one, all the per-key rule needs;
 //! - W5 has no peer row by design (the opponents' W5 in games against the player is the
 //!   player's own W6 mirrored, ADR 0081), so [`model_baseline`] gives it the evaluation's own
 //!   prediction as its benchmark, and since `rank-v2` (EXP-0040) its prior, by the same rule
@@ -21,13 +25,19 @@
 //! - with no in-window event, confidence is 0 and the percentile is `None`: we never express
 //!   certainty about a weakness that was never observed;
 //! - invalid points are skipped and counted, so no NaN or infinity reaches the output.
+//!
+//! Every stage comes from a [`PipelineSpec`] (ADR 0120), and the rules above are the champion's
+//! (its [`FlagRule`] is the 80% interval and the floor). The `_by` functions take a spec,
+//! [`estimate_weakness`] and [`estimate_weakness_against_model`] run the champion, and the `_with`
+//! functions the champion with another prior rule.
 
 use serde::{Deserialize, Serialize};
 
 use crate::constants::{RANKABLE, min_evidence, n0, trainability};
-use crate::stats::posterior::{BetaPosterior, posterior, prob_above};
+use crate::pipeline::{ExcessRule, FlagRule, PipelineSpec};
+use crate::stats::posterior::{BetaPosterior, lower_bound, posterior, prob_above};
 use crate::stats::quantiles::{QuartileRef, percentile_from_quartiles};
-use crate::stats::variant::{self, MAX_DISPERSION, PriorRule};
+use crate::stats::variant::{MAX_DISPERSION, PriorRule};
 use crate::stats::weights::{HALF_LIFE_DAYS, recency_weight, weighted_counts};
 use crate::types::{Band, BandReferenceStat, MetricId, WeaknessKey};
 use crate::weakness::observe_game::T_WIN;
@@ -89,11 +99,17 @@ pub struct WeaknessEstimate {
     pub excess: f64,
     pub trainability: f64,
     pub priority: f64,
+    /// The plan fatigue the priority is scaled by (clamped to `[0, 1]`), kept so the flagging
+    /// pass can price a flagged estimate. Serialised only when it is not 0 (always, until plans
+    /// exist), so the stored and the lab's shapes are unchanged.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub fatigue: f64,
     pub precise: bool,
     pub min_evidence_met: bool,
     pub reason: EstimateReason,
-    /// The evidence clears the ranking floor (ADR 0101): the 80% interval lies above the
-    /// median and the excess is at least [`RANK_MIN_EXCESS_PER_GAME`].
+    /// The evidence clears the spec's flagging rule ([`flag_family`]; the champion's, ADR 0101:
+    /// the 80% interval lies above the median and the excess is at least
+    /// [`RANK_MIN_EXCESS_PER_GAME`]).
     #[serde(default)]
     pub credible: bool,
     /// The benchmark is [`model_baseline`] (the evaluation's prediction), not a peer or band row.
@@ -187,32 +203,78 @@ fn valid_point(&(e, o, epl, age): &(f64, f64, f64, f64)) -> bool {
 /// Invalid points (see `valid_point`: non-finite or negative values, events above
 /// opportunities, implausibly large counts, a non-finite age) are skipped and counted in
 /// `invalid_points`. Valid points older than [`WINDOW_DAYS`] are ignored, not invalid.
+///
+/// This is the champion's estimate ([`PipelineSpec::champion`]); [`estimate_weakness_by`] runs
+/// any spec.
 pub fn estimate_weakness(i: &EstimateInput) -> WeaknessEstimate {
-    estimate_with_prior(i, None, variant::current())
+    estimate_weakness_by(i, &PipelineSpec::champion())
 }
 
-/// [`estimate_weakness`] under an explicit prior rule instead of the process's
-/// ([`variant::current`], the champion in production).
+/// [`estimate_weakness`] under the champion with another prior rule.
 pub fn estimate_weakness_with(i: &EstimateInput, rule: PriorRule) -> WeaknessEstimate {
-    estimate_with_prior(i, None, rule)
+    estimate_weakness_by(i, &with_prior(rule))
+}
+
+/// [`estimate_weakness`] under `spec`'s stages, flagged as a family of one ([`flag_family`]).
+pub fn estimate_weakness_by(i: &EstimateInput, spec: &PipelineSpec) -> WeaknessEstimate {
+    flagged_alone(estimate_weakness_unflagged_by(i, spec), spec)
+}
+
+/// [`estimate_weakness_by`] before the flagging pass: `credible` is false and the priority 0
+/// until [`flag_family`] runs on the profile's estimates.
+pub fn estimate_weakness_unflagged_by(i: &EstimateInput, spec: &PipelineSpec) -> WeaknessEstimate {
+    estimate_with_prior(i, None, spec)
+}
+
+fn flagged_alone(mut e: WeaknessEstimate, spec: &PipelineSpec) -> WeaknessEstimate {
+    flag_family(std::slice::from_mut(&mut e), &spec.flag);
+    e
+}
+
+fn is_zero(x: &f64) -> bool {
+    *x == 0.0
+}
+
+fn with_prior(rule: PriorRule) -> PipelineSpec {
+    PipelineSpec {
+        prior: rule,
+        ..PipelineSpec::champion()
+    }
 }
 
 /// [`estimate_weakness`] against a [`model_baseline`] row (ADR 0101): the row sets the
 /// comparison (median, excess, the ranking floor), and since `rank-v2` (EXP-0040, ADR 0101
 /// Amendment 1) also the prior, by the same rule as a peer row: `{rate, min(N0, 2 n / games)}`.
 /// The estimate is marked `model_baseline`.
+/// The champion's; [`estimate_weakness_against_model_by`] runs any spec.
 pub fn estimate_weakness_against_model(i: &EstimateInput) -> WeaknessEstimate {
-    estimate_weakness_against_model_with(i, variant::current())
+    estimate_weakness_against_model_by(i, &PipelineSpec::champion())
 }
 
-/// [`estimate_weakness_against_model`] under an explicit prior rule.
+/// [`estimate_weakness_against_model`] under the champion with another prior rule.
 pub fn estimate_weakness_against_model_with(
     i: &EstimateInput,
     rule: PriorRule,
 ) -> WeaknessEstimate {
+    estimate_weakness_against_model_by(i, &with_prior(rule))
+}
+
+/// [`estimate_weakness_against_model`] under `spec`'s stages, flagged as a family of one.
+pub fn estimate_weakness_against_model_by(
+    i: &EstimateInput,
+    spec: &PipelineSpec,
+) -> WeaknessEstimate {
+    flagged_alone(estimate_weakness_against_model_unflagged_by(i, spec), spec)
+}
+
+/// [`estimate_weakness_against_model_by`] before the flagging pass ([`flag_family`]).
+pub fn estimate_weakness_against_model_unflagged_by(
+    i: &EstimateInput,
+    spec: &PipelineSpec,
+) -> WeaknessEstimate {
     WeaknessEstimate {
         model_baseline: true,
-        ..estimate_with_prior(i, None, rule)
+        ..estimate_with_prior(i, None, spec)
     }
 }
 
@@ -276,8 +338,11 @@ fn prior_strength(key: WeaknessKey, n: f64, games_in_window: u32, rule: PriorRul
 fn estimate_with_prior(
     i: &EstimateInput,
     prior: Option<(f64, f64)>,
-    rule: PriorRule,
+    spec: &PipelineSpec,
 ) -> WeaknessEstimate {
+    let rule = spec.prior;
+    // The champion's excess is the only rule so far (ADR 0120): a second rule makes this a match.
+    let ExcessRule::PerTypeEpl = spec.excess;
     let valid: Vec<_> = i.points.iter().filter(|p| valid_point(p)).collect();
     let invalid_points = u32::try_from(i.points.len() - valid.len()).unwrap_or(u32::MAX);
     let in_window: Vec<_> = valid
@@ -309,7 +374,7 @@ fn estimate_with_prior(
         i.fatigue.clamp(0.0, 1.0)
     };
 
-    let (band_median, band_p40, percentile, confidence, excess, precise, above) = match bench {
+    let (band_median, band_p40, percentile, confidence, excess, precise) = match bench {
         Some((r, _, epl)) => {
             let q = QuartileRef {
                 p25: r.p25,
@@ -335,10 +400,9 @@ fn estimate_with_prior(
                 prob_above(&post, r.median),
                 excess,
                 width <= PRECISE_REL_WIDTH * r.median,
-                post.interval.low > r.median,
             )
         }
-        None => (None, None, None, 0.0, 0.0, false, false),
+        None => (None, None, None, 0.0, 0.0, false),
     };
 
     let no_events = k_unweighted == 0.0;
@@ -357,12 +421,6 @@ fn estimate_with_prior(
     } else {
         EstimateReason::Ok
     };
-    let credible = reason == EstimateReason::Ok && above && excess >= RANK_MIN_EXCESS_PER_GAME;
-    let priority = if credible {
-        excess * train * confidence * (1.0 - fatigue)
-    } else {
-        0.0
-    };
 
     WeaknessEstimate {
         key: i.key,
@@ -377,14 +435,102 @@ fn estimate_with_prior(
         confidence,
         excess,
         trainability: train,
-        priority,
+        priority: 0.0,
+        fatigue,
         precise,
         min_evidence_met: n_unweighted >= min_evidence(i.key),
         reason,
-        credible,
+        credible: false,
         model_baseline: false,
         invalid_points,
     }
+}
+
+/// The flagging pass (ADR 0120): sets `credible` and `priority` on a profile's estimates under
+/// `rule`. An estimate is credible when its reason is `Ok`, the rule selects it, and its excess
+/// is at least the rule's `min_excess`; its priority is then
+/// `excess * trainability * confidence * (1 - fatigue)`, and 0 otherwise.
+///
+/// - `PerKey { level }` selects each estimate on its own: its `level` lower bound lies above the
+///   benchmark's median (the decision of algo-8.0.0, exactly).
+/// - `Holm { alpha }` and `Bh { q }` decide over the family: the estimates whose key is
+///   [`RANKABLE`], each with `p = 1 - confidence` (`p = 1` unless `Ok`), so `m` is the number of
+///   rankable estimates given (17 for a profile, 1 for a lone estimate). Holm sorts the p-values
+///   ascending and selects while `p_(i) <= alpha / (m - i + 1)`; BH selects the `k` smallest for
+///   the largest `k` with `p_(k) <= k q / m`. Ties sort by position, so the result does not
+///   depend on the sort. Other keys are not selected. The floor applies after the selection, so
+///   it never changes `m`.
+pub fn flag_family(estimates: &mut [WeaknessEstimate], rule: &FlagRule) {
+    let selected: Vec<bool> = match *rule {
+        FlagRule::PerKey { level, .. } => estimates
+            .iter()
+            .map(|e| {
+                e.band_median
+                    .is_some_and(|m| lower_bound(&e.posterior, level) > m)
+            })
+            .collect(),
+        FlagRule::Holm { alpha, .. } => select_by_rank(
+            estimates,
+            |rank, m, p| p <= alpha / (m - rank + 1) as f64,
+            false,
+        ),
+        FlagRule::Bh { q, .. } => select_by_rank(
+            estimates,
+            |rank, m, p| p <= rank as f64 * q / m as f64,
+            true,
+        ),
+    };
+    let min_excess = rule.min_excess();
+    for (e, sel) in estimates.iter_mut().zip(selected) {
+        e.credible = e.reason == EstimateReason::Ok && sel && e.excess >= min_excess;
+        e.priority = if e.credible {
+            e.excess * e.trainability * e.confidence * (1.0 - e.fatigue)
+        } else {
+            0.0
+        };
+    }
+}
+
+/// The family's p-value surrogate of an estimate: the posterior chance its rate is at or below
+/// the median, `1 - confidence`; 1 unless `Ok` (nothing was tested).
+fn p_surrogate(e: &WeaknessEstimate) -> f64 {
+    if e.reason == EstimateReason::Ok && e.confidence.is_finite() {
+        (1.0 - e.confidence).clamp(0.0, 1.0)
+    } else {
+        1.0
+    }
+}
+
+/// A multiple-testing procedure over the rankable estimates: `passes(rank, m, p)` at the 1-based
+/// `rank` of the sorted p-values. Step-down (Holm, `step_up` false) selects up to the first rank
+/// that fails; step-up (BH) up to the last rank that passes.
+fn select_by_rank(
+    estimates: &[WeaknessEstimate],
+    passes: impl Fn(usize, usize, f64) -> bool,
+    step_up: bool,
+) -> Vec<bool> {
+    let mut family: Vec<(f64, usize)> = estimates
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| RANKABLE.contains(&e.key))
+        .map(|(i, e)| (p_surrogate(e), i))
+        .collect();
+    family.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    let m = family.len();
+    let mut ranks = family
+        .iter()
+        .enumerate()
+        .map(|(r, &(p, _))| passes(r + 1, m, p));
+    let keep = if step_up {
+        family.len() - ranks.rev().position(|ok| ok).unwrap_or(family.len())
+    } else {
+        ranks.position(|ok| !ok).unwrap_or(family.len())
+    };
+    let mut selected = vec![false; estimates.len()];
+    for &(_, i) in &family[..keep] {
+        selected[i] = true;
+    }
+    selected
 }
 
 /// Rankable estimates (every key but W9d and W12) by priority descending, then by key string

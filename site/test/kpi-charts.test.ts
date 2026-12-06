@@ -103,6 +103,12 @@ describe("versions and decisions", () => {
     expect(v.at(-1)).toBe(shortVersion(champion));
     expect(v).not.toContain("5.0.1");
   });
+  it("ends the window at the champion, so a later version never pushes its history out", () => {
+    const v = arenaVersions(board, 7, PINNED).map(shortVersion);
+    expect(v.at(-1)).toBe("6.0.0");
+    expect(v).toContain("5.0.0");
+    expect(v.some((x) => x.startsWith("7.") || x.startsWith("8."))).toBe(false);
+  });
   it("reads which experiment each version shipped from the changelog", () => {
     const d = decisionsFromChangelog(changelog);
     expect(d).toMatchObject({
@@ -317,26 +323,28 @@ describe("the scorecard from the real leaderboard", () => {
         (r: { experiment: string; algorithm_id: string }) =>
           r.experiment === "EXP-0008" && r.algorithm_id === v,
       );
-    const window = arenaVersions(board);
+    const window = arenaVersions(board, 7, PINNED);
     let depthBoard = board;
-    let missing = window.find((v: string) => !has(board, v));
-    if (missing === undefined) {
-      missing = window[Math.floor(window.length / 2)] as string;
+    if (window.every((v: string) => has(board, v))) {
+      const drop = window[Math.floor(window.length / 2)] as string;
       depthBoard = structuredClone(board);
       depthBoard.records = depthBoard.records.filter(
         (r: { experiment: string; algorithm_id: string }) =>
-          !(r.experiment === "EXP-0008" && r.algorithm_id === missing),
+          !(r.experiment === "EXP-0008" && r.algorithm_id === drop),
       );
     }
+    const missing = window.filter((v: string) => !has(depthBoard, v));
+    expect(missing.length).toBeGreaterThan(0);
     const depth = (
       charts(buildScorecard(depthBoard, null, { champion: PINNED, changelog, baseline })) as Record<
         string,
         { wide: string }
       >
     )["chart-depth"]?.wide;
-    expect(depth).toContain(`<title>${shortVersion(missing)}: not run on this version</title>`);
-    for (const v of window.filter((x: string) => x !== missing)) {
-      expect(depth).not.toContain(`<title>${shortVersion(v)}: not run on this version</title>`);
+    for (const v of window) {
+      const title = `<title>${shortVersion(v)}: not run on this version</title>`;
+      if (missing.includes(v)) expect(depth).toContain(title);
+      else expect(depth).not.toContain(title);
     }
     // The rules mark the shipped decisions.
     expect(c["chart-recall"]?.wide).toContain("6.0.0 shipped EXP-0030");
@@ -359,6 +367,16 @@ describe("the scorecard from the real leaderboard", () => {
 });
 
 describe("the trajectory sentence names the version that made the change", () => {
+  it("keeps the trade-off sentence when the change has left the chart's window", () => {
+    // The live page's champion is the newest version; the change that cut the false alarms
+    // (6.0.0) stays explained however many versions follow it.
+    const newest = arenaVersions(board).at(-1) as string;
+    const page = unmark(
+      scorecardPage(buildScorecard(board, null, { champion: newest, changelog, baseline })),
+    );
+    expect(page).toMatch(/The rule that shipped in 6\.0\.0, decided by .*EXP-0030/);
+    expect(page).toContain("excludes 0: this is a real loss of detection");
+  });
   it("credits the first version with the new rate, not the newest one", () => {
     const page = unmark(
       scorecardPage(
@@ -520,7 +538,7 @@ describe("the claims markers (ADR 0121)", () => {
   });
   it("marks the body of every table, never its hand-written header", () => {
     // The recall table has a row for exactly the versions in the window, oldest first.
-    const window = arenaVersions(board).map(shortVersion);
+    const window = arenaVersions(board, 7, PINNED).map(shortVersion);
     expect(page).toContain(
       `<tbody ${LB}><tr><th scope="row">${window[0]}</th><td>0.633 [0.51, 0.74]</td><td>19 of 30</td></tr>`,
     );

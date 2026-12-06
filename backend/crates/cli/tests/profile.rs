@@ -131,6 +131,7 @@ async fn seed_profile(pool: &PgPool, games: usize) -> Uuid {
             queue,
             now: OffsetDateTime::now_utc,
             benchmark: profile::peer_benchmark::BenchmarkSource::Peers,
+            pipeline: profile::build_profile::PipelineSpec::champion(),
         },
         BuildProfilePayload {
             account_id: account,

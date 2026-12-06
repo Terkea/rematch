@@ -98,7 +98,10 @@ def check(message: str, doc: Any) -> None:
 
 
 def to_json(model: BaseModel) -> str:
-    return model.model_dump_json(by_alias=True)
+    # A request without a pipeline spec leaves the field out (the cli then runs the champion):
+    # the schema takes a spec object or no field, never null (ADR 0120).
+    exclude = {"pipeline"} if getattr(model, "pipeline", "absent") is None else None
+    return model.model_dump_json(by_alias=True, exclude=exclude)
 
 
 def call_raw(command: list[str], stdin: str, env: dict[str, str] | None = None) -> str:

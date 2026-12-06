@@ -116,6 +116,25 @@ pub fn posterior(k: f64, n: f64, mu: f64, n0: f64) -> BetaPosterior {
     }
 }
 
+/// The lower end of the posterior's `level` equal-tailed interval, widened to include the mean as
+/// [`posterior`]'s is. At [`INTERVAL_LEVEL`] it is `interval.low` itself, so the champion's flag
+/// reads exactly the interval it stores. Invalid shapes or a level outside `(0, 1)` give the mean.
+pub fn lower_bound(p: &BetaPosterior, level: f64) -> f64 {
+    if level == INTERVAL_LEVEL {
+        return p.interval.low;
+    }
+    if !(level > 0.0 && level < 1.0) {
+        return p.mean;
+    }
+    match p.dist() {
+        Some(d) => d
+            .quantile((1.0 - level) / 2.0)
+            .unwrap_or(p.mean)
+            .min(p.mean),
+        None => p.mean,
+    }
+}
+
 /// `P(theta > threshold)` under the posterior (TS `probAbove`), in `[0, 1]`. A NaN threshold or
 /// invalid shapes (only possible by editing the public fields) give 0: no confidence.
 pub fn prob_above(p: &BetaPosterior, threshold: f64) -> f64 {

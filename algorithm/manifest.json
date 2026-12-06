@@ -58,6 +58,22 @@
       },
       "validator_digest": "5693eae40fc2ede7d4de05ba0c402bd58b6657585df15e1d5bb53a8b07e509b0"
     },
+    "pipeline": {
+      "excess": {
+        "rule": "per_type_epl"
+      },
+      "flag": {
+        "level": 0.8,
+        "min_excess": 0.02,
+        "rule": "per_key"
+      },
+      "name": "champion",
+      "prior": {
+        "dispersion": true,
+        "effective_counts": true,
+        "prior_games": 2
+      }
+    },
     "profile": {
       "decisive_dw": 15,
       "detector_version": "tl-v1",
@@ -78,8 +94,8 @@
         ]
       },
       "source_digest": {
-        "backend/crates/profile-core/src": "99acbbd609f47c0b5240e02ab95ddb2d2f07f23de5cce38ac064ebee7af99f97",
-        "backend/crates/profile/src": "11c4390f279f39f93fc292852ec5b1e7b66e54608406d181edd47f0c8089409a"
+        "backend/crates/profile-core/src": "774d1a1a567403e1bf8fa8b744841a0883e0762acc6a95ff2fc3c86bff6ee3be",
+        "backend/crates/profile/src": "39035006e4c9a822f9d77ba444a664e335129e92a6cdb92d4b21e53e45b3a113"
       },
       "t_win": 85,
       "trajectory_rating_verdict": {
@@ -106,6 +122,6 @@
       "weekly_input_version": "weekly-input-v1"
     }
   },
-  "id": "algo-8.0.0+74ffe6b4a7e2",
-  "version": "8.0.0"
+  "id": "algo-8.0.1+f5133b5aceb1",
+  "version": "8.0.1"
 }

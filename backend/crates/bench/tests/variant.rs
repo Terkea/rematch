@@ -1,6 +1,5 @@
-//! `ALGO_VARIANT` side by side (ADR 0111): the variant's prior rule is process-wide, so these
-//! tests live in their own binary (their own process) and run one after another in one test, so no
-//! other build can see the rule while it is set.
+//! `ALGO_VARIANT` side by side (ADR 0111): the variant's spec (the champion with its prior rule,
+//! ADR 0120) builds the second account's profiles, and the main run keeps the champion's.
 
 use std::sync::Arc;
 
@@ -9,6 +8,7 @@ use bench::memo::MemoAnalyser;
 use bench::suite::{PlayerDef, Suite};
 use engine::Analyser;
 use engine::pool::{EnginePool, PoolOptions};
+use profile_core::pipeline::PipelineSpec;
 use profile_core::stats::variant::PriorRule;
 use sqlx::PgPool;
 
@@ -59,12 +59,17 @@ async fn side_by_side(pool: PgPool, rule: PriorRule) -> Option<Vec<bench::result
         memo: Arc::new(MemoAnalyser::new(inner, suite.nodes)),
         engines: 2,
         log: Box::new(|l| eprintln!("{l}")),
-        variant: Some(("test".to_owned(), rule)),
+        pipeline: PipelineSpec::champion(),
+        variant: Some((
+            "test".to_owned(),
+            PipelineSpec {
+                prior: rule,
+                ..PipelineSpec::champion()
+            },
+        )),
     };
     let players = harness.run(&suite).await.expect("suite runs");
     EnginePool::close(&engines).await;
-    // The process's rule is restored after every variant build.
-    assert_eq!(profile_core::stats::variant::current(), PriorRule::CHAMPION);
     Some(players)
 }
 

@@ -341,6 +341,7 @@ async fn run_pipeline(
         queue: Queue::new(pool.clone()),
         now: replay_now,
         benchmark: BenchmarkSource::Peers,
+        pipeline: profile::build_profile::PipelineSpec::champion(),
     };
     let mut recs = BTreeMap::new();
     for (account, _, tc) in &pairs {
@@ -355,9 +356,15 @@ async fn run_pipeline(
         .expect("build-profile");
     }
     for (account, user, tc) in &pairs {
-        let report = build_coaching_input_report(pool, *account, parse_tc(tc), NOW)
-            .await
-            .expect("coaching input");
+        let report = build_coaching_input_report(
+            pool,
+            *account,
+            parse_tc(tc),
+            NOW,
+            &profile::build_profile::PipelineSpec::champion(),
+        )
+        .await
+        .expect("coaching input");
         let drills: Vec<Value> = report
             .input
             .weaknesses

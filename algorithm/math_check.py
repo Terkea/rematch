@@ -172,7 +172,18 @@ def constants() -> dict:
 
     m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     comp = m["components"]
-    check("constants: manifest version", m["version"] == "8.0.0", m["id"])
+    check("constants: manifest version", m["version"] == "8.0.1", m["id"])
+    pipe = comp["pipeline"]
+    check(
+        "constants: the embedded champion pipeline is these constants (ADR 0120)",
+        pipe["name"] == "champion"
+        and pipe["flag"]
+        == {"rule": "per_key", "level": C["LEVEL"], "min_excess": C["RANK_MIN_EXCESS"]}
+        and pipe["excess"] == {"rule": "per_type_epl"}
+        and pipe["prior"]
+        == {"prior_games": C["PRIOR_GAMES"], "effective_counts": True, "dispersion": True},
+        json.dumps(pipe, sort_keys=True),
+    )
     check(
         "constants: ranking floor (manifest = priority.rs)",
         comp["recommendation"]["rank_min_excess_per_game"] == C["RANK_MIN_EXCESS"] == 0.02
@@ -636,6 +647,129 @@ def trainer_exact(n: int, p: float) -> float:
     return tot
 
 
+# ---- A6: the flagging rules (ADR 0120) ---------------------------------------------------------
+
+
+def holm(ps: list[float], alpha: float) -> set[int]:
+    """Holm's step-down: sorted ascending (ties by position), keep while p_(i) <= alpha/(m-i+1)."""
+    order = sorted(range(len(ps)), key=lambda i: (ps[i], i))
+    m, keep = len(ps), set()
+    for r, i in enumerate(order, start=1):
+        if ps[i] > alpha / (m - r + 1):
+            break
+        keep.add(i)
+    return keep
+
+
+def bh(ps: list[float], q: float) -> set[int]:
+    """Benjamini-Hochberg's step-up: the k smallest for the largest k with p_(k) <= k q / m."""
+    order = sorted(range(len(ps)), key=lambda i: (ps[i], i))
+    m = len(ps)
+    k = max((r for r, i in enumerate(order, start=1) if ps[i] <= r * q / m), default=0)
+    return set(order[:k])
+
+
+KEY_ORDER = ["W1", "W2", "W3.shallow", "W3.deep", "W4.missed", "W4.allowed", "W5", "W6", "W7.traps",
+             "W7.prep", "W8.basics", "W8.advanced", "W9a", "W9b", "W9c", "W10", "W11"]
+
+
+def flagging() -> None:
+    # The hand-computed families of backend/crates/profile-core/tests/flag_family.rs (m = 17).
+    fam = [0.0035, 0.5, 0.001, 0.02, 0.004, 0.002] + [1.0] * 11
+    names = lambda sel: sorted((KEY_ORDER[i] for i in sel), key=KEY_ORDER.index)
+    check("A6 flagging: Holm at 0.05 on the hand family", names(holm(fam, 0.05)) == ["W3.shallow", "W4.allowed"],
+          "thresholds 0.05/17, 0.05/16, 0.05/15 = 0.00294, 0.00313, 0.00333")
+    check("A6 flagging: BH at 0.05 on the hand family", names(bh(fam, 0.05)) == ["W1", "W3.shallow", "W4.missed", "W4.allowed"],
+          "thresholds k 0.05/17 = 0.00294 ... 0.01471")
+    up = [0.004, 0.005, 0.008, 0.0115] + [1.0] * 13
+    check("A6 flagging: BH steps up where Holm keeps none", holm(up, 0.05) == set() and names(bh(up, 0.05)) == ["W1", "W2", "W3.shallow", "W3.deep"])
+    floor = [e for e in names(bh(fam, 0.05)) if e != "W3.shallow"]
+    check("A6 flagging: the floor applies after the selection, m unchanged", floor == ["W1", "W4.missed", "W4.allowed"])
+
+    # Against statsmodels' implementations, on random families with ties and ones.
+    from statsmodels.stats.multitest import multipletests
+    rng = np.random.default_rng(1206)
+    agree, fdr_ok, families = True, True, 2000
+    for _ in range(families):
+        m = 17
+        ps = np.where(rng.random(m) < 0.3, 1.0, np.round(rng.random(m) ** 3, 4)).tolist()
+        for a in (0.05, 0.2):
+            sm_h = set(np.flatnonzero(multipletests(ps, alpha=a, method="holm")[0]).tolist())
+            sm_b = set(np.flatnonzero(multipletests(ps, alpha=a, method="fdr_bh")[0]).tolist())
+            agree &= holm(ps, a) == sm_h and bh(ps, a) == sm_b
+            sel = bh(ps, a)
+            # A6(e): the posterior expected false share of BH's selection is at most k q / m <= q.
+            if sel:
+                fdr_ok &= float(np.mean([ps[i] for i in sel])) <= len(sel) * a / m + 1e-15
+    check("A6 flagging: Holm and BH = statsmodels' holm and fdr_bh", agree, f"{families} random 17-key families, alpha 0.05 and 0.2")
+    check("A6(e) grid: BH's mean selected p <= k q / m <= q", fdr_ok, f"{families} families")
+
+    # per_key = the 8.0.0 rule, written out, on every golden estimate.
+    res = json.loads((ROOT / "lab" / "fixtures" / "golden" / "profile-response.json").read_text(encoding="utf-8"))
+    ok, n_est, ranked = True, 0, []
+    for pl in res["players"]:
+        ests = pl["estimates"]
+        for e in ests:
+            old = (e["reason"] == "ok" and e["bandMedian"] is not None and e["posterior"]["interval"]["low"] > e["bandMedian"]
+                   and e["excess"] >= C["RANK_MIN_EXCESS"])
+            ok &= e["credible"] == old
+            n_est += 1
+        ps = [1 - e["confidence"] if e["reason"] == "ok" else 1.0 for e in ests]
+        holm_flags = {i for i in holm(ps, 0.05) if ests[i]["excess"] >= C["RANK_MIN_EXCESS"]}
+        ok &= holm_flags == {i for i, e in enumerate(ests) if e["credible"]}
+        ranked += [f"{pl['id']} {ests[i]['key']}" for i in sorted(holm_flags)]
+    check("A6 flagging: per_key = the 8.0.0 rule on the golden profile, and Holm at 0.05 keeps the same", ok and n_est == 34,
+          f"{n_est} estimates, flagged {ranked}")
+
+    # A6(d): the surrogate and the exact one-sided binomial p-value, on a grid.
+    grid_ok, worst = True, 0.0
+    for n in (5, 20, 60, 200):
+        for k in range(1, n + 1):
+            for nu in (0.01, 0.05, 0.2, 0.5):
+                exact = float(stats.binom.sf(k - 1, n, nu))  # P(Bin(n, nu) >= k)
+                unif = float(stats.beta.cdf(nu, k + 1, n - k + 1))  # flat prior
+                edge = float(stats.beta.cdf(nu, k, n - k + 1))  # Beta(0, 1)
+                grid_ok &= math.isclose(unif, float(stats.binom.sf(k, n + 1, nu)), rel_tol=1e-9, abs_tol=1e-300)
+                grid_ok &= unif <= exact * (1 + 1e-9) and math.isclose(edge, exact, rel_tol=1e-8, abs_tol=1e-300)
+                worst = max(worst, exact - unif)
+    check("A6(d) grid: F(nu) under Beta(1, 1) = P(Bin(n+1, nu) >= k+1) <= P(Bin(n, nu) >= k) = F(nu) under Beta(0, 1)",
+          grid_ok, f"n in 5, 20, 60, 200; largest gap {worst:.3f}")
+
+    # A6(d), simulated: the size of {p <= u} at theta = nu.
+    rng = np.random.default_rng(20261206)
+    nu, reps = 0.02, 200_000
+
+    def size(n: int, s0: float, mu: float, u: float) -> tuple[float, float]:
+        k = rng.binomial(n, nu, reps)
+        pv = stats.beta.cdf(nu, s0 * mu + k, s0 * (1 - mu) + n - k)
+        r = float(np.mean(pv <= u))
+        return r, math.sqrt(max(r * (1 - r), 1e-12) / reps)
+
+    for n, g in ((60, 30), (400, 40), (2000, 100)):
+        r, se = size(n, 2 * n / g, nu, 0.05)
+        check(f"A6(d) simulation: n {n}, capped prior at the median, P(p <= 0.05 | theta = nu) <= 0.05", r <= 0.05 + 4 * se, f"{r:.4f}")
+    r, se = size(400, 300, 1.5 * nu, 0.05)
+    check("A6(d) simulation: a strong prior above the median makes p anti-conservative", r > 0.05 + 4 * se,
+          f"n 400, s0 300, prior mean 1.5 nu: P(p <= 0.05 | theta = nu) = {r:.4f}")
+    # Over-dispersion the rule does not divide out: per-game rates Beta(nu c, (1 - nu) c), c = 5.
+    th = rng.beta(nu * 5, (1 - nu) * 5, (reps, 40))
+    k = rng.binomial(10, th).sum(1)
+    pv = stats.beta.cdf(nu, 20 * nu + k, 20 * (1 - nu) + 400 - k)
+    r = float(np.mean(pv <= 0.05))
+    check("A6(d) simulation: over-dispersion left in the data makes p anti-conservative", r > 0.05 + 4 * math.sqrt(0.05 * 0.95 / reps),
+          f"40 games of 10 chances, phi not divided out: P(p <= 0.05 | theta = nu) = {r:.4f}")
+    # The Bayesian calibration: with theta from the prior, P(theta <= nu | p <= u) = E[p | p <= u].
+    a0, b0, n = 20 * nu, 20 * (1 - nu), 400
+    th = rng.beta(a0, b0, reps)
+    k = rng.binomial(n, th)
+    pv = stats.beta.cdf(nu, a0 + k, b0 + n - k)
+    sel = pv <= 0.05
+    share, bound = float(np.mean(th[sel] <= nu)), float(np.mean(pv[sel]))
+    se = math.sqrt(share * (1 - share) / sel.sum())
+    check("A6(d) simulation: P(theta <= nu | p <= 0.05) = E[p | p <= 0.05] < 0.05", abs(share - bound) < 4 * se and share < 0.05,
+          f"{share:.4f} against {bound:.4f}, {int(sel.sum())} draws")
+
+
 # ---- 4. build: the golden responses, recomputed -----------------------------------------------
 
 KEYMAP = {"W1": "W1", "W5": "W5", "W9b": "W9b", "W4.missed": "W4Missed"}
@@ -1092,6 +1226,7 @@ def main() -> int:
     simulation()
     bocpd_exact()
     build(n0)
+    flagging()
     numbers()
     kpi_checks()
     print(f"\n{PASSES} passed, {len(FAILURES)} failed")

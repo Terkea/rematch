@@ -8,6 +8,7 @@ pub mod features;
 pub mod kpi;
 pub mod motifs;
 pub mod openings;
+pub mod pipeline;
 pub mod stats;
 pub mod timeline;
 pub mod types;

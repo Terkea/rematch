@@ -1513,7 +1513,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/variant.rs:16 (the variant name algo-1; an identifier, not a quantity)"
+      "note": "backend/crates/profile-core/src/stats/variant.rs:17 (the variant name algo-1; an identifier, not a quantity)"
     },
     {
       "quote": "its remaining case is W1 at 30 games",

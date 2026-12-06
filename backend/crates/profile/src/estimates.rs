@@ -21,9 +21,11 @@ use std::collections::BTreeMap;
 
 use chess_core::TimeClass;
 use db::profile_rows::WeaknessEstimateRow;
+use profile_core::pipeline::PipelineSpec;
 use profile_core::stats::priority::{
-    EstimateInput, EstimateReason, WINDOW_DAYS, WeaknessEstimate, estimate_weakness,
-    estimate_weakness_against_model, model_baseline,
+    EstimateInput, EstimateReason, WINDOW_DAYS, WeaknessEstimate,
+    estimate_weakness_against_model_unflagged_by, estimate_weakness_unflagged_by, flag_family,
+    model_baseline,
 };
 use profile_core::timeline::series::SeriesPoint;
 use profile_core::types::{
@@ -100,6 +102,9 @@ pub fn with_model_baselines(
 
 /// One estimate per binomial key, in key order. `model` holds the evaluation baselines
 /// ([`model_baselines`]); a key uses its row only when `reference` exists and lacks the key.
+/// Every estimate runs `spec`'s stages (ADR 0120; production passes the champion), and the
+/// flagging pass ([`flag_family`]) decides `credible` and the priority once all the keys are
+/// estimated, so the family is the side's 17 rankable keys.
 pub fn compute_estimates(
     series: &BTreeMap<SeriesKey, Vec<SeriesPoint>>,
     games_in_window: u32,
@@ -107,8 +112,9 @@ pub fn compute_estimates(
     reference: Option<&BandReference>,
     model: &BTreeMap<WeaknessKey, BandReferenceStat>,
     now: OffsetDateTime,
+    spec: &PipelineSpec,
 ) -> Vec<WeaknessEstimate> {
-    binomial_keys()
+    let mut estimates: Vec<WeaknessEstimate> = binomial_keys()
         .map(|key| {
             let points: Vec<(f64, f64, f64, f64)> = series
                 .get(&SeriesKey::Weakness(key))
@@ -139,12 +145,14 @@ pub fn compute_estimates(
                 fatigue: 0.0,
             };
             if modelled.is_some() {
-                estimate_weakness_against_model(&input)
+                estimate_weakness_against_model_unflagged_by(&input, spec)
             } else {
-                estimate_weakness(&input)
+                estimate_weakness_unflagged_by(&input, spec)
             }
         })
-        .collect()
+        .collect();
+    flag_family(&mut estimates, &spec.flag);
+    estimates
 }
 
 /// The `weakness_estimates` row of an estimate of `side`, with the timeline's state and `P_imp`

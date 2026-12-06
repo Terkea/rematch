@@ -8,7 +8,8 @@
 //      only a source digest changed and the replay goldens did not;
 //   3. algorithm/CHANGELOG.md has no `## <id>` heading for the manifest's id;
 //   4. algorithm/MATH.md has no `## algo-X.Y.Z` section for a version in the changelog, so no
-//      version ships without its maths (ADR 0118).
+//      version ships without its maths (ADR 0118);
+//   5. algorithm/pipelines/champion.json is not the manifest's `components.pipeline` (ADR 0120).
 // That the manifest matches the code is the Rust test's job (backend/crates/algo/tests).
 // Run: node scripts/algorithm/check.mjs. Its tests: node scripts/algorithm/test-check.mjs.
 // No dependencies.
@@ -62,6 +63,14 @@ export function requiredBump(base, head, goldensChanged) {
   let need = "none";
   for (const p of paths) {
     const [layer, field] = p.split(".");
+    // The pipeline spec (ADR 0120) names stages whose output the replay goldens prove. Its first
+    // embedding only describes what already ran (patch, with the goldens byte-identical); any
+    // later change to the champion's spec can change the output (major).
+    if (layer === PIPELINE_LAYER) {
+      const level = base.components?.[PIPELINE_LAYER] === undefined ? "patch" : "major";
+      if (RANK[level] > RANK[need]) need = level;
+      continue;
+    }
     const level = OUTPUT_LAYERS.includes(layer)
       ? field === "source_digest"
         ? "patch"
@@ -148,6 +157,31 @@ export function check({ base, head, changelog, goldensChanged, math }) {
     );
   }
   return errors;
+}
+
+// ---- The champion's pipeline spec (ADR 0120) ---------------------------------------------------
+
+export const PIPELINE_LAYER = "pipeline";
+export const CHAMPION_PIPELINE = "algorithm/pipelines/champion.json";
+
+/**
+ * The champion's spec file must be the manifest's `components.pipeline` (both written by
+ * `cli algo manifest --write`). `champion` is the file's parsed JSON, or null when it is missing.
+ */
+export function pipelineProblems({ head, champion }) {
+  const embedded = head.components?.[PIPELINE_LAYER];
+  if (embedded === undefined) return [];
+  if (champion === null) {
+    return [
+      `${CHAMPION_PIPELINE} is missing; write it with \`cargo run -p cli -- algo manifest --write\``,
+    ];
+  }
+  if (canonical(champion) !== canonical(embedded)) {
+    return [
+      `${CHAMPION_PIPELINE} is not the manifest's components.pipeline; rewrite both with \`cargo run -p cli -- algo manifest --write\``,
+    ];
+  }
+  return [];
 }
 
 // ---- G12: the README's prose moves with the algorithm (ADR 0121) ------------------------------
@@ -245,7 +279,10 @@ export function proseProblems({ base, head, touchMap, readmeBase, readmeHead, ch
 //                change: change it only by measuring it.
 export const MEASURED = "algorithm/measured.json";
 
-/** The numeric facts by dotted path, `*_version` fields excluded. */
+/**
+ * The numeric parameters by dotted path: the engine facts and the pipeline spec's (ADR 0120).
+ * `*_version` fields are labels; a spec's names and switches are not numbers.
+ */
 export function engineParams(manifest) {
   const out = {};
   const walk = (o, path) => {
@@ -256,6 +293,7 @@ export function engineParams(manifest) {
     }
   };
   walk(manifest.components?.facts ?? {}, "facts");
+  walk(manifest.components?.pipeline ?? {}, "pipeline");
   return out;
 }
 
@@ -344,6 +382,13 @@ function main() {
     console.log(`algorithm check: no manifest at ${ref}; checking the manifest on its own`);
   }
   const errors = check({ base, head, changelog, goldensChanged, math });
+  const championPath = join(root, CHAMPION_PIPELINE);
+  errors.push(
+    ...pipelineProblems({
+      head,
+      champion: existsSync(championPath) ? JSON.parse(readFileSync(championPath, "utf8")) : null,
+    }),
+  );
   let readmeBase = null;
   try {
     readmeBase = git(["show", `${ref}:README.md`], root);

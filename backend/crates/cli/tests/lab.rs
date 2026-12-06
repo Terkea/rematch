@@ -104,6 +104,192 @@ fn profile_and_rank_match_the_golden_files() {
     );
 }
 
+/// ADR 0120: `--pipeline algorithm/pipelines/champion.json` is the default call, byte for byte,
+/// and so is a request that names the champion itself.
+#[test]
+fn the_champion_pipeline_file_reproduces_the_default_output() {
+    use cli::lab_cmd::{Selected, run_pure_with, select};
+    let file = algo::repo_root().join(algo::CHAMPION_PIPELINE_PATH);
+    let argv = [
+        "lab".to_owned(),
+        "profile".to_owned(),
+        "--pipeline".to_owned(),
+        file.display().to_string(),
+    ];
+    let (cmd, sel) = select(&argv, &|_| None).expect("the champion file is a spec");
+    assert_eq!(cmd, "profile");
+    assert_eq!(sel, Selected::champion());
+    assert_eq!(sel.algorithm_id, algorithm_id());
+
+    let request = read("fixtures/profile-request.json");
+    let default = run_pure("profile", &request).unwrap();
+    assert_eq!(run_pure_with("profile", &request, &sel).unwrap(), default);
+    let rank = run_pure("rank", &default).unwrap();
+    assert_eq!(run_pure_with("rank", &default, &sel).unwrap(), rank);
+
+    let mut named: Value = serde_json::from_str(&request).unwrap();
+    named["pipeline"] = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    let named = named.to_string();
+    assert_valid("ProfileRequest", &named);
+    assert_eq!(run_pure("profile", &named).unwrap(), default);
+}
+
+/// A spec's responses stamp its own id; the request's spec wins over `--pipeline`; the
+/// `ALGO_VARIANT` shim computes what the same prior in a spec computes, stamped with the build's
+/// id as before (frozen analyses compare it with `cli algo show`).
+#[test]
+fn a_spec_runs_its_stages_and_stamps_its_own_id() {
+    use bench::pipeline::PipelineSpec;
+    use bench::variant::PriorRule;
+    use cli::lab_cmd::{Selected, run_pure_with, select, spec_id};
+    let request = read("fixtures/profile-request.json");
+    let default: Value = serde_json::from_str(&run_pure("profile", &request).unwrap()).unwrap();
+
+    let algo1 = PipelineSpec {
+        name: "algo-1".to_owned(),
+        prior: PriorRule::ALGO_1,
+        ..PipelineSpec::champion()
+    };
+    let mut req: Value = serde_json::from_str(&request).unwrap();
+    req["pipeline"] = serde_json::to_value(&algo1).unwrap();
+    let by_spec: Value =
+        serde_json::from_str(&run_pure("profile", &req.to_string()).unwrap()).unwrap();
+    let id = spec_id(&algo1).unwrap();
+    assert_ne!(id, algorithm_id());
+    assert!(id.starts_with(&format!("algo-{}+", algo::VERSION)), "{id}");
+    assert_eq!(by_spec["algorithm_id"], json!(id));
+    assert_ne!(by_spec["players"], default["players"]);
+
+    // The request's spec wins over the call's.
+    let strict = Selected::of(PipelineSpec {
+        name: "strict".to_owned(),
+        ..PipelineSpec::champion()
+    })
+    .unwrap();
+    let over: Value =
+        serde_json::from_str(&run_pure_with("profile", &req.to_string(), &strict).unwrap())
+            .unwrap();
+    assert_eq!(over, by_spec);
+
+    // The shim: the same estimates, the build's id.
+    let argv = ["lab".to_owned(), "profile".to_owned()];
+    let (_, shim) = select(&argv, &|k| {
+        (k == "ALGO_VARIANT").then(|| "algo-1".to_owned())
+    })
+    .unwrap();
+    assert_eq!(shim.spec.prior, PriorRule::ALGO_1);
+    assert_eq!(shim.algorithm_id, algorithm_id());
+    let by_shim: Value =
+        serde_json::from_str(&run_pure_with("profile", &request, &shim).unwrap()).unwrap();
+    assert_eq!(by_shim["players"], by_spec["players"]);
+    assert_eq!(by_shim["algorithm_id"], json!(algorithm_id()));
+
+    // --pipeline with ALGO_VARIANT, a missing file and a bad spec are refused.
+    let file = algo::repo_root().join(algo::CHAMPION_PIPELINE_PATH);
+    let with_file = |f: &str| {
+        [
+            "lab".to_owned(),
+            "profile".to_owned(),
+            "--pipeline".to_owned(),
+            f.to_owned(),
+        ]
+    };
+    let both = select(&with_file(&file.display().to_string()), &|k| {
+        (k == "ALGO_VARIANT").then(|| "champion".to_owned())
+    });
+    assert!(both.unwrap_err().contains("not both"));
+    assert!(select(&with_file("/no/such/spec.json"), &|_| None).is_err());
+    let mut bad = req.clone();
+    bad["pipeline"]["flag"]["level"] = json!(1.5);
+    assert!(run_pure("profile", &bad.to_string()).is_err());
+    assert!(
+        select(
+            &["lab".to_owned(), "profile".to_owned(), "--fast".to_owned()],
+            &|_| None
+        )
+        .is_err()
+    );
+}
+
+/// The flagging seam (ADR 0120): `rank` flags the estimates again under the spec's rule, and
+/// `profile` flags each player's 17 keys together.
+/// - On the fixture, `lab-hangs`' W1 has a posterior chance of being at or below the median far
+///   below 0.05 / 17, so Holm at 0.05 keeps it, and every flag is the champion's.
+/// - With W1's confidence set to 0.95 (its posterior, so its 80% range, unchanged), the champion
+///   still ranks it, since its range lies above the median. Holm at 0.05 needs p <= 0.05 / 17 =
+///   0.0029, and p = 0.05, so W1 is dropped and the focus is general; BH at 0.05 has the same
+///   first threshold. Holm at 0.9 (0.9 / 17 = 0.053) keeps it.
+#[test]
+fn a_family_spec_changes_the_flags_where_it_should() {
+    use bench::pipeline::{FlagRule, PipelineSpec};
+    use cli::lab_cmd::{Selected, run_pure_with};
+    let spec = |name: &str, flag: FlagRule| {
+        Selected::of(PipelineSpec {
+            name: name.to_owned(),
+            flag,
+            ..PipelineSpec::champion()
+        })
+        .unwrap()
+    };
+    let holm = |alpha| {
+        spec(
+            "holm",
+            FlagRule::Holm {
+                alpha,
+                min_excess: 0.02,
+            },
+        )
+    };
+    let bh = spec(
+        "bh",
+        FlagRule::Bh {
+            q: 0.05,
+            min_excess: 0.02,
+        },
+    );
+    let request = read("fixtures/profile-request.json");
+    let default: Value = serde_json::from_str(&run_pure("profile", &request).unwrap()).unwrap();
+    let by_holm: Value =
+        serde_json::from_str(&run_pure_with("profile", &request, &holm(0.05)).unwrap()).unwrap();
+    assert_eq!(by_holm["players"], default["players"]);
+    assert_ne!(by_holm["algorithm_id"], default["algorithm_id"]);
+    let w1 = &default["players"][0]["estimates"][0];
+    assert_eq!(w1["key"], json!("W1"));
+    assert_eq!(w1["credible"], json!(true));
+    assert!(
+        1.0 - w1["confidence"].as_f64().unwrap() < 0.05 / 17.0,
+        "{w1}"
+    );
+
+    // W1 at confidence 0.95.
+    let mut weak = default.clone();
+    weak["players"][0]["estimates"][0]["confidence"] = json!(0.95);
+    let weak = weak.to_string();
+    assert_valid("RankRequest", &weak);
+    let ranked = |sel: &Selected| -> Value {
+        let out: Value = serde_json::from_str(&run_pure_with("rank", &weak, sel).unwrap()).unwrap();
+        out["players"][0].clone()
+    };
+    let champion = ranked(&Selected::champion());
+    assert_eq!(champion["ranked"][0]["id"], json!("W1"));
+    assert_eq!(champion["focuses"], json!(["W1"]));
+    for sel in [holm(0.05), bh] {
+        let p = ranked(&sel);
+        assert_eq!(p["ranked"], json!([]), "{:?}", sel.spec.flag);
+        assert_eq!(p["focuses"], json!(["general"]), "{:?}", sel.spec.flag);
+    }
+    assert_eq!(ranked(&holm(0.9))["ranked"][0]["id"], json!("W1"));
+
+    // A request's own family spec validates and wins over the call's.
+    let mut named: Value = serde_json::from_str(&weak).unwrap();
+    named["pipeline"] = serde_json::to_value(&holm(0.05).spec).unwrap();
+    let named = named.to_string();
+    assert_valid("RankRequest", &named);
+    let out: Value = serde_json::from_str(&run_pure("rank", &named).unwrap()).unwrap();
+    assert_eq!(out["players"][0]["ranked"], json!([]));
+    assert_eq!(out["algorithm_id"], json!(holm(0.05).algorithm_id));
+}
+
 #[test]
 fn the_same_request_gives_the_same_bytes() {
     let request = read("fixtures/profile-request.json");
@@ -268,6 +454,7 @@ async fn analyse_is_deterministic_and_its_facts_reproduce_the_build() {
         schema_version: SCHEMA_VERSION.to_owned(),
         nodes: Some(NODES),
         engines: Some(2),
+        pipeline: None,
         players: vec![AnalysePlayer {
             id: "p1".to_owned(),
             now: None,
@@ -281,9 +468,15 @@ async fn analyse_is_deterministic_and_its_facts_reproduce_the_build() {
         stockfish,
     };
     let run = || async {
-        let r = analyse(&req, &opts, algorithm_id(), Box::new(|_| {}))
-            .await
-            .expect("analyse");
+        let r = analyse(
+            &req,
+            &opts,
+            &bench::pipeline::PipelineSpec::champion(),
+            algorithm_id(),
+            Box::new(|_| {}),
+        )
+        .await
+        .expect("analyse");
         to_output(&r).unwrap()
     };
     let a = run().await;

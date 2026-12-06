@@ -42,6 +42,21 @@
       "value": 1000,
       "fixed_by": "ADR-R2-13",
       "note": "the bottom of Maia-2's rating buckets; the service clamps to it"
+    },
+    "pipeline.flag.level": {
+      "value": 0.8,
+      "fixed_by": "ADR 0101",
+      "note": "ADR 0101 Decision 4 (the ranking floor) flags an estimate when its 80% interval's lower end lies above the benchmark median"
+    },
+    "pipeline.flag.min_excess": {
+      "value": 0.02,
+      "measured_by": "EXP-0038",
+      "note": "EXP-0038 found no single floor that cuts false weaknesses without losing real ones; the floor stays at 0.02"
+    },
+    "pipeline.prior.prior_games": {
+      "value": 2,
+      "measured_by": "EXP-0006",
+      "note": "the prior worth at most two of the player's games kept the 80% ranges covering the truth 75% to 85% of the time on all 20 cells"
     }
   }
 }
