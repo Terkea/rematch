@@ -4799,7 +4799,7 @@
       "  evidence stops most planted missed mates and low-clock blunders; the floor and the",
       "  points-a-game ranking are further walls for W9b; removing the gate would newly flag about",
       "  0.057 of clean players at 30 games against a margin of 0.01 (a planning model). The owner chose",
-      "  to record the diagnosis and not run it. The follow-up is EXP-0043.",
+      "  to record the diagnosis and not run it. The follow-up is EXP-0044.",
       "- Decision it informs: whether the champion (algo-8.0.1) gets a rule that lets a strong flaw in",
       "  a key with few chances a game rank, so T2 can score NS-2. T2's first run on real Lichess games",
       "  (#243) stopped at its planted control P1: with a flaw planted only in keys production can rank,",
@@ -4857,7 +4857,7 @@
     ]
   },
   {
-    "title": "EXP-0043: a per-key minimum evidence for rare-chance keys, screened on T2",
+    "title": "EXP-0044: a per-key minimum evidence for rare-chance keys, screened on T2",
     "milestone": "v0.3 The evaluation lab",
     "parent": "Epic: the scientific method for the algorithm",
     "size": "M",
