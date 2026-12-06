@@ -1,6 +1,6 @@
 {
   "schema": "recheck-v1",
-  "hash": "18ff592c1a15ed496126d562fc683d6e3a789ec97e6f57774cb8c2359cf058f0",
+  "hash": "97a591db031aa229c89e39b84a179f881c0210025d214fa304a9f333048ed422",
   "claims": [
     {
       "path": "lab/experiments/EXP-0041/decision.md",
@@ -665,6 +665,27 @@
       "quote": "0.045 (`math.md#Result 11`).",
       "value": 11,
       "source": "math_check:EXP-0041:P7 the results math.md proves:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0041/decision.md",
+      "quote": "pays the divisor of 17.",
+      "value": 17,
+      "source": "math_check:EXP-0041:P1 the product's constants:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0041/decision.md",
+      "quote": "on the profile, 17 always.",
+      "value": 17,
+      "source": "math_check:EXP-0041:P1 the product's constants:",
+      "rounding": "exact"
+    },
+    {
+      "path": "lab/experiments/EXP-0041/decision.md",
+      "quote": "against α/17, where only",
+      "value": 17,
+      "source": "math_check:EXP-0041:P1 the product's constants:",
       "rounding": "exact"
     },
     {
@@ -1672,7 +1693,7 @@
   "files": [
     {
       "path": "lab/experiments/EXP-0041/preregistration.md",
-      "text_sha256": "adf5877195f9b0a9d3fc00cfaa6ca3812a34184edbd87337f86f288bdc93efe1"
+      "text_sha256": "51010641e6eb538b679a91ca05c2acc380e21c3da52af571292e1b7e54cfdd8d"
     }
   ]
 }
