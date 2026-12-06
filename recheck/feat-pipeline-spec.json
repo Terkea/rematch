@@ -1,0 +1,222 @@
+{
+  "schema": "recheck-v1",
+  "hash": "3d38b420451b06bbeea3ece161f83ca9b6b462aae65836cb9e75c899b0e0a511",
+  "claims": [
+    {
+      "path": "README.md",
+      "quote": "flat $\\operatorname{Beta}(1, 1)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "$W \\ge 85$, and the win",
+      "value": 85,
+      "source": "json:algorithm/manifest.json#/components/profile/t_win",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "lose at most 0.15 of a point",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "\\min(0.15/e,\\ 1)$",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "$e\\theta - 0.15$",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "Because 0.15 is",
+      "value": 0.15,
+      "source": "json:algorithm/manifest.json#/components/recommendation/model_loss_per_winning_episode",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "its 80% range entirely",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "README.md",
+      "quote": "at least 0.02 points per game above it",
+      "value": 0.02,
+      "source": "json:algorithm/manifest.json#/components/recommendation/rank_min_excess_per_game",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on its own when its 80% interval lies",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "is at least 0.02 points a game",
+      "value": 0.02,
+      "source": "json:algorithm/pipelines/champion.json#/flag/min_excess",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "the p-value surrogate `1 - confidence`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "on 4,000 seeded random profiles",
+      "value": 4000,
+      "source": "literal:4000",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "forces the flat `Beta(1, 1)`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "forces the flat `Beta(1, 1)`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "W5 was ranked for 322 of",
+      "value": 322,
+      "source": "json:lab/experiments/EXP-0040/results.json#/clean/30/w5/reference/flagged",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "of 12,288 simulated clean players",
+      "value": 12288,
+      "source": "json:lab/experiments/EXP-0040/results.json#/clean/30/w5/reference/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "clean players at 30 games;",
+      "value": 30,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/clean_games/0",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "prior it was 154,",
+      "value": 154,
+      "source": "json:lab/experiments/EXP-0040/results.json#/clean/30/w5/candidate/flagged",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "of its interval, 0.0147,",
+      "value": 0.0147,
+      "source": "json:lab/experiments/EXP-0040/results.json#/w5_upper",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "EXP-0040's bar of 0.02",
+      "value": 0.02,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/bar",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "recall at 2 of a W5 flaw",
+      "value": 2,
+      "source": "literal:2",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "flaw costing 0.06 points a game",
+      "value": 0.06,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/guard_excess",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "fell from 0.821 to",
+      "value": 0.821,
+      "source": "json:lab/experiments/EXP-0040/results.json#/guard/80/reference",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "to 0.736 at 80 games",
+      "value": 0.736,
+      "source": "json:lab/experiments/EXP-0040/results.json#/guard/80/candidate",
+      "rounding": "3dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "to 0.736 at 80 games",
+      "value": 80,
+      "source": "json:lab/experiments/EXP-0040/results.json#/design/guard_games/1",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "All 32,256 of EXP-0040's builds",
+      "value": 32256,
+      "source": "json:lab/experiments/EXP-0040/dev/ship_check.json#/players",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "posterior mean falls from 0.2703",
+      "value": 0.2703,
+      "source": "literal:0.2703",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "from 0.2703 to 0.2426",
+      "value": 0.2426,
+      "source": "json:lab/fixtures/golden/profile-response.json#/players/0/estimates/6/posterior/mean",
+      "rounding": "4dp"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "its 80% range now reaches",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact"
+    },
+    {
+      "path": "algorithm/CHANGELOG.md",
+      "quote": "below the baseline of 0.15",
+      "value": 0.15,
+      "source": "json:lab/fixtures/golden/profile-response.json#/players/0/estimates/6/bandMedian",
+      "rounding": "exact"
+    }
+  ],
+  "files": [
+    {
+      "path": "lab/experiments/EXP-0040/preregistration.md",
+      "text_sha256": "7c19e7c0f837a664862c7503ae897b300200b4c8b206c462248fbd288cb1e30c"
+    }
+  ]
+}
