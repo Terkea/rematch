@@ -1,0 +1,101 @@
+{
+  "algorithm_id": "algo-8.0.1+f5133b5aceb1",
+  "build_seconds": 3352.9,
+  "count": {
+    "flow": {
+      "and_below_2000": 6786,
+      "and_post_40_analysed": 8039,
+      "in_range_pre": 559767,
+      "pre_30_analysed": 21325
+    },
+    "games": {
+      "post_read_at_most": 318894,
+      "pre_analysed": 471179,
+      "reference_at_most": 144720
+    },
+    "inputs": {
+      "exp29-cohort/2026-02/players.jsonl": "51864e949874fb5fe6f9cf31f777ca2032fa857c09dc77656287830de89b822b",
+      "exp29-cohort/2026-03/players.jsonl": "c3ef2fcb902ad7eaa1432c7c005fc47833cee97dae6d28ae25d83276f0dc18bd"
+    },
+    "pool_by_band": {
+      "B0": 208,
+      "B1": 1528,
+      "B2": 2849,
+      "B3": 2201
+    },
+    "post": "2026-03",
+    "pre": "2026-02",
+    "ranges": [
+      [
+        0.3,
+        0.9
+      ]
+    ],
+    "reference_by_band": {
+      "B0": 2000,
+      "B1": 2000,
+      "B2": 2000,
+      "B3": 2000
+    },
+    "reference_candidates_by_band": {
+      "B0": 4819,
+      "B1": 20667,
+      "B2": 29793,
+      "B3": 17948
+    },
+    "split": "dev",
+    "t": "2026-03-01T00:00:00Z"
+  },
+  "keys": [
+    "W4.missed",
+    "W4.allowed",
+    "W5",
+    "W6",
+    "W7.traps",
+    "W7.prep",
+    "W9a",
+    "W9b"
+  ],
+  "observe": {
+    "games_failed": 132,
+    "games_not_standard": 0,
+    "games_observed": 895592,
+    "games_sent_post": 305409,
+    "games_sent_pre": 448446,
+    "games_sent_ref": 141869,
+    "lines_post": 2756845,
+    "lines_pre": 2660189,
+    "sides_post": 318858,
+    "sides_pre": 471106,
+    "sides_ref": 144689,
+    "start_inversion_max_s_post": 276,
+    "start_inversion_max_s_pre": 336,
+    "start_inversions_post": 1574290,
+    "start_inversions_pre": 1494086
+  },
+  "post": "2026-03",
+  "pre": "2026-02",
+  "ranges": [
+    [
+      0.3,
+      0.9
+    ]
+  ],
+  "schema": "t2-ns2-tables-v1",
+  "split": "dev",
+  "t": "2026-03-01T00:00:00Z",
+  "tables": {
+    "reference.json": "90348765a18ee4115dff585587d3ed09c7002d2045d55bbf11a36fc9ea7225f5",
+    "units.jsonl.gz": "90ad56a33a404b4b6d7a2657def64b940bb0ffebb7510d91c855b6de5e674b5a"
+  },
+  "units": {
+    "no_points_lost_after_t": 6,
+    "pool_never_observed": 0,
+    "unit": 6780,
+    "units_B0": 208,
+    "units_B1": 1528,
+    "units_B2": 2847,
+    "units_B3": 2197
+  },
+  "window_rule": "pre: pre-month file, start < t, every analysed game; post: post-month file, start >= t, the first 48 in file order observed, the first 40 by (start, id) kept; reference: pre month, players outside the pool, 2000 a band by sha256(T2/reference), the first 30 games each"
+}

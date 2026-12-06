@@ -1,0 +1,45 @@
+{
+  "flow": {
+    "and_below_2000": 6786,
+    "and_post_40_analysed": 8039,
+    "in_range_pre": 559767,
+    "pre_30_analysed": 21325
+  },
+  "games": {
+    "post_read_at_most": 318894,
+    "pre_analysed": 471179,
+    "reference_at_most": 144720
+  },
+  "inputs": {
+    "exp29-cohort/2026-02/players.jsonl": "51864e949874fb5fe6f9cf31f777ca2032fa857c09dc77656287830de89b822b",
+    "exp29-cohort/2026-03/players.jsonl": "c3ef2fcb902ad7eaa1432c7c005fc47833cee97dae6d28ae25d83276f0dc18bd"
+  },
+  "pool_by_band": {
+    "B0": 208,
+    "B1": 1528,
+    "B2": 2849,
+    "B3": 2201
+  },
+  "post": "2026-03",
+  "pre": "2026-02",
+  "ranges": [
+    [
+      0.3,
+      0.9
+    ]
+  ],
+  "reference_by_band": {
+    "B0": 2000,
+    "B1": 2000,
+    "B2": 2000,
+    "B3": 2000
+  },
+  "reference_candidates_by_band": {
+    "B0": 4819,
+    "B1": 20667,
+    "B2": 29793,
+    "B3": 17948
+  },
+  "split": "dev",
+  "t": "2026-03-01T00:00:00Z"
+}

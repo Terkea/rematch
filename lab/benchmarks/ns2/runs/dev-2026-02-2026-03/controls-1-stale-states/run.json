@@ -1,0 +1,14 @@
+{
+  "command": [
+    "first-run",
+    "--tables",
+    "/data/t2-ns2/dev/2026-02-2026-03/27b5dbe56ca7a4f3",
+    "--namespace",
+    "T2/dev/first-run",
+    "--n",
+    "2000"
+  ],
+  "cpu_seconds": 50.2,
+  "peak_mem_mb": 307.0,
+  "wall_seconds": 52.6
+}

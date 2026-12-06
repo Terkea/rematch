@@ -1,0 +1,61 @@
+{
+ "W4.allowed": {
+  "hit_rate": 0.984,
+  "hit": 245,
+  "focus_W9a": 4,
+  "planted_rank2_state_active_conf>=0.7": 3,
+  "planted_rank3_state_active_conf>=0.7": 1
+ },
+ "W4.missed": {
+  "hit_rate": 0.364,
+  "planted_not_ranked": 142,
+  "hit": 99,
+  "focus_W9a": 72,
+  "focus_general": 60,
+  "planted_rank2_state_active_conf>=0.7": 27
+ },
+ "W5": {
+  "hit_rate": 0.691,
+  "hit": 161,
+  "planted_not_ranked": 70,
+  "focus_general": 27,
+  "focus_W9a": 20,
+  "focus_W4.allowed": 16
+ },
+ "W6": {
+  "hit_rate": 0.096,
+  "planted_not_ranked": 167,
+  "focus_W9a": 82,
+  "focus_general": 67,
+  "focus_W5": 25,
+  "hit": 23
+ },
+ "W7.prep": {
+  "hit_rate": 0.678,
+  "hit": 154,
+  "planted_not_ranked": 47,
+  "focus_W9a": 32,
+  "focus_general": 23,
+  "planted_rank2_state_active_conf>=0.7": 22
+ },
+ "W7.traps": {
+  "hit_rate": 0.71,
+  "hit": 181,
+  "planted_not_ranked": 65,
+  "focus_general": 30,
+  "focus_W9a": 26,
+  "focus_W4.allowed": 15
+ },
+ "W9a": {
+  "hit_rate": 1.0,
+  "hit": 253
+ },
+ "W9b": {
+  "hit_rate": 0.211,
+  "planted_not_ranked": 134,
+  "focus_general": 50,
+  "focus_W9a": 42,
+  "hit": 38,
+  "focus_W5": 18
+ }
+}
