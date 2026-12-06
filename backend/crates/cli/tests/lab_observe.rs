@@ -148,3 +148,102 @@ async fn an_evaluation_list_of_the_wrong_length_is_an_error_not_a_shift() {
         Some("5 evaluations for 6 plies")
     );
 }
+
+/// The request of the golden file: both sides of the mate game and Black in the open one.
+fn golden_request() -> ObserveRequest {
+    let mate_evals = vec![
+        cp(20),
+        cp(20),
+        cp(20),
+        cp(20),
+        cp(0),
+        Some(EngineScore::Mate(1)),
+        None,
+    ];
+    let open_evals = vec![cp(20), cp(20), cp(20), cp(20), cp(20), cp(400)];
+    request(vec![
+        game("mate", MATE, mate_evals, vec![Color::White, Color::Black]),
+        game("open", OPEN, open_evals, vec![Color::White, Color::Black]),
+    ])
+}
+
+/// The pretty response without its `"epl": ...` lines (and the comma each leaves before it):
+/// what the response was before `epl` was added, byte for byte.
+fn without_epl(pretty: &str) -> String {
+    let is_epl = |l: &str| l.trim_start().starts_with("\"epl\": ");
+    let lines: Vec<&str> = pretty.split_inclusive('\n').collect();
+    let mut text = String::with_capacity(pretty.len());
+    for (i, line) in lines.iter().enumerate() {
+        if is_epl(line) {
+            continue;
+        }
+        match lines.get(i + 1) {
+            Some(next) if is_epl(next) => {
+                let body = line.trim_end_matches('\n');
+                text.push_str(body.strip_suffix(',').unwrap_or(body));
+                text.push('\n');
+            }
+            _ => text.push_str(line),
+        }
+    }
+    text
+}
+
+/// EXP-0009 reads each side's accuracy, moves, judgement counts and each key's events and
+/// opportunities. `lab/fixtures/golden/observe-response.json` was written by the cli before
+/// `epl` existed (`OBSERVE_GOLDEN_WRITE=1`); with each key's `epl` line removed, today's response
+/// is that file byte for byte, so the added field changes nothing EXP-0009 reads (ADR 0124).
+#[tokio::test]
+async fn the_fields_exp_0009_reads_are_the_golden_file_byte_for_byte() {
+    let golden = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../lab/fixtures/golden/observe-response.json");
+    let out = observe(&golden_request(), "ALGORITHM_ID")
+        .await
+        .expect("observe");
+    let text = without_epl(&to_output(&out).expect("json"));
+    if std::env::var_os("OBSERVE_GOLDEN_WRITE").is_some() {
+        std::fs::write(&golden, &text).expect("write the golden file");
+    }
+    let want = std::fs::read_to_string(&golden)
+        .expect("the golden file")
+        .replace("\r\n", "\n");
+    assert_eq!(text, want, "a field EXP-0009 reads changed");
+}
+
+/// Each key's `epl` is production's: `GameObservation.binomial[k].epl`, each move's ΔW going to
+/// the first key of `EPL_PRECEDENCE` that claims it.
+#[tokio::test]
+async fn each_key_carries_the_points_lost_by_the_production_attribution() {
+    let out: Value = serde_json::from_str(
+        &to_output(
+            &observe(&golden_request(), algorithm_id())
+                .await
+                .expect("observe"),
+        )
+        .expect("json"),
+    )
+    .expect("JSON");
+    // 3...Nd4 in the open game: Black's win% falls from W(-20) to W(-400), all of it W7.traps's.
+    let black = &out["games"][1]["sides"][1];
+    let w = |cp: i32| chess_core::score::win_percent(EngineScore::Cp(cp));
+    let drop = (w(400) - w(20)) / 100.0;
+    let traps = black["keys"]["W7.traps"]["epl"].as_f64().expect("W7.traps epl");
+    assert!((traps - drop).abs() < 1e-9, "{traps} != {drop}");
+    // 3...Nf6 allows mate: W4.allowed comes before W7.traps in the precedence, so the ply's ΔW
+    // is W4.allowed's and W7.traps keeps none of it.
+    let black = &out["games"][0]["sides"][1];
+    let allowed = black["keys"]["W4.allowed"]["epl"].as_f64().expect("W4.allowed epl");
+    assert!(allowed > 0.0, "the mate allowed costs points");
+    if let Some(t) = black["keys"].get("W7.traps") {
+        assert_eq!(t["epl"].as_f64(), Some(0.0), "claimed by W4.allowed first");
+    }
+    for g in out["games"].as_array().expect("games") {
+        for s in g["sides"].as_array().expect("sides") {
+            for (k, c) in s["keys"].as_object().expect("keys") {
+                let e = c["epl"].as_f64().unwrap_or(f64::NAN);
+                assert!(e.is_finite() && e >= 0.0, "{k}: epl {e}");
+            }
+        }
+    }
+    schema_check("ObserveResponse", &to_output(&out).expect("json"));
+}
