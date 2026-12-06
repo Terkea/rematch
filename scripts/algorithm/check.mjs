@@ -15,7 +15,7 @@
 // No dependencies.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -270,6 +270,90 @@ export function proseProblems({ base, head, touchMap, readmeBase, readmeHead, ch
   return problems;
 }
 
+// The engine-parameter guard (ADR 0120). Every numeric fact in the manifest (engine nodes,
+// enrichment probes, options, Maia's clamp; `*_version` fields are labels, not parameters) has an
+// entry in algorithm/measured.json with its value and exactly one status:
+//   measured_by: a decided experiment that measured this value;
+//   fixed_by:    an ADR that fixed it for a reason other than accuracy (determinism, a model's range);
+//   unmeasured:  open debt, with the reason and what would measure it. An unmeasured value can't
+//                change: change it only by measuring it.
+export const MEASURED = "algorithm/measured.json";
+
+/** The numeric facts by dotted path, `*_version` fields excluded. */
+export function engineParams(manifest) {
+  const out = {};
+  const walk = (o, path) => {
+    for (const [k, v] of Object.entries(o)) {
+      const p = `${path}.${k}`;
+      if (typeof v === "number" && !k.endsWith("_version")) out[p] = v;
+      else if (v && typeof v === "object" && !Array.isArray(v)) walk(v, p);
+    }
+  };
+  walk(manifest.components?.facts ?? {}, "facts");
+  return out;
+}
+
+/** The decided experiments and the ADR ids on disk, for `measuredProblems`. */
+export function knownRecords(root) {
+  const experiments = {};
+  const dir = join(root, "lab/experiments");
+  for (const id of readdirSync(dir)) {
+    const summary = join(dir, id, "summary.md");
+    if (!/^EXP-\d{4}$/.test(id) || !existsSync(summary)) continue;
+    const status = /^status:\s*(\S+)/m.exec(readFileSync(summary, "utf8"))?.[1];
+    experiments[id] = status ?? "unknown";
+  }
+  const adrs = readdirSync(join(root, "docs/decisions"))
+    .map((f) => /^(\d{4}|ADR-[A-Z0-9]+-[A-Z0-9-]*?\d+)-/.exec(f)?.[1])
+    .filter(Boolean);
+  return { experiments, adrs };
+}
+
+export function measuredProblems({ head, base, registry, experiments, adrs }) {
+  const problems = [];
+  const params = engineParams(head);
+  const before = base ? engineParams(base) : {};
+  const entries = registry?.parameters ?? {};
+  for (const [path, value] of Object.entries(params)) {
+    const e = entries[path];
+    if (!e) {
+      problems.push(
+        `${path} has no entry in ${MEASURED}: name the experiment that measured it, the ADR that fixed it, or mark it unmeasured`,
+      );
+      continue;
+    }
+    if (e.value !== value) {
+      problems.push(
+        `${path} is ${value} but ${MEASURED} records ${e.value}: a changed engine parameter needs its entry updated, with what measured the new value`,
+      );
+    }
+    const statuses = ["measured_by", "fixed_by", "unmeasured"].filter((s) => s in e);
+    if (statuses.length !== 1) {
+      problems.push(`${path}: give exactly one of measured_by, fixed_by or unmeasured`);
+      continue;
+    }
+    if ("measured_by" in e && experiments[e.measured_by] !== "decided") {
+      problems.push(`${path}: ${e.measured_by} is not a decided experiment`);
+    }
+    if ("fixed_by" in e) {
+      const id = /^ADR\s+(\d{4})$/.exec(e.fixed_by)?.[1] ?? e.fixed_by;
+      if (!adrs.includes(id)) problems.push(`${path}: ${e.fixed_by} does not exist`);
+    }
+    if ("unmeasured" in e && !String(e.unmeasured).trim()) {
+      problems.push(`${path}: unmeasured needs a reason and what would measure it`);
+    }
+    if ("unmeasured" in e && path in before && before[path] !== value) {
+      problems.push(
+        `${path} changed from ${before[path]} to ${value} while unmeasured: measure it before changing it`,
+      );
+    }
+  }
+  for (const path of Object.keys(entries)) {
+    if (!(path in params)) problems.push(`${path} is not in the manifest: remove its entry`);
+  }
+  return problems;
+}
+
 function git(args, root) {
   return execFileSync("git", args, {
     cwd: root,
@@ -317,9 +401,17 @@ function main() {
       changelog,
     }),
   );
+  const registry = JSON.parse(readFileSync(join(root, MEASURED), "utf8"));
+  errors.push(...measuredProblems({ head, base, registry, ...knownRecords(root) }));
   if (errors.length > 0) {
     for (const e of errors) console.error(`algorithm check: ${e}`);
     process.exit(1);
+  }
+  const debt = Object.entries(registry.parameters).filter(([, e]) => "unmeasured" in e);
+  if (debt.length > 0) {
+    console.log(
+      `algorithm check: ${debt.length} engine parameter(s) unmeasured: ${debt.map(([p, e]) => `${p}=${e.value}`).join(", ")}`,
+    );
   }
   console.log(`algorithm check: ${head.id} ok${base ? ` (base ${base.id})` : ""}`);
 }
