@@ -15,6 +15,20 @@
       "rounding": "exact"
     },
     {
+      "quote": "the p-value surrogate `1 - confidence`",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"the median, `1 - confidence`; 1 unless\" (the surrogate flag_family reads)"
+    },
+    {
+      "quote": "on 4,000 seeded random profiles",
+      "value": 4000,
+      "source": "literal:4000",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/tests/flag_family.rs@\"over 4,000 seeded random 17-key families\" (the digest test, FAMILIES)"
+    },
+    {
       "quote": "forces the flat `Beta(1, 1)`",
       "value": 1,
       "source": "literal:1",
@@ -146,49 +160,49 @@
       "value": 0.35,
       "source": "expr:100 * 0.0035",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:853 (focus-v2 has no target only at baselines below 0.0035, in percent; also algorithm/MATH.md:354)"
+      "note": "algorithm/math_check.py:976 (focus-v2 has no target only at baselines below 0.0035, in percent; also algorithm/MATH.md:376)"
     },
     {
       "quote": "Up to 0.95%, a peer target",
       "value": 0.95,
       "source": "expr:100 * 0.0095",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:854 (focus-v2 moves targets only at baselines up to 0.0095, in percent)"
+      "note": "algorithm/math_check.py:977 (focus-v2 moves targets only at baselines up to 0.0095, in percent)"
     },
     {
       "quote": "Nothing changes above 0.95%",
       "value": 0.95,
       "source": "expr:100 * 0.0095",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:854 (focus-v2 moves targets only at baselines up to 0.0095, in percent)"
+      "note": "algorithm/math_check.py:977 (focus-v2 moves targets only at baselines up to 0.0095, in percent)"
     },
     {
       "quote": "happened at 2,166 of 10^6",
       "value": 2166,
       "source": "literal:2166",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:854 (focus-v1's targets that were no step, without a peer)"
+      "note": "algorithm/math_check.py:977 (focus-v1's targets that were no step, without a peer)"
     },
     {
       "quote": "2,166 of 10^6 baselines",
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:853 (the grid of 10^6 baselines)"
+      "note": "algorithm/math_check.py:976 (the grid of 10^6 baselines)"
     },
     {
       "quote": "of 10^6 baselines, all under",
       "value": 6,
       "source": "literal:6",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:853 (the grid of 10^6 baselines)"
+      "note": "algorithm/math_check.py:976 (the grid of 10^6 baselines)"
     },
     {
       "quote": "all under 0.35%: 335",
       "value": 0.35,
       "source": "expr:100 * 0.0035",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:854 (max(changed[None]) < 0.0035, in percent)"
+      "note": "algorithm/math_check.py:977 (max(changed[None]) < 0.0035, in percent)"
     },
     {
       "quote": "335 at or above the baseline",
@@ -223,21 +237,21 @@
       "value": 0.9,
       "source": "literal:0.9",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:845 (the worst peer, 0.9 b)"
+      "note": "algorithm/math_check.py:968 (the worst peer, 0.9 b)"
     },
     {
       "quote": "it happened at 5,055",
       "value": 5055,
       "source": "literal:5055",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:854 (focus-v1's targets that were no step, with the worst peer)"
+      "note": "algorithm/math_check.py:977 (focus-v1's targets that were no step, with the worst peer)"
     },
     {
       "quote": "at 5,055, up to 0.95%",
       "value": 0.95,
       "source": "expr:100 * 0.0095",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:854 (max(changed[peer]) <= 0.0095, in percent)"
+      "note": "algorithm/math_check.py:977 (max(changed[peer]) <= 0.0095, in percent)"
     },
     {
       "quote": "get a 0.08% rate",
@@ -251,7 +265,7 @@
       "value": 0.1,
       "source": "expr:100 * 0.001",
       "rounding": "1dp",
-      "note": "algorithm/MATH.md:309 (focus-v1's relative target is 0.001 for b in [0.000667, 0.001), which holds 0.0008)"
+      "note": "algorithm/MATH.md:329 (focus-v1's relative target is 0.001 for b in [0.000667, 0.001), which holds 0.0008)"
     },
     {
       "quote": "`too-low-for-a-step` (0.08%, no target)",
@@ -282,7 +296,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/CHANGELOG.md:28 (a bound the entry states; true: the six earlier items' positive baselines are 0.2, 0.2, 0.2, 0.04 and 0.1234, lab/fixtures/focus-target-request.json, all at or above 4%)"
+      "note": "algorithm/CHANGELOG.md:29 (a bound the entry states; true: the six earlier items' positive baselines are 0.2, 0.2, 0.2, 0.04 and 0.1234, lab/fixtures/focus-target-request.json, all at or above 4%)"
     },
     {
       "quote": "checks 2 x 10^5 seeded baselines",
@@ -310,14 +324,14 @@
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:853 (focus-v2's check over the 10^6 grid)"
+      "note": "algorithm/math_check.py:976 (focus-v2's check over the 10^6 grid)"
     },
     {
       "quote": "no bad target on the 10^6 grid",
       "value": 6,
       "source": "literal:6",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:853 (focus-v2's check over the 10^6 grid)"
+      "note": "algorithm/math_check.py:976 (focus-v2's check over the 10^6 grid)"
     },
     {
       "quote": "EXP-0001's recall at 2 at 80 games is 0.633 on both sides and its coverage 0.775;",
@@ -1510,7 +1524,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:273 (the dispersion's lower clamp)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:306 (the dispersion's lower clamp)"
     },
     {
       "quote": "(clamped to [1, 10])",

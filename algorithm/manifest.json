@@ -94,8 +94,8 @@
         ]
       },
       "source_digest": {
-        "backend/crates/profile-core/src": "3cc0791470d61fb3d7aa4a6c509b3f2314367d972c6cc6d4a61915643ec10a13",
-        "backend/crates/profile/src": "aba79e59cce598a909ee2d40628f64a55616192c4736edcfff44a4a869498086"
+        "backend/crates/profile-core/src": "774d1a1a567403e1bf8fa8b744841a0883e0762acc6a95ff2fc3c86bff6ee3be",
+        "backend/crates/profile/src": "39035006e4c9a822f9d77ba444a664e335129e92a6cdb92d4b21e53e45b3a113"
       },
       "t_win": 85,
       "trajectory_rating_verdict": {
@@ -122,6 +122,6 @@
       "weekly_input_version": "weekly-input-v1"
     }
   },
-  "id": "algo-8.0.1+d38100be75de",
+  "id": "algo-8.0.1+f5133b5aceb1",
   "version": "8.0.1"
 }

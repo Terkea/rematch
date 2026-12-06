@@ -11,15 +11,13 @@
 //! - `excess = max(0, mean - median) * (n_unweighted / games) * epl_per_event`;
 //! - `priority = excess * trainability * confidence * (1 - fatigue)`, 0 unless the reason is
 //!   `Ok` (benchmark present, at least [`MIN_GAMES`] games and at least one in-window event)
-//!   and the estimate is `credible` (ADR 0101). The champion's flag: its 80% interval lies above
-//!   the median and its excess is at least [`RANK_MIN_EXCESS_PER_GAME`]. Below that floor the
-//!   excess and the confidence are still reported, but nothing is ranked: "not enough evidence
-//!   yet";
-//! - `credible` and `priority` are set by [`flag_family`], the flagging seam (ADR 0120), once a
-//!   profile's keys are all estimated, so a [`FlagRule`] may decide across the keys together
+//!   and the estimate is `credible` (ADR 0101): its 80% interval lies above the median and its
+//!   excess is at least [`RANK_MIN_EXCESS_PER_GAME`]. Below that floor the excess and the
+//!   confidence are still reported, but nothing is ranked: "not enough evidence yet";
+//! - that is the champion's [`FlagRule`]. [`flag_family`] (ADR 0120) sets `credible` and the
+//!   priority once a profile's keys are all estimated, so a rule may decide across the keys
 //!   (Holm, Benjamini-Hochberg). The `_unflagged_by` functions leave them unset (`false`, 0);
-//!   every other estimating function flags its one estimate as a family of one, which for the
-//!   champion's per-key rule is the whole decision;
+//!   the others flag their one estimate as a family of one, all the per-key rule needs;
 //! - W5 has no peer row by design (the opponents' W5 in games against the player is the
 //!   player's own W6 mirrored, ADR 0081), so [`model_baseline`] gives it the evaluation's own
 //!   prediction as its benchmark, and since `rank-v2` (EXP-0040) its prior, by the same rule
@@ -471,12 +469,16 @@ pub fn flag_family(estimates: &mut [WeaknessEstimate], rule: &FlagRule) {
                     .is_some_and(|m| lower_bound(&e.posterior, level) > m)
             })
             .collect(),
-        FlagRule::Holm { alpha, .. } => select_by_rank(estimates, |rank, m, p| {
-            p <= alpha / (m - rank + 1) as f64
-        }, false),
-        FlagRule::Bh { q, .. } => {
-            select_by_rank(estimates, |rank, m, p| p <= rank as f64 * q / m as f64, true)
-        }
+        FlagRule::Holm { alpha, .. } => select_by_rank(
+            estimates,
+            |rank, m, p| p <= alpha / (m - rank + 1) as f64,
+            false,
+        ),
+        FlagRule::Bh { q, .. } => select_by_rank(
+            estimates,
+            |rank, m, p| p <= rank as f64 * q / m as f64,
+            true,
+        ),
     };
     let min_excess = rule.min_excess();
     for (e, sel) in estimates.iter_mut().zip(selected) {

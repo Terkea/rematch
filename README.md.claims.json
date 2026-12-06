@@ -53,7 +53,7 @@
       "value": 73.06,
       "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:831 recomputes it"
+      "note": "algorithm/math_check.py:954 recomputes it"
     },
     {
       "quote": "After Nd2 it is −111",
@@ -72,7 +72,7 @@
       "value": 39.92,
       "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:831 recomputes it"
+      "note": "algorithm/math_check.py:954 recomputes it"
     },
     {
       "quote": "$\\Delta W = 73.06 - 39.92 = 33.14$",
@@ -91,7 +91,7 @@
       "value": 33.14,
       "source": "expr:{json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite} - {json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite}",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:832 recomputes it"
+      "note": "algorithm/math_check.py:955 recomputes it"
     },
     {
       "quote": "Anything from 15 up is a blunder",
@@ -132,7 +132,7 @@
       "value": 22.2,
       "source": "literal:22.2",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:832 (the README's accuracy 22.2, recomputed)"
+      "note": "algorithm/math_check.py:955 (the README's accuracy 22.2, recomputed)"
     },
     {
       "quote": "on the 0 to 100 scale, and it pulls",
@@ -589,28 +589,28 @@
       "value": 100,
       "source": "literal:100",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:833 (W(100) = 59.10)"
+      "note": "algorithm/math_check.py:956 (W(100) = 59.10)"
     },
     {
       "quote": "So +100 is about 59%",
       "value": 59,
       "source": "literal:59.10",
       "rounding": "0dp",
-      "note": "algorithm/math_check.py:833 (W(100) = 59.10)"
+      "note": "algorithm/math_check.py:956 (W(100) = 59.10)"
     },
     {
       "quote": "and +300 about 75%",
       "value": 300,
       "source": "literal:300",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:833 (W(300) = 75.11)"
+      "note": "algorithm/math_check.py:956 (W(300) = 75.11)"
     },
     {
       "quote": "and +300 about 75%",
       "value": 75,
       "source": "literal:75.11",
       "rounding": "0dp",
-      "note": "algorithm/math_check.py:833 (W(300) = 75.11)"
+      "note": "algorithm/math_check.py:956 (W(300) = 75.11)"
     },
     {
       "quote": "$c = (1 - u)/(1 + u) =",
@@ -827,7 +827,7 @@
       "value": 0.2237,
       "source": "literal:0.2237",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:863 (A3's breakpoint d_100, checked to 4dp)"
+      "note": "algorithm/math_check.py:986 (A3's breakpoint d_100, checked to 4dp)"
     },
     {
       "quote": "still scores 100 (that",
@@ -848,7 +848,7 @@
       "value": 88.72,
       "source": "literal:88.72",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:863 (A3's breakpoint d_0, checked to 2dp)"
+      "note": "algorithm/math_check.py:986 (A3's breakpoint d_0, checked to 2dp)"
     },
     {
       "quote": "or more scores 0",
@@ -960,14 +960,14 @@
       "value": 28.8,
       "source": "literal:28.8",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:864 (100 * 40 / 139 = 28.8)"
+      "note": "algorithm/math_check.py:987 (100 * 40 / 139 = 28.8)"
     },
     {
       "quote": "28.8 in a game of 40 moves",
       "value": 40,
       "source": "literal:40",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:864 (the cap at m = 40 moves)"
+      "note": "algorithm/math_check.py:987 (the cap at m = 40 moves)"
     },
     {
       "quote": "best (floored at 1)",
@@ -1616,14 +1616,14 @@
       "value": 183,
       "source": "literal:183",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:48 (WINDOW_DAYS)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:52 (WINDOW_DAYS)"
     },
     {
       "quote": "between 1 and 10",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:289 (phi clamped to [1, MAX_DISPERSION])"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:322 (phi clamped to [1, MAX_DISPERSION])"
     },
     {
       "quote": "between 1 and 10",
@@ -1637,7 +1637,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:189 (no benchmark: Beta(1, 1))"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:199 (no benchmark: Beta(1, 1))"
     },
     {
       "quote": "W1 300, W2",
@@ -1923,7 +1923,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:213 (the timeline's Beta(n_0 mu + k, n_0(1 - mu) + n - k))"
+      "note": "algorithm/MATH.md:233 (the timeline's Beta(n_0 mu + k, n_0(1 - mu) + n - k))"
     },
     {
       "quote": "in the product is 80%",
@@ -1965,7 +1965,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:397 (priority 0.0 unless credible)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:489 (priority 0.0 unless credible)"
     },
     {
       "quote": "confidence is 0: we",
@@ -1985,7 +1985,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:397 (priority 0.0 unless credible)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:489 (priority 0.0 unless credible)"
     },
     {
       "quote": "only when its 80% range lies",
@@ -2011,7 +2011,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:397 (priority 0.0 unless credible)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:489 (priority 0.0 unless credible)"
     },
     {
       "quote": "(11 in 846",
@@ -2119,7 +2119,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:125 ((MODEL_LOSS / e).min(1.0))"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:135 ((MODEL_LOSS / e).min(1.0))"
     },
     {
       "quote": "$e\\theta - 0.15$",
@@ -2166,35 +2166,35 @@
       "value": 15,
       "source": "literal:15",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:213 (rates differ by at least 15%; CONFIRM_REL_CHANGE 0.15)"
+      "note": "algorithm/MATH.md:233 (rates differ by at least 15%; CONFIRM_REL_CHANGE 0.15)"
     },
     {
       "quote": "$1 - (1 - H)^{50}",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:221 (mass 1 - (1 - H)^L)"
+      "note": "algorithm/MATH.md:241 (mass 1 - (1 - H)^L)"
     },
     {
       "quote": "$1 - (1 - H)^{50}",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:221 (mass 1 - (1 - H)^L)"
+      "note": "algorithm/MATH.md:241 (mass 1 - (1 - H)^L)"
     },
     {
       "quote": "H)^{50} = 0.2217",
       "value": 50,
       "source": "literal:50",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:221 (0.2217 at L = 50)"
+      "note": "algorithm/MATH.md:241 (0.2217 at L = 50)"
     },
     {
       "quote": "= 0.2217$, so",
       "value": 0.2217,
       "source": "literal:0.2217",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:221 (0.2217 at L = 50)"
+      "note": "algorithm/MATH.md:241 (0.2217 at L = 50)"
     },
     {
       "quote": "a rate 1.5 times",
@@ -2215,14 +2215,14 @@
       "value": 4,
       "source": "literal:4",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:241 (e^h, 54.6 at h = 4)"
+      "note": "algorithm/MATH.md:261 (e^h, 54.6 at h = 4)"
     },
     {
       "quote": "\\approx 55$ games",
       "value": 55,
       "source": "literal:54.6",
       "rounding": "0dp",
-      "note": "algorithm/MATH.md:241 (e^4 = 54.6)"
+      "note": "algorithm/MATH.md:261 (e^4 = 54.6)"
     },
     {
       "quote": "1,000 resamples",
@@ -2270,7 +2270,7 @@
       "value": 6,
       "source": "literal:6",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:47 (the 6-month window, WINDOW_DAYS)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:51 (the 6-month window, WINDOW_DAYS)"
     },
     {
       "quote": "allowance of 0.15)",
@@ -2427,7 +2427,7 @@
       "value": 183,
       "source": "literal:183",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:48 (WINDOW_DAYS = 183.0)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:52 (WINDOW_DAYS = 183.0)"
     },
     {
       "quote": "rated about 667–967",
@@ -2693,42 +2693,42 @@
       "value": 10000,
       "source": "literal:10000",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:199 (A8: the mean of 10,000 indicators; P_IMP_DRAWS)"
+      "note": "algorithm/MATH.md:219 (A8: the mean of 10,000 indicators; P_IMP_DRAWS)"
     },
     {
       "quote": "an average of 10,000 coin flips",
       "value": 10000,
       "source": "literal:10000",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:199 (A8: the mean of 10,000 indicators; P_IMP_DRAWS)"
+      "note": "algorithm/MATH.md:219 (A8: the mean of 10,000 indicators; P_IMP_DRAWS)"
     },
     {
       "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:199 (A8's standard error formula)"
+      "note": "algorithm/MATH.md:219 (A8's standard error formula)"
     },
     {
       "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:199 (A8's standard error formula)"
+      "note": "algorithm/MATH.md:219 (A8's standard error formula)"
     },
     {
       "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
       "value": 4,
       "source": "literal:4",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:199 (A8's standard error formula)"
+      "note": "algorithm/MATH.md:219 (A8's standard error formula)"
     },
     {
       "quote": "$\\sqrt{P(1 - P)/10^4} \\le 0.005$",
       "value": 0.005,
       "source": "literal:0.005",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:199 (A8's standard error bound)"
+      "note": "algorithm/MATH.md:219 (A8's standard error bound)"
     },
     {
       "quote": "the bootstrap 80% interval of the difference",
@@ -2853,14 +2853,14 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:276 (A12's AR(1) model)"
+      "note": "algorithm/MATH.md:296 (A12's AR(1) model)"
     },
     {
       "quote": "covariance $\\sigma^2\\varphi^{h}$",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:278 (A12(a): Cov = sigma^2 phi^|s-t|)"
+      "note": "algorithm/MATH.md:298 (A12(a): Cov = sigma^2 phi^|s-t|)"
     },
     {
       "quote": "$q = \\ln 10/400$",
@@ -2881,42 +2881,42 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+      "note": "algorithm/MATH.md:287 (A12's cross-window term C)"
     },
     {
       "quote": "(1 - \\varphi^{m_B})/(1 - \\varphi)^2$",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+      "note": "algorithm/MATH.md:287 (A12's cross-window term C)"
     },
     {
       "quote": "/(1 - \\varphi)^2$ is the cross-window term",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+      "note": "algorithm/MATH.md:287 (A12's cross-window term C)"
     },
     {
       "quote": "/(1 - \\varphi)^2$ is the cross-window term",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:267 (A12's cross-window term C)"
+      "note": "algorithm/MATH.md:287 (A12's cross-window term C)"
     },
     {
       "quote": "$\\ell = n - 2W + 1$",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:267 (the lag b_0 - a_1 + 1 with a_1 = W, b_0 = n - W; A12's windows at :261)"
+      "note": "algorithm/MATH.md:287 (the lag b_0 - a_1 + 1 with a_1 = W, b_0 = n - W; A12's windows at :261)"
     },
     {
       "quote": "The weights on $D$ sum to 0",
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:288 (A12(c) proof: the weights sum to 0)"
+      "note": "algorithm/MATH.md:308 (A12(c) proof: the weights sum to 0)"
     },
     {
       "quote": "$D + 1.2816\\sqrt{V} < 0$",
@@ -2930,7 +2930,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:274 (falling when D + z sqrt(V) < 0)"
+      "note": "algorithm/MATH.md:294 (falling when D + z sqrt(V) < 0)"
     },
     {
       "quote": "$D - 1.2816\\sqrt{V} > 0$",
@@ -2944,7 +2944,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:274 (rising when D - z sqrt(V) > 0)"
+      "note": "algorithm/MATH.md:294 (rising when D - z sqrt(V) > 0)"
     },
     {
       "quote": "$\\Phi(-1.2816) = 0.10$",
@@ -2958,35 +2958,35 @@
       "value": 0.1,
       "source": "literal:0.1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:284 (A12(d): probability exactly Phi(-z) = 0.10)"
+      "note": "algorithm/MATH.md:304 (A12(d): probability exactly Phi(-z) = 0.10)"
     },
     {
       "quote": "In 20,000 simulated players at 120 games",
       "value": 20000,
       "source": "literal:20000",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+      "note": "algorithm/MATH.md:310 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
     },
     {
       "quote": "In 20,000 simulated players at 120 games",
       "value": 120,
       "source": "literal:120",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+      "note": "algorithm/MATH.md:310 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
     },
     {
       "quote": "came out at 0.986 of $V$",
       "value": 0.986,
       "source": "literal:0.986",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+      "note": "algorithm/MATH.md:310 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
     },
     {
       "quote": "\"falling\" came out at 0.105",
       "value": 0.105,
       "source": "literal:0.105",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:290 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
+      "note": "algorithm/MATH.md:310 (A12 simulation: 20,000 players, 120 games, Var(D)/V = 0.986, plug-in falling 0.105)"
     },
     {
       "quote": "averaged 1,492 over your last 30 games",
@@ -3217,63 +3217,63 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+      "note": "algorithm/MATH.md:354 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
     },
     {
       "quote": "$1 + 3 + 7",
       "value": 3,
       "source": "literal:3",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+      "note": "algorithm/MATH.md:354 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
     },
     {
       "quote": "3 + 7 + 21",
       "value": 7,
       "source": "literal:7",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+      "note": "algorithm/MATH.md:354 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
     },
     {
       "quote": "7 + 21 + 60",
       "value": 21,
       "source": "literal:21",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+      "note": "algorithm/MATH.md:354 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
     },
     {
       "quote": "21 + 60 = 92",
       "value": 60,
       "source": "literal:60",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:334 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
+      "note": "algorithm/MATH.md:354 (A14(c): day 1 + 3 + 7 + 21 + 60 = 92)"
     },
     {
       "quote": "60 = 92$",
       "value": 92,
       "source": "literal:92",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:334 (A14(c): the item retires on day 92, the sum of the intervals in apps/web/src/server/train/model.ts:176)"
+      "note": "algorithm/MATH.md:354 (A14(c): the item retires on day 92, the sum of the intervals in apps/web/src/server/train/model.ts:176)"
     },
     {
       "quote": "only the gaps of 7, 21",
       "value": 7,
       "source": "literal:7",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:336 (only the gaps of 7, 21 and 60 days are at least 7)"
+      "note": "algorithm/MATH.md:356 (only the gaps of 7, 21 and 60 days are at least 7)"
     },
     {
       "quote": "gaps of 7, 21 and 60",
       "value": 21,
       "source": "literal:21",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:336 (only the gaps of 7, 21 and 60 days are at least 7)"
+      "note": "algorithm/MATH.md:356 (only the gaps of 7, 21 and 60 days are at least 7)"
     },
     {
       "quote": "21 and 60 days are long enough",
       "value": 60,
       "source": "literal:60",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:336 (only the gaps of 7, 21 and 60 days are at least 7)"
+      "note": "algorithm/MATH.md:356 (only the gaps of 7, 21 and 60 days are at least 7)"
     },
     {
       "quote": "Up to 12 items",
@@ -3322,77 +3322,77 @@
       "value": 20,
       "source": "literal:20",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+      "note": "algorithm/MATH.md:350 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
     },
     {
       "quote": "\\lceil 2^{32}",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+      "note": "algorithm/MATH.md:350 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
     },
     {
       "quote": "\\lceil 2^{32}/100",
       "value": 32,
       "source": "literal:32",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+      "note": "algorithm/MATH.md:350 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
     },
     {
       "quote": "2^{32}/100\\rceil",
       "value": 100,
       "source": "literal:100",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+      "note": "algorithm/MATH.md:350 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
     },
     {
       "quote": "\\rceil/2^{32} =",
       "value": 32,
       "source": "literal:32",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
+      "note": "algorithm/MATH.md:350 (A14(a): 20 * ceil(2^32/100) / 2^32 = 0.200000000186)"
     },
     {
       "quote": "= 0.200000000186$",
       "value": 0.200000000186,
       "source": "literal:0.200000000186",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): the held-out share if the hash were uniform)"
+      "note": "algorithm/MATH.md:350 (A14(a): the held-out share if the hash were uniform)"
     },
     {
       "quote": "because $2^{32}",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
+      "note": "algorithm/MATH.md:350 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
     },
     {
       "quote": "because $2^{32}$ leaves",
       "value": 32,
       "source": "literal:32",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
+      "note": "algorithm/MATH.md:350 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
     },
     {
       "quote": "leaves 96 spare values",
       "value": 96,
       "source": "literal:96",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
+      "note": "algorithm/MATH.md:350 (A14(a): 2^32 = 100 * 42,949,672 + 96)"
     },
     {
       "quote": "on residues 0 to",
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): residues 0 to 95 get one extra value)"
+      "note": "algorithm/MATH.md:350 (A14(a): residues 0 to 95 get one extra value)"
     },
     {
       "quote": "residues 0 to 95",
       "value": 95,
       "source": "literal:95",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:330 (A14(a): residues 0 to 95 get one extra value)"
+      "note": "algorithm/MATH.md:350 (A14(a): residues 0 to 95 get one extra value)"
     },
     {
       "quote": "Below 30 chances on a side",
@@ -3413,35 +3413,35 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:336 (A14(b)'s proof: the Wilson half-width z*sqrt(p(1-p)/n))"
+      "note": "algorithm/MATH.md:356 (A14(b)'s proof: the Wilson half-width z*sqrt(p(1-p)/n))"
     },
     {
       "quote": "more than $2z\\sqrt{p(1-p)/n}$",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:336 (A14(b)'s proof: the ranges miss when the gap exceeds 2z*sqrt(p(1-p)/n))"
+      "note": "algorithm/MATH.md:356 (A14(b)'s proof: the ranges miss when the gap exceeds 2z*sqrt(p(1-p)/n))"
     },
     {
       "quote": "deviation $\\sqrt2\\sqrt{p(1-p)/n}$",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:336 (A14(b)'s proof: the difference has sd sqrt2*sqrt(p(1-p)/n))"
+      "note": "algorithm/MATH.md:356 (A14(b)'s proof: the difference has sd sqrt2*sqrt(p(1-p)/n))"
     },
     {
       "quote": "about $2(1 - \\Phi",
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:332 (A14(b): 2(1 - Phi(sqrt2 z)) = 0.070)"
+      "note": "algorithm/MATH.md:352 (A14(b): 2(1 - Phi(sqrt2 z)) = 0.070)"
     },
     {
       "quote": "$2(1 - \\Phi",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:332 (A14(b): 2(1 - Phi(sqrt2 z)) = 0.070)"
+      "note": "algorithm/MATH.md:352 (A14(b): 2(1 - Phi(sqrt2 z)) = 0.070)"
     },
     {
       "quote": "\\cdot 1.2816))",
@@ -3455,42 +3455,42 @@
       "value": 0.07,
       "source": "literal:0.07",
       "rounding": "3dp",
-      "note": "algorithm/MATH.md:332 (A14(b): the large-sample non-overlap rate 0.070)"
+      "note": "algorithm/MATH.md:352 (A14(b): the large-sample non-overlap rate 0.070)"
     },
     {
       "quote": "a test at 7%",
       "value": 7,
       "source": "literal:7",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:338 (a non-overlap claim is a test at about 7%)"
+      "note": "algorithm/MATH.md:358 (a non-overlap claim is a test at about 7%)"
     },
     {
       "quote": "and 0.070 by exact enumeration",
       "value": 0.07,
       "source": "literal:0.07",
       "rounding": "3dp",
-      "note": "algorithm/MATH.md:332 (A14(b): the exact rate at 30 against 30 at 0.2 is 0.070)"
+      "note": "algorithm/MATH.md:352 (A14(b): the exact rate at 30 against 30 at 0.2 is 0.070)"
     },
     {
       "quote": "enumeration at 30 against",
       "value": 30,
       "source": "literal:30",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:332 (A14(b): 30 against 30 chances)"
+      "note": "algorithm/MATH.md:352 (A14(b): 30 against 30 chances)"
     },
     {
       "quote": "against 30 chances and a rate",
       "value": 30,
       "source": "literal:30",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:332 (A14(b): 30 against 30 chances)"
+      "note": "algorithm/MATH.md:352 (A14(b): 30 against 30 chances)"
     },
     {
       "quote": "a rate of 0.2 ([A14]",
       "value": 0.2,
       "source": "literal:0.2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:332 (A14(b): a true rate of 0.2)"
+      "note": "algorithm/MATH.md:352 (A14(b): a true rate of 0.2)"
     },
     {
       "quote": "over your next 10 to 40 games",
@@ -3525,14 +3525,14 @@
       "value": 0.0005,
       "source": "literal:0.0005",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:315 (A13(b)'s proof: tenth moves a value up by at most 0.0005 + 10^-12)"
+      "note": "algorithm/MATH.md:335 (A13(b)'s proof: tenth moves a value up by at most 0.0005 + 10^-12)"
     },
     {
       "quote": "whenever $b > 0.005$",
       "value": 0.005,
       "source": "literal:0.005",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:309 (A13(b): strictly below b for every b > 0.005)"
+      "note": "algorithm/MATH.md:329 (A13(b): strictly below b for every b > 0.005)"
     },
     {
       "quote": "if it is above 0 and",
@@ -3546,7 +3546,7 @@
       "value": 0.35,
       "source": "expr:100 * 0.0035",
       "rounding": "2dp",
-      "note": "algorithm/MATH.md:354 (a target is dropped only for b < 0.0035, in percent)"
+      "note": "algorithm/MATH.md:376 (a target is dropped only for b < 0.0035, in percent)"
     },
     {
       "quote": "N games: 20 by default",
@@ -3609,84 +3609,84 @@
       "value": 20,
       "source": "expr:100 * 0.2",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:311 (A13(c): b = 0.2, in percent)"
+      "note": "algorithm/MATH.md:331 (A13(c): b = 0.2, in percent)"
     },
     {
       "quote": "(target 15%)",
       "value": 15,
       "source": "expr:100 * 0.15",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:311 (A13(c): tau = 0.15, in percent)"
+      "note": "algorithm/MATH.md:331 (A13(c): tau = 0.15, in percent)"
     },
     {
       "quote": "\\operatorname{Bin}(10, 0.2) \\le 1",
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:882 (binom.cdf(1, 10, 0.2))"
+      "note": "algorithm/math_check.py:1005 (binom.cdf(1, 10, 0.2))"
     },
     {
       "quote": "(10, 0.2) \\le 1",
       "value": 0.2,
       "source": "literal:0.2",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:882 (binom.cdf(1, 10, 0.2))"
+      "note": "algorithm/math_check.py:1005 (binom.cdf(1, 10, 0.2))"
     },
     {
       "quote": "0.2) \\le 1) = 0.376",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:882 (binom.cdf(1, 10, 0.2))"
+      "note": "algorithm/math_check.py:1005 (binom.cdf(1, 10, 0.2))"
     },
     {
       "quote": "= 0.376$ after 10",
       "value": 0.376,
       "source": "literal:0.376",
       "rounding": "3dp",
-      "note": "algorithm/MATH.md:311 (A13(c): 0.376 after 10 chances)"
+      "note": "algorithm/MATH.md:331 (A13(c): 0.376 after 10 chances)"
     },
     {
       "quote": "0.376$ after 10 chances",
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:311 (A13(c): 0.376 after 10 chances)"
+      "note": "algorithm/MATH.md:331 (A13(c): 0.376 after 10 chances)"
     },
     {
       "quote": "\\operatorname{Bin}(20, 0.2) \\le 3",
       "value": 20,
       "source": "literal:20",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:883 (binom.cdf(3, 20, 0.2))"
+      "note": "algorithm/math_check.py:1006 (binom.cdf(3, 20, 0.2))"
     },
     {
       "quote": "(20, 0.2) \\le 3",
       "value": 0.2,
       "source": "literal:0.2",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:883 (binom.cdf(3, 20, 0.2))"
+      "note": "algorithm/math_check.py:1006 (binom.cdf(3, 20, 0.2))"
     },
     {
       "quote": "0.2) \\le 3) = 0.411",
       "value": 3,
       "source": "literal:3",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:883 (binom.cdf(3, 20, 0.2))"
+      "note": "algorithm/math_check.py:1006 (binom.cdf(3, 20, 0.2))"
     },
     {
       "quote": "= 0.411$ after 20",
       "value": 0.411,
       "source": "literal:0.411",
       "rounding": "3dp",
-      "note": "algorithm/MATH.md:311 (A13(c): 0.411 after 20)"
+      "note": "algorithm/MATH.md:331 (A13(c): 0.411 after 20)"
     },
     {
       "quote": "0.411$ after 20. When",
       "value": 20,
       "source": "literal:20",
       "rounding": "exact",
-      "note": "algorithm/MATH.md:311 (A13(c): 0.411 after 20)"
+      "note": "algorithm/MATH.md:331 (A13(c): 0.411 after 20)"
     },
     {
       "quote": "with priority above 0",

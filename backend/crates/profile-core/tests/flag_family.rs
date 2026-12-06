@@ -41,7 +41,9 @@ pub fn random_input(rng: &mut Rng, key: WeaknessKey) -> RandomInput {
     let n_points = 1 + (rng.next_f64() * 6.0) as usize;
     let points = (0..n_points)
         .map(|_| {
-            let o = (chances * f64::from(games) / n_points as f64).round().max(1.0);
+            let o = (chances * f64::from(games) / n_points as f64)
+                .round()
+                .max(1.0);
             // A rough binomial draw: the expected count plus a uniform wobble, rounded.
             let e = (o * truth * (0.5 + rng.next_f64())).round().min(o);
             let age = rng.next_f64() * 200.0;
@@ -144,7 +146,10 @@ fn per_key_reproduces_the_pre_seam_rule_on_random_families() {
     let (h, credible, total) = per_key_families();
     eprintln!("digest {h:#018x}, {credible} credible of {total}");
     // Not vacuous: both outcomes occur often.
-    assert!(credible > total / 20 && credible < total / 2, "{credible} of {total}");
+    assert!(
+        credible > total / 20 && credible < total / 2,
+        "{credible} of {total}"
+    );
     assert_eq!(h, PRE_SEAM_DIGEST, "digest {h:#018x}");
 }
 
@@ -199,7 +204,10 @@ fn flagged(mut v: Vec<WeaknessEstimate>, rule: FlagRule) -> Vec<&'static str> {
         };
         assert_eq!(e.priority.to_bits(), want.to_bits(), "{e:?}");
     }
-    v.iter().filter(|e| e.credible).map(|e| e.key.as_str()).collect()
+    v.iter()
+        .filter(|e| e.credible)
+        .map(|e| e.key.as_str())
+        .collect()
 }
 
 const HOLM: FlagRule = FlagRule::Holm {
@@ -229,7 +237,10 @@ fn holm_and_bh_select_the_hand_computed_keys() {
         ["W1", "W3.shallow", "W4.missed", "W4.allowed"]
     );
     // The champion's per-key rule reads the interval, not p: every key's range lies above.
-    assert_eq!(flagged(family(&ps), PipelineSpec::champion().flag).len(), 17);
+    assert_eq!(
+        flagged(family(&ps), PipelineSpec::champion().flag).len(),
+        17
+    );
 }
 
 /// BH steps up: p = (0.004, 0.005, 0.008, 0.0115) has its smallest above 0.05/17 = 0.00294, yet the
@@ -294,7 +305,10 @@ fn only_ok_estimates_are_flagged() {
     v[1].reason = EstimateReason::NoEvents;
     for rule in [HOLM, BH, PipelineSpec::champion().flag] {
         let got = flagged(v.clone(), rule);
-        assert!(got.contains(&"W1") && !got.contains(&"W2"), "{rule:?} {got:?}");
+        assert!(
+            got.contains(&"W1") && !got.contains(&"W2"),
+            "{rule:?} {got:?}"
+        );
     }
 }
 

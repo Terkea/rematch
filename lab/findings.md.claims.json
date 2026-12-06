@@ -851,14 +851,14 @@
       "value": 14,
       "source": "literal:14",
       "rounding": "exact",
-      "note": "lab/findings.md@\"14 results for the current algorithm\" (the record itself; counted: algorithm/MATH.md:324 is the last of the algorithm's results A1 to A14, K1 to K5 are the KPIs'; no line states the count as a number)"
+      "note": "lab/findings.md@\"14 results for the current algorithm\" (the record itself; counted: algorithm/MATH.md:344 is the last of the algorithm's results A1 to A14, K1 to K5 are the KPIs'; no line states the count as a number)"
     },
     {
       "quote": "94 checks against the committed manifest",
       "value": 94,
       "source": "literal:94",
       "rounding": "exact",
-      "note": "lab/findings.md@\"94 checks against the committed manifest\" (the record itself; computed: algorithm/MATH.md:536 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
+      "note": "lab/findings.md@\"94 checks against the committed manifest\" (the record itself; computed: algorithm/MATH.md:558 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
     },
     {
       "quote": "W1 is 96.2, not 300",

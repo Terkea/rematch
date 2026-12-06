@@ -23,14 +23,38 @@
           }
         },
         "flag": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["rule", "level", "min_excess"],
-          "properties": {
-            "rule": { "const": "per_key" },
-            "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
-            "min_excess": { "type": "number", "minimum": 0 }
-          }
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rule", "level", "min_excess"],
+              "properties": {
+                "rule": { "const": "per_key" },
+                "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+                "min_excess": { "type": "number", "minimum": 0 }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rule", "alpha", "min_excess"],
+              "properties": {
+                "rule": { "const": "holm" },
+                "alpha": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+                "min_excess": { "type": "number", "minimum": 0 }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rule", "q", "min_excess"],
+              "properties": {
+                "rule": { "const": "bh" },
+                "q": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+                "min_excess": { "type": "number", "minimum": 0 }
+              }
+            }
+          ]
         },
         "excess": {
           "type": "object",
@@ -221,6 +245,7 @@
         "minEvidenceMet": { "type": "boolean" },
         "reason": { "enum": ["ok", "no_benchmark", "insufficient_data", "no_events"] },
         "credible": { "type": "boolean" },
+        "fatigue": { "type": "number", "minimum": 0, "maximum": 1 },
         "modelBaseline": { "type": "boolean" },
         "invalidPoints": { "$ref": "#/$defs/Count" }
       }

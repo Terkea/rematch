@@ -43,8 +43,8 @@ use profile::coaching::mapping::ranked_weakness;
 use profile::estimates::{compute_estimates, games_in_window, model_baselines};
 use profile::load::{load_analysed_games, load_series_points};
 use profile::peer_benchmark::load_account_benchmark;
-use profile_core::pipeline::PipelineSpec;
 use profile_core::pipeline::FlagRule;
+use profile_core::pipeline::PipelineSpec;
 use profile_core::stats::priority::{WeaknessEstimate, flag_family, rank_weaknesses};
 use profile_core::timeline::series::SeriesPoint;
 use profile_core::types::{
