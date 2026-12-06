@@ -1,0 +1,21 @@
+PASS  Result 1: the floor's bound (grid): 0.0e+00
+PASS  Result 2: the gate in games (grid)
+PASS  Result 3: the prior's weight (grid): 5.6e-17
+PASS  Result 4: lower gates only add flags (simulation)
+PASS  N1 W4.missed B2 chances a game: 0.6579
+PASS  N1 W9b B1 chances a game: 0.0934
+PASS  N1 W9b B2 chances a game: 0.2070
+PASS  N2 W9b B2 excess at rate one: 0.0620
+PASS  N2 W9b B1 excess at rate one: 0.0284
+PASS  N3 W9b B2 least rate: 0.4008
+PASS  N3 W4.missed B2 least rate: 0.2384
+PASS  N4 W4.missed B2 games to the gate: 61
+PASS  N4 W9b B2 games to the gate: 194
+PASS  N4 chances a game the gate needs in thirty games: 1.3333
+PASS  N5 prior weight at thirty games: 0.0625
+PASS  N6 the replica reproduces #243: 0.749064
+PASS  N7 every floor stop is a gate stop too: 0
+PASS  N8 the gate is the champion's only stop on four keys
+PASS  N9 the clean rise falls as the gate rises: 0.0574
+PASS  N10 no grid value reaches at the model: 0
+PASS: 0 failed

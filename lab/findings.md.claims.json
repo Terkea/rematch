@@ -2,6 +2,63 @@
   "schema": "claims-v1",
   "claims": [
     {
+      "quote": "reproduces T2's P1 (#243) exactly, 0.749065",
+      "value": 0.749065,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/published_value",
+      "rounding": "6dp"
+    },
+    {
+      "quote": "the 40-chance minimum evidence",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "it passed 0.435 of W4.missed plants",
+      "value": 0.435,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/passes/min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(median 34 chances)",
+      "value": 34,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "0.236 of W9b plants",
+      "value": 0.236,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/passes/min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "(median 17)",
+      "value": 17,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "newly flags 0.0574 of clean players",
+      "value": 0.0574,
+      "source": "json:lab/experiments/EXP-0042/power.json#/frontier_30/0",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "at 30 games, against a margin",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GAMES = 30\""
+    },
+    {
+      "quote": "a margin of 0.01",
+      "value": 0.01,
+      "source": "literal:0.01",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GUARD_MARGIN = 0.01\""
+    },
+    {
       "quote": "a grid of 17 floors from",
       "value": 17,
       "rounding": "exact",

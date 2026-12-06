@@ -1,0 +1,5 @@
+# T2's dev tables (PR #243; external: in the data directory, git-ignored), EXP-0002's frozen generator and the champion spec (preregistration.md, section 7). The experiment was decided without a run.
+90348765a18ee4115dff585587d3ed09c7002d2045d55bbf11a36fc9ea7225f5  external:t2-ns2/dev/2026-02-2026-03/27b5dbe56ca7a4f3/reference.json
+90ad56a33a404b4b6d7a2657def64b940bb0ffebb7510d91c855b6de5e674b5a  external:t2-ns2/dev/2026-02-2026-03/27b5dbe56ca7a4f3/units.jsonl.gz
+bc0a9ec07c49f65f175008784d359c09491b3f29263d42779d19081e09f2f391  ../EXP-0002/analysis.py
+5ab055d5474139e4adb6cf78a17ff865c097de16c39fe738d31fa6725c00b326  ../../../algorithm/pipelines/champion.json

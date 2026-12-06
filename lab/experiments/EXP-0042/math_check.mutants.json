@@ -1,0 +1,40 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "excess-drops-epl",
+      "why": "The excess forgets the points lost an event, so it counts events a game instead of points a game.",
+      "find": "    return (1 - med) * chances_per_game(key, band) * epl",
+      "replace": "    return (1 - med) * chances_per_game(key, band)",
+      "must_fail": ["N2 W9b B2 excess at rate one", "N2 W9b B1 excess at rate one"]
+    },
+    {
+      "id": "gate-multiplies",
+      "why": "The games to the gate multiply the chances a game instead of dividing by them.",
+      "find": "    return math.ceil(MIN_EVIDENCE / chances_per_game(key, band))",
+      "replace": "    return math.ceil(MIN_EVIDENCE * chances_per_game(key, band))",
+      "must_fail": ["N4 W4.missed B2 games to the gate", "N4 W9b B2 games to the gate"]
+    },
+    {
+      "id": "prior-weight-drops-own-games",
+      "why": "The prior's weight bound leaves out the player's own games in the denominator, so it overstates the prior.",
+      "find": "    return PRIOR_GAMES / (games + PRIOR_GAMES)",
+      "replace": "    return PRIOR_GAMES / games",
+      "must_fail": ["N5 prior weight at thirty games"]
+    },
+    {
+      "id": "chances-ignore-games-without-one",
+      "why": "The chances a game count only games that have a chance, the mean chances of such a game.",
+      "find": "    return f * lam",
+      "replace": "    return lam",
+      "must_fail": ["N1 W9b B2 chances a game", "N3 W9b B2 least rate"]
+    },
+    {
+      "id": "gate-raises-flags",
+      "why": "A lower gate is modelled as removing flags, so the newly flagged are not nested.",
+      "find": "        flags = [passes and chances >= m for m in grid]",
+      "replace": "        flags = [passes and chances < m for m in grid]",
+      "must_fail": ["Result 4: lower gates only add flags (simulation)"]
+    }
+  ]
+}

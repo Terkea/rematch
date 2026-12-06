@@ -1,0 +1,56 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "did 0.473 of the time",
+      "value": 0.473,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/published/detected",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "blunders 0.274",
+      "value": 0.274,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/published/detected",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "waits for 40 chances",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "hadn't had 40 yet",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "34 and 17 was typical",
+      "value": 34,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "and 17 was typical",
+      "value": 17,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "Lowering the 40",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "about one player in 17",
+      "value": 17,
+      "source": "expr:1 / {json:lab/experiments/EXP-0042/power.json#/frontier_30/0}",
+      "rounding": 0.5
+    }
+  ]
+}

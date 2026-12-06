@@ -1,0 +1,338 @@
+{
+  "drawn": {
+    "W4.allowed": 329,
+    "W4.missed": 313,
+    "W5": 364,
+    "W7.traps": 334,
+    "W9a": 336,
+    "W9b": 324
+  },
+  "keys": {
+    "W4.allowed": {
+      "challenger": {
+        "credit": 1.0,
+        "hit": 0.981763
+      },
+      "challenger_misses": {
+        "outranked by W9a": 6
+      },
+      "champion": {
+        "credit": 1.0,
+        "hit": 0.981763
+      },
+      "chances": [914, 1599, 3419],
+      "chances_per_game": [22.3542, 28.55, 33.931],
+      "claimable": 1.0,
+      "eligible_of_drawn": 1.0,
+      "excess": [0.2365, 0.2728, 0.3239],
+      "fails": {
+        "none": 329
+      },
+      "flagged_without_min_evidence": 1.0,
+      "games": [33, 56, 117],
+      "hit_by_min_evidence": {
+        "0": 0.981763,
+        "10": 0.981763,
+        "15": 0.981763,
+        "20": 0.981763,
+        "25": 0.981763,
+        "30": 0.981763,
+        "35": 0.981763,
+        "40": 0.981763,
+        "5": 0.981763
+      },
+      "n": 329,
+      "paired_hits": {
+        "both": 323,
+        "challenger_only": 0,
+        "champion_only": 0
+      },
+      "passes": {
+        "floor": 1.0,
+        "interval": 1.0,
+        "min_evidence": 1.0
+      },
+      "published": {
+        "detected": 1.0,
+        "n": 329
+      }
+    },
+    "W4.missed": {
+      "challenger": {
+        "credit": 0.741214,
+        "hit": 0.632588
+      },
+      "challenger_misses": {
+        "floor": 19,
+        "outranked by W4.allowed": 12,
+        "outranked by W5": 14,
+        "outranked by W7.prep": 4,
+        "outranked by W7.traps": 1,
+        "outranked by W9a": 65
+      },
+      "champion": {
+        "credit": 0.472843,
+        "hit": 0.357827
+      },
+      "chances": [11, 34, 101],
+      "chances_per_game": [0.2405, 0.5745, 1.3387],
+      "claimable": 0.434505,
+      "eligible_of_drawn": 1.0,
+      "excess": [0.0273, 0.0586, 0.1267],
+      "fails": {
+        "min_evidence": 158,
+        "min_evidence+floor": 19,
+        "none": 136
+      },
+      "flagged_without_min_evidence": 0.939297,
+      "games": [34, 52, 116],
+      "hit_by_min_evidence": {
+        "0": 0.632588,
+        "10": 0.619808,
+        "15": 0.56869,
+        "20": 0.520767,
+        "25": 0.482428,
+        "30": 0.434505,
+        "35": 0.383387,
+        "40": 0.357827,
+        "5": 0.632588
+      },
+      "n": 313,
+      "paired_hits": {
+        "both": 112,
+        "challenger_only": 86,
+        "champion_only": 0
+      },
+      "passes": {
+        "floor": 0.939297,
+        "interval": 1.0,
+        "min_evidence": 0.434505
+      },
+      "published": {
+        "detected": 0.472843,
+        "n": 313
+      }
+    },
+    "W5": {
+      "challenger": {
+        "credit": 0.733516,
+        "hit": 0.68956
+      },
+      "challenger_misses": {
+        "no focus": 42,
+        "outranked by W4.allowed": 21,
+        "outranked by W6": 4,
+        "outranked by W7.prep": 9,
+        "outranked by W7.traps": 5,
+        "outranked by W9a": 32
+      },
+      "champion": {
+        "credit": 0.733516,
+        "hit": 0.68956
+      },
+      "chances": [9, 20, 45],
+      "chances_per_game": [0.2093, 0.35, 0.5294],
+      "claimable": 0.695055,
+      "eligible_of_drawn": 1.0,
+      "excess": [0.154, 0.2595, 0.3839],
+      "fails": {
+        "min_evidence": 111,
+        "none": 253
+      },
+      "flagged_without_min_evidence": 1.0,
+      "games": [35, 55, 109],
+      "hit_by_min_evidence": {
+        "0": 0.68956,
+        "10": 0.68956,
+        "15": 0.68956,
+        "20": 0.68956,
+        "25": 0.68956,
+        "30": 0.68956,
+        "35": 0.68956,
+        "40": 0.68956,
+        "5": 0.68956
+      },
+      "n": 364,
+      "paired_hits": {
+        "both": 251,
+        "challenger_only": 0,
+        "champion_only": 0
+      },
+      "passes": {
+        "floor": 1.0,
+        "interval": 1.0,
+        "min_evidence": 0.695055
+      },
+      "published": {
+        "detected": 0.733516,
+        "n": 364
+      }
+    },
+    "W7.traps": {
+      "challenger": {
+        "credit": 0.802395,
+        "hit": 0.733533
+      },
+      "challenger_misses": {
+        "no focus": 36,
+        "outranked by W4.allowed": 9,
+        "outranked by W5": 2,
+        "outranked by W6": 1,
+        "outranked by W9a": 41
+      },
+      "champion": {
+        "credit": 0.802395,
+        "hit": 0.733533
+      },
+      "chances": [35, 56, 135],
+      "chances_per_game": [1.0, 1.0, 1.0],
+      "claimable": 0.793413,
+      "eligible_of_drawn": 1.0,
+      "excess": [0.1878, 0.2072, 0.2179],
+      "fails": {
+        "min_evidence": 69,
+        "none": 265
+      },
+      "flagged_without_min_evidence": 1.0,
+      "games": [35, 56, 135],
+      "hit_by_min_evidence": {
+        "0": 0.733533,
+        "10": 0.733533,
+        "15": 0.733533,
+        "20": 0.733533,
+        "25": 0.733533,
+        "30": 0.733533,
+        "35": 0.733533,
+        "40": 0.733533,
+        "5": 0.733533
+      },
+      "n": 334,
+      "paired_hits": {
+        "both": 245,
+        "challenger_only": 0,
+        "champion_only": 0
+      },
+      "passes": {
+        "floor": 1.0,
+        "interval": 1.0,
+        "min_evidence": 0.793413
+      },
+      "published": {
+        "detected": 0.802395,
+        "n": 334
+      }
+    },
+    "W9a": {
+      "challenger": {
+        "credit": 1.0,
+        "hit": 1.0
+      },
+      "challenger_misses": {},
+      "champion": {
+        "credit": 1.0,
+        "hit": 1.0
+      },
+      "chances": [34, 59, 130],
+      "chances_per_game": [1.0, 1.0, 1.0],
+      "claimable": 1.0,
+      "eligible_of_drawn": 1.0,
+      "excess": [0.3922, 0.4322, 0.4427],
+      "fails": {
+        "none": 336
+      },
+      "flagged_without_min_evidence": 1.0,
+      "games": [34, 59, 130],
+      "hit_by_min_evidence": {
+        "0": 1.0,
+        "10": 1.0,
+        "15": 1.0,
+        "20": 1.0,
+        "25": 1.0,
+        "30": 1.0,
+        "35": 1.0,
+        "40": 1.0,
+        "5": 1.0
+      },
+      "n": 336,
+      "paired_hits": {
+        "both": 336,
+        "challenger_only": 0,
+        "champion_only": 0
+      },
+      "passes": {
+        "floor": 1.0,
+        "interval": 1.0,
+        "min_evidence": 1.0
+      },
+      "published": {
+        "detected": 1.0,
+        "n": 336
+      }
+    },
+    "W9b": {
+      "challenger": {
+        "credit": 0.458974,
+        "hit": 0.4
+      },
+      "challenger_misses": {
+        "floor": 74,
+        "outranked by W4.allowed": 3,
+        "outranked by W5": 12,
+        "outranked by W7.prep": 1,
+        "outranked by W9a": 27
+      },
+      "champion": {
+        "credit": 0.274359,
+        "hit": 0.194872
+      },
+      "chances": [2, 17, 75],
+      "chances_per_game": [0.0328, 0.2289, 0.9298],
+      "claimable": 0.235897,
+      "eligible_of_drawn": 0.601852,
+      "excess": [0.0061, 0.0306, 0.1239],
+      "fails": {
+        "min_evidence": 75,
+        "min_evidence+floor": 66,
+        "min_evidence+interval+floor": 8,
+        "none": 46
+      },
+      "flagged_without_min_evidence": 0.620513,
+      "games": [38, 66, 131],
+      "hit_by_min_evidence": {
+        "0": 0.4,
+        "10": 0.374359,
+        "15": 0.364103,
+        "20": 0.312821,
+        "25": 0.266667,
+        "30": 0.246154,
+        "35": 0.210256,
+        "40": 0.194872,
+        "5": 0.4
+      },
+      "n": 195,
+      "paired_hits": {
+        "both": 38,
+        "challenger_only": 40,
+        "champion_only": 0
+      },
+      "passes": {
+        "floor": 0.620513,
+        "interval": 0.958974,
+        "min_evidence": 0.235897
+      },
+      "published": {
+        "detected": 0.274359,
+        "n": 195
+      }
+    }
+  },
+  "n_units": 2000,
+  "namespace": "T2/dev/first-run",
+  "p1_value": {
+    "challenger": 0.813201,
+    "champion": 0.749065
+  },
+  "published_value": 0.749065,
+  "reproduces_published": true,
+  "schema": "exp42-diagnosis-v1"
+}

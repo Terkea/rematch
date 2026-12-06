@@ -1,0 +1,314 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "The value score is 1",
+      "value": 1,
+      "source": "literal:1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/preregistration.md@\"- Value score: impact 2\""
+    },
+    {
+      "quote": "a stated probability of about 0.9",
+      "value": 0.9,
+      "source": "literal:0.9",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/preregistration.md@\"Our stated probabilities, allowing for model error\""
+    },
+    {
+      "quote": "minimum evidence of 40 chances",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "on its own 2,000 units",
+      "value": 2000,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/n_units",
+      "rounding": "exact"
+    },
+    {
+      "quote": "P1's value of 0.749065",
+      "value": 0.749065,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/published_value",
+      "rounding": "6dp"
+    },
+    {
+      "quote": "only after 40 chances in the window",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "a median of 34 chances",
+      "value": 34,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "(0.57 a game)",
+      "value": 0.57,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/chances_per_game/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the gate passed 0.435 of them",
+      "value": 0.435,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/passes/min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "a median of 17 (0.23 a game)",
+      "value": 17,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/chances/1",
+      "rounding": "exact"
+    },
+    {
+      "quote": "17 (0.23 a game)",
+      "value": 0.23,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/chances_per_game/1",
+      "rounding": "2dp"
+    },
+    {
+      "quote": "the gate passed 0.236",
+      "value": 0.236,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/passes/min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "were 0.473 and 0.274",
+      "value": 0.473,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/published/detected",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.473 and 0.274",
+      "value": 0.274,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/published/detected",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "The 80% interval passed",
+      "value": 80,
+      "source": "literal:80",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"its 80% interval lies above the median and its\""
+    },
+    {
+      "quote": "0.959 of the W9b plants",
+      "value": 0.959,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/passes/interval",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "at most 0.0625 of the posterior mean",
+      "value": 0.0625,
+      "source": "math_check:EXP-0042:N5 prior weight at thirty games",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "at 30 games, whatever the key",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GAMES = 30\""
+    },
+    {
+      "quote": "at 0.2070 chances a game",
+      "value": 0.207,
+      "source": "math_check:EXP-0042:N1 W9b B2 chances a game",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "costs 0.0620 points a game",
+      "value": 0.062,
+      "source": "math_check:EXP-0042:N2 W9b B2 excess at rate one",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "must reach 0.4008",
+      "value": 0.4008,
+      "source": "math_check:EXP-0042:N3 W9b B2 least rate",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "clear the 0.02 floor",
+      "value": 0.02,
+      "source": "literal:0.02",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/stats/priority.rs@\"pub const RANK_MIN_EXCESS_PER_GAME: f64 = 0.02;\""
+    },
+    {
+      "quote": "at 0.0934 chances a game",
+      "value": 0.0934,
+      "source": "math_check:EXP-0042:N1 W9b B1 chances a game",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "a rate of one costs 0.0284",
+      "value": 0.0284,
+      "source": "math_check:EXP-0042:N2 W9b B1 excess at rate one",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "The floor passed 0.621",
+      "value": 0.621,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/passes/floor",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.939 of W4.missed plants",
+      "value": 0.939,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/flagged_without_min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "and 0.621 of W9b plants",
+      "value": 0.621,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/flagged_without_min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "the focus for 0.633",
+      "value": 0.633,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/challenger/hit",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.633 and 0.400",
+      "value": 0.4,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/challenger/hit",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "against 0.358 and",
+      "value": 0.358,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/champion/hit",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.358 and 0.195",
+      "value": 0.195,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/champion/hit",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "40 chances take 61 games",
+      "value": 40,
+      "source": "literal:40",
+      "rounding": "exact",
+      "note": "backend/crates/profile-core/src/constants.rs@\"W4Missed | W4Allowed => 40.0\""
+    },
+    {
+      "quote": "take 61 games",
+      "value": 61,
+      "source": "math_check:EXP-0042:N4 W4.missed B2 games to the gate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "194 for W9b",
+      "value": 194,
+      "source": "math_check:EXP-0042:N4 W9b B2 games to the gate",
+      "rounding": "exact"
+    },
+    {
+      "quote": "At 30 games a player",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GAMES = 30\""
+    },
+    {
+      "quote": "at least 1.3333 chances",
+      "value": 1.3333,
+      "source": "math_check:EXP-0042:N4 chances a game the gate needs in thirty games",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "It passed 0.695",
+      "value": 0.695,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W5/passes/min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "0.695 and 0.793",
+      "value": 0.793,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W7.traps/passes/min_evidence",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "newly flags 0.0574",
+      "value": 0.0574,
+      "source": "json:lab/experiments/EXP-0042/power.json#/frontier_30/0",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "clean players at 30 games, against",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GAMES = 30\""
+    },
+    {
+      "quote": "margin of 0.01",
+      "value": 0.01,
+      "source": "literal:0.01",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GUARD_MARGIN = 0.01\""
+    },
+    {
+      "quote": "At 30 chances the rise",
+      "value": 30,
+      "source": "literal:30",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"GRID = (0, 5, 10, 15, 20, 25, 30, 35)\""
+    },
+    {
+      "quote": "falls to 0.0097",
+      "value": 0.0097,
+      "source": "json:lab/experiments/EXP-0042/power.json#/frontier_30/30",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "only 0.0767",
+      "value": 0.0767,
+      "source": "expr:{json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/hit_by_min_evidence/30} - {json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W4.missed/hit_by_min_evidence/40}",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "and 0.0513 (W9b)",
+      "value": 0.0513,
+      "source": "expr:{json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/hit_by_min_evidence/30} - {json:lab/experiments/EXP-0042/dev/diagnosis.json#/keys/W9b/hit_by_min_evidence/40}",
+      "rounding": "4dp"
+    },
+    {
+      "quote": "below the 0.10 that matters",
+      "value": 0.1,
+      "source": "literal:0.1",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/analysis.py@\"MIN_GAIN = 0.10\""
+    },
+    {
+      "quote": "P1 would be 0.813",
+      "value": 0.813,
+      "source": "json:lab/experiments/EXP-0042/dev/diagnosis.json#/p1_value/challenger",
+      "rounding": "3dp"
+    },
+    {
+      "quote": "below its 0.95",
+      "value": 0.95,
+      "source": "literal:0.95",
+      "rounding": "exact",
+      "note": "lab/rematch_lab/ns2.py@\"PLANTED_MIN = 0.95\""
+    },
+    {
+      "quote": "`math.md#Result 4`",
+      "value": 4,
+      "source": "literal:4",
+      "rounding": "exact",
+      "note": "lab/experiments/EXP-0042/math.md@\"**Result 4 (a lower gate only adds flags).**\""
+    }
+  ]
+}
