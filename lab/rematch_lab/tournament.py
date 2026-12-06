@@ -18,8 +18,9 @@ The rules:
    hand, until the tag `trn-nnnn-freeze` is on a commit holding `plan.json` and `analysis.py` and
    no results; no commit that ever added results (on any branch) comes before it; `plan.json`,
    `analysis.py`, every spec file and every `inputs` file are, in the working tree, what they were
-   at the tag; and every result already written names the tag's commit (`freeze_commit`), so a
-   tag moved after seeing results is refused.
+   at the tag; every result already written names the tag's commit (`freeze_commit`); and the
+   tag is on origin at that same commit (origin is the record; an unreachable origin refuses).
+   `gates.py freezes` checks the committed results the same way in CI.
 2. **Every candidate counts.** m is every candidate name ever listed in any committed version of
    `plan.json` on any branch, followed through renames, plus the working copy and its `dropped`
    list; the correction runs over m, the untested ones as p = 1. A plan whose m is past
@@ -36,7 +37,9 @@ The rules:
    branches) and every `results-sealed.json` of the tournament, now or in the history, so a
    deleted or reverted log resets nothing; a third opening is refused. Each spec's run gets a
    one-time token bound to the tournament, the opening, the namespace and the spec's sha256, and
-   spends it before it runs. Each opening is tested at alpha / 2, Bonferroni over the two.
+   spends it before it runs, with the library and the cli build the opening logged. The opening
+   is committed to the log and runs only once origin has it; `gates.py freezes` fails a
+   tournament with more than two openings in the history. Each opening is tested at alpha / 2, Bonferroni over the two.
 5. **Cached by stage.** A spec's run has three stages, each keyed by what it reads:
    `analyse` by every spec field the harness does not know to be read only later (`name`,
    `prior`, `flag` and `excess` are read after the analysis; today no other field exists, since
