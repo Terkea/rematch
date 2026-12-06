@@ -1,233 +1,248 @@
-# EXP-0041: clean players get seventeen chances to be flagged
+# EXP-0041: can any flagging threshold bring D3 to 0.05 in the lab
 
 - Status: pre-registered
 - Issue: #236
 - Author: the maintainer, with Claude (lane `exp/0041-family-flags`)
-- Kind: comparison. A bound (a frontier over seventeen flagging rules) and a race (two family-wise rules against the champion), on one build, through `cli lab rank` with the spec in the request's `pipeline` (ADR 0120, #237). No input is edited.
-- Follows: none. EXP-0040's decision names the D3 question as open (`lab/experiments/EXP-0040/decision.md`, "D3 is still not met"), and ADR 0120's order of work names this experiment third. It is not a "need more data" follow-up.
+- Kind: comparison. A bound (a frontier over seventeen flagging rules), and one pro forma candidate against the champion, on one build. Both run through `cli lab rank` with the spec in the request's `pipeline` (ADR 0120, #237), and no input is edited.
+- Follows: none. EXP-0040's decision names D3 as still open (`lab/experiments/EXP-0040/decision.md`, "D3 is still not met"), and ADR 0120's order of work names this experiment third. It is not a "need more data" follow-up.
 - Registered: the first commit that adds this file (`git log --diff-filter=A -- preregistration.md`).
 
 ## 0. Value case
 
-- Decision it informs: is D3 reachable by any flagging rule at a detection cost the guard accepts? D3 asks that a clean player be shown a weakness at 30 games at most 0.05 of the time (ADR 0119). If it is reachable, which rule gets there?
-  - Today each of the 17 rankable keys is flagged on its own. The test is the 80% interval clearing the median plus the 0.02 floor (`per_key`, ADR 0101), so a clean player meets seventeen tests.
-  - On the current champion (rank-v2) 1,645 of EXP-0040's 12,288 clean players, 0.134, were flagged at 30 games. Keys other than W5 flagged 0.123.
-  - EXP-0038 and EXP-0039 moved the floor and EXP-0040 moved W5's prior. None of them changed how many tests a player meets.
-  - Algo-8.0.1's flagging seam makes the rule a stage of the spec. It can be `per_key` at any level, Holm at a family-wise level, or Benjamini–Hochberg (BH) at a false discovery rate. The family rules read the p-value surrogate `1 - confidence` over all seventeen keys (`algorithm/MATH.md`, A6(d, e)).
-- **The bound comes first.** The registered run ranks the same clean and flawed players under seventeen rules: `per_key` at nine levels, and Holm and BH at four each (section 3). Each rule gives two numbers:
-  - the share of clean players it flags at 30 games;
-  - its worst loss, over EXP-0001's five flaw types, in recall at 2 at 80 games, paired against the champion.
-
-  The frontier of those points answers the issue's question directly: the least worst loss at which 0.05 is reached, and the least clean share within the margin (`math.md`, Results 5 and 9).
-- If the result is any one of the three outcomes below (`decide` gives exactly one), we act as follows.
-  - **"ship"**: a candidate, Holm or BH at 0.3, meets D3 (shown, with Bonferroni over the two) and no flaw type's recall is shown to fall by 0.10. It ships as a major algorithm version, through its own pull request. That pull request carries the changes of section 9's "What a family-rule champion must fix", the CHANGELOG entry and an ADR amending ADR 0101. Before it merges, its cli must reproduce this run's candidate flags on the registered seeds.
-  - **"reachable, not by a candidate"**: no candidate ships, but a grid rule reaches a clean share of at most 0.05 with a worst loss under 0.10 (point estimates). Nothing ships. A follow-up registers that rule, on new seeds, as a confirmatory test.
-  - **"out of reach"**: no rule of the grid reaches 0.05 within the margin. Nothing ships, and we stop moving thresholds. D3's target goes back to the owner with the measured frontier. The owner then chooses among keeping 0.05 and accepting the frontier's least loss at 0.05, relaxing 0.05 to the frontier's least share within the margin, and narrowing the guard (for example, without W5, the frontier reported beside it). A change of detection or of ranking quantity (EXP-0010, #105) can also move the frontier itself.
-- **Predicted outcome** (`math.md`, Result 8; a planning model, provisional until `power.py` runs, section 6).
-  - The model reproduces EXP-0040's measured champion closely: 0.1338 against 0.1339 in all, and W1, W9b, W5 and W4.missed each within 0.002.
-  - On it, every family rule the focus gate allows lands far below D3 (Holm and BH at 0.3: 0.021 to 0.023) at a large cost. W5 loses 0.27 to 0.28 of its recall at 2 and W1 and W9b about 0.15, so both candidates fail the guard.
-  - `per_key` reaches 0.050 at level 0.92, where W5 loses 0.153 and W1 and W9b 0.075. So "out of reach" has probability about 1.0 on the model, and "ship" about 0.
-  - W5 is the binding type, with about 32 chances in 80 games. If the model overstates W5's loss by 40%, "out of reach" falls to 0.62 and "reachable" rises to 0.38. With the clean shares also 20% lower, "reachable" is 0.94.
-  - Our stated prediction: "out of reach" about 0.9, "reachable, not by a candidate" about 0.1, "ship" below 0.01. The 0.1 is our allowance for model error of the size the sensitivity shows, not a computed figure.
-- **Why run it when the model predicts it.** The decision goes to the owner, and it should rest on the product's frontier, not on a transcription. The lab forbids deciding on a re-implementation (`lab/experiments/README.md`), and EXP-0040's planning model was off by a quarter in one calibration. The run also measures the frontier without W5, which the model puts on the edge (0.050 against 0.075). It is the first experiment run through `--pipeline` with no edited data, which ADR 0120 names as the seam's proof. And it is cheap.
-- Expected cost: no engine, no database, no AI tokens. That is 32,256 profile calls (12,288 clean players at 30 and 60 games, and 7,680 flawed players at 80) and 376,320 rank calls (seventeen rules a player, and three more at 60 games).
-  - EXP-0040 spent 953.5 seconds of one core on 64,512 profile and 64,512 rank calls. At most that rate per call, this run is under 100 minutes of one core; about an hour is expected.
-  - A feasibility run on scratch seeds measures it before the freeze (section 6). Kill rule for that run, set now: a peak above 1 GB or more than two hours of one core cuts the grid before the freeze. Holm and BH at 0.05 and 0.1 go first, since Result 3 puts them strictly inside the 0.2 rules.
+- Decision it informs: whether D3, as the KPI is measured in this lab (EXP-0013's synthetic clean players), can reach 0.05 at an acceptable detection cost by any flagging threshold, and what the least cost is.
+  - D3 asks that a clean player be shown a weakness at 30 games at most 0.05 of the time (ADR 0119).
+  - On the current champion (rank-v2), 1,645 of EXP-0040's 12,288 clean players were flagged at 30 games, 0.134, and keys other than W5 flagged 0.123. EXP-0038 and EXP-0039 moved the floor and EXP-0040 moved W5's prior. None of them asked how strict the flagging test itself must be.
+  - The flagging seam of algo-8.0.1 makes that test a stage of the spec. The registered run ranks the same players under seventeen rules: `per_key` at nine levels, and Holm and Benjamini–Hochberg (BH) at four each. Each rule gives two numbers: the share of clean players flagged at 30 games, and its worst loss, over EXP-0001's five flaw types, in recall at 2 at 80 games, paired against the champion. The frontier of those points is the experiment's value (`math.md`, Results 5 and 9).
+- **What this does not decide.** A lab profile has five live keys, not seventeen. A family rule here is a per-key threshold near its level over 17 on about two keys (`math.md`, Result 2): it pays the 17-key divisor with no relief from testing many keys. So nothing here says how Holm or BH would behave in production. "Out of reach" means out of reach in this lab. It says nothing about family rules on real profiles, which need a 17-key generator (section 9, Next). The lab's share is a lower bound on a production clean player's, rule by rule (Result 10).
+- If the result is any one of the four outcomes below (`decide` gives exactly one), we act as follows.
+  - **"ship"** (pro forma; predicted below 0.01): the one candidate, BH at 0.3, meets D3, shown at one-sided 0.025, and no flaw type's recall is shown to fall by 0.10. It ships only as section 9 says, as a major version with the language fixes there and its own pull request. Even then, the lab result says nothing of production's family behaviour (above).
+  - **"reachable, not by a candidate"**: some grid rule has a point clean share of at most 0.05 and a worst point loss under 0.10, over all five types. Nothing ships. A follow-up registers that rule on new seeds, as a confirmatory test.
+  - **"out of reach but for W5"**: no rule reaches 0.05 within the margin over all five types, but one does over the four without W5. W5 alone flips the verdict. Nothing ships. The owner gets one question: accept W5's measured loss at that rule (reported with its interval), keep D3 unmet in the lab, or wait for a per-key level by key, which lets W5 keep the champion's test while the others tighten. That last is a spec stage the seam does not have yet; it is filed as a Next issue.
+  - **"out of reach"**: not even without W5. We stop moving flagging thresholds, and D3's lab target goes back to the owner with the measured frontier, its least share within the margin and its least loss at 0.05, each with its interval.
+  - In every outcome, a frontier flagged **too close to call** (`math.md`, Result 9) is worded "on the point estimates, too close to call at <rules>". Those rules are the ones the owner or the follow-up confirms on new seeds.
+- Predicted outcome (`math.md`, Result 8; a planning model, provisional until `power.json`).
+  - The model reproduces EXP-0040's measured champion: 0.1338 against 0.1339 in all, and each of W1, W9b, W5 and W4.missed within 0.002.
+  - `per_key` reaches 0.050 at level 0.92. There W5 loses 0.153 of its recall at 2 (0.168 on this repository's own model), and W1 and W9b lose 0.075.
+  - The candidate, BH at 0.3, flags 0.023 at a W5 loss of 0.27 and a W1 loss of 0.15. It fails the guard.
+  - So the model's outcome is "out of reach" or "out of reach but for W5": without W5, `per_key-0.92` sits at 0.050 against 0.075, on the edge. It is likely to be flagged too close to call.
+  - Our stated probabilities: "out of reach but for W5" about 0.5, "out of reach" about 0.4, "reachable, not by a candidate" about 0.1, and "ship" below 0.01. The split between the two "out of reach" outcomes turns on whether `per_key-0.92`'s share falls at or under 0.05, about an even chance at the model's 0.0502. The 0.1 is our allowance for model error of the size the sensitivity shows: if W5's loss is 40% smaller than modelled, the five-type frontier is in reach 0.38 of the time.
+  - `power.py` replaces these with simulated figures before the freeze.
+- Why run it when the model predicts it.
+  - The decision goes to the owner, and it should rest on the product's frontier, not a transcription. The lab forbids deciding on a re-implementation, and EXP-0040's planning model was off by a quarter in one calibration.
+  - The without-W5 reading sits on the edge, and only the run can say which side.
+  - The race costs two rank calls a player, and it is the first run of `--pipeline` end to end with no edited data, as ADR 0120 asks.
+- Expected cost: no engine, no database, no AI tokens.
+  - 32,256 profile calls: 12,288 clean players at 30 and 60 games, and 7,680 flawed players at 80.
+  - 364,032 rank calls: seventeen rules a player, and two more at 60 games.
+  - EXP-0040 spent 953.5 seconds of one core on 64,512 profile and 64,512 rank calls. At most that cost per call, this run is under 100 minutes of one core, and about an hour is expected.
+  - A feasibility run on scratch seeds measures it before the freeze (section 6). Its kill rule is set now: a peak above 1 GB, or more than two hours of one core, cuts the grid before the freeze. Holm and BH at 0.05 and 0.1 go first.
   - About two days of maintainer time.
 - If it goes live (decided with the decision, ADR 0121 G16), it runs at `rerun: release`. The frontier moves only when an estimate or the flagging seam changes, and EXP-0013 guards the champion's 30-game share on every pull request.
-- Value score: impact 3 × uncertainty 1 ÷ cost 1 = 3.
-  - Impact 3: D3 is a release KPI that no lever has met, and the outcome either changes what "credible" means for every player or sends D3's target back to the owner.
-  - Uncertainty 1: the model predicts the outcome with little doubt. The run is the product's measurement of it.
+- Value score: impact 3 × uncertainty 1 ÷ cost 1 = 3
+  - Impact 3: D3 is a release KPI no lever has met, and the outcome either names a threshold that meets it in the lab or sends its target back to the owner with the price.
+  - Uncertainty 1: the model predicts the frontier's side with little doubt; the run measures it on the product.
   - Cost 1: about a CPU-hour.
 - Cheaper alternative? None that decides.
-  - The planning model decides nothing on its own (above).
-  - EXP-0040's records hold only the champion's flags, not the confidences a family rule reads.
-  - A tournament (ADR 0120, section 2) is not built yet, and its promotion needs a sealed holdout this question does not need: no rule of the frontier ships from it.
-- **Kill rule.** The experiment is closed unrun, with the reason in `summary.md` and `lab/findings.md`, if any of these happens before the run:
-  - ADR 0119 drops or changes D3;
-  - the flagging seam (#237) does not merge, or changes what `holm` or `bh` read;
-  - EXP-0010 (#105) or EXP-0026 (#127) registers a ranking quantity that replaces the confidence the rules read;
-  - an estimate of a generator key changes in the champion.
-- Compute budget: 32,256 `profile_calls` and 376,320 `rank_calls`; cap 150%.
+  - The planning model is a re-implementation, which the lab forbids deciding on.
+  - EXP-0040's records hold the champion's flags only.
+  - A tournament (ADR 0120, section 2) is not built yet, and its sealed holdout serves promotion, which nothing here does.
+- Kill rule. The experiment is closed unrun, with the reason in `summary.md` and `lab/findings.md`, if any of these happens:
+  - ADR 0119 drops or changes D3, or EXP-0013 changes how D3 is measured.
+  - The flagging seam (#237) does not merge, or it changes what the rules read.
+  - EXP-0010 (#105) or EXP-0026 (#127) registers a ranking quantity that replaces the confidence.
+  - An estimate of a generator key changes in the champion.
+  - `power.json` contradicts the registered design. That is, the clean or guard size it chooses is larger than the registered one, or its simulated outcome puts "out of reach" (the two outcomes together) below 0.5 or "ship" above 0.05. Then the design is revised and reviewed before any freeze, or closed.
+- Compute budget: 32,256 `profile_calls` and 364,032 `rank_calls`; cap 150%
 
 ## 1. Question
 
-A player with nothing wrong is told about a weakness at their first report about one time in seven (EXP-0040). Each of the seventeen weakness keys gets its own test at roughly a one-in-ten level, so a clean player has seventeen chances to be flagged. Can any rule that turns the estimates into flags bring that to one time in twenty, D3, without hiding too many real weaknesses? Does a rule that accounts for all the keys at once beat setting each key's level alone?
+In the lab where D3 is measured, a clean player is told about a weakness at their first report about one time in seven (EXP-0040). Each key is flagged on its own one-sided test at about one in ten. Can any threshold on that test bring D3 to one time in twenty without hiding too many real weaknesses? And how much detection does reaching it cost?
 
-A chess example: a club player who hangs pieces exactly as often as their peers, and blunders on the clock exactly as often too. At 30 games their two estimates have about a one-in-sixteen chance each of looking worse than their peers by enough to rank. The family rules ask more of the first flag the more keys there are. That cuts those chances, but it also asks more of the player who really does hang a piece in every few games.
+A chess example: a club player who hangs pieces exactly as often as their peers, and blunders on the clock exactly as often. At 30 games each of their two counts has about a one-in-sixteen chance of looking bad enough to rank. A stricter test cuts those chances. It also asks more of a player who really does convert badly in winning positions: such a player has about 32 chances in 80 games, too few to clear a strict test.
+
+This is a question about the lab's D3. Whether a rule that accounts for all seventeen keys at once beats per-key tests on a real profile is a different experiment, on a 17-key generator.
 
 ## 2. Hypotheses
 
-- H0 (the bound): no rule of the grid flags at most 0.05 of clean players at 30 games while losing less than 0.10 of every flaw type's recall at 2 at 80 games.
-- H1: some rule does.
-- For each candidate, H0c: its 30-game clean share is above 0.05, or some flaw type's recall at 2 falls by 0.10 or more. H1c: neither.
+- H0 (the bound): in the lab, no rule of the grid flags at most 0.05 of clean players at 30 games while losing less than 0.10 of every flaw type's recall at 2 at 80 games.
+- H1: in the lab, some rule does.
+- For the candidate, H0c: its 30-game clean share is above 0.05, or some type's recall at 2 falls by 0.10 or more. H1c: neither.
 
 Rival explanations of each outcome, and what separates them:
 
-- **W5 alone sets the bound.** W5 has about 32 chances in 80 games, so any stricter rule hides its 0.06 flaw first. The frontier without W5 is reported beside the registered one, and the per-type losses.
-- **The family counts dead keys.** On a lab profile only five keys have a series and twelve have `p = 1` (`math.md`, Result 2). Holm's first step tests against `alpha / 17` while about two keys can fire at 30 games. So the family rules overshoot D3 in the lab, and would overshoot less in production, where more keys are live (Result 10). The frontier's `per_key` arm has no such waste and is the bound's backbone (Result 1).
-- **The surrogate is not a p-value.** Under the capped prior it can be anti-conservative or conservative (A6(d)). The rules are compared on measured shares, not on their nominal levels.
-- **Competing flags.** A clean flag on another key that outranks the flawed one lowers recall at 2. The paired tables and the flags alone (the key anywhere in the list) are reported per type.
-- Lab path against production: EXP-0013's bounds hold (section 9).
-- Sampling noise: the intervals of section 8.
+- **W5 alone sets the bound.** The frontier without W5 is computed beside the registered one, and it decides between the two "out of reach" outcomes.
+- **The family counts dead keys.** The family rules overshoot in the lab (Result 2). The `per_key` arm has no divisor and is the bound's backbone (Result 1).
+- **The surrogate is not a p-value** (A6(d)). The rules are compared on measured shares, not on their nominal levels.
+- **Competing flags.** The paired tables are reported per type, and so are the flags alone (the key anywhere in the list).
+- **Lab path against production.** EXP-0013's bounds hold, and Result 10 adds that the lab's share is a lower bound.
+- **Sampling noise.** The intervals and the close-call flag (Result 9).
 
 ## 3. Algorithm versions compared
 
 | Role | Spec | What differs |
 |---|---|---|
 | Champion | `algorithm/pipelines/champion.json`: `per_key` at 0.8, floor 0.02 | – |
-| Candidate | `algorithm/pipelines/exp41-holm.json`: `holm` at 0.3, floor 0.02 | the flag only |
-| Candidate | `algorithm/pipelines/exp41-bh.json`: `bh` at 0.3, floor 0.02 | the flag only |
-| Frontier only | `per_key` at 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98, 0.99; `holm` and `bh` at 0.05, 0.1, 0.2 | the flag only, built in `analysis.py` from `champion.json` |
+| Candidate (pro forma) | `algorithm/pipelines/exp41-bh.json`: `bh` at 0.3, floor 0.02 | the flag only |
+| Frontier only | `per_key` at 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98, 0.99; `holm` at 0.05, 0.1, 0.2, 0.3; `bh` at 0.05, 0.1, 0.2 | the flag only, built in `analysis.py` from `champion.json` |
 
-**The build.** The run uses one build of algo-8.0.1 or later, with the flagging seam and byte-identical profiles and rankings. `results.json` records the build's id and each spec's own id (`algo::with_spec`), and the run stops if any of them changes. The image is built from the run's commit.
+The run uses one build of algo-8.0.1 or later, with the flagging seam, and byte-identical profiles and rankings. `results.json` records the build's id and each spec's own id (`algo::with_spec`), and the run stops if any of them changes. The image is built from the run's commit.
 
-**How each rule runs.** Every player's facts go to `cli lab profile` once, under the champion (the spec's prior and excess are the same under every rule). The profiles then go to `cli lab rank` once per rule, with the rule's spec in the request's `pipeline`. `rank` re-flags the estimates with `flag_family` under that spec's rule. No input is edited and no rule is re-implemented in Python.
+Every player's facts go to `cli lab profile` once, under the champion: the spec's prior and excess are the same under every rule. Then `cli lab rank` runs once a rule, with the rule's spec in the request's `pipeline`, and `rank` re-flags the estimates under that rule with `flag_family`. No input is edited and no rule is re-implemented in Python. `analysis.specs` stops the run if `champion.json`'s flag is not `per_key-0.8`, if the candidate file does not carry `bh-0.3`, or if any spec differs from the champion in anything but its name and flag.
 
-**The checks.** `analysis.specs` stops the run in three cases:
+**Why one candidate, BH, at 0.3.** There is one candidate because, in the lab, Holm and BH are both per-key thresholds near $\lambda/17$ (Result 2), so a race of two would test the same thing twice at a Bonferroni cost.
 
-- `champion.json`'s flag is not the grid's `per_key-0.8`;
-- a candidate file does not carry its grid member;
-- any spec differs from the champion in anything but its name and flag.
+- BH rather than Holm: at the same level BH flags a superset of Holm (Result 3), so it loses the least detection.
+- 0.3: it is the largest family level that guarantees the 0.7 focus gate (Result 4), and the planning model puts every family rule far below D3.
+- It is predicted to fail (below 0.01). It stays because it costs two rank calls a player, and it runs the spec seam end to end with a non-champion flag.
 
-**Why 0.3.** On the planning model every family rule at 0.3 or below flags far fewer clean players than D3 needs. The candidates are set at the least strict level the focus gate allows: `math.md`, Result 4 proves 0.3 is the largest family level that guarantees confidence at least 0.7 on a production profile. Holm and BH at 0.3 differ only for a player with two or more small surrogates (Result 3). On EXP-0001's one-flaw players they will be close, and the race is near a single test. That is recorded, not avoided: the issue asks for both.
-
-**Before a ship merges**, its product pull request's cli runs this `analysis.py`'s champion and candidate on the registered seeds with the candidate as its champion. Its flags and top twos must equal this run's candidate arm, or the ship is void.
+Before a ship merges, the product pull request's cli runs this `analysis.py` on the registered seeds with the candidate as its champion. Its flags and top twos must equal this run's candidate arm, or the ship is void.
 
 ## 4. Primary metric and ground truth
 
-- **Primary metric (exactly one):** a rule's share of the 12,288 clean players with any ranked key at 30 games, with its two-sided Clopper–Pearson interval.
-  - For a candidate it decides through its 97.5% upper end, which is one-sided 0.0125 after Bonferroni over two. The criterion is at most 0.05, that is at most 560 of 12,288 (`math.md`, Result 6).
-  - Over the grid it is the frontier's horizontal axis, read as a point estimate.
-- **Guarded KPI** (non-inferiority, ADR 0104): recall at 2 at 80 games of each of EXP-0001's five flaw types, 1,536 players each, paired player by player against the champion.
-  - For a candidate, each type's 95% Newcombe lower end (one-sided 0.025 after Bonferroni) must lie above −0.10.
-  - Over the grid, the worst type's point loss is the frontier's vertical axis.
-- **Ground truth.**
+- Primary metric (exactly one): a rule's share of the 12,288 clean players with any ranked key at 30 games, with its two-sided 95% Clopper–Pearson interval.
+  - For the candidate, it decides through the interval's upper end, one-sided 0.025: at most 0.05, that is at most 566 of 12,288 (`math.md`, Result 6).
+  - Over the grid, it is the frontier's horizontal axis, read as a point estimate with its interval.
+- Guarded KPI (non-inferiority, ADR 0104): recall at 2 at 80 games for each of EXP-0001's five flaw types, 1,536 players each, paired player by player against the champion.
+  - For the candidate, each type's two-sided 95% Newcombe lower end must lie above −0.10. The level is 0.95 rather than the house's 0.90 because Newcombe is approximate: at 0.95 its pass rate at the margin is 0.018 to 0.031 (Result 6b), within 0.05.
+  - Over the grid, the worst type's point loss is the frontier's vertical axis, with its interval.
+- Ground truth:
   - A clean player has every key at the peers' rate (EXP-0002 at $\rho = 1$), so any ranked key is false.
-  - A flawed player has one key at the rate whose true excess is 0.06 points a game in every band (`math.md`, Result 7), and every other key at the peers' rate. A hit is that key first or second.
-- **Secondary, confirmatory** (reported whatever they show, deciding nothing):
-  - each rule's clean share with its 95% interval and per-key counts;
+  - A flawed player has one key at the rate whose true excess is 0.06 points a game in every band (Result 7), and every other key at the peers' rate. A hit is that key first or second.
+- Secondary metrics, confirmatory (reported whatever they show, deciding nothing):
+  - each rule's clean share with per-key counts;
   - the paired clean table of each rule against the champion;
-  - the champion's and the candidates' 60-game clean shares;
-  - the frontier read over the four types other than W5;
+  - the 60-game clean shares of the champion and the candidate;
+  - the frontier's $x^\dagger$ and $y^\dagger$ with their intervals, with and without W5;
   - the pooled recall and the mean loss over types.
-- **Secondary, exploratory** (uncorrected): each rule's per-type flag share (the key anywhere in the list); the Pareto set; each type's recall by rule.
-- **Changed from the issue:**
-  - The guard reads every flaw type, not a pooled recall, because a pooled recall would let W5's loss hide behind four types that lose little.
-  - The bound is computed in the registered run, not before it. Its maths and decision use are fixed here, and its planning values are in `math.md`, Result 8.
+- Secondary metrics, exploratory (uncorrected): each rule's per-type flag share; the Pareto set; each type's recall by rule.
+- Changed from the issue:
+  - The guard reads every flaw type, not a pooled recall, so W5's loss cannot hide behind four types that lose little. Its effect is pre-registered as its own outcome.
+  - The bound is computed in the registered run. Its maths and its use are fixed here, and its planning values are in Result 8.
+  - The question is scoped to D3 in the lab (section 0).
 
 ## 5. The minimum effect that matters
 
-- **D3:** 0.05 at 30 games (ADR 0119), as EXP-0013 measures it.
-- **Guard flaw:** a true excess of 0.06 points a game, EXP-0039's and EXP-0040's size. It is the B2 cost of the suite's two smallest flaws (EXP-0038 `math.md`, Result 5). All five of EXP-0001's flaw types are drawn at that excess.
-- **Guard margin:** 0.10 in recall at 2 for every type, the margin of EXP-0001, EXP-0038, EXP-0039 and EXP-0040. The trade it prices: cutting the clean share from 0.134 to 0.05 tells about one clean player in twelve less often of a weakness they do not have. The margin lets at most one flawed player in ten of any type no longer hear of their flaw in their first two. A tighter margin would make the bound unreachable by construction. A looser one would accept a loss the house has never accepted.
+- D3: 0.05 at 30 games (ADR 0119), as EXP-0013 measures it.
+- Guard flaw: a true excess of 0.06 points a game, the size EXP-0039 and EXP-0040 used. It is the B2 cost of the suite's two smallest flaws (EXP-0038 `math.md`, Result 5). All five of EXP-0001's flaw types are drawn at that excess.
+- Guard margin: 0.10 in recall at 2 for every type, the margin of EXP-0001, EXP-0038, EXP-0039 and EXP-0040. The trade it prices: cutting the clean share from 0.134 to 0.05 means about one clean player in twelve fewer is told of a weakness they do not have. Against that, at most one flawed player in ten, of any type, would no longer hear of their flaw in their first two.
 
 ## 6. Power analysis
 
-- **Method.**
+- Method.
   - The clean arm exactly, from the binomial law.
   - The guard by simulating `analysis.guard_holds` on paired multinomial tables.
   - The predicted outcome by simulating `analysis.decide` on the whole grid from the planning model's shares and tables (`power.py`, output `power.json`).
-  - The model is checked against a per-player transcription of `priority.rs` by `math_check.py`. No algorithm is called. Seeds: `power/model/...` and `power/simulation`, in the namespace `EXP-0041/scratch`.
-- **The clean arm's size**: 2,048 a cell, 12,288 players. It is the smallest of 512 to 4,096 a cell, in steps of 512, at which both of these hold:
+  - The model is checked against a per-player transcription of `priority.rs` by `math_check.py`. No algorithm is called. The seeds are under `power/` in the namespace `EXP-0041/scratch`.
+- The clean arm's size: 2,048 a cell, 12,288 players. It is the smallest of 512 to 4,096 a cell, in steps of 512, at which both of these hold:
   - a rule whose true share is 0.04 meets the primary with probability at least 0.90, at that size and every larger one;
-  - a share of 0.05 has a standard error of at most 0.002, the frontier's precision at D3.
+  - a share of 0.05 has a standard error of at most 0.002, which is the frontier's precision at D3.
 
-  At 2,048 the critical count is 560. The primary holds with probability 0.9991 at 0.04 and 0.6308 at 0.045, and the error at 0.05 is 0.0120. At 1,536 a cell the standard error is 0.00227. The candidates' planning shares, 0.021 to 0.023, meet it with probability 1.0.
-- **The guard's size**: 256 a type and cell, 1,536 a type, 7,680 players. It is the smallest of 64, 128, 192, 256, 384 and 512 at which both of these hold:
+  At 2,048 the critical count is 566. The primary holds with probability 0.9996 at a true share of 0.04 and 0.7236 at 0.045, and its error at 0.05 is 0.0227. At 1,536 a cell the standard error would be 0.00227.
+- The guard's size: 256 a type and cell, 1,536 a type, 7,680 players. It is the smallest of 64, 128, 192, 256, 384 and 512 at which both of these hold:
   - the guard passes with probability at least 0.90 when every type loses 0.05 at once from the model's champion recall;
   - a loss of 0.15 has a standard error of at most 0.01.
 
-  The power is 0.9985 at 128 and 1.0 at 256, so the frontier's precision sets the size. With one type at a loss of exactly 0.10, the guard passes 0.021 to 0.034 of the time (W5 highest) against the nominal 0.025.
-- **The predicted outcome:** section 0, from `math.md`, Result 8.
-- **Provisional.** The figures above come from a Node port of `power.py`'s model and rule, run outside the repository with its own random numbers (disclosure 2). On 2026-12-06 this machine's memory was taken by other runs, and the lab container was allowed only `math_check.py`. `power.py` itself has not run. It runs before the freeze, and its `power.json` replaces these figures. A size changes only if `power.json` fails a criterion above at the registered one, and then the change is listed in `review.md` before the freeze.
+  Its power is 0.9985 at 128, so the frontier's precision sets the size. With one type at a loss of exactly 0.10, the guard passes 0.018 to 0.031 of the time, by the critic's simulation; `math_check` R6 gives at most 0.0295.
+- The predicted outcome: section 0, from Result 8.
+- **Provisional.** These figures come from a Node port of `power.py`'s model and rule, run outside the repository with its own random numbers (disclosure 2), and from the critic's simulation where it says so. On 2026-12-06 this machine's memory was held by other runs, and the lab container was allowed only `math_check.py`. The coordinator runs `power.py` before the freeze, and its `power.json` replaces every provisional figure here and in `math.md`. If it contradicts the registered sizes or the predicted outcome, the kill rule of section 0 applies.
 
 Disclosure: what the author ran or read before this registration.
 
-1. Read EXP-0040's, EXP-0039's, EXP-0013's and EXP-0001's committed records: EXP-0040's champion counts at 30 and 60 games and its W5 guard recalls; EXP-0001's flaw types; and EXP-0013's design. They show only the champion's flags. No share under any other flagging rule was in them.
-2. A planning sketch in Node, outside the repository (the session's scratch directory), with its own seeded generator and no algorithm call. It was a port of `power.py`'s model of the five generator keys' estimates and of `select_by_rank`, and of the rule's arithmetic. It ran three times:
-   - first on a 15-rule grid (`per_key` at 0.8 to 0.99, and Holm and BH at 0.01 to 0.2) with 2,000 clean players and 300 flawed players a type and cell;
-   - then on the registered 17-rule grid with 20,000 and 2,000;
-   - then the sizes and the predicted outcome from that output.
+1. EXP-0040's, EXP-0039's, EXP-0013's and EXP-0001's committed records. They show only the champion's flags. No share under any other flagging rule was in them.
+2. A planning sketch in Node, outside the repository, with its own seeded generator and no algorithm call. It ported `power.py`'s model of the five keys' estimates, `select_by_rank`, and the rule's arithmetic, and it ran four times:
+   - first on a 15-rule grid, with 2,000 clean players and 300 flawed players a type and cell;
+   - then on the registered 17-rule grid, with 20,000 and 2,000;
+   - then the sizes and the predicted outcome;
+   - then the primary's arithmetic again, after the re-scope to one candidate (one-sided 0.025).
 
-   The first run showed that every family rule overshot D3 far. After it the grid was made dense around `per_key` 0.92 and the family levels were moved up to 0.05 to 0.3. The candidates were moved from 0.05 to 0.3, the gate's limit (Result 4). That is a choice of the candidates from the model, disclosed here. No rule was chosen from the cli's output.
-3. `math_check.py` once, and its six mutants once (`python -m rematch_lab.mutants experiments/EXP-0041`: 6 mutants, no problems), in the lab image with a 1 GB memory cap. Its R8 checks re-ran a small Python model of the champion's calibration and of W5's loss at three rules, and printed those model figures (W5 losses 0.168, 0.292 and 0.282 at `per_key-0.92`, `holm-0.3` and `bh-0.3`). It prints no figure of the run.
-4. `analysis.py` has not run, not even a smoke run. It is run on the scratch namespace before the freeze, as EXP-0040's was (section 7). No seed name in the registered namespace `EXP-0041` has been drawn by anything.
+   After the first run showed every family rule overshooting D3 by far, the grid was made dense around `per_key` at 0.92, and the family levels and the candidates were moved to 0.05 to 0.3. That choice was made on the model, not on the cli's output.
+3. `math_check.py` and its mutants, in the lab image with a 1 GB cap, before and after the critic's review. R8 re-runs a small Python model and prints model figures only. It prints nothing of the run.
+4. A fresh critic's review of the first version of this registration. It accepted the design with changes. The changes made for it are in this file's second version and will be listed in `review.md`, part one:
+   - the re-scope to D3 in the lab;
+   - one candidate;
+   - the W5 outcome;
+   - the frontier's intervals and the close-call wording;
+   - the corrected Result 10;
+   - the kill rule on `power.json`;
+   - the critic's pass rates at the margin.
+5. `analysis.py` has not run, not even a smoke run. It runs on the scratch namespace before the freeze. No seed name in the registered namespace `EXP-0041` has been drawn by anything.
 
 ## 7. Design
 
-- **Unit of analysis:** the player. The rules are paired within a player, since they rank the same profile, and never pooled as independent. A clean player's 30- and 60-game builds are nested and never pooled.
-- **The clean arm:** EXP-0013's design through its frozen `analysis.py` (`load_generator`, `cells`, `clopper_pearson`, `contract_key`): EXP-0002's generator at $\rho = 1$, bands B1, B2 and B3, dispersion none or a design effect of 1.5 for W1 and W9b, and two games a day. It has 2,048 players a cell, 12,288 in all, built at 30 games (every rule) and 60 (the champion and the candidates).
-- **The guard arm:** the same six cells for each of the five flaw types (W1, W9b, W4.missed, W7.traps, W5), 256 players a type and cell, 7,680 in all. They are drawn with EXP-0002's own `chances` and `events`, the flawed key at `flaw_theta` and every other key at the peers' rate, for 80 games, and built at 80.
-- **Pairing and blocking:** every rule sees the same profiles. The cells are equal strata, and so are the types.
-- **Seeds:**
+- Unit of analysis: the player.
+  - The rules are paired within a player, since they rank the same profile, and are never pooled as independent.
+  - A player's 30- and 60-game builds are nested and never pooled.
+- The clean arm: EXP-0013's design, through its frozen `analysis.py` (`load_generator`, `cells`, `clopper_pearson`, `contract_key`). That is EXP-0002's generator at $\rho = 1$, bands B1, B2 and B3, dispersion none or a design effect of 1.5 for W1 and W9b, and two games a day. There are 2,048 players a cell, 12,288 in all, built at 30 games under every rule, and at 60 under the champion and the candidate.
+- The guard arm: the same six cells for each of the five flaw types (W1, W9b, W4.missed, W7.traps, W5), with 256 players a type and cell, 7,680 in all. They are drawn with EXP-0002's `chances` and `events`: the flawed key at `flaw_theta`, every other key at the peers' rate, 80 games, built at 80.
+- Pairing and blocking: every rule sees the same profiles, and the cells and types are equal strata.
+- Seeds:
   - The registered namespace is `EXP-0041`. Nothing draws in it before the freeze.
   - The clean arm draws through EXP-0002's `simulate_cell` from `players/B1/1.0/none`, `players/B1/1.0/de1.5`, `players/B2/1.0/none`, `players/B2/1.0/de1.5`, `players/B3/1.0/none` and `players/B3/1.0/de1.5`.
-  - The guard draws from `guard/<type>/<band>/<dispersion>`, for the five types, three bands and two dispersions: thirty names, listed by `analysis.seed_names`.
+  - The guard draws from `guard/<type>/<band>/<dispersion>`, thirty names (`analysis.seed_names`).
   - A feasibility run (`--scratch`) draws the same names in `EXP-0041/scratch`.
-  - `power.py` draws only `power/model/clean/<band>/<dispersion>`, `power/model/guard/<type>/<band>/<dispersion>` and `power/simulation`. `math_check.py` draws only `math_check/<check>`. Both draw in `EXP-0041/scratch`, share no name with the arms and call no algorithm. There is no other randomness.
-- **Development and confirmatory data:** the grid and the candidates were set on the planning model alone (section 6, disclosure 2). The registered run is the first that ranks a player under any rule other than the champion's.
-- **Held fixed:** the estimates (the champion's prior, dispersion, effective counts and excess), every key's benchmark and minimum evidence, the floor of 0.02, `MIN_GAMES`, the generator, the schedule and the build's clock. Only the flag changes.
-- **Data:** no file but code and the three specs. `inputs.sha256` lists `../EXP-0013/analysis.py`, `../EXP-0002/analysis.py`, `champion.json`, `exp41-holm.json` and `exp41-bh.json`. No real player's games.
-- **Leakage controls:** not a predictive question.
-- **Reuse:** EXP-0013's runner pieces and interval, EXP-0002's generator, and EXP-0039's guard size, margin and paired test. No draws are reused.
+  - `power.py` draws only `power/model/clean/<band>/<dispersion>`, `power/model/guard/<type>/<band>/<dispersion>` and `power/simulation`, and `math_check.py` draws only `math_check/<check>`, both in `EXP-0041/scratch`.
+  - There is no other randomness.
+- Development and confirmatory data: the grid and the candidate were set on the planning model alone (disclosure 2). The registered run is the first that ranks a player under any rule but the champion's.
+- Held fixed: the estimates (the champion's prior, dispersion, effective counts and excess), every key's benchmark and minimum evidence, the 0.02 floor, `MIN_GAMES`, the generator, the schedule and the build's clock. Only the flag changes.
+- Data: no file but code and two specs. `inputs.sha256` lists `../EXP-0013/analysis.py`, `../EXP-0002/analysis.py`, `champion.json` and `exp41-bh.json`. No real player's games are used.
+- Leakage controls: not a predictive question.
+- Reuse: EXP-0013's runner pieces and interval, EXP-0002's generator, and EXP-0039's guard size, margin and paired test. No draws are reused.
 
 ## 8. Analysis plan
 
-- **Model or test:** none fitted.
+- Model or test: none fitted.
   - For each rule: the count of clean players with any ranked key at 30 games, and the five paired tables at 80 games against the champion.
-  - For the candidates: the primary's Clopper–Pearson upper end, and each type's Newcombe interval.
-  - For the grid: the frontier of `math.md`, section 3.
-- **Effect size.** For a candidate:
-  - the clean share with its 97.5% Clopper–Pearson interval, which decides, and its 95% interval and Wilson interval, reported;
-  - per type, the paired difference in recall at 2 with its 95% Newcombe interval, which decides.
-
-  For each grid rule: the point clean share and worst loss, with their 95% intervals reported.
-- **Multiple comparisons.**
-  - Two candidates: Bonferroni on both the primary (one-sided 0.0125 each) and the guard (one-sided 0.025 each). Within a candidate the primary and the five guard tests are an intersection–union test (Berger 1982), so no further correction is needed. The chance of shipping a candidate that fails its standard is at most about 0.034 for each candidate and 0.067 for either, against a nominal 0.05 (`math.md`, Result 6c).
-  - The fifteen frontier-only rules ship nothing, so they need no correction.
-  - The frontier's verdict is a point classification. It hands a question to the owner or to a follow-up, never a change, and its precision is `math.md`, Result 9.
-- **Diagnostics.** The run stops if:
-  - an `algorithm_id` changes between calls;
-  - the champion's rank id is not the build's;
-  - a response is out of order;
-  - a spec fails `analysis.specs`.
-
-  It aborts at the budget's cap.
-- **Exclusions and missing data:** none. Every player is in every denominator.
+  - For the candidate: the primary's Clopper–Pearson upper end, and each type's Newcombe interval.
+  - For the grid: the frontier of `math.md`, section 3, over all five types and over the four without W5.
+- Effect size.
+  - For the candidate: the clean share with its 95% Clopper–Pearson interval, which decides, and its Wilson interval, which is reported; and per type, the paired difference in recall at 2 with its 95% Newcombe interval, which decides.
+  - For each grid rule: the point clean share and worst loss, with their 95% intervals; and $x^\dagger$ and $y^\dagger$ with their rules' intervals.
+- Multiple comparisons.
+  - One candidate. Its primary and its five guard tests form an intersection–union test (Berger 1982), so it ships while failing a standard with probability at most about 0.031 (Result 6c).
+  - The fifteen frontier-only rules ship nothing.
+  - The frontier's verdicts are point classifications that hand a question to the owner or to a follow-up, never a change. Their precision and the close-call flag are in Result 9.
+- Diagnostics: the run stops if an `algorithm_id` changes between calls, if the champion's rank id is not the build's, if a response is out of order, or if a spec fails `analysis.specs`. It aborts at the budget's cap.
+- Exclusions and missing data: none. Every player is in every denominator.
 
 ## 9. Decision rule
 
 The rule is `decide` in `analysis.py`.
 
-- **Ship:** a candidate has a 97.5% Clopper–Pearson upper end of its 30-game clean share at most 0.05, and, for every flaw type, a 95% Newcombe lower end of its paired difference in recall at 2 at 80 games above −0.10. If both candidates pass, the one with more guard hits ships. Ties go to the smaller clean count, then to Holm. It ships as section 0 says.
-- **Reachable, not by a candidate:** no candidate ships, and some rule of the grid has a point clean share at most 0.05 and a worst point loss under 0.10. Nothing ships. The decision names the rule and files one follow-up that registers it on new seeds, citing this experiment's `math.md` result that shows it can be powered.
-- **Out of reach:** no candidate ships, and no rule of the grid has both. Nothing ships, and we stop moving flagging thresholds. The decision reports the frontier: each rule's point and intervals, the least share within the margin, the least worst loss at 0.05, and the same read without W5. D3's target goes to the owner with it.
+- **Ship** (pro forma): the candidate's 95% Clopper–Pearson upper end of its 30-game clean share is at most 0.05, and every flaw type's 95% Newcombe lower end of the paired difference in recall at 2 at 80 games is above −0.10.
+- **Reachable, not by a candidate**: the candidate does not ship, and some grid rule has a point clean share of at most 0.05 and a worst point loss under 0.10 over all five types. Nothing ships. One follow-up registers that rule, or the close rules if the call is close, on new seeds. It cites this experiment's `math.md` result that shows it can be powered.
+- **Out of reach but for W5**: no rule reaches over five types, but one reaches over the four without W5. Nothing ships. The owner gets W5's measured loss at that rule, with its interval. The choices are to accept it, to keep D3 unmet in the lab, or to wait for per-key levels by key, the Next issue below.
+- **Out of reach**: not even without W5. Nothing ships, and we stop moving flagging thresholds. D3's lab target goes to the owner with the frontier: each rule's point and intervals, $x^\dagger$ and $y^\dagger$ with their intervals, and the same without W5.
+- **Too close to call** (a wording rule, computed by `frontier`): the decision states its outcome "on the point estimates, too close to call at <rules>" in two cases:
+  - the outcome is "not in reach", and some rule's intervals reach D3 within the margin;
+  - the outcome is "in reach", and every reaching rule's intervals reach past it (Result 9).
 
-A ship is always in reach (`math.md`, Result 5), so the three outcomes do not overlap. There is no "need more data": each outcome is an action. Ties are settled now:
+  The outcome itself does not change.
+
+A ship is always in reach, and the four outcomes partition the sample space (Result 5). Ties are settled now:
 
 - the primary holds when its upper end equals 0.05;
 - the guard holds only when a lower end is strictly above −0.10;
 - the frontier counts a share of exactly 0.05 as reaching D3, and a loss of exactly 0.10 as not within the margin.
 
-**Errors** (`math.md`, Result 6). A candidate whose true clean share is at least 0.05 passes the primary with probability at most 0.0125, and at 0.05 with 0.0120. One with a type losing at least 0.10 passes the guard with probability about 0.021 to 0.034. Either candidate failing its standard ships with probability at most about 0.067.
+Errors (Result 6). A candidate whose true clean share is at least 0.05 passes the primary with probability at most 0.025; at exactly 0.05, at 566 of 12,288, it passes 0.0227 of the time. A candidate with some type losing at least 0.10 passes the guard with probability about 0.018 to 0.031.
 
-**The trade-offs this rule accepts, recorded now:**
+The trade-offs this rule accepts, recorded now:
 
-- **Real weaknesses found later.** Any rule that reaches D3 hides some flaws a player really has. The guard tolerates up to one flawed player in ten of each type, at 80 games, no longer told in their first two.
-- **The worst type decides.** W5, with about 32 chances in 80 games, is the first type a stricter rule hides. The registered bound reads the worst type, so W5's thin evidence can by itself put D3 out of reach. The frontier without W5 is reported so the owner can see what D3 costs if W5's loss is accepted.
-- **The lab understates production's false flags under every rule.** A lab clean player has five live keys, and about two that can be ranked at 30 games. A production player has up to seventeen. D3 is measured in the lab, as EXP-0013 defines it (`math.md`, Result 10).
+- **Real weaknesses are found later.** Any threshold that reaches D3 hides some real flaws. The guard tolerates up to one flawed player in ten of each type at 80 games.
+- **The worst type decides, and W5 is the first to go.** It has its own outcome, so the owner sees exactly what W5 costs.
+- **This is the lab's D3.** "Out of reach" here says nothing about family rules in production. A production clean player's share is at least the lab's under every rule (Result 10), so a lab "reachable" is a necessary condition for production, not a sufficient one.
 - All of EXP-0013's lab-path bounds carry over.
 
-**What a family-rule champion must fix when it ships.** A ship makes `holm` or `bh` the champion's flag, which changes what "credible" means (ADR 0120, Consequences). The shipping pull request must then fix these, and this registration counts them as part of the ship:
+**What a family-rule champion must fix when it ships.** A ship (pro forma) makes `bh` the champion's flag, which changes what "credible" means (ADR 0120, Consequences). Its shipping pull request must fix these, and this registration counts them as part of the ship:
 
-- **The focus gate.** The gate is `FOCUS_MIN_CONFIDENCE` = 0.7 in `backend/crates/ai/src/validator/focus.rs`. A ranked weakness passes it today because `per_key` at 0.8 implies a confidence above 0.9 (A6(a)). Under Holm or BH at 0.3 a credible estimate has confidence at least 0.7, exactly the gate (`math.md`, Result 4). So the gate still holds, at its edge, and A6(a)'s "above 0.9" and the README's "always past the 0.7 gate" become false. The pull request must restate A6(a) as "at least $1 - \alpha$" and keep a test that every ranked weakness passes the gate under the shipped level.
-- **The "80% range lies above" wording.**
-  - `apps/web/src/server/why/index.ts` (line 16): "Ranked only when its 80% range lies wholly above the comparison and it costs at least 0.02 points a game…".
-  - `README.md`: the ranking floor (line 339), "What the floor guarantees" (line 341) and the "When Rematch stays quiet" table (line 358).
+- **The focus gate.** `FOCUS_MIN_CONFIDENCE` = 0.7 in `backend/crates/ai/src/validator/focus.rs`. Today a ranked weakness passes it because `per_key` at 0.8 implies a confidence above 0.9 (A6(a)). Under BH at 0.3 a credible estimate has confidence of at least 0.7, exactly the gate (Result 4). The gate still holds, at its edge, but A6(a)'s "above 0.9" and the README's "always past the 0.7 gate" become false. They must be restated as "at least $1 - q$", with a test that every ranked weakness passes the gate under the shipped level.
+- **The "80% range lies above" wording.** It appears in `apps/web/src/server/why/index.ts` (line 16: "Ranked only when its 80% range lies wholly above the comparison and it costs at least 0.02 points a game…") and in `README.md`: the ranking floor (line 339), "What the floor guarantees" (line 341) and the "When Rematch stays quiet" table (line 358). Under a family rule the 80% range is no longer the test, and at 0.3 a flagged key's range need not lie above at all. All of these must say what the rule is: a weakness is ranked when the evidence across all the weakness types together says it is real, at the stated level. The web copy is audited, as ADR 0120 asks.
+- **Other text.** `algorithm/MATH.md` A6's first list and Result A6(b, c), and any coach or report text that cites the 80% range as the reason for a ranking. The shipping pull request searches for both.
 
-  Under a family rule the 80% range is no longer the test. A key whose range lies above is not flagged unless its surrogate clears the family's step (Result 1). With the shipped level at 0.3, a flagged key's range need not lie above at all, since $p$ may reach 0.3. All of these must say what the rule is: a weakness is ranked when the evidence across all the weakness types together says it is real, at the stated family level. The web copy is audited, as ADR 0120 asks.
-- **Others.** `algorithm/MATH.md`, A6's first list and Result A6(b, c); and any coach or report text that cites the 80% range as the reason for a ranking. The shipping pull request searches for both.
+Next, filed with the decision whatever it is:
+
+- **A 17-key generator for family-wise flagging (an experiment).** Every rankable key gets a series at its peers' rate, so a clean player meets seventeen live tests, as in production. It is the only design in which Holm or BH can be judged as family rules. Nothing in this experiment can be.
+- **Per-key levels by key (a spec stage),** if the outcome is "out of reach but for W5".
 
 ### Stopping rules
 
@@ -238,7 +253,7 @@ A ship is always in reach (`math.md`, Result 5), so the three outcomes do not ov
 ## 10. Analysis code
 
 - Entry point: `lab/experiments/EXP-0041/analysis.py` (`python analysis.py --out DIR` writes `DIR/results.json`, with the `algorithm_id` it ran on and each spec's id, and `DIR/figures/frontier.png`)
-- Analysis code sha256: `80fa2974cdcd180c6d666f18e4a0282902dc3c2fcfdcefe34bf8e1c43001f596`
+- Analysis code sha256: `ad3dd42e7a6ef630f9ae372334f4b4001897e319ae1588a8f9b008a2cc1f4b87`
 
 ## 11. Deviations
 

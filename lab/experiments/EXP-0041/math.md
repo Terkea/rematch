@@ -5,133 +5,207 @@ Sections 1 to 4 are committed before the freeze (ADR 0118); sections 5 and 6 com
 ## 1. Notation
 
 - $\kappa$ ranges over the seventeen rankable keys (`RANKABLE`). On a lab profile only the five generator keys have a series: W1, W4.missed, W7.traps, W9b and W5 (EXP-0002). They are the live keys.
-- For a key with an `ok` estimate, the posterior is $\text{Beta}(a, b)$ (A5). Its CDF is $F$, its mean $\hat m = a/(a + b)$, and the benchmark's median is $\nu$. The surrogate is $p = F(\nu) = 1 - \text{confidence}$ (A6). A key that is not `ok` has $p = 1$.
+- For a key with an `ok` estimate the posterior is $\text{Beta}(a, b)$ (A5). Its CDF is $F$, its mean $\hat m = a/(a+b)$, and the benchmark's median is $\nu$. The surrogate is $p = F(\nu) = 1 - \text{confidence}$ (A6). A key that is not `ok` has $p = 1$.
 - $m = 17$ is the family size, and $p_{(1)} \le \dots \le p_{(m)}$ are the sorted surrogates, with ties broken by position.
-- A rule $\phi$ selects a set $S_\phi$. An estimate is **credible** under $\phi$ when it is `ok`, is in $S_\phi$, and has an excess of at least $f = 0.02$. It is **ranked** when it is credible and claimable: it meets its minimum evidence and has priority $> 0$ (`claimable_weakness`).
-- The grid $G$ has seventeen rules: `per_key` at $\ell \in \{0.8, 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98, 0.99\}$, and `holm` and `bh` at $\alpha, q \in \{0.05, 0.1, 0.2, 0.3\}$. The champion is $\phi^* = $ `per_key-0.8`. The candidates are $C = \{$`holm-0.3`, `bh-0.3`$\}$, and $K = |C| = 2$.
-- Clean arm: $N = 12{,}288$ players at 30 games. $X_\phi$ counts the players with any ranked key under $\phi$, and $x_\phi = X_\phi/N$.
-- Guard arm: five flaw types $t$, with $M = 1{,}536$ players each at 80 games. A hit is the flawed key in the top two of the ranked list. $T_{\phi,t} = (n_{11}, n_{10}, n_{01}, n_{00})$ is the paired table of $\phi$ against $\phi^*$, with $\phi$'s hit first. The point loss is $y_{\phi,t} = (n_{01} - n_{10})/M$, and $y_\phi = \max_t y_{\phi,t}$.
+- A rule $\phi$ selects a set $S_\phi$.
+  - An estimate is **credible** under $\phi$ when it is `ok`, is in $S_\phi$, and has an excess of at least $f = 0.02$.
+  - It is **ranked** when it is credible and claimable: it meets its minimum evidence and has priority $> 0$ (`claimable_weakness`).
+- The grid $G$ holds seventeen rules:
+  - `per_key` at $\ell \in \{0.8, 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98, 0.99\}$;
+  - `holm` and `bh` at $\alpha, q \in \{0.05, 0.1, 0.2, 0.3\}$.
+
+  The champion is $\phi^* = $ `per_key-0.8`. The race has one candidate, $c = $ `bh-0.3`, so $K = 1$.
+- The clean arm has $N = 12{,}288$ players at 30 games. $X_\phi$ counts the players with any ranked key under $\phi$, and $x_\phi = X_\phi/N$.
+- The guard arm has five flaw types $t$, each with $M = 1{,}536$ players at 80 games. A hit is the flawed key in the top two.
+  - $T_{\phi,t} = (n_{11}, n_{10}, n_{01}, n_{00})$ is the paired table of $\phi$ against $\phi^*$, with $\phi$'s hit first.
+  - The point loss is $y_{\phi,t} = (n_{01} - n_{10})/M$.
+  - The worst loss over a set of types $\tau$ is $y^\tau_\phi = \max_{t\in\tau} y_{\phi,t}$. Here $\tau$ is all five types, or $\tau_{-5}$, the four types without W5.
 - $D = 0.05$ (D3), and $\delta = 0.10$ (the margin).
 
 ## 2. Model
 
-(M0) The players are EXP-0002's generator at $\rho = 1$ for clean players. A flawed player has one key at $\theta_t$ (Result 7), with every other key at the peers' rate. Players are independent. The rules all read the same estimates: one `cli lab profile` call under the champion's prior and excess, then `cli lab rank` with each rule's spec. So the paired tables are paired by construction.
+(M0) Clean players come from EXP-0002's generator at $\rho = 1$. A flawed player has one key at $\theta_t$ (Result 7), and every other key at the peers' rate. Players are independent.
 
-(M1) The planning model (power.py, `estimate`) transcribes each live key's estimate from `priority.rs` and `posterior.rs`:
+Every rule reads the same estimates: one `cli lab profile` under the champion's prior and excess, then `cli lab rank` with each rule's spec. So the tables are paired by construction.
+
+(M1) The planning model (`power.py`, `estimate`) transcribes each live key's estimate from `priority.rs` and `posterior.rs`:
 
 - the recency weights of two games a day, with a half-life of 60 days;
 - the Kish effective count, divided by the Pearson dispersion clamped to $[1, 10]$;
-- the prior $\{\text{pooled}, \min(n_0, 2n/g)\}$;
-- the shape floor;
-- $p = I_\nu(a, b)$, the excess $\max(0, \hat m - \nu)\cdot(\text{chances}/g)\cdot \text{epl}$, the minimum evidence, and the priority $\text{excess}\cdot\text{trainability}\cdot(1 - p)$.
+- the prior $\{\text{pooled}, \min(n_0, 2n/g)\}$ and the shape floor;
+- $p = I_\nu(a,b)$;
+- the excess $\max(0, \hat m - \nu)\cdot(\text{chances}/g)\cdot\text{epl}$;
+- the minimum evidence;
+- the priority $\text{excess}\cdot\text{trainability}\cdot(1-p)$.
 
 It then applies each rule as `flag_family` does. It is a planning model: the run measures what it predicts.
 
 ## 3. Estimators
 
-- $x_\phi$, with its two-sided Clopper–Pearson interval. For the primary the level is $1 - 0.05/K = 0.975$, so the upper end is one-sided at $0.0125$. Elsewhere the level is 0.95.
-- $d_{\phi,t} = -y_{\phi,t}$, with its two-sided Newcombe (method 10) interval at $1 - 0.10/K = 0.95$. The lower end is one-sided at $0.025$.
-- The frontier $\mathcal F = \{(x_\phi, y_\phi) : \phi \in G\}$ has:
-  - the Pareto set, the rules not dominated in both coordinates;
-  - $x^\dagger = \min\{x_\phi : y_\phi < \delta\}$, the least clean share within the margin;
-  - $y^\dagger = \min\{y_\phi : x_\phi \le D\}$, the least worst loss at D3;
-  - `in_reach` $= \exists \phi \in G: x_\phi \le D \wedge y_\phi < \delta$.
-
-  All four are point estimates.
+- $x_\phi$, with its two-sided Clopper–Pearson interval. For the primary the level is $0.95$, so the upper end is one-sided at $0.025$ ($K = 1$). The frontier uses the same level.
+- $d_{\phi,t} = -y_{\phi,t}$, with its two-sided Newcombe (method 10) interval at $0.95$. The guard reads the lower end, one-sided at $0.025$. The frontier reads the loss interval $[-d^{\text{hi}}, -d^{\text{lo}}]$.
+- The worst-loss interval of a rule over $\tau$ runs from $\max_t$ of the types' lower ends to $\max_t$ of their upper ends.
+- The frontier $\mathcal F^\tau = \{(x_\phi, y^\tau_\phi) : \phi \in G\}$ reports:
+  - its Pareto set;
+  - $x^\dagger = \min\{x_\phi : y^\tau_\phi < \delta\}$, with the interval of the rule that attains it;
+  - $y^\dagger = \min\{y^\tau_\phi : x_\phi \le D\}$, with its rule's worst-loss interval;
+  - `reaching` $= \{\phi : x_\phi \le D,\ y^\tau_\phi < \delta\}$, and `in_reach` when `reaching` is not empty;
+  - `too_close_to_call` (Result 9).
 
 ## 4. Derivations and proofs
 
-**Result 1 (per_key is a threshold on the same surrogate).** For a continuous Beta posterior and $\ell \in (0, 1)$, `per_key` at $\ell$ selects $\kappa$ iff $\hat m > \nu$ and $p < (1 - \ell)/2$.
+**Result 1 (per_key is a threshold on the same surrogate).** For a continuous Beta posterior and $\ell \in (0,1)$, `per_key` at $\ell$ selects $\kappa$ iff $\hat m > \nu$ and $p < (1-\ell)/2$.
 
-*Proof.* `lower_bound` is $L_\ell = \min(q_{(1-\ell)/2}, \hat m)$, so $L_\ell > \nu$ iff $\hat m > \nu$ and $q_{(1-\ell)/2} > \nu$. $F$ is continuous and strictly increasing on $(0, 1)$, so $q_u > \nu$ iff $F(\nu) < u$. $\blacksquare$
+*Proof.* `lower_bound` is $L_\ell = \min(q_{(1-\ell)/2}, \hat m)$, so $L_\ell > \nu$ iff $\hat m > \nu$ and $q_{(1-\ell)/2} > \nu$. $F$ is continuous and strictly increasing on $(0,1)$, so $q_u > \nu$ iff $F(\nu) < u$. $\blacksquare$
 
-So the grid's `per_key` rules are per-key tests at one-sided $0.1, 0.075, 0.05, 0.04, 0.03, 0.025, 0.02, 0.01, 0.005$. The family rules test the same $p$ against $\alpha/(m - i + 1)$ or $iq/m$.
+So the grid's `per_key` rules are per-key tests at one-sided $0.1$, $0.075$, $0.05$, $0.04$, $0.03$, $0.025$, $0.02$, $0.01$ and $0.005$.
 
-**Result 2 (the lab's family).** On every lab profile $m = 17$. The twelve keys without a series have $p = 1$ and are never selected by `holm` or `bh` at a level below 1. Under Holm, $S \ne \emptyset$ iff $p_{(1)} \le \alpha/17$, and the live keys meet the thresholds $\alpha/17, \alpha/16, \dots, \alpha/13$. Under BH they meet $kq/17$, $k \le 5$.
+**Result 2 (the lab's family).** On every lab profile $m = 17$. The twelve keys without a series have $p = 1$, and `holm` or `bh` at a level below 1 never selects them. Holm selects something iff $p_{(1)} \le \alpha/17$. The live keys meet $\alpha/17, \alpha/16, \dots, \alpha/13$ under Holm, and $kq/17$ with $k \le 5$ under BH.
 
-*Proof.* `compute_estimates` returns one estimate per binomial key, and `RANKABLE` is exactly the binomial keys (`constants.rs` test). A key with no points has no event, so its reason is not `ok` and its $p = 1$. Since $1 > \alpha \ge \alpha/(m - i + 1)$ and $1 > q \ge kq/m$ for $k \le m$, a $p$ of 1 never passes. So it sorts last and never extends a selection. Holm stops at the first failure, so it selects something iff rank 1 passes. $\blacksquare$
+*Proof.*
 
-At 30 games only W1 and W9b are usually claimable. W4.missed has 30 expected chances against a minimum of 40, W7.traps exactly 30, and W5 meets its 15 with probability 0.1754. The family still counts 17.
+- `compute_estimates` returns one estimate per binomial key, and `RANKABLE` is exactly the binomial keys (`constants.rs` test).
+- A key with no points has no event, so it is not `ok` and its $p$ is 1.
+- $1 > \alpha \ge \alpha/(m-i+1)$ and $1 > q \ge kq/m$, so a $p$ of 1 never passes, sorts last, and never extends a selection.
+- Holm stops at its first failure. $\blacksquare$
+
+So in the lab a family rule at level $\lambda$ is a threshold near $\lambda/17$ on about two keys. At 30 games only W1 and W9b are usually claimable: W4.missed has 30 expected chances against a minimum of 40, W7.traps exactly 30, and W5 meets its 15 with probability 0.1754. The rule pays the 17-key divisor with no relief from testing many keys. So the race cannot test family-wise behaviour, and nothing it finds about a family rule carries to production. A 17-key generator is needed for that (preregistration, section 9).
 
 **Result 3 (nesting).** On one profile:
 
-- (a) $S_{\text{holm}(\alpha)} \subseteq S_{\text{bh}(\alpha)}$;
-- (b) the selections grow with $\alpha$, with $q$, and as $\ell$ falls.
+- (a) $S_{\text{holm}(\lambda)} \subseteq S_{\text{bh}(\lambda)}$;
+- (b) selections grow with $\alpha$ and with $q$, and as $\ell$ falls.
 
-The ranked sets inherit (a) and (b), so $x_\phi$ is monotone along each, and $x_{\text{holm}(\alpha)} \le x_{\text{bh}(\alpha)}$ player by player. Recall at 2 is not monotone: an extra flag on another key can push the flawed key to third.
+The ranked sets inherit both, so $x_{\text{holm}(\lambda)} \le x_{\text{bh}(\lambda)}$ player by player. Recall at 2 is not monotone: an extra flag on another key can push the flawed key to third.
 
-*Proof.* (a) For $1 \le i \le m$, $i(m - i + 1) - m = (i - 1)(m - i) \ge 0$, so $\alpha/(m - i + 1) \le i\alpha/m$. If Holm selects $p_{(1)}, \dots, p_{(j)}$, then $p_{(j)} \le j\alpha/m$, so BH's largest passing rank is at least $j$. (b) Every threshold rises with the level, and by Result 1 `per_key`'s threshold $(1 - \ell)/2$ falls in $\ell$. The floor and claimability are the same filter under every rule. $\blacksquare$
+*Proof.*
 
-**Result 4 (the focus gate).** A credible estimate has confidence at least $1 - \alpha$ under `holm`, at least $1 - q$ under `bh`, and above $(1 + \ell)/2$ under `per_key`. So every rule of $G$ meets the focus gate, `FOCUS_MIN_CONFIDENCE` = 0.7 (`ai/src/validator/focus.rs`). For a family rule, 0.3 is the largest level that guarantees it on a production profile with all seventeen keys live.
+- (a) For $1 \le i \le m$, $i(m-i+1) - m = (i-1)(m-i) \ge 0$, so $\lambda/(m-i+1) \le i\lambda/m$. If Holm selects $p_{(1)}, \dots, p_{(j)}$, then $p_{(j)} \le j\lambda/m$, so BH's largest passing rank is at least $j$.
+- (b) Every threshold rises with the level, and by Result 1 `per_key`'s falls in $\ell$.
+- The floor and claimability are the same filter under every rule. $\blacksquare$
 
-*Proof.* Holm: a selected $p_{(i)} \le \alpha/(m - i + 1) \le \alpha$. BH: $p_{(i)} \le p_{(k)} \le kq/m \le q$. `per_key`: Result 1 gives $p < (1 - \ell)/2$. Tightness: the family $p_{(i)} = \alpha/(m - i + 1)$ is selected whole by Holm, and its last member has confidence exactly $1 - \alpha$, which meets $\ge 0.7$ iff $\alpha \le 0.3$. BH's family $p_{(i)} = iq/m$ is the same. $\blacksquare$
+That is why the candidate is BH rather than Holm: at the same level it flags a superset, so it loses the least detection the gate allows.
 
-The candidates sit at 0.3 because the planning model puts every family rule's clean share far below D3 (Result 8). So the candidate with the least detection loss the gate allows is the one at its limit.
+**Result 4 (the focus gate).** A credible estimate has confidence:
 
-**Result 5 (the frontier decides only when no candidate ships, and a ship implies it is in reach).** If `decide` returns "ship" for $c$, then $c$ is in reach: $x_c \le D$ and $y_c < \delta$.
+- at least $1-\alpha$ under `holm`;
+- at least $1-q$ under `bh`;
+- above $(1+\ell)/2$ under `per_key`.
 
-*Proof.* A Clopper–Pearson upper end is at least $X/N$. A Newcombe lower end is $d - \sqrt{\cdot} \le d = -y_{c,t}$. So if the upper end is at most $D$ and every lower end is above $-\delta$, then $x_c \le D$ and every $y_{c,t} < \delta$. $\blacksquare$
+So every rule of $G$ meets `FOCUS_MIN_CONFIDENCE` = 0.7 (`ai/src/validator/focus.rs`). For a family rule, 0.3 is the largest level that guarantees it on a production profile with all seventeen keys live.
 
-The three outcomes therefore partition the sample space: "ship" (in reach, by a candidate), "reachable, not by a candidate", and "out of reach".
+*Proof.*
+
+- Holm: a selected $p_{(i)} \le \alpha/(m-i+1) \le \alpha$.
+- BH: $p_{(i)} \le p_{(k)} \le kq/m \le q$.
+- `per_key`: Result 1.
+- Tightness: Holm selects the whole family $p_{(i)} = \alpha/(m-i+1)$, and its last member has confidence $1-\alpha$. BH does the same for $p_{(i)} = iq/m$. $\blacksquare$
+
+The candidate is set at 0.3 because the planning model puts every family rule far below D3 (Result 8), so the gate's limit is its least costly level. It is pro forma: predicted to fail.
+
+**Result 5 (the outcomes partition, and a ship is in reach).** If `decide` ships $c$, then $c \in$ `reaching` over all five types. The outcomes are:
+
+- "ship";
+- "reachable, not by a candidate" ($\mathcal F^{\tau}$ in reach, $c$ not shipped);
+- "out of reach but for W5" ($\mathcal F^{\tau}$ not in reach, $\mathcal F^{\tau_{-5}}$ in reach);
+- "out of reach" (neither).
+
+They partition the sample space.
+
+*Proof.* A Clopper–Pearson upper end is at least $X/N$. A Newcombe lower end is $d - \sqrt{\cdot} \le d$. So a ship has $x_c \le D$ and $y_{c,t} < \delta$ for every $t$. The rest follows from the order of the tests in `decide`. $\blacksquare$
+
+Also, $\mathcal F^{\tau}$ in reach implies $\mathcal F^{\tau_{-5}}$ in reach, since $y^{\tau_{-5}} \le y^\tau$. So "but for W5" is exactly the case where W5 alone flips the verdict.
 
 **Result 6 (the errors).**
 
-(a) The primary. For a true share $\pi \ge D$:
+(a) The primary. For a true share $\pi \ge D$,
 
 ```math
-P(\text{upper}_{0.975} \le D) = P(X \le x^*) \le P_D(X \le x^*) \le 0.0125 ,
+P(\text{upper}_{0.95} \le D) = P_\pi(X \le x^*) \le P_D(X \le x^*) \le 0.025 ,
 ```
 
-where $x^* = \max\{x : P_D(X \le x) \le 0.0125\}$. The Clopper–Pearson upper end is at most $D$ iff $P_D(X \le x) \le 0.0125$, and $P_\pi(X \le x)$ falls in $\pi$. At $N = 12{,}288$, $x^* = 560$ and $P_{0.05}(X \le 560) = 0.0120$.
+where $x^* = \max\{x : P_D(X \le x) \le 0.025\}$. That is the Clopper–Pearson duality, and $P_\pi(X \le x)$ falls in $\pi$. At $N = 12{,}288$, $x^* = 566$ and $P_{0.05}(X \le 566) = 0.0227$.
 
-(b) The guard. Newcombe's interval is approximate. With one type at a pure loss of exactly $\delta$ and the others at none, the simulated pass rate at $M = 1{,}536$ is 0.021 to 0.034 across types, against the nominal 0.025. W5 is highest, at its reference recall of about 0.73. The guard is an intersection over types, so it passes a candidate with some type at a loss of at least $\delta$ no more often than that type's test does (Berger 1982).
+(b) The guard. Newcombe's interval is approximate. The critic's simulation puts the pass rate at $M = 1{,}536$ at 0.018 to 0.031 across types, with one type at a pure loss of exactly $\delta$ and the others at none, against the nominal 0.025. W5 is highest, at its reference recall of about 0.73; `math_check.py`'s own simulation gives at most 0.0295. These figures stand until `power.py`'s are in. The guard is an intersection over types (Berger 1982), so a candidate with any type at a loss of at least $\delta$ passes no more often than that type's test.
 
-(c) Overall. A candidate that fails either standard ships with probability at most $\max(0.0125, 0.034) = 0.034$. Bonferroni over the two candidates gives at most 0.067 for shipping any failing candidate; the nominal figure is 0.05.
+(c) Overall. The candidate ships while failing either standard with probability at most $\max(0.025, 0.031) = 0.031$. There is one candidate, so there is no Bonferroni.
 
-(d) The frontier's verdict is a point classification with no error control. It moves no algorithm: both of its outcomes hand a question to a person or a follow-up. Result 9 gives its precision.
+(d) The frontier's verdict is a point classification with no error control. It moves no algorithm. Each of its outcomes hands a question to the owner or to a follow-up, and Result 9 gives its precision and its close-call flag.
 
-**Result 7 (the flaw rates).** The flawed rate whose true excess is $e = 0.06$ points a game is $\theta_t = \nu_t + e/(\bar c_t\,\text{epl}_t)$. The mean chances a game $\bar c$ are 53, 10.6 ($= 31.8/3$), 1, 1 and 0.4; epl is 0.3 for peer rows and 1.0 for W5. So:
+**Result 7 (the flaw rates).** The flawed rate whose true excess is $e = 0.06$ points a game is $\theta_t = \nu_t + e/(\bar c_t\,\text{epl}_t)$.
 
-| Type | $\theta - \nu$ |
-|---|---|
-| W1 | $0.06/15.9 = 0.003774$ |
-| W9b | $0.06/3.18 = 0.018868$ |
-| W4.missed | $0.2$ |
-| W7.traps | $0.2$ |
-| W5 | $0.15$ |
+- $\bar c$ is 53 for W1, 10.6 ($= 31.8/3$) for W9b, 1 for W4.missed, 1 for W7.traps and 0.4 for W5.
+- epl is 0.3 for peer rows and 1.0 for W5.
 
-In B2, $\theta$ is 0.007774, 0.038868, 0.5, 0.3 and 0.3. In B1 and B3 the peers' rate moves by its odds factor and $\theta$ moves with it (`analysis.flaw_theta`).
+So $\theta - \nu$ is 0.003774, 0.018868, 0.2, 0.2 and 0.15. In B2, $\theta$ is 0.007774, 0.038868, 0.5, 0.3 and 0.3. In B1 and B3 the peers' rate moves by its odds factor (`analysis.flaw_theta`).
 
-*Proof.* Solve $(\theta - \nu)\,\bar c\,\text{epl} = e$, with the generator's chance laws for $\bar c$. $\blacksquare$
+*Proof.* Solve $(\theta-\nu)\bar c\,\text{epl} = e$. $\blacksquare$
 
-**Result 8 (the planning model's predictions; provisional).** These figures come from a Node port of (M1) with its own generator draws: 120,000 clean players and 2,000 flawed players a type and cell. That run was scratch, outside the repository. `power.py`, which is the registered computation, has not yet run (preregistration, section 6). They are replaced by `power.json` before the freeze.
+**Result 8 (the planning model's predictions; provisional until `power.json`).**
 
-- Calibration. The model's champion share is 0.1338, against EXP-0040's measured 1,645 of 12,288 (0.1339). Per key: W1 0.0623 (measured 0.0634), W9b 0.0613 (0.0610), W5 0.0121 (0.0125), W4.missed 0.0037 (0.0038), W7.traps 0 (0).
-- Clean shares at 30 games:
-  - `per_key` 0.85: 0.099; 0.9: 0.063; 0.92: 0.050; 0.94: 0.037; 0.96: 0.024; 0.99: 0.005.
-  - `holm` at 0.05, 0.1, 0.2 and 0.3: 0.003, 0.006, 0.013, 0.021.
-  - `bh` at the same levels: 0.003, 0.007, 0.014, 0.023.
-- Worst losses at 80 games, all on W5:
+**Sources.** These figures come from a Node port of (M1): 120,000 clean players, and 2,000 flawed players a type and cell, with its own draws, run outside the repository. `math_check.py`'s R8 re-runs a smaller Python model with this repository's code. It gives W5 losses of 0.168, 0.292 and 0.282 at `per_key-0.92`, `holm-0.3` and `bh-0.3`, against the port's 0.153, 0.282 and 0.270. The final figures come from `power.py`.
 
-  | Rule | Worst loss | W1 | W9b |
-  |---|---|---|---|
-  | `per_key-0.85` | 0.048 | | |
-  | `per_key-0.9` | 0.115 | 0.057 | 0.054 |
-  | `per_key-0.92` | 0.153 | 0.075 | 0.075 |
-  | `per_key-0.94` | 0.202 | 0.102 | 0.104 |
-  | `holm-0.3` | 0.282 | 0.155 | 0.160 |
-  | `bh-0.3` | 0.270 | 0.148 | 0.154 |
+**Calibration.** The model's champion share is 0.1338, against EXP-0040's measured 1,645 of 12,288 (0.1339). Per key the model gives W1 0.0623 (measured 0.0634), W9b 0.0613 (0.0610), W5 0.0121 (0.0125), W4.missed 0.0037 (0.0038) and W7.traps 0 (0).
 
-  The champion's model recalls at 80 games are W1 0.927, W9b 0.922, W4.missed 0.983, W7.traps 0.988 and W5 0.733 (EXP-0040 measured W5 at 0.736).
-- So on the model $x^\dagger \approx 0.099$ (`per_key-0.85`) and $y^\dagger \approx 0.15$ (`per_key-0.92`, at 0.0502, just above $D$; `per_key-0.94` gives 0.20). Read over the four types without W5, `per_key-0.92` is on the edge: 0.050 against 0.075.
+**Clean shares at 30 games.**
 
-Why the family rules overshoot (Results 1 and 2): Holm's first step tests $p$ against $\alpha/17$. In the lab about two keys are claimable at 30 games, so $\alpha$ is spread over seventeen tests of which two can fire. The share at `holm-0.3` (first threshold 0.0176) sits between `per_key-0.96` (0.02) and `per_key-0.98` (0.01), and so does its loss.
+| Rule | Level | Share |
+|---|---|---|
+| `per_key` | 0.85 | 0.099 |
+| `per_key` | 0.9 | 0.063 |
+| `per_key` | 0.92 | 0.050 |
+| `per_key` | 0.94 | 0.037 |
+| `per_key` | 0.96 | 0.024 |
+| `per_key` | 0.99 | 0.005 |
+| `holm` | 0.05 | 0.003 |
+| `holm` | 0.1 | 0.006 |
+| `holm` | 0.2 | 0.013 |
+| `holm` | 0.3 | 0.021 |
+| `bh` | 0.05 | 0.003 |
+| `bh` | 0.1 | 0.007 |
+| `bh` | 0.2 | 0.014 |
+| `bh` | 0.3 | 0.023 |
 
-**Result 9 (the frontier's precision).** At $N = 12{,}288$ a share near 0.05 has a standard error of $\sqrt{0.05 \cdot 0.95/N} = 0.00197$. A rule whose true share is 0.004 or more from $D$ is put on the right side with probability at least $\Phi(2.03) = 0.979$. At $M = 1{,}536$, a loss near 0.15 that is all one-way discordance has a standard error of at most $\sqrt{0.15/M} = 0.0099$ (the variance of $(n_{01} - n_{10})/M$ is at most $(p_{01} + p_{10})/M$). A worst loss 0.02 from $\delta$ is classified rightly with probability at least about $\Phi(2.0) = 0.977$ for that type.
+**Worst losses at 80 games**, all on W5:
 
-**Result 10 (the lab's family against production's).** Suppose the surrogates were valid and independent. Under the null, a lab clean player is selected by Holm with probability at most $\sum_{\text{live}} P(p \le \alpha/17) \le 5\alpha/17$. In practice it is about $2\alpha/17$, from two claimable keys. A production profile with up to 17 live keys gets up to $\alpha$. The same holds for `per_key`: more live keys, more chances. So the lab's $x_\phi$ is a lower bound on a production clean player's share under every rule. The rules compare on the same footing, but D3's absolute reading is the lab's, as EXP-0013 defines D3.
+| Rule | Worst loss (W5) | W1 | W9b |
+|---|---|---|---|
+| `per_key-0.85` | 0.048 | | |
+| `per_key-0.9` | 0.115 | 0.057 | 0.054 |
+| `per_key-0.92` | 0.153 | 0.075 | 0.075 |
+| `per_key-0.94` | 0.202 | 0.102 | 0.104 |
+| `bh-0.3` | 0.270 | 0.148 | 0.154 |
 
-*Proof.* The union bound, and Result 2. $\blacksquare$
+The champion's model recalls are W1 0.927, W9b 0.922, W4.missed 0.983, W7.traps 0.988 and W5 0.733 (EXP-0040 measured W5 at 0.736).
+
+**The model's frontier.** Over all five types, $x^\dagger \approx 0.099$ (`per_key-0.85`), and $y^\dagger \approx 0.15$ (`per_key-0.92`, at 0.0502, just above $D$; `per_key-0.94` gives 0.20). Without W5, `per_key-0.92` sits at 0.050 against 0.075, on the edge. W5 alone would flip the verdict, so the model's outcome is "out of reach" or "out of reach but for W5", and its share of 0.0502 against $D$ is likely to be flagged too close to call.
+
+**Result 9 (the frontier's precision, its intervals and the close call).**
+
+- At $N = 12{,}288$, a share near 0.05 has a standard error of $\sqrt{0.05\cdot0.95/N} = 0.00197$. A rule 0.004 or more from $D$ is put on the right side with probability at least $\Phi(2.03) = 0.979$.
+- At $M = 1{,}536$, the loss is all one-way discordance, so its variance is at most $(p_{01}+p_{10})/M$. A loss near 0.15 then has a standard error of at most $\sqrt{0.15/M} = 0.0099$.
+- $x^\dagger$ and $y^\dagger$ are reported with their rules' 95% intervals (section 3).
+- The wording rule is computed in `frontier`, so it is part of the registered code. The verdict is **too close to call** in two cases:
+  - it is "not in reach", and some rule could reach at its interval ends (the share's lower end at most $D$, and the worst loss's lower end under $\delta$);
+  - it is "in reach", and every reaching rule could fail at its interval ends (the share's upper end above $D$, or the worst loss's upper end at least $\delta$).
+- A close call changes the wording, never the outcome. The decision says "on the point estimates, too close to call at <rules>". The owner, or the follow-up, takes the close rules as the ones to confirm on new seeds. `math_check` R9 checks the flag on four constructed grids: two flagged, two not.
+
+**Result 10 (the lab's share is a lower bound, rule by rule).** Fix $m = 17$ and a rule $\phi$. If every surrogate is lowered or kept ($p'_\kappa \le p_\kappa$ for all $\kappa$), then $S_\phi(p) \subseteq S_\phi(p')$.
+
+So take a lab profile, whose twelve dead keys have $p = 1$, and give those keys data, which can only lower their $p$. Every flag of the five live keys stays, and new keys may be flagged. Under every rule of $G$, a clean lab player's chance of any flag is therefore at most that of a player with the same five keys' data and the other twelve live. D3, as this lab measures it, is a lower bound on the share a production clean player would see.
+
+*Proof.* `per_key` decides each key alone, on its own $p$ (Result 1), so lowering $p$ keeps a selected key selected.
+
+For Holm, let $j$ be the number it selects on $p$ and $u = p_{(j)}$. Let $c = \#\{\kappa : p'_\kappa \le u\} \ge j$, since the $j$ selected keys have $p' \le p \le u$. Then:
+
+- For $r \le j$: $p'_{(r)} \le p_{(r)} \le \alpha/(m-r+1)$, because order statistics are monotone.
+- For $j < r \le c$: $p'_{(r)} \le u \le \alpha/(m-j+1) \le \alpha/(m-r+1)$.
+
+So Holm on $p'$ passes every rank up to $c$ and selects at least the $c$ keys with $p' \le u$, among them every key selected on $p$.
+
+BH is the same argument with $kq/m$, which also rises in $k$. $\blacksquare$
+
+The earlier version of this result cited the union bound. That gives an upper bound on the lab's share, not a lower one, so it is replaced. `math_check` R10 checks the containment on 20,000 families under all eight family rules, for arbitrary lowering and for the dead-to-live coupling.
 
 ## 5. Numbers
 
@@ -141,7 +215,7 @@ With the decision.
 
 With the decision. Named now, so the run is read against them:
 
-- the planning model's W5 loss. If it is 40% too large, "out of reach" falls from about 1.0 to 0.62;
-- Newcombe's approximation at a reference recall near 0.73 (Result 6b);
-- the surrogate's validity (A6(d));
-- the lab's five live keys against production's seventeen (Result 10).
+- **The planning model's W5 loss.** If it is 40% too large, "out of reach" over five types falls from about 1.0 to 0.62.
+- **Newcombe's approximation** at a reference recall near 0.73 (Result 6b).
+- **The surrogate's validity** (A6(d)).
+- **The lab's five live keys** against production's seventeen (Results 2 and 10). Nothing here says how family rules behave in production.

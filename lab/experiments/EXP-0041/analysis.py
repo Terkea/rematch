@@ -1,4 +1,4 @@
-"""EXP-0041: clean players get seventeen chances to be flagged (preregistration.md, issue #236)
+"""EXP-0041: can any flagging threshold bring D3 to 0.05 in the lab (preregistration.md, #236)
 
 Every rankable key is flagged on its own today: the champion's flagging rule is `per_key` at
 0.8, a key's 80% interval lying above the benchmark's median, with an excess of at least 0.02
@@ -9,16 +9,20 @@ pipeline spec: `per_key`, Holm's step-down at a family-wise level, or Benjamini-
 false discovery rate, each over the profile's seventeen rankable estimates with the p-value
 surrogate `1 - confidence` (algorithm/MATH.md, A6(d, e)).
 
-Two parts, one run, one rule (`decide`, section 9):
+The lab's profiles have five live keys, not seventeen (math.md, Results 2 and 10), so a family
+rule here is a per-key threshold that pays the 17-key divisor with no relief from testing many
+keys. The question is D3 as the KPI is measured in this lab, not family-wise flagging in
+production. Two parts, one run, one rule (`decide`, section 9):
 
-- The frontier (the bound). Every rule of GRID ranks the same profiles: the clean players' share
-  flagged on any key at 30 games against the worst loss, over EXP-0001's five flaw types, in
-  recall at 2 at 80 games, paired against the champion. It says whether any rule on the grid
-  reaches 0.05 within the guard's margin (math.md, Results 5 and 6).
-- The race. The two candidate specs, `algorithm/pipelines/exp41-holm.json` and
-  `exp41-bh.json`, against the champion: the primary (the clean share's Clopper-Pearson upper end
-  at most 0.05) and the guard (no flaw type's recall at 2 shown to fall by 0.10 or more), with
-  Bonferroni over the two candidates.
+- The frontier (the bound, the experiment's value). Every rule of GRID ranks the same profiles:
+  the clean players' share flagged on any key at 30 games against the worst loss, over
+  EXP-0001's five flaw types, in recall at 2 at 80 games, paired against the champion. It says
+  whether any rule on the grid reaches 0.05 within the guard's margin (math.md, Results 5 and 9),
+  read also without W5, with intervals and a close-call flag.
+- The race, pro forma. One candidate, `algorithm/pipelines/exp41-bh.json` (BH at 0.3), against the
+  champion: the primary (the clean share's Clopper-Pearson upper end at most 0.05) and the guard
+  (no flaw type's recall at 2 shown to fall by 0.10 or more). It is predicted to fail; it stays
+  because it costs two rank calls a player and runs the spec seam end to end.
 
 Every estimate comes from `cli lab profile` under the champion, once a player and checkpoint;
 every rule is applied by `cli lab rank` with the spec in the request's `pipeline` (ADR 0120), so
@@ -59,7 +63,7 @@ PIPELINES = HERE.parents[2] / "algorithm" / "pipelines"
 FLOOR = 0.02  # RANK_MIN_EXCESS_PER_GAME: held fixed under every rule
 # per_key: dense where the planning model puts a clean share of 0.05 (math.md, Result 8)
 LEVELS = (0.8, 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98, 0.99)
-# holm and bh: up to 0.3, the least strict level the focus gate allows (math.md, Result 3)
+# holm and bh: up to 0.3, the least strict level the focus gate allows (math.md, Result 4)
 ALPHAS = (0.05, 0.10, 0.20, 0.30)
 QS = (0.05, 0.10, 0.20, 0.30)
 
@@ -75,15 +79,17 @@ GRID: list[dict[str, Any]] = (
     + [{"rule": "bh", "q": v, "min_excess": FLOOR} for v in QS]
 )
 CHAMPION = "per_key-0.8"
-# The race's candidates: their spec files (inputs.sha256) and the grid member each must equal.
-CANDIDATES = {"holm-0.3": "exp41-holm.json", "bh-0.3": "exp41-bh.json"}
+# The race's candidate, pro forma: its spec file (inputs.sha256) and the grid member it must equal.
+# BH, not Holm: at the same level BH's selection contains Holm's (math.md, Result 3), so it loses
+# the least detection the gate allows.
+CANDIDATES = {"bh-0.3": "exp41-bh.json"}
 RACE = (CHAMPION, *CANDIDATES)
 
 # ---- the clean arm (section 7): EXP-0013's design ----------------------------------------------
 RHO = 1.0
 CLEAN_PER_CELL = 2048  # 6 cells: 12,288 players (section 6, power.py)
 PRIMARY_GAMES = 30  # every rule; D3's checkpoint
-SECOND_GAMES = 60  # the race's three rules only, reported
+SECOND_GAMES = 60  # the race's two rules only, reported
 
 # ---- the detection guard (section 7): EXP-0001's five flaw types --------------------------------
 GUARD_TYPES = ("W1", "W9b", "W4.missed", "W7.traps", "W5")
@@ -96,10 +102,14 @@ CHUNK = 100  # players a cli call
 
 # ---- the rule (section 9) ----------------------------------------------------------------------
 D3 = 0.05  # ADR 0119: the clean share at 30 games
-K = len(CANDIDATES)  # Bonferroni over the candidates
-PRIMARY_LEVEL = 1 - 0.05 / K  # two-sided Clopper-Pearson: its upper end is one-sided 1 - 0.0125
+K = len(CANDIDATES)  # one candidate: no Bonferroni
+PRIMARY_LEVEL = 1 - 0.05 / K  # two-sided Clopper-Pearson: its upper end is one-sided 0.025
 MARGIN = 0.10  # non-inferiority margin of each flaw type's recall at 2
-GUARD_LEVEL = 1 - 0.10 / K  # two-sided Newcombe: its lower end is one-sided 0.025
+# Two-sided Newcombe at 0.95, one-sided 0.025, not the house's 0.90: Newcombe is approximate, and
+# at the margin it passes up to about 0.031 at 0.95 (math.md, Result 6b), within 0.05.
+GUARD_LEVEL = 0.95
+FRONTIER_LEVEL = 0.95  # the intervals the frontier reports and its close-call flag reads
+WITHOUT_W5 = tuple(t for t in GUARD_TYPES if t != "W5")
 
 # ---- the compute budget (section 0) ------------------------------------------------------------
 _CLEAN = CLEAN_PER_CELL * 6
@@ -326,28 +336,58 @@ def guard_holds(tables: dict[str, Any]) -> tuple[bool, dict[str, list[float]]]:
     return all(iv[1] > -MARGIN for iv in ivs.values()), ivs
 
 
+def intervals(v: dict[str, Any], types: tuple[str, ...]) -> tuple[list[float], list[float]]:
+    """A rule's FRONTIER_LEVEL interval of its clean share (Clopper-Pearson) and of its worst loss:
+    each type's loss interval from Newcombe's interval of the paired difference, and the worst
+    loss between the largest lower end and the largest upper end (math.md, Result 9)."""
+    xl, xh = EXP13.clopper_pearson(v["clean"][0], v["clean"][1], FRONTIER_LEVEL)
+    lo, hi = [], []
+    for t in types:
+        _, dl, dh = newcombe_paired(*v["guard"][t], FRONTIER_LEVEL)
+        lo.append(-dh)
+        hi.append(-dl)
+    return [xl, xh], [max(lo), max(hi)]
+
+
 def frontier(
     grid: dict[str, dict[str, Any]], types: tuple[str, ...] = GUARD_TYPES
 ) -> dict[str, Any]:
-    """The bound (math.md, Result 5): each rule's clean share at 30 games and its worst point loss
-    over the flaw types at 80; the Pareto set; the least clean share within the margin; the least
-    worst loss at a clean share of at most D3; and whether any rule reaches D3 within the margin."""
+    """The bound (math.md, Results 5 and 9): each rule's clean share at 30 games and its worst point
+    loss over `types` at 80; the Pareto set; the least clean share within the margin and the least
+    worst loss at a clean share of at most D3, each with its rule's interval; whether any rule
+    reaches D3 within the margin; and whether that point verdict is too close to call: some rule's
+    intervals reach the other side (section 9's wording rule)."""
     pts = {
         r: (v["clean"][0] / v["clean"][1], max(loss(v["guard"][t]) for t in types))
         for r, v in grid.items()
     }
+    ivs = {r: intervals(v, types) for r, v in grid.items()}
     pareto = sorted(
         r for r, (x, y) in pts.items()
         if not any(x2 <= x and y2 <= y and (x2, y2) != (x, y) for x2, y2 in pts.values())
     )
-    within = [x for x, y in pts.values() if y < MARGIN]
-    at_d3 = [y for x, y in pts.values() if x <= D3]
+    reach = sorted(r for r, (x, y) in pts.items() if x <= D3 and y < MARGIN)
+    within = sorted((x, r) for r, (x, y) in pts.items() if y < MARGIN)
+    at_d3 = sorted((y, r) for r, (x, y) in pts.items() if x <= D3)
+    could_reach = sorted(r for r, (xi, yi) in ivs.items() if xi[0] <= D3 and yi[0] < MARGIN)
+    could_fail = sorted(r for r, (xi, yi) in ivs.items() if xi[1] > D3 or yi[1] >= MARGIN)
+    close = [r for r in could_reach if r not in reach] if not reach else (
+        reach if all(r in could_fail for r in reach) else []
+    )
     return {
         "points": {r: [r6(x), r6(y)] for r, (x, y) in pts.items()},
+        "intervals": {r: [[r6(a) for a in xi], [r6(a) for a in yi]] for r, (xi, yi) in ivs.items()},
         "pareto": pareto,
-        "least_share_within_margin": r6(min(within)) if within else None,
-        "least_loss_at_d3": r6(min(at_d3)) if at_d3 else None,
-        "in_reach": any(x <= D3 and y < MARGIN for x, y in pts.values()),
+        "least_share_within_margin": None if not within else {
+            "rule": within[0][1], "share": r6(within[0][0]),
+            "interval": [r6(a) for a in ivs[within[0][1]][0]]},
+        "least_loss_at_d3": None if not at_d3 else {
+            "rule": at_d3[0][1], "loss": r6(at_d3[0][0]),
+            "interval": [r6(a) for a in ivs[at_d3[0][1]][1]]},
+        "reaching": reach,
+        "in_reach": bool(reach),
+        "too_close_to_call": bool(close),
+        "close_rules": close,
     }
 
 
@@ -355,12 +395,14 @@ def decide(grid: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Section 9. `grid[rule]` holds `clean` = [flagged, players] at 30 games and `guard[type]` =
     the paired table at 80 games against the champion (the rule's share first).
 
-    - "ship": a candidate's primary and guard hold; of two, the higher pooled recall at 2 ships
-      (then the smaller clean count, then Holm).
-    - "reachable, not by a candidate": no candidate ships, and the frontier has a rule with a
+    - "ship": the candidate's primary and guard hold (pro forma; predicted below 0.01).
+    - "reachable, not by a candidate": it does not ship, and the frontier has a rule with a
       clean share at most D3 and a worst loss under the margin. A follow-up registers it.
-    - "out of reach": no candidate ships and no rule of the grid reaches D3 within the margin.
-      D3's target goes back to the owner with the frontier.
+    - "out of reach but for W5": no rule reaches D3 within the margin over the five types, but
+      one does over the four without W5. The owner gets W5's loss at that rule (section 9).
+    - "out of reach": not even without W5. D3's lab target goes back to the owner.
+
+    The frontiers carry `too_close_to_call`, which changes the wording, never the outcome.
     """
     verdicts: dict[str, Any] = {}
     passing = []
@@ -370,15 +412,19 @@ def decide(grid: dict[str, dict[str, Any]]) -> dict[str, Any]:
         verdicts[c] = {"primary": ok, "upper": hi, "guard": held, "intervals": ivs}
         if ok and held:
             hits = sum(t[0] + t[1] for t in grid[c]["guard"].values())
-            passing.append((-hits, grid[c]["clean"][0], 0 if c.startswith("holm") else 1, c))
+            passing.append((-hits, grid[c]["clean"][0], c))
     front = frontier(grid)
+    front_w5 = frontier(grid, WITHOUT_W5)
     if passing:
-        decision, ship = "ship", min(passing)[3]
+        decision, ship = "ship", min(passing)[2]
     elif front["in_reach"]:
         decision, ship = "reachable, not by a candidate", None
+    elif front_w5["in_reach"]:
+        decision, ship = "out of reach but for W5", None
     else:
         decision, ship = "out of reach", None
-    return {"decision": decision, "ship": ship, "candidates": verdicts, "frontier": front}
+    return {"decision": decision, "ship": ship, "candidates": verdicts, "frontier": front,
+            "frontier_without_w5": front_w5}
 
 
 def share(x: int, n: int, level: float = 0.95) -> dict[str, Any]:
@@ -458,9 +504,9 @@ def summarise(gen: ModuleType, clean: dict, guard: dict, guard_meta: list) -> di
             for k, v in c.items()
         },
         "frontier": rule["frontier"],
-        # Reported, deciding nothing: the frontier read over the four types other than W5, whose
-        # 80-game evidence is the thinnest (math.md, Result 8).
-        "frontier_without_w5": frontier(grid, tuple(t for t in GUARD_TYPES if t != "W5")),
+        # The frontier over the four types other than W5, whose 80-game evidence is the thinnest
+        # (math.md, Result 8); it decides only between the two "out of reach" outcomes.
+        "frontier_without_w5": rule["frontier_without_w5"],
         "rules": per_rule,
     }
 

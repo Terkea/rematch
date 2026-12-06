@@ -20,13 +20,13 @@
       ]
     },
     {
-      "id": "no-bonferroni",
-      "why": "The primary's one-sided level is taken as 0.025, as if there were one candidate, so the critical count of 560 and the registered 0.975 interval no longer agree with it.",
-      "find": "ONE_SIDED = 0.0125",
-      "replace": "ONE_SIDED = 0.025",
+      "id": "bonferroni-for-two",
+      "why": "The primary's one-sided level is taken as 0.0125, as if a second candidate were still raced, so the critical count of 566 and the registered 0.95 interval no longer agree with it.",
+      "find": "ONE_SIDED = 0.025",
+      "replace": "ONE_SIDED = 0.0125",
       "must_fail": [
-        "R0 Bonferroni over two candidates: Clopper-Pearson 0.975, Newcombe 0.95, D3 0.05, margin 0.10",
-        "R6 the primary: x* = 560 at 12,288, P(X <= 560 | 0.05) = 0.0120 <= 0.0125"
+        "R0 one candidate: Clopper-Pearson 0.95, Newcombe 0.95, D3 0.05, margin 0.10",
+        "R6 the primary: x* = 566 at 12,288, P(X <= 566 | 0.05) = 0.0227 <= 0.025"
       ]
     },
     {
@@ -54,6 +54,15 @@
       "replace": "    s = power.N0[key]",
       "must_fail": [
         "R8 the model's estimate equals a per-player transcription of priority.rs"
+      ]
+    },
+    {
+      "id": "monotone-broken",
+      "why": "The lowered surrogates are raised instead (p times 1 + U), so the monotonicity the lab family's lower bound rests on is tested in the wrong direction and fails.",
+      "find": "lower = p * g.random(p.shape)",
+      "replace": "lower = p * (1 + g.random(p.shape))",
+      "must_fail": [
+        "R10 lowering any surrogate never removes a flag; giving dead keys data never removes one"
       ]
     }
   ]

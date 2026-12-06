@@ -8,7 +8,8 @@
 - The flaw rates (Result 7).
 - The planning model (Result 8): its estimate against a per-player loop written from
   `priority.rs`, and a smaller re-run of its calibration and of the direction of its prediction.
-- The precision figures (Result 9) and the lab family bound (Result 10).
+- The precision figures and the close-call flag (Result 9), and the monotonicity behind the lab
+  family's lower bound (Result 10).
 
 Nothing here calls the algorithm. Randomness only from `seed("EXP-0041/scratch",
 "math_check/...")`: nothing is drawn in the registered namespace.
@@ -35,7 +36,7 @@ import power  # noqa: E402
 NS = "EXP-0041/scratch"
 M = 17  # RANKABLE
 D3 = 0.05
-ONE_SIDED = 0.0125  # 0.025 / K, K = 2 candidates
+ONE_SIDED = 0.025  # 0.05 / 2, one candidate (K = 1)
 EXCESS = 0.06
 GATE = 0.7  # FOCUS_MIN_CONFIDENCE
 N = 12_288
@@ -82,25 +83,26 @@ def as_ests(p: np.ndarray) -> list[dict[str, np.ndarray]]:
 
 def r0() -> None:
     labels = [analysis.label(f) for f in analysis.GRID]
-    check("R0 the grid: 17 rules, the champion and both candidates on it",
+    check("R0 the grid: 17 rules, the champion and the one candidate, bh-0.3, on it",
           len(labels) == 17 and len(set(labels)) == 17 and analysis.CHAMPION in labels
-          and all(c in labels for c in analysis.CANDIDATES), f"{labels}")
+          and analysis.CANDIDATES == {"bh-0.3": "exp41-bh.json"}, f"{labels}")
     specs = analysis.specs()
     champ = specs[analysis.CHAMPION]
     same = all({k: v for k, v in s.items() if k not in ("name", "flag")}
                == {k: v for k, v in champ.items() if k not in ("name", "flag")}
                for s in specs.values())
-    check("R0 every spec is the champion but for its flag; the candidate files carry holm 0.3 and bh 0.3",
-          same and specs["holm-0.3"]["flag"] == {"rule": "holm", "alpha": 0.3, "min_excess": 0.02}
-          and specs["bh-0.3"]["flag"] == {"rule": "bh", "q": 0.3, "min_excess": 0.02})
+    check("R0 every spec is the champion but for its flag; the candidate file carries bh 0.3",
+          same and specs["bh-0.3"]["flag"] == {"rule": "bh", "q": 0.3, "min_excess": 0.02}
+          and specs["bh-0.3"]["name"] == "exp41-bh"
+          and specs["holm-0.3"]["flag"] == {"rule": "holm", "alpha": 0.3, "min_excess": 0.02})
     check("R0 the arms: 12,288 clean players, 1,536 a flaw type at 80 games",
           analysis.CLEAN_PER_CELL * 6 == N and analysis.GUARD_PER_CELL * 6 == MT
           and analysis.GUARD_GAMES == 80 and analysis.PRIMARY_GAMES == 30)
-    check("R0 the budget: 32,256 profile calls and 376,320 rank calls",
-          analysis.BUDGET == {"profile_calls": 32_256, "rank_calls": 376_320},
+    check("R0 the budget: 32,256 profile calls and 364,032 rank calls",
+          analysis.BUDGET == {"profile_calls": 32_256, "rank_calls": 364_032},
           f"{analysis.BUDGET}")
-    check("R0 Bonferroni over two candidates: Clopper-Pearson 0.975, Newcombe 0.95, D3 0.05, margin 0.10",
-          analysis.K == 2 and math.isclose(analysis.PRIMARY_LEVEL, 1 - 2 * ONE_SIDED)
+    check("R0 one candidate: Clopper-Pearson 0.95, Newcombe 0.95, D3 0.05, margin 0.10",
+          analysis.K == 1 and math.isclose(analysis.PRIMARY_LEVEL, 1 - 2 * ONE_SIDED)
           and math.isclose(analysis.GUARD_LEVEL, 0.95) and analysis.D3 == D3
           and analysis.MARGIN == 0.10)
     gen = analysis.load_generator(NS)
@@ -217,7 +219,8 @@ def random_grid(g: np.random.Generator) -> dict:
         share = g.uniform(0.0, 0.12)
         tabs = {}
         for t in analysis.GUARD_TYPES:
-            rec, d = g.uniform(0.6, 0.99), g.uniform(0, 0.2)
+            rec = g.uniform(0.6, 0.99)
+            d = g.uniform(0, 0.2) if t != "W5" else g.uniform(0, 0.35)
             gain = g.uniform(0, 0.02)
             probs = [rec - d, gain, d, 1 - rec - gain]
             probs = np.clip(probs, 0, None)
@@ -237,8 +240,13 @@ def r5() -> None:
             c = d["ship"]
             x, y = d["frontier"]["points"][c]
             bad += not (d["frontier"]["in_reach"] and x <= D3 and y < analysis.MARGIN)
-    check("R5 every ship is in reach, and all three outcomes occur on random grids",
-          bad == 0 and set(seen) == {"ship", "reachable, not by a candidate", "out of reach"},
+        if d["decision"] == "out of reach but for W5":
+            bad += d["frontier"]["in_reach"] or not d["frontier_without_w5"]["in_reach"]
+        if d["decision"] == "out of reach":
+            bad += d["frontier"]["in_reach"] or d["frontier_without_w5"]["in_reach"]
+    check("R5 every ship is in reach, 'but for W5' only without W5, and all four outcomes occur",
+          bad == 0 and set(seen) == {"ship", "reachable, not by a candidate",
+                                     "out of reach but for W5", "out of reach"},
           f"{seen}")
 
 
@@ -248,8 +256,8 @@ def r5() -> None:
 def r6() -> None:
     x = power.critical(N)
     exact = stats.binom.cdf(x, N, D3) <= ONE_SIDED < stats.binom.cdf(x + 1, N, D3)
-    check("R6 the primary: x* = 560 at 12,288, P(X <= 560 | 0.05) = 0.0120 <= 0.0125",
-          x == 560 and exact and round(float(stats.binom.cdf(560, N, D3)), 4) == 0.0120,
+    check("R6 the primary: x* = 566 at 12,288, P(X <= 566 | 0.05) = 0.0227 <= 0.025",
+          x == 566 and exact and round(float(stats.binom.cdf(566, N, D3)), 4) == 0.0227,
           f"x* {x}, {stats.binom.cdf(x, N, D3):.5f}")
     mono = all(stats.binom.cdf(x, N, pi) <= ONE_SIDED for pi in (0.05, 0.06, 0.08, 0.2))
     check("R6 the primary's error falls in the true share", mono)
@@ -367,22 +375,53 @@ def r8() -> None:
 # ---- R9, R10 -----------------------------------------------------------------------------------
 
 
+def flat_grid(x: int, loss: int) -> dict:
+    """Every rule at clean count `x` and every type at `loss` discordant losses of 1,536."""
+    tab = (1_300 - loss, 0, loss, 236)
+    return {analysis.label(f): {"clean": [x, N], "guard": {t: tab for t in analysis.GUARD_TYPES}}
+            for f in analysis.GRID}
+
+
 def r9() -> None:
     se_x = math.sqrt(0.05 * 0.95 / N)
     se_y = math.sqrt(0.15 / MT)
     check("R9 the frontier's precision: 0.00197 at a share of 0.05, at most 0.0099 at a loss of 0.15",
           round(se_x, 5) == 0.00197 and round(se_y, 4) == 0.0099
           and round(float(stats.norm.cdf(0.004 / se_x)), 3) == 0.979)
+    far = analysis.frontier(flat_grid(983, 30))  # 0.080, out by far
+    near = flat_grid(983, 30)
+    near["per_key-0.92"]["clean"] = [633, N]  # 0.0515: out on the point, in within its interval
+    near_f = analysis.frontier(near)
+    inside = flat_grid(983, 30)
+    inside["per_key-0.92"]["clean"] = [590, N]  # 0.048: in, but its interval reaches above 0.05
+    inside_f = analysis.frontier(inside)
+    clear = flat_grid(983, 30)
+    clear["per_key-0.92"]["clean"] = [480, N]  # 0.039: in, clear of D3
+    clear_f = analysis.frontier(clear)
+    check("R9 too close to call: flagged at 0.0515 and 0.048, not at 0.080 or 0.039",
+          not far["too_close_to_call"] and near_f["too_close_to_call"]
+          and near_f["close_rules"] == ["per_key-0.92"] and not near_f["in_reach"]
+          and inside_f["in_reach"] and inside_f["too_close_to_call"]
+          and clear_f["in_reach"] and not clear_f["too_close_to_call"]
+          and clear_f["least_loss_at_d3"]["rule"] == "per_key-0.92")
 
 
 def r10() -> None:
     g = rng("r10")
-    alpha = 0.3
-    p = g.random((200_000, 5))  # valid, independent p-values under the null
-    sel = power.select(as_ests(p), {"rule": "holm", "alpha": alpha}).any(1).mean()
-    check("R10 five live null keys: Holm's selection share is at most 5 alpha / 17",
-          sel <= 5 * alpha / M + 3 * math.sqrt(5 * alpha / M / 200_000),
-          f"{sel:.4f} against {5 * alpha / M:.4f}")
+    p = g.uniform(0, 0.05, (20_000, M)) ** g.uniform(0.5, 2, (20_000, 1))
+    lower = p * g.random(p.shape)  # p' <= p, key by key
+    lab = p.copy()
+    lab[:, 5:] = 1.0  # five live keys, twelve dead
+    bad = 0
+    for rule, levels in (("holm", analysis.ALPHAS), ("bh", analysis.QS)):
+        for level in levels:
+            flag = {"rule": rule, ("alpha" if rule == "holm" else "q"): level}
+            base, lowered = power.select(as_ests(p), flag), power.select(as_ests(lower), flag)
+            bad += int((base & ~lowered).sum())
+            in_lab, in_prod = power.select(as_ests(lab), flag), base
+            bad += int((in_lab[:, :5] & ~in_prod[:, :5]).sum())
+    check("R10 lowering any surrogate never removes a flag; giving dead keys data never removes one",
+          bad == 0, f"{bad} violations")
 
 
 def main() -> int:
