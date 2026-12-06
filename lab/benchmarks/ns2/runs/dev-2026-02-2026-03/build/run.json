@@ -1,0 +1,12 @@
+{
+  "command": [
+    "build",
+    "--split",
+    "dev",
+    "--workers",
+    "3"
+  ],
+  "cpu_seconds": 3635.8,
+  "peak_mem_mb": 748.0,
+  "wall_seconds": 3353.8
+}

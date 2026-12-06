@@ -221,13 +221,16 @@ The tournament's `analysis.py` provides the stages:
 
 ### Before the first real run
 
-The first real run needs these, in order. Item 1 is in this PR; the rest are not.
+The first real run needs these, in order. Items 1 to 3 are done; the first run's records are in `runs/dev-2026-02-2026-03/`.
 
 1. **Rust (ADR 0124), done:**
    - `cli lab observe` returns each key's `epl` (`KeyCount.epl`, production's attribution). `bench/src` is EXP-0001's `SOURCE_PATHS` and EXP-0009 reads `observe`, so `source-reviews.json` reviews the change for both: with the `epl` lines removed, the response is the pre-change golden file byte for byte.
    - `cli lab reference`: `aggregate_band_reference_report` over supplied per-game sides (pseudonym, band, time class, colour, ratings, key counts), so the pre-month reference isn't re-implemented in Python. Each cell also returns the sides it pooled: a row's points lost per game of the cell is `pooled_rate × opps_per_game × epl_per_event × n_games / games`.
-2. **The table builder** (Python, the lab): it streams `games.jsonl` under 2 GB and writes the tables. Its tests run on a tiny fixture.
-3. **The owner's approval of the first run.**
+2. **The table builder, done:** `lab/rematch_lab/ns2_tables.py`, tests in `lab/tests/test_ns2_tables.py` (a tiny cohort through the real cli). It streams `games.jsonl` under 2 GB and writes the tables under `REMATCH_DATA_DIR/t2-ns2/`. Its rules are in its docstring. Two choices this design left open:
+   - **The states.** `cli lab rank` reads each key's state from the facts' `outcomes`, and a key without one is `not_an_issue`, which no focus takes. The build stores the timeline's states (`evaluate_all`), so the builder runs `cli lab timeline` on each unit's pre-month series and stores its states as `outcomes`. Without them every focus would be `general`.
+   - **The reference sample** is drawn from players of the split's range who aren't in the pool at all, so no namespace's units feed their own band's reference.
+   - `benchmarks/ns2/measure.py` runs a step under `run_measured` and records its wall time, peak memory and CPU time.
+3. **The owner's approval of the first run** (given 2026-12-06; the records are in `runs/dev-2026-02-2026-03/`: `count`, `build`, `controls-1-stale-states`, `controls-2`). The first run stopped at P1: the champion's half fails, so nothing was compared. `controls-1-stale-states` planted the series but kept the real series' states, a fault in the control that `plant_series` now fixes by rerunning the timeline. `controls-2` still fails, and `p1-champion-by-key.json` says where: the planted key is often not ranked at all, mostly for W6 (whose band's 75th percentile is near 1, so three times it can't stand above the band), W9b and W4.missed. Whether P1's champion half needs another planting rule is the owner's decision.
    - Data: the dev and sealed month files already on disk; no download unless the count says the pool is short.
    - Compute: the count (minutes), then ≤ 4 CPU-h for the dev and S1 tables, one container at a time, `--memory=2g`.
    - Then the controls P1 and P2 on dev. Only if they pass, the champion's NS-2 against chance and the peer frequency on dev.

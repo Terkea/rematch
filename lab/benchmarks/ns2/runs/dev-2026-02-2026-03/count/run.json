@@ -1,0 +1,10 @@
+{
+  "command": [
+    "count",
+    "--split",
+    "dev"
+  ],
+  "cpu_seconds": 8.2,
+  "peak_mem_mb": 422.2,
+  "wall_seconds": 11.1
+}
