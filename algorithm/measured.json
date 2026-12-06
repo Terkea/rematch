@@ -1,0 +1,47 @@
+{
+  "schema": "measured-v1",
+  "about": "Every numeric engine and enrichment parameter in algorithm/manifest.json (components.facts), with what decided its value (ADR 0120). scripts/algorithm/check.mjs enforces it: a new parameter needs an entry, a changed value needs its entry updated, and an unmeasured value cannot change until it is measured.",
+  "parameters": {
+    "facts.engine_nodes": {
+      "value": 1000000,
+      "measured_by": "EXP-0008",
+      "note": "1M nodes disagrees with a 30M reference on 2.5 fewer moves in 100 than 300k did, past the 1-in-100 tolerance"
+    },
+    "facts.engine_options.hash_mb": {
+      "value": 16,
+      "fixed_by": "ADR 0113",
+      "note": "Stockfish 19's default, sent explicitly so every engine searches the same way; changes no evaluation"
+    },
+    "facts.engine_options.threads": {
+      "value": 1,
+      "fixed_by": "ADR 0113",
+      "note": "one thread per search keeps a fixed node count deterministic"
+    },
+    "facts.enrichment.max_critical_plies": {
+      "value": 30,
+      "unmeasured": "never swept: how many of a game's decisive moves a cap of 30 misses, and whether W1 to W3 counts move with the cap, would be measured by counting critical plies per game on EXP-0008's Lichess games"
+    },
+    "facts.enrichment.multipv": {
+      "value": 3,
+      "unmeasured": "never swept: W3's event (the move played not in the top two) and multipv_gap read these lines; a sweep of 2 to 5 lines against a deep reference on EXP-0008's games would measure it"
+    },
+    "facts.enrichment.multipv_nodes": {
+      "value": 300000,
+      "unmeasured": "EXP-0008 measured the main search only, so the MultiPV probe kept 300k; how often its top-two set and gap disagree with a 30M reference would be measured on EXP-0008's games"
+    },
+    "facts.enrichment.threat_nodes": {
+      "value": 50000,
+      "unmeasured": "never swept: W2's chances (a threat on the board) come from this null-move probe; how often 50k misses or invents a threat against a deep reference would be measured on EXP-0008's games"
+    },
+    "facts.maia.elo_max": {
+      "value": 2100,
+      "fixed_by": "ADR-R2-13",
+      "note": "the top of Maia-2's rating buckets; the service clamps to it"
+    },
+    "facts.maia.elo_min": {
+      "value": 1000,
+      "fixed_by": "ADR-R2-13",
+      "note": "the bottom of Maia-2's rating buckets; the service clamps to it"
+    }
+  }
+}
