@@ -12,7 +12,7 @@ A false weakness sends your practice the wrong way. A hidden real one leaves you
 
 ## What we found
 
-We tried 17 settings on 12,288 simulated players with nothing wrong and 7,680 with one planted weakness. Today about one clean player in seven is shown a weakness. Every setting strict enough to reach one in twenty hid too many real weaknesses. The worst hit was failing to convert won positions, because a player meets few of those in 80 games. Leaving that one aside, two settings came within a whisker but neither made it. The settings that test all weaknesses together behaved like the one-at-a-time ones here, because our simulated players only have five weaknesses that can be measured, not seventeen.
+We tried 17 settings on 12,288 simulated players with nothing wrong and 7,680 with one planted weakness. Today about one clean player in seven is shown a weakness. Every setting strict enough to reach one in twenty hid too many real weaknesses. The worst hit was failing to convert won positions, because a player meets few of those in 80 games. Leaving that one aside, two settings came within a whisker but neither made it. The settings that test all weaknesses together behaved like the one-at-a-time ones here, because our simulated players only have five weaknesses that can be measured, where real players compared with their own opponents have seven.
 
 ## What changes in Rematch
 
@@ -20,8 +20,8 @@ Nothing in the product. We stop trying stricter tests and keep the target of one
 
 ## How this helps us improve Rematch
 
-It closes one route, so effort goes where the cause is. Next we build simulated players with all seventeen weaknesses live, so the false-alarm rate matches what real players see. Then we improve how each weakness is estimated, as we did for converting won positions, and test ranking by points lost on real games.
+It closes one route, so effort goes where the cause is. Next we build simulated players with every weakness Rematch can rank live, so the false-alarm rate matches what real players see. Then we improve how each weakness is estimated, as we did for converting won positions, and test ranking by points lost on real games.
 
 ## What we still don't know
 
-How tests across all seventeen weaknesses would behave for real players, and how often real players see a false weakness: these were simulated players.
+How tests across all the weaknesses would behave for real players, and how often real players see a false weakness: these were simulated players.

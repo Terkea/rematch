@@ -570,6 +570,12 @@
       "value": 11,
       "rounding": "exact",
       "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "pays the divisor of 17.",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
     }
   ]
 }

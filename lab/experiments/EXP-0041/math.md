@@ -92,7 +92,7 @@ That is why the candidate is BH rather than Holm: at the same level BH flags a s
 - at least $1-q$ under `bh`;
 - above $(1+\ell)/2$ under `per_key`.
 
-So every rule of $G$ meets `FOCUS_MIN_CONFIDENCE` = 0.7 (`ai/src/validator/focus.rs`). For a family rule, 0.3 is the largest level that guarantees it on a production profile with all seventeen keys live.
+So every rule of $G$ meets `FOCUS_MIN_CONFIDENCE` = 0.7 (`ai/src/validator/focus.rs`). For a family rule, 0.3 is the largest level that guarantees it on a profile with all seventeen keys live, which only the opt-in lichess-bands benchmark allows. On the default peer benchmark at most seven keys can be `ok` (Result 10), so a Holm selection has $p \le \alpha/11$ and a BH selection $p \le 7q/17$.
 
 *Proof.*
 
@@ -196,9 +196,11 @@ The champion's model recalls are W1 0.9313, W9b 0.9211, W4.missed 0.9833, W7.tra
   - it is "in reach", and every reaching rule could fail at its interval ends (the share's upper end above $D$, or the worst loss's upper end at least $\delta$).
 - A close call changes the wording, never the outcome. The decision says "on the point estimates, too close to call at <rules>". The owner, or the follow-up, takes the close rules as the ones to confirm on new seeds. `math_check` R9 checks the flag on four constructed grids: two flagged, two not.
 
-**Result 10 (the lab's share is a lower bound, rule by rule).** Fix $m = 17$ and a rule $\phi$. If every surrogate is lowered or kept ($p'_\kappa \le p_\kappa$ for all $\kappa$), then $S_\phi(p) \subseteq S_\phi(p')$.
+**Result 10 (the lab's share is a lower bound, rule by rule).** `flag_family` takes $m$ to be the number of `RANKABLE` estimates it is given, 17 on every profile, whether or not a key has a benchmark: a key that is not `ok` counts with $p = 1$. Fix $m = 17$ and a rule $\phi$. If every surrogate is lowered or kept ($p'_\kappa \le p_\kappa$ for all $\kappa$), then $S_\phi(p) \subseteq S_\phi(p')$.
 
-So take a lab profile, whose twelve dead keys have $p = 1$, and give those keys data, which can only lower their $p$. Every flag of the five live keys stays, and new keys may be flagged. Under every rule of $G$, a clean lab player's chance of any flag is therefore at most that of a player with the same five keys' data and the other twelve live. D3, as this lab measures it, is a lower bound on the share a production clean player would see.
+Production on the default peer benchmark (ADR 0080) can rank seven keys. Six have peer rows, because `is_peer_comparable` admits W1, W4.missed, W4.allowed, W7.traps, W9a and W9b, and W5 is compared with its model baseline (`model_baseline`, W5 only). The other ten are always `no_benchmark`, so their $p$ is 1 there as in the lab. W6 and W7.prep are mirrors (ADR 0081), and W2, W3.shallow, W3.deep, W8.basics, W8.advanced, W9c, W10 and W11 need enrichment that opponent sides never get. Only the opt-in lichess-bands benchmark can make all seventeen live.
+
+So take a lab profile and give W4.allowed and W9a data, which can only lower their $p$; on lichess-bands, give all twelve. Every flag of the five live keys stays, and new keys may be flagged. Under every rule of $G$, a clean lab player's chance of any flag is therefore at most that of a production player with the same five keys' data: seven live on the default benchmark, seventeen on lichess-bands. D3, as this lab measures it, is a lower bound on the share a production clean player would see.
 
 *Proof.* `per_key` decides each key alone, on its own $p$ (Result 1), so lowering $p$ keeps a selected key selected.
 
@@ -247,11 +249,11 @@ Both are read against this run's champion at 0.137 (N8, P5).
 
 *Proof.* Result 6(a)'s critical count of 566 and the binomial law, as in P5. $\blacksquare$
 
-So EXP-0010 (#105) can be powered on this lab at this size, but only if it moves the share by about 0.09 or more. On the 17-key lab, the critical count changes with the champion's own share there.
+So EXP-0010 (#105) can be powered on this lab at this size, but only if it moves the share by about 0.09 or more. On a lab with every key production can rank live, the critical count changes with the champion's own share there.
 
 ## 6. Assumptions that can fail
 
-- **The lab has five live keys.** A family rule here is a per-key threshold near $\lambda/17$ (Result 2), and the lab's share is a lower bound on a production player's under every rule (Result 10). So "out of reach" is a statement about the lab's D3. It says nothing about how Holm or BH would behave on real profiles, where seventeen keys are live.
+- **The lab has five live keys.** Production on the default peer benchmark has seven, and all seventeen are live only on lichess-bands (Result 10). `flag_family`'s $m$ is 17 in every case, so a family rule is a threshold near $\lambda/17$ on the keys that can fire (Result 2), and the lab's share is a lower bound on a production player's under every rule (Result 10). So "out of reach" is a statement about the lab's D3. It says nothing measured about Holm or BH on real profiles.
 - **Synthetic players.** The generator draws each key's events independently, at exact peer rates and with exact benchmarks (EXP-0013's lab-path bounds). Real players' keys are correlated, and their benchmarks are estimated.
 - **The guard reads the worst type.** W5, with about 32 chances in 80 games, is the binding type over five types. Without it, W9b binds at `per_key-0.94`, and W1 and W9b tie at `per_key-0.92`. A guard that pooled the types would read the frontier differently. This one was registered.
 - **Newcombe's approximation.** Its pass rate at the margin was 0.022 to 0.030 at these sizes (Result 6b). The outcome does not rest on it: every guard reading here is far from the margin, except the close calls, which are reported as close.
