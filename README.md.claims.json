@@ -211,11 +211,11 @@
       "note": "algorithm/MATH.md:138 (A5-A7 build recomputes the golden estimates to 10^-9)"
     },
     {
-      "quote": "runs 113 checks",
-      "value": 113,
-      "source": "literal:113",
+      "quote": "runs 129 checks",
+      "value": 129,
+      "source": "literal:129",
       "rounding": "exact",
-      "note": "README.md:125; unverified: counted, 113 lines starting `ok   ` from algorithm/math_check.py in the lab image on 2026-12-01 (\"113 passed, 0 failed\"); the README said 94, and MATH.md:538 records 112 at algo-6.0.0"
+      "note": "algorithm/MATH.md@\"129 checks passed and 0 failed\" (the Verification section: 129 lines starting `ok   ` from algorithm/math_check.py in rematch-lab:pa, whose cli is algo-8.0.1+f5133b5aceb1, on 2026-12-06; 113 at algo-7.x, 112 at algo-6.0.0)"
     },
     {
       "quote": "every 30 minutes",

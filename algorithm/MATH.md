@@ -2,13 +2,13 @@
 
 <!--
 The maths of every computed quantity (ADR 0118). Part A derives and proves the current
-algorithm, algo-6.0.0. Part B has one section per entry of algorithm/CHANGELOG.md, headed
+algorithm, algo-8.0.1. Part B has one section per entry of algorithm/CHANGELOG.md, headed
 `## algo-X.Y.Z`: scripts/algorithm/check.mjs fails when a version has no section here.
 algorithm/math_check.py checks every result in the lab image; a result's checks carry its name
 (A1, A2, ...). Maths is GitHub's: $...$ inline, ```math fences for display.
 -->
 
-Every number Rematch shows comes from a formula in the code. This page writes each formula down, says which function computes it, and proves what we claim about it. Part A covers the current algorithm, `algo-6.0.0`. Part B takes each version in [`CHANGELOG.md`](CHANGELOG.md) and shows, as maths, what it changed, which experiment decided it and which result justifies it.
+Every number Rematch shows comes from a formula in the code. This page writes each formula down, says which function computes it, and proves what we claim about it. Part A covers the current algorithm, `algo-8.0.1`. Part B takes each version in [`CHANGELOG.md`](CHANGELOG.md) and shows, as maths, what it changed, which experiment decided it and which result justifies it.
 
 Each result is checked by [`math_check.py`](math_check.py) in the lab image (`rematch-lab:main`), under the same name (A1, A2 and so on). There are five kinds of check:
 
@@ -604,7 +604,7 @@ Places where the shipped code and its documented maths disagree. No product code
 
 # Verification
 
-`math_check.py` in `rematch-lab:main` (its `cli` is this build, `algo-6.0.0+f40a2b27677a`, and `cli algo show --json` equals `manifest.json`): 112 checks passed and 0 failed, 18 of them the KPIs' (K0 to K5, ADR 0119). It exits 0.
+`math_check.py` in the lab image (its `cli` is this build, `algo-8.0.1+f5133b5aceb1`, and `cli algo show --json` equals `manifest.json`): 129 checks passed and 0 failed, 18 of them the KPIs' (K0 to K5, ADR 0119). It exits 0. At `algo-6.0.0` it ran 112.
 
 **Blind re-derivation.** A fresh agent, given the code and the fixtures but not this file, re-derived A1, A3, A5 (with the `lab-hangs` W1 estimate), A6, A12 (with `lab-peaked`'s rating row), A13 and A14.
 
