@@ -8,6 +8,16 @@ One entry per algorithm version, newest first. The id is `algo-<version>+<hash>`
 
 Each entry says what changed, why, the ADR, and the benchmark delta (the scorecard before and after; `cli bench compare` once it exists).
 
+## algo-8.0.1+d38100be75de
+
+2026-12-06. Every stage of the estimate comes from a pipeline spec passed explicitly, and the manifest names the champion's, with no output change (ADR 0120).
+
+- What changed: `profile_core::pipeline::PipelineSpec` names the prior rule, the flagging rule and the ranking excess. The champion is the rules 8.0.0 ran: EXP-0006's prior, each key flagged on its own when its 80% interval lies above the median and its excess is at least 0.02 points a game, and the excess priced at the benchmark's points lost per event. The estimate, `compute_estimates`, `build-profile` and the coaching-input builder take the spec explicitly, and the process-wide prior switch (`variant::set` and `variant::current`) is gone; the worker passes the champion. `ALGO_VARIANT` still works as a shim: it gives the champion with that prior rule, stamped with the build's id as before. `cli lab profile|rank|analyse --pipeline spec.json`, or a `pipeline` field in the request, runs any spec, and the response carries the spec's own id, the id of the manifest with that spec as its `components.pipeline` (`algo::with_spec`). The manifest gains `components.pipeline`, the champion's spec, also written to `algorithm/pipelines/champion.json`; `scripts/algorithm/check.mjs` checks the two are the same. `profile.source_digest` moved.
+- Why: the lab could change only the prior rule, and only for a whole process, so EXP-0038, EXP-0039 and EXP-0040 emulated their candidates by editing the input data. A spec is a file with an id of its own, so a candidate runs through the real code.
+- ADRs: 0120 (the proving ground), 0111 (the variants and their shim), 0105 (the version policy).
+- Benchmark: no change. The champion's spec is the rules of 8.0.0, so every computed output is the same. The replay goldens and the lab's golden responses are byte-identical, and `--pipeline algorithm/pipelines/champion.json` gives the default response byte for byte. By the policy this is a patch: the new component describes what already ran, and the goldens prove it. The Tier 1 scorecard of 8.0.0 stands.
+- Prose: unchanged, because the README describes the rules, which did not change, not how they are passed to the code.
+
 ## algo-8.0.0+74ffe6b4a7e2
 
 2026-12-04. W5 (not winning won games) is shrunk towards its evaluation baseline by the same prior as every other key, as EXP-0040 decided (#230).

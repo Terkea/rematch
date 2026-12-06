@@ -858,7 +858,7 @@
       "value": 94,
       "source": "literal:94",
       "rounding": "exact",
-      "note": "lab/findings.md@\"94 checks against the committed manifest\" (the record itself; computed: algorithm/MATH.md:528 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
+      "note": "lab/findings.md@\"94 checks against the committed manifest\" (the record itself; computed: algorithm/MATH.md:536 records 112 checks at algo-6.0.0, 18 of them the KPIs', so 94 for the algorithm; no line states 94)"
     },
     {
       "quote": "W1 is 96.2, not 300",

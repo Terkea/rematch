@@ -172,7 +172,18 @@ def constants() -> dict:
 
     m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     comp = m["components"]
-    check("constants: manifest version", m["version"] == "8.0.0", m["id"])
+    check("constants: manifest version", m["version"] == "8.0.1", m["id"])
+    pipe = comp["pipeline"]
+    check(
+        "constants: the embedded champion pipeline is these constants (ADR 0120)",
+        pipe["name"] == "champion"
+        and pipe["flag"]
+        == {"rule": "per_key", "level": C["LEVEL"], "min_excess": C["RANK_MIN_EXCESS"]}
+        and pipe["excess"] == {"rule": "per_type_epl"}
+        and pipe["prior"]
+        == {"prior_games": C["PRIOR_GAMES"], "effective_counts": True, "dispersion": True},
+        json.dumps(pipe, sort_keys=True),
+    )
     check(
         "constants: ranking floor (manifest = priority.rs)",
         comp["recommendation"]["rank_min_excess_per_game"] == C["RANK_MIN_EXCESS"] == 0.02

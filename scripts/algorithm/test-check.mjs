@@ -24,6 +24,8 @@ import {
 } from "./check.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+// ADR 0120's pipeline check, imported on its own so it merges apart from the other guards.
+const { CHAMPION_PIPELINE, PIPELINE_LAYER, pipelineProblems } = await import("./check.mjs");
 let passed = 0;
 function test(name, fn) {
   fn();
@@ -94,6 +96,47 @@ test("the bump a change needs", () => {
     requiredBump(base, manifest("1.0.0", { "facts.source_digest": { a: "9" } }), true),
     "major",
   );
+});
+
+test("the pipeline spec: its first embedding is a patch, any later change a major (ADR 0120)", () => {
+  const spec = { name: "champion", flag: { rule: "per_key", level: 0.8, min_excess: 0.02 } };
+  const base = manifest("1.0.0");
+  const added = manifest("1.0.1", { [PIPELINE_LAYER]: spec });
+  assert.equal(requiredBump(base, added, false), "patch");
+  // The replay goldens still decide: an embedding that moved them is a major.
+  assert.equal(requiredBump(base, added, true), "major");
+  const changed = manifest("1.0.1", {
+    [PIPELINE_LAYER]: { ...spec, flag: { ...spec.flag, level: 0.9 } },
+  });
+  assert.equal(requiredBump(added, changed, false), "major");
+  const renamed = manifest("1.0.1", { [PIPELINE_LAYER]: { ...spec, name: "other" } });
+  assert.equal(requiredBump(added, renamed, false), "major");
+  assert.deepEqual(
+    check({ base, head: added, changelog: entry(added), goldensChanged: false }),
+    [],
+  );
+});
+
+test("the champion's spec file must be the manifest's components.pipeline (ADR 0120)", () => {
+  const spec = { name: "champion", prior: { prior_games: 2 }, excess: { rule: "per_type_epl" } };
+  const head = manifest("1.0.1", { [PIPELINE_LAYER]: spec });
+  assert.deepEqual(pipelineProblems({ head, champion: spec }), []);
+  // Key order and whitespace do not matter; values do.
+  const reordered = JSON.parse(
+    '{"excess":{"rule":"per_type_epl"},"prior":{"prior_games":2},"name":"champion"}',
+  );
+  assert.deepEqual(pipelineProblems({ head, champion: reordered }), []);
+  assert.match(
+    pipelineProblems({ head, champion: { ...spec, prior: { prior_games: 3 } } }).join(),
+    /is not the manifest's components\.pipeline/,
+  );
+  assert.match(pipelineProblems({ head, champion: null }).join(), /is missing/);
+  // A manifest from before the spec needs no file.
+  assert.deepEqual(pipelineProblems({ head: manifest("1.0.0"), champion: null }), []);
+  // The committed pair.
+  const committed = JSON.parse(readFileSync(join(root, MANIFEST), "utf8"));
+  const champion = JSON.parse(readFileSync(join(root, CHAMPION_PIPELINE), "utf8"));
+  assert.deepEqual(pipelineProblems({ head: committed, champion }), []);
 });
 
 test("an unchanged manifest with its changelog entry passes", () => {

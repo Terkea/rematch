@@ -53,7 +53,7 @@
       "value": 73.06,
       "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:820 recomputes it"
+      "note": "algorithm/math_check.py:831 recomputes it"
     },
     {
       "quote": "After Nd2 it is −111",
@@ -72,7 +72,7 @@
       "value": 39.92,
       "source": "json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:820 recomputes it"
+      "note": "algorithm/math_check.py:831 recomputes it"
     },
     {
       "quote": "$\\Delta W = 73.06 - 39.92 = 33.14$",
@@ -91,7 +91,7 @@
       "value": 33.14,
       "source": "expr:{json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/53/winWhite} - {json:packages/ui/src/fixtures/games/middlegame-blunder.json#/plies/54/winWhite}",
       "rounding": "2dp",
-      "note": "algorithm/math_check.py:821 recomputes it"
+      "note": "algorithm/math_check.py:832 recomputes it"
     },
     {
       "quote": "Anything from 15 up is a blunder",
@@ -132,7 +132,7 @@
       "value": 22.2,
       "source": "literal:22.2",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:821 (the README's accuracy 22.2, recomputed)"
+      "note": "algorithm/math_check.py:832 (the README's accuracy 22.2, recomputed)"
     },
     {
       "quote": "on the 0 to 100 scale, and it pulls",
@@ -533,7 +533,7 @@
       "value": 12,
       "source": "literal:12",
       "rounding": "exact",
-      "note": "scripts/algorithm/check.mjs:38 (the id's hash is the first 12 hex of the manifest's sha256)"
+      "note": "scripts/algorithm/check.mjs:39 (the id's hash is the first 12 hex of the manifest's sha256)"
     },
     {
       "quote": "clamped to $[-1000, 1000]$",
@@ -589,28 +589,28 @@
       "value": 100,
       "source": "literal:100",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:822 (W(100) = 59.10)"
+      "note": "algorithm/math_check.py:833 (W(100) = 59.10)"
     },
     {
       "quote": "So +100 is about 59%",
       "value": 59,
       "source": "literal:59.10",
       "rounding": "0dp",
-      "note": "algorithm/math_check.py:822 (W(100) = 59.10)"
+      "note": "algorithm/math_check.py:833 (W(100) = 59.10)"
     },
     {
       "quote": "and +300 about 75%",
       "value": 300,
       "source": "literal:300",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:822 (W(300) = 75.11)"
+      "note": "algorithm/math_check.py:833 (W(300) = 75.11)"
     },
     {
       "quote": "and +300 about 75%",
       "value": 75,
       "source": "literal:75.11",
       "rounding": "0dp",
-      "note": "algorithm/math_check.py:822 (W(300) = 75.11)"
+      "note": "algorithm/math_check.py:833 (W(300) = 75.11)"
     },
     {
       "quote": "$c = (1 - u)/(1 + u) =",
@@ -827,7 +827,7 @@
       "value": 0.2237,
       "source": "literal:0.2237",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:852 (A3's breakpoint d_100, checked to 4dp)"
+      "note": "algorithm/math_check.py:863 (A3's breakpoint d_100, checked to 4dp)"
     },
     {
       "quote": "still scores 100 (that",
@@ -848,7 +848,7 @@
       "value": 88.72,
       "source": "literal:88.72",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:852 (A3's breakpoint d_0, checked to 2dp)"
+      "note": "algorithm/math_check.py:863 (A3's breakpoint d_0, checked to 2dp)"
     },
     {
       "quote": "or more scores 0",
@@ -960,14 +960,14 @@
       "value": 28.8,
       "source": "literal:28.8",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:853 (100 * 40 / 139 = 28.8)"
+      "note": "algorithm/math_check.py:864 (100 * 40 / 139 = 28.8)"
     },
     {
       "quote": "28.8 in a game of 40 moves",
       "value": 40,
       "source": "literal:40",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:853 (the cap at m = 40 moves)"
+      "note": "algorithm/math_check.py:864 (the cap at m = 40 moves)"
     },
     {
       "quote": "best (floored at 1)",
@@ -1616,28 +1616,28 @@
       "value": 183,
       "source": "literal:183",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:42 (WINDOW_DAYS)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:48 (WINDOW_DAYS)"
     },
     {
       "quote": "between 1 and 10",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:260 (phi clamped to [1, MAX_DISPERSION])"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:289 (phi clamped to [1, MAX_DISPERSION])"
     },
     {
       "quote": "between 1 and 10",
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/variant.rs:27 (MAX_DISPERSION)"
+      "note": "backend/crates/profile-core/src/stats/variant.rs:28 (MAX_DISPERSION)"
     },
     {
       "quote": "flat $\\operatorname{Beta}(1, 1)$",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:183 (no benchmark: Beta(1, 1))"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:189 (no benchmark: Beta(1, 1))"
     },
     {
       "quote": "W1 300, W2",
@@ -1826,7 +1826,7 @@
       "value": 2,
       "source": "literal:2",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/variant.rs:56 (prior_games: Some(2.0))"
+      "note": "backend/crates/profile-core/src/stats/variant.rs:59 (prior_games: Some(2.0))"
     },
     {
       "quote": "\\cdot 2885.42/60 =",
@@ -1965,7 +1965,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:364 (priority 0.0 unless credible)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:397 (priority 0.0 unless credible)"
     },
     {
       "quote": "confidence is 0: we",
@@ -1985,7 +1985,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:364 (priority 0.0 unless credible)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:397 (priority 0.0 unless credible)"
     },
     {
       "quote": "only when its 80% range lies",
@@ -2011,7 +2011,7 @@
       "value": 0,
       "source": "literal:0",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:364 (priority 0.0 unless credible)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:397 (priority 0.0 unless credible)"
     },
     {
       "quote": "(11 in 846",
@@ -2119,7 +2119,7 @@
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:119 ((MODEL_LOSS / e).min(1.0))"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:125 ((MODEL_LOSS / e).min(1.0))"
     },
     {
       "quote": "$e\\theta - 0.15$",
@@ -2270,7 +2270,7 @@
       "value": 6,
       "source": "literal:6",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:41 (the 6-month window, WINDOW_DAYS)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:47 (the 6-month window, WINDOW_DAYS)"
     },
     {
       "quote": "allowance of 0.15)",
@@ -2427,7 +2427,7 @@
       "value": 183,
       "source": "literal:183",
       "rounding": "exact",
-      "note": "backend/crates/profile-core/src/stats/priority.rs:42 (WINDOW_DAYS = 183.0)"
+      "note": "backend/crates/profile-core/src/stats/priority.rs:48 (WINDOW_DAYS = 183.0)"
     },
     {
       "quote": "rated about 667–967",
@@ -3546,7 +3546,7 @@
       "value": 0.35,
       "source": "expr:100 * 0.0035",
       "rounding": "2dp",
-      "note": "algorithm/MATH.md:346 (a target is dropped only for b < 0.0035, in percent)"
+      "note": "algorithm/MATH.md:354 (a target is dropped only for b < 0.0035, in percent)"
     },
     {
       "quote": "N games: 20 by default",
@@ -3623,21 +3623,21 @@
       "value": 10,
       "source": "literal:10",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:871 (binom.cdf(1, 10, 0.2))"
+      "note": "algorithm/math_check.py:882 (binom.cdf(1, 10, 0.2))"
     },
     {
       "quote": "(10, 0.2) \\le 1",
       "value": 0.2,
       "source": "literal:0.2",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:871 (binom.cdf(1, 10, 0.2))"
+      "note": "algorithm/math_check.py:882 (binom.cdf(1, 10, 0.2))"
     },
     {
       "quote": "0.2) \\le 1) = 0.376",
       "value": 1,
       "source": "literal:1",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:871 (binom.cdf(1, 10, 0.2))"
+      "note": "algorithm/math_check.py:882 (binom.cdf(1, 10, 0.2))"
     },
     {
       "quote": "= 0.376$ after 10",
@@ -3658,21 +3658,21 @@
       "value": 20,
       "source": "literal:20",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:872 (binom.cdf(3, 20, 0.2))"
+      "note": "algorithm/math_check.py:883 (binom.cdf(3, 20, 0.2))"
     },
     {
       "quote": "(20, 0.2) \\le 3",
       "value": 0.2,
       "source": "literal:0.2",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:872 (binom.cdf(3, 20, 0.2))"
+      "note": "algorithm/math_check.py:883 (binom.cdf(3, 20, 0.2))"
     },
     {
       "quote": "0.2) \\le 3) = 0.411",
       "value": 3,
       "source": "literal:3",
       "rounding": "exact",
-      "note": "algorithm/math_check.py:872 (binom.cdf(3, 20, 0.2))"
+      "note": "algorithm/math_check.py:883 (binom.cdf(3, 20, 0.2))"
     },
     {
       "quote": "= 0.411$ after 20",

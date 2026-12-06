@@ -341,6 +341,14 @@ So a non-overlap claim is a test at about 7% two-sided, stricter than its 80% ra
 
 Each section states what changed between versions as a map from inputs to outputs. "No output change" means the new map equals the old one on every input. The replay goldens' byte identity is the evidence for that, and each section says why it holds.
 
+## algo-8.0.1
+
+**What changed.** Nothing in the output, and the maths is unchanged. The estimate of A5 to A7 becomes a function of a spec $\sigma = (\pi, \phi, arepsilon)$: the prior rule $\pi$ (A5), the flagging rule $\phi$ and the excess rule $arepsilon$ (A6, A7). The champion is $\sigma^* = (\pi^*, \phi^*, arepsilon^*)$, with $\pi^*$ EXP-0006's rule, $\phi^*$ "the 80% interval's lower end exceeds the median and the excess is at least the ranking floor", and $arepsilon^*$ the excess of A7.
+
+**Justified by** this lemma: $f_{8.0.1}(x; \sigma^*) = f_{8.0.0}(x)$ for every input $x$. The prior rule was read from a process-wide value that production never changed, so it was $\pi^*$ on every production call; $\phi^*$ at level 0.8 reads the stored interval itself (`lower_bound` returns `interval.low` at `INTERVAL_LEVEL`), with the same floor; $arepsilon^*$ is the same expression. Evidence: byte-identical replay goldens and lab golden responses, and `--pipeline algorithm/pipelines/champion.json` reproduces the default response byte for byte. Only `profile.source_digest` and the new `pipeline` component moved.
+
+**Decided by** nothing: it is ADR 0120's refactor, so that later experiments run candidate specs through the real code.
+
 ## algo-8.0.0
 
 **What changed.** W5's prior (A5, A7). With $\nu_5$ W5's evaluation baseline and $\tilde k, \tilde n, g$ as in A5:

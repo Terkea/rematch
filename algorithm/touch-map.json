@@ -63,6 +63,10 @@
     "recommendation.model_loss_per_winning_episode": [
       "The weaknesses: W1 to W12, each with a definition of a chance"
     ],
-    "recommendation.source_digest": []
+    "recommendation.source_digest": [],
+    "pipeline.name": [],
+    "pipeline.prior": ["A rate per chance is a Beta posterior"],
+    "pipeline.flag": ["When Rematch stays quiet"],
+    "pipeline.excess": ["The weaknesses: W1 to W12, each with a definition of a chance"]
   }
 }
