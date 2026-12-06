@@ -1,0 +1,6 @@
+# EXP-0013 frozen analysis.py (its interval, cells and generator loader), EXP-0002 frozen generator, and the three pipeline specs the race runs (preregistration.md, sections 3 and 7).
+4ab45a3c228ae1d68302487dfc772e421f5f4402026b707a1906e54c280202e7  ../EXP-0013/analysis.py
+bc0a9ec07c49f65f175008784d359c09491b3f29263d42779d19081e09f2f391  ../EXP-0002/analysis.py
+5ab055d5474139e4adb6cf78a17ff865c097de16c39fe738d31fa6725c00b326  ../../../algorithm/pipelines/champion.json
+182205e5406abc8d4fdc0170bebc2a51a54699871470b6b259e9dcef80cc04a2  ../../../algorithm/pipelines/exp41-holm.json
+4d25500c395b651c0f2b8cb88d8fcd14d6d269dbb6740360411d6d0125d913db  ../../../algorithm/pipelines/exp41-bh.json

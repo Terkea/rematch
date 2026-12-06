@@ -1,0 +1,21 @@
+PASS  R0 the grid: 17 rules, the champion and both candidates on it: ['per_key-0.8', 'per_key-0.85', 'per_key-0.9', 'per_key-0.92', 'per_key-0.94', 'per_key-0.95', 'per_key-0.96', 'per_key-0.98', 'per_key-0.99', 'holm-0.05', 'holm-0.1', 'holm-0.2', 'holm-0.3', 'bh-0.05', 'bh-0.1', 'bh-0.2', 'bh-0.3']
+PASS  R0 every spec is the champion but for its flag; the candidate files carry holm 0.3 and bh 0.3
+PASS  R0 the arms: 12,288 clean players, 1,536 a flaw type at 80 games
+PASS  R0 the budget: 32,256 profile calls and 376,320 rank calls: {'profile_calls': 32256, 'rank_calls': 376320}
+PASS  R0 Bonferroni over two candidates: Clopper-Pearson 0.975, Newcombe 0.95, D3 0.05, margin 0.10
+PASS  R0 seeds: 36 arm names; power.py and math_check.py draw only in EXP-0041/scratch
+PASS  R1 per_key at level l selects iff mean > median and p < (1 - l) / 2: 0 disagreements of 360000
+PASS  R2 power.select equals a transcription of select_by_rank on 24,000 families of 17: 0 mismatches
+PASS  R2 with 12 keys at p = 1 Holm's live thresholds are alpha/17 to alpha/13
+PASS  R3 i (m - i + 1) >= m; Holm within BH at each level; both grow with the level: 0 violations
+PASS  R4 credible implies confidence >= 1 - alpha, 1 - q, > (1 + l) / 2; 0.3 is tight; the grid meets 0.7
+PASS  R5 every ship is in reach, and all three outcomes occur on random grids: {'reachable, not by a candidate': 420, 'out of reach': 1051, 'ship': 29}
+PASS  R6 the primary: x* = 560 at 12,288, P(X <= 560 | 0.05) = 0.0120 <= 0.0125: x* 560, 0.01201
+PASS  R6 the primary's error falls in the true share
+PASS  R6 the guard at a loss of exactly the margin passes at most 0.045 of the time: worst type 0.0295
+PASS  R7 every flawed rate has a true excess of 0.06; the B2 rates of the table
+PASS  R8 the model's estimate equals a per-player transcription of priority.rs: largest difference 2.89e-15
+PASS  R8 the model's champion matches EXP-0040's measured shares by key and in all, within 3 SE: any 0.1378 against 0.1339
+PASS  R8 on the model W5's loss exceeds the margin at per_key-0.92, holm-0.3 and bh-0.3: per_key-0.8 0.000, per_key-0.92 0.168, holm-0.3 0.292, bh-0.3 0.282
+PASS  R9 the frontier's precision: 0.00197 at a share of 0.05, at most 0.0099 at a loss of 0.15
+PASS  R10 five live null keys: Holm's selection share is at most 5 alpha / 17: 0.0849 against 0.0882

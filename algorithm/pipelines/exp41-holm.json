@@ -1,0 +1,16 @@
+{
+  "excess": {
+    "rule": "per_type_epl"
+  },
+  "flag": {
+    "alpha": 0.3,
+    "min_excess": 0.02,
+    "rule": "holm"
+  },
+  "name": "exp41-holm",
+  "prior": {
+    "dispersion": true,
+    "effective_counts": true,
+    "prior_games": 2
+  }
+}

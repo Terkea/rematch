@@ -1,0 +1,395 @@
+"""EXP-0041's math_check (math.md, ADR 0118): Results 1 to 10, sections 1 to 4.
+
+- The rule arithmetic, in exact or direct form: the per_key threshold (Result 1); the family of
+  seventeen, against a line-by-line transcription of `select_by_rank` (Result 2); nesting
+  (Result 3); the focus gate and its tightness (Result 4); that a ship is always in reach
+  (Result 5, on random grids through `analysis.decide`); the primary's critical count and error,
+  in exact binomial arithmetic, and the guard's error at the margin, simulated (Result 6).
+- The flaw rates (Result 7).
+- The planning model (Result 8): its estimate against a per-player loop written from
+  `priority.rs`, and a smaller re-run of its calibration and of the direction of its prediction.
+- The precision figures (Result 9) and the lab family bound (Result 10).
+
+Nothing here calls the algorithm. Randomness only from `seed("EXP-0041/scratch",
+"math_check/...")`: nothing is drawn in the registered namespace.
+
+Each check prints `PASS  <name>` or `FAIL  <name>: <detail>`; the script exits 1 if any fails.
+"""
+
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy import special, stats
+
+from rematch_lab.experiments import seed
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import analysis  # noqa: E402
+import power  # noqa: E402
+
+NS = "EXP-0041/scratch"
+M = 17  # RANKABLE
+D3 = 0.05
+ONE_SIDED = 0.0125  # 0.025 / K, K = 2 candidates
+EXCESS = 0.06
+GATE = 0.7  # FOCUS_MIN_CONFIDENCE
+N = 12_288
+MT = 1_536
+FAILURES: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    print(f"{'PASS' if ok else 'FAIL'}  {name}{': ' + detail if detail else ''}")
+    if not ok:
+        FAILURES.append(name)
+
+
+def rng(name: str) -> np.random.Generator:
+    return np.random.default_rng(seed(NS, f"math_check/{name}"))
+
+
+def transcribe_select(ps: list[float], rule: str, level: float) -> list[bool]:
+    """`flag_family`'s `select_by_rank`, line by line: sort by (p, position); Holm keeps up to
+    the first rank that fails `p <= level / (m - rank + 1)`, BH up to the last that passes
+    `p <= rank * level / m`."""
+    m = len(ps)
+    family = sorted((p, i) for i, p in enumerate(ps))
+    passes = [
+        p <= (level / (m - r + 1) if rule == "holm" else r * level / m)
+        for r, (p, _) in enumerate(family, start=1)
+    ]
+    if rule == "holm":
+        keep = next((r for r, ok in enumerate(passes) if not ok), m)
+    else:
+        keep = m - next((r for r, ok in enumerate(reversed(passes)) if ok), m)
+    sel = [False] * m
+    for _, i in family[:keep]:
+        sel[i] = True
+    return sel
+
+
+def as_ests(p: np.ndarray) -> list[dict[str, np.ndarray]]:
+    return [{"p": p[:, j]} for j in range(p.shape[1])]
+
+
+# ---- R0 the design -----------------------------------------------------------------------------
+
+
+def r0() -> None:
+    labels = [analysis.label(f) for f in analysis.GRID]
+    check("R0 the grid: 17 rules, the champion and both candidates on it",
+          len(labels) == 17 and len(set(labels)) == 17 and analysis.CHAMPION in labels
+          and all(c in labels for c in analysis.CANDIDATES), f"{labels}")
+    specs = analysis.specs()
+    champ = specs[analysis.CHAMPION]
+    same = all({k: v for k, v in s.items() if k not in ("name", "flag")}
+               == {k: v for k, v in champ.items() if k not in ("name", "flag")}
+               for s in specs.values())
+    check("R0 every spec is the champion but for its flag; the candidate files carry holm 0.3 and bh 0.3",
+          same and specs["holm-0.3"]["flag"] == {"rule": "holm", "alpha": 0.3, "min_excess": 0.02}
+          and specs["bh-0.3"]["flag"] == {"rule": "bh", "q": 0.3, "min_excess": 0.02})
+    check("R0 the arms: 12,288 clean players, 1,536 a flaw type at 80 games",
+          analysis.CLEAN_PER_CELL * 6 == N and analysis.GUARD_PER_CELL * 6 == MT
+          and analysis.GUARD_GAMES == 80 and analysis.PRIMARY_GAMES == 30)
+    check("R0 the budget: 32,256 profile calls and 376,320 rank calls",
+          analysis.BUDGET == {"profile_calls": 32_256, "rank_calls": 376_320},
+          f"{analysis.BUDGET}")
+    check("R0 Bonferroni over two candidates: Clopper-Pearson 0.975, Newcombe 0.95, D3 0.05, margin 0.10",
+          analysis.K == 2 and math.isclose(analysis.PRIMARY_LEVEL, 1 - 2 * ONE_SIDED)
+          and math.isclose(analysis.GUARD_LEVEL, 0.95) and analysis.D3 == D3
+          and analysis.MARGIN == 0.10)
+    gen = analysis.load_generator(NS)
+    names = analysis.seed_names(gen)
+    check("R0 seeds: 36 arm names; power.py and math_check.py draw only in EXP-0041/scratch",
+          len(names) == 36 and len(set(names)) == 36 and power.NS == analysis.SCRATCH_NS == NS
+          and analysis.SEED_NS == "EXP-0041")
+
+
+# ---- R1 per_key is a threshold on p ------------------------------------------------------------
+
+
+def r1() -> None:
+    g = rng("r1")
+    a, b = g.uniform(0.5, 400, 40_000), g.uniform(0.5, 4_000, 40_000)
+    nu = g.uniform(0.001, 0.5, 40_000)
+    mean, p = a / (a + b), special.betainc(a, b, nu)
+    bad = 0
+    for level in analysis.LEVELS:
+        u = (1 - level) / 2
+        clear = np.abs(p - u) > 1e-9
+        lhs = np.minimum(special.betaincinv(a, b, u), mean) > nu
+        rhs = (mean > nu) & (p < u)
+        bad += int(((lhs != rhs) & clear).sum())
+    check("R1 per_key at level l selects iff mean > median and p < (1 - l) / 2", bad == 0,
+          f"{bad} disagreements of {40_000 * len(analysis.LEVELS)}")
+
+
+# ---- R2 the family of seventeen ----------------------------------------------------------------
+
+
+def r2() -> None:
+    g = rng("r2")
+    p = g.uniform(0, 0.08, (3_000, M)) ** g.uniform(0.5, 2, (3_000, 1))
+    p[:, 5:] = np.where(g.random((3_000, M - 5)) < 0.7, 1.0, p[:, 5:])
+    p[g.random(p.shape) < 0.02] = 0.01  # ties
+    bad = 0
+    for rule, levels in (("holm", analysis.ALPHAS), ("bh", analysis.QS)):
+        for level in levels:
+            flag = {"rule": rule, ("alpha" if rule == "holm" else "q"): level}
+            got = power.select(as_ests(p), flag)
+            for i in range(p.shape[0]):
+                bad += got[i].tolist() != transcribe_select(p[i].tolist(), rule, level)
+    check("R2 power.select equals a transcription of select_by_rank on 24,000 families of 17",
+          bad == 0, f"{bad} mismatches")
+    live = np.array([[0.3 / 17, 0.3 / 16, 0.3 / 15, 0.3 / 14, 0.3 / 13]])
+    sel = power.select(as_ests(live), {"rule": "holm", "alpha": 0.3})
+    over = power.select(as_ests(live * 1.0001), {"rule": "holm", "alpha": 0.3})
+    lone = np.array([[0.3 / 17, 1.0, 1.0, 1.0, 1.0], [0.3 / 17 * 1.0001, 1.0, 1.0, 1.0, 1.0]])
+    first = power.select(as_ests(lone), {"rule": "holm", "alpha": 0.3})
+    check("R2 with 12 keys at p = 1 Holm's live thresholds are alpha/17 to alpha/13",
+          bool(sel.all()) and not bool(over.any()) and bool(first[0, 0])
+          and not bool(first[1].any()))
+
+
+# ---- R3 nesting --------------------------------------------------------------------------------
+
+
+def r3() -> None:
+    ineq = all(i * (m - i + 1) >= m for m in range(1, 60) for i in range(1, m + 1))
+    g = rng("r3")
+    p = g.uniform(0, 0.06, (5_000, M)) ** g.uniform(0.5, 2, (5_000, 1))
+    bad = 0
+    prev_h = prev_b = None
+    for level in sorted(set(analysis.ALPHAS) | set(analysis.QS)):
+        h = power.select(as_ests(p), {"rule": "holm", "alpha": level})
+        b = power.select(as_ests(p), {"rule": "bh", "q": level})
+        bad += int((h & ~b).sum())
+        if prev_h is not None:
+            bad += int((prev_h & ~h).sum()) + int((prev_b & ~b).sum())
+        prev_h, prev_b = h, b
+    check("R3 i (m - i + 1) >= m; Holm within BH at each level; both grow with the level",
+          ineq and bad == 0, f"{bad} violations")
+
+
+# ---- R4 the focus gate -------------------------------------------------------------------------
+
+
+def r4() -> None:
+    g = rng("r4")
+    p = g.uniform(0, 0.4, (5_000, M)) ** 2
+    worst = 0.0
+    ok = True
+    for rule, levels in (("holm", analysis.ALPHAS), ("bh", analysis.QS)):
+        for level in levels:
+            key = "alpha" if rule == "holm" else "q"
+            sel = power.select(as_ests(p), {"rule": rule, key: level})
+            if sel.any():
+                conf = 1 - p[sel]
+                ok &= bool((conf >= 1 - level).all())
+                worst = max(worst, float(level - p[sel].max()))
+    a, b = g.uniform(0.5, 400, 20_000), g.uniform(0.5, 4_000, 20_000)
+    nu = g.uniform(0.001, 0.5, 20_000)
+    for level in analysis.LEVELS:
+        sel = np.minimum(special.betaincinv(a, b, (1 - level) / 2), a / (a + b)) > nu
+        ok &= bool((1 - special.betainc(a[sel], b[sel], nu[sel]) > (1 + level) / 2).all())
+    tight = np.array([[0.3 / (M - i + 1) for i in range(1, M + 1)]])
+    sel_t = power.select(as_ests(tight), {"rule": "holm", "alpha": 0.3})
+    bh_t = np.array([[i * 0.3 / M for i in range(1, M + 1)]])
+    sel_b = power.select(as_ests(bh_t), {"rule": "bh", "q": 0.3})
+    tight_ok = bool(sel_t.all()) and bool(sel_b.all()) and math.isclose(1 - tight.max(), GATE)
+    gate = max(analysis.ALPHAS + analysis.QS) <= 1 - GATE and min(analysis.LEVELS) >= 2 * GATE - 1
+    check("R4 credible implies confidence >= 1 - alpha, 1 - q, > (1 + l) / 2; 0.3 is tight; the grid meets 0.7",
+          ok and tight_ok and gate)
+
+
+# ---- R5 a ship is in reach ---------------------------------------------------------------------
+
+
+def random_grid(g: np.random.Generator) -> dict:
+    grid = {}
+    for f in analysis.GRID:
+        r = analysis.label(f)
+        share = g.uniform(0.0, 0.12)
+        tabs = {}
+        for t in analysis.GUARD_TYPES:
+            rec, d = g.uniform(0.6, 0.99), g.uniform(0, 0.2)
+            gain = g.uniform(0, 0.02)
+            probs = [rec - d, gain, d, 1 - rec - gain]
+            probs = np.clip(probs, 0, None)
+            tabs[t] = tuple(int(x) for x in g.multinomial(MT, probs / probs.sum()))
+        grid[r] = {"clean": [int(g.binomial(N, share)), N], "guard": tabs}
+    return grid
+
+
+def r5() -> None:
+    g = rng("r5")
+    seen: dict[str, int] = {}
+    bad = 0
+    for _ in range(1_500):
+        d = analysis.decide(random_grid(g))
+        seen[d["decision"]] = seen.get(d["decision"], 0) + 1
+        if d["decision"] == "ship":
+            c = d["ship"]
+            x, y = d["frontier"]["points"][c]
+            bad += not (d["frontier"]["in_reach"] and x <= D3 and y < analysis.MARGIN)
+    check("R5 every ship is in reach, and all three outcomes occur on random grids",
+          bad == 0 and set(seen) == {"ship", "reachable, not by a candidate", "out of reach"},
+          f"{seen}")
+
+
+# ---- R6 the errors -----------------------------------------------------------------------------
+
+
+def r6() -> None:
+    x = power.critical(N)
+    exact = stats.binom.cdf(x, N, D3) <= ONE_SIDED < stats.binom.cdf(x + 1, N, D3)
+    check("R6 the primary: x* = 560 at 12,288, P(X <= 560 | 0.05) = 0.0120 <= 0.0125",
+          x == 560 and exact and round(float(stats.binom.cdf(560, N, D3)), 4) == 0.0120,
+          f"x* {x}, {stats.binom.cdf(x, N, D3):.5f}")
+    mono = all(stats.binom.cdf(x, N, pi) <= ONE_SIDED for pi in (0.05, 0.06, 0.08, 0.2))
+    check("R6 the primary's error falls in the true share", mono)
+    g = rng("r6")
+    recalls = {"W1": 0.927, "W9b": 0.922, "W4.missed": 0.983, "W7.traps": 0.988, "W5": 0.733}
+    worst = 0.0
+    for t in analysis.GUARD_TYPES:
+        probs = {u: power.pure_loss(recalls[u], analysis.MARGIN if u == t else 0.0)
+                 for u in analysis.GUARD_TYPES}
+        worst = max(worst, power.guard_pass(g, MT, probs))
+    check("R6 the guard at a loss of exactly the margin passes at most 0.045 of the time",
+          worst <= 0.045, f"worst type {worst:.4f}")
+
+
+# ---- R7 the flaw rates -------------------------------------------------------------------------
+
+
+def r7() -> None:
+    gen = analysis.load_generator(NS)
+    b2 = {"W1": 0.007774, "W9b": 0.038868, "W4.missed": 0.5, "W7.traps": 0.3, "W5": 0.3}
+    ok = True
+    for t in analysis.GUARD_TYPES:
+        for band in gen.BANDS:
+            row = analysis.benchmark(gen, t, band)
+            theta = analysis.flaw_theta(gen, t, band)
+            e = (theta - row.median) * analysis.mean_chances(gen, t) * row.epl_per_event
+            ok &= math.isclose(e, EXCESS, rel_tol=1e-12)
+        ok &= abs(analysis.flaw_theta(gen, t, "B2") - b2[t]) < 5e-7
+    check("R7 every flawed rate has a true excess of 0.06; the B2 rates of the table", ok)
+
+
+# ---- R8 the planning model ---------------------------------------------------------------------
+
+
+def loop_estimate(c: np.ndarray, e: np.ndarray, key: str, median: float, epl: float) -> tuple:
+    """One player's estimate, written from priority.rs (data_counts, dispersion,
+    prior_strength) and posterior.rs, a game at a time."""
+    g = len(c)
+    k = n = s2 = 0.0
+    for t in range(g):
+        w = 0.5 ** (((g - 1 - t) * 0.5 + 1 / 24) / 60.0)
+        k, n, s2 = k + w * e[t], n + w * c[t], s2 + w * w * c[t]
+    rate = min(max(k / n, 0.0), 1.0) if n > 0 else 0.0
+    if n > 0 and s2 > 0:
+        neff = n * n / s2
+        var = rate * (1 - rate)
+        games = [t for t in range(g) if c[t] > 0]
+        phi = 1.0
+        if len(games) >= 2 and var > 0:
+            chi = sum((e[t] - c[t] * rate) ** 2 / (c[t] * var) for t in games)
+            phi = min(max(chi / (len(games) - 1), 1.0), 10.0)
+        n = neff / phi
+        k = rate * n
+    s = min(power.N0[key], 2.0 * n / g)
+    a, b = s * median + k, s * (1 - median) + n - k
+    a, b = (a if a > 0 else 1e-3), (b if b > 0 else 1e-3)
+    mean = a / (a + b)
+    p = float(special.betainc(a, b, median)) if e.sum() > 0 else 1.0
+    return p, max(0.0, mean - median) * c.sum() / g * epl
+
+
+def r8() -> None:
+    gen = analysis.load_generator(NS)
+    g = rng("r8/transcription")
+    worst = 0.0
+    for key in gen.KEYS:
+        for band in gen.BANDS:
+            d = power.draw(gen, g, 40, 30, band, "de1.5", None)
+            c, e = d[key]
+            est = power.estimate(gen, c, e, key, band)
+            row = analysis.benchmark(gen, key, band)
+            for i in range(c.shape[0]):
+                p, ex = loop_estimate(c[i], e[i], key, row.median, row.epl_per_event)
+                worst = max(worst, abs(p - est["p"][i]), abs(ex - est["excess"][i]))
+    check("R8 the model's estimate equals a per-player transcription of priority.rs", worst < 1e-9,
+          f"largest difference {worst:.2e}")
+    keys = list(gen.KEYS)
+    champ = {"rule": "per_key", "level": 0.8, "min_excess": 0.02}
+    g = rng("r8/calibration")
+    n, by_key, any_ = 0, np.zeros(len(keys)), 0
+    for band, disp in analysis.EXP13.cells(gen):
+        d = power.draw(gen, g, 3_000, 30, band, disp, None)
+        ests = [power.estimate(gen, *d[k], k, band) for k in keys]
+        cl = power.claimed(ests, champ)
+        n += cl.shape[0]
+        by_key += cl.sum(0)
+        any_ += int(cl.any(1).sum())
+    measured = {"W1": 779, "W4.missed": 47, "W5": 154, "W7.traps": 0, "W9b": 750}
+    ok = True
+    for j, k in enumerate(keys):
+        pm, pr = by_key[j] / n, measured[k] / N
+        se = math.sqrt(pm * (1 - pm) / n + pr * (1 - pr) / N) or 1e-9
+        ok &= abs(pm - pr) <= 3 * se + 1e-12
+    pr = 1645 / N
+    ok &= abs(any_ / n - pr) <= 3 * math.sqrt(pr * (1 - pr) * (1 / n + 1 / N))
+    check("R8 the model's champion matches EXP-0040's measured shares by key and in all, within 3 SE",
+          ok, f"any {any_ / n:.4f} against {pr:.4f}")
+    g = rng("r8/prediction")
+    rules = {r: f for f in analysis.GRID if (r := analysis.label(f)) in
+             ("per_key-0.8", "per_key-0.92", "holm-0.3", "bh-0.3")}
+    hits = {r: [] for r in rules}
+    j = keys.index("W5")
+    for band, disp in analysis.EXP13.cells(gen):
+        d = power.draw(gen, g, 400, 80, band, disp, "W5")
+        ests = [power.estimate(gen, *d[k], k, band) for k in keys]
+        for r, f in rules.items():
+            hits[r].append(power.in_top2(ests, power.claimed(ests, f), j, keys))
+    rec = {r: float(np.concatenate(v).mean()) for r, v in hits.items()}
+    loss = {r: rec["per_key-0.8"] - v for r, v in rec.items()}
+    check("R8 on the model W5's loss exceeds the margin at per_key-0.92, holm-0.3 and bh-0.3",
+          all(loss[r] > 0.10 for r in ("per_key-0.92", "holm-0.3", "bh-0.3")),
+          ", ".join(f"{r} {v:.3f}" for r, v in loss.items()))
+
+
+# ---- R9, R10 -----------------------------------------------------------------------------------
+
+
+def r9() -> None:
+    se_x = math.sqrt(0.05 * 0.95 / N)
+    se_y = math.sqrt(0.15 / MT)
+    check("R9 the frontier's precision: 0.00197 at a share of 0.05, at most 0.0099 at a loss of 0.15",
+          round(se_x, 5) == 0.00197 and round(se_y, 4) == 0.0099
+          and round(float(stats.norm.cdf(0.004 / se_x)), 3) == 0.979)
+
+
+def r10() -> None:
+    g = rng("r10")
+    alpha = 0.3
+    p = g.random((200_000, 5))  # valid, independent p-values under the null
+    sel = power.select(as_ests(p), {"rule": "holm", "alpha": alpha}).any(1).mean()
+    check("R10 five live null keys: Holm's selection share is at most 5 alpha / 17",
+          sel <= 5 * alpha / M + 3 * math.sqrt(5 * alpha / M / 200_000),
+          f"{sel:.4f} against {5 * alpha / M:.4f}")
+
+
+def main() -> int:
+    for f in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10):
+        f()
+    return 1 if FAILURES else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

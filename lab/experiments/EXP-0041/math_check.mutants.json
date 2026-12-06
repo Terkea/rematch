@@ -1,0 +1,60 @@
+{
+  "schema": "math-mutants-v1",
+  "mutants": [
+    {
+      "id": "family-of-sixteen",
+      "why": "The random families are drawn with sixteen keys instead of RANKABLE's seventeen, so power.select pads one key at p = 1 that the transcription of select_by_rank does not see, and their selections differ.",
+      "find": "M = 17  # RANKABLE",
+      "replace": "M = 16  # RANKABLE",
+      "must_fail": [
+        "R2 power.select equals a transcription of select_by_rank on 24,000 families of 17"
+      ]
+    },
+    {
+      "id": "holm-off-by-one",
+      "why": "Holm's threshold at rank r is written alpha / (m - r + 2) instead of alpha / (m - r + 1), so the transcription no longer matches flag_family.",
+      "find": "p <= (level / (m - r + 1) if rule == \"holm\"",
+      "replace": "p <= (level / (m - r + 2) if rule == \"holm\"",
+      "must_fail": [
+        "R2 power.select equals a transcription of select_by_rank on 24,000 families of 17"
+      ]
+    },
+    {
+      "id": "no-bonferroni",
+      "why": "The primary's one-sided level is taken as 0.025, as if there were one candidate, so the critical count of 560 and the registered 0.975 interval no longer agree with it.",
+      "find": "ONE_SIDED = 0.0125",
+      "replace": "ONE_SIDED = 0.025",
+      "must_fail": [
+        "R0 Bonferroni over two candidates: Clopper-Pearson 0.975, Newcombe 0.95, D3 0.05, margin 0.10",
+        "R6 the primary: x* = 560 at 12,288, P(X <= 560 | 0.05) = 0.0120 <= 0.0125"
+      ]
+    },
+    {
+      "id": "excess-five-hundredths",
+      "why": "The guard's true excess is taken as 0.05 points a game instead of 0.06, so analysis.flaw_theta's rates no longer give it.",
+      "find": "EXCESS = 0.06",
+      "replace": "EXCESS = 0.05",
+      "must_fail": [
+        "R7 every flawed rate has a true excess of 0.06; the B2 rates of the table"
+      ]
+    },
+    {
+      "id": "gate-half-level",
+      "why": "The gate bound is written 1 - alpha / 2 instead of 1 - alpha, which a family rule's last selected key can break.",
+      "find": "ok &= bool((conf >= 1 - level).all())",
+      "replace": "ok &= bool((conf >= 1 - level / 2).all())",
+      "must_fail": [
+        "R4 credible implies confidence >= 1 - alpha, 1 - q, > (1 + l) / 2; 0.3 is tight; the grid meets 0.7"
+      ]
+    },
+    {
+      "id": "prior-uncapped",
+      "why": "The transcription's prior holds n0 chances whatever the player's games, not min(n0, 2 n / games), so it no longer matches the model of the champion's prior rule.",
+      "find": "    s = min(power.N0[key], 2.0 * n / g)",
+      "replace": "    s = power.N0[key]",
+      "must_fail": [
+        "R8 the model's estimate equals a per-player transcription of priority.rs"
+      ]
+    }
+  ]
+}
