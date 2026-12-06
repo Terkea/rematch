@@ -84,7 +84,7 @@ The ranked sets inherit both, so $x_{\text{holm}(\lambda)} \le x_{\text{bh}(\lam
 - (b) Every threshold rises with the level, and by Result 1 `per_key`'s falls in $\ell$.
 - The floor and claimability are the same filter under every rule. $\blacksquare$
 
-That is why the candidate is BH rather than Holm: at the same level it flags a superset, so it loses the least detection the gate allows.
+That is why the candidate is BH rather than Holm: at the same level BH flags a superset of Holm's selection. That bounds its flags, not its detection: recall at 2 is not monotone, so BH need not lose less.
 
 **Result 4 (the focus gate).** A credible estimate has confidence:
 

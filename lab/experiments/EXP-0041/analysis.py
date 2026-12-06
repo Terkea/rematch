@@ -80,8 +80,8 @@ GRID: list[dict[str, Any]] = (
 )
 CHAMPION = "per_key-0.8"
 # The race's candidate, pro forma: its spec file (inputs.sha256) and the grid member it must equal.
-# BH, not Holm: at the same level BH's selection contains Holm's (math.md, Result 3), so it loses
-# the least detection the gate allows.
+# BH, not Holm: at the same level BH flags a superset of Holm's selection (math.md, Result 3);
+# recall at 2 is not monotone, so that bounds no loss.
 CANDIDATES = {"bh-0.3": "exp41-bh.json"}
 RACE = (CHAMPION, *CANDIDATES)
 

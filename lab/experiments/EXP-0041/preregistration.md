@@ -91,7 +91,7 @@ Every player's facts go to `cli lab profile` once, under the champion: the spec'
 
 **Why one candidate, BH, at 0.3.** There is one candidate because, in the lab, Holm and BH are both per-key thresholds near $\lambda/17$ (Result 2), so a race of two would test the same thing twice at a Bonferroni cost.
 
-- BH rather than Holm: at the same level BH flags a superset of Holm (Result 3), so it loses the least detection.
+- BH rather than Holm: at the same level BH flags a superset of Holm's selection (Result 3). Recall at 2 is not monotone, so that guarantees no smaller loss.
 - 0.3: it is the largest family level that guarantees the 0.7 focus gate (Result 4), and the planning model puts every family rule far below D3.
 - It is predicted to fail (below 0.01). It stays because it costs two rank calls a player, and it runs the spec seam end to end with a non-champion flag.
 
@@ -253,7 +253,7 @@ Next, filed with the decision whatever it is:
 ## 10. Analysis code
 
 - Entry point: `lab/experiments/EXP-0041/analysis.py` (`python analysis.py --out DIR` writes `DIR/results.json`, with the `algorithm_id` it ran on and each spec's id, and `DIR/figures/frontier.png`)
-- Analysis code sha256: `ad3dd42e7a6ef630f9ae372334f4b4001897e319ae1588a8f9b008a2cc1f4b87`
+- Analysis code sha256: `e73785e02915d46a498bbd2e1effb54e63c6ac8707a6d867147365a095be039e`
 
 ## 11. Deviations
 
