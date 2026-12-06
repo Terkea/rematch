@@ -75,6 +75,17 @@ REF_PER_BAND = 2000
 REF_MIN_GAMES = 10
 REF_GAMES = 30
 UNIT_BANDS = ("B0", "B1", "B2", "B3")
+#: The keys the default peer benchmark serves rows for (`profile::peer_benchmark::
+#: is_peer_comparable`, ADR 0080) and the keys with an evaluation baseline instead
+#: (`profile_core::stats::priority::model_baseline`, ADR 0101). A test checks both against the
+#: Rust sources.
+PEER_COMPARABLE: tuple[str, ...] = ("W1", "W4.missed", "W4.allowed", "W7.traps", "W9a", "W9b")
+MODEL_BASELINE: tuple[str, ...] = ("W5",)
+#: P1's planted keys for the champion: the eval-only keys production can rank on its default
+#: benchmark. W6 and W7.prep are mirrors with no peer row (ADR 0081), so the champion never
+#: ranks them there, and a flaw planted in them tests nothing (DESIGN.md, section 5, the
+#: correction made after the first P1 result).
+PLANTABLE: tuple[str, ...] = tuple(k for k in KEYS if k in PEER_COMPARABLE + MODEL_BASELINE)
 WINDOW_RULE = (
     f"pre: pre-month file, start < t, every analysed game; post: post-month file, start >= t, "
     f"the first {POST_READ} in file order observed, the first {POST} by (start, id) kept; "
@@ -746,7 +757,9 @@ def plant_series(facts: Mapping[str, Any], namespace: str, factor: float = 3.0,
     unit's `outcomes` are recomputed by `cli lab timeline` on its planted series; the real
     series' states would otherwise survive the planting. A point's game is its player and start
     time (a player starts one game a second)."""
-    planted, keys = ns2.plant(facts, namespace)
+    planted, keys = ns2.plant({**facts, "keys": [k for k in facts["keys"] if k in PLANTABLE]},
+                              namespace)
+    planted = {**planted, "keys": list(facts["keys"])}
     units, unplantable = [], []
     for u in planted["units"]:
         k = keys[u["id"]]
@@ -815,12 +828,18 @@ def first_run(tables: Path, namespace: str, n: int,
     # P1 (the scorer's half) and P2, on the real facts.
     c = ns2.controls(facts, namespace)
     # P1, the champion's half: planted series through the real profile and rank.
-    planted, _, unplantable = plant_series(facts, namespace, timeline=timeline)
+    planted, planted_keys, unplantable = plant_series(facts, namespace, timeline=timeline)
     pr = champion_ranked(ns2.profile_players(planted), step)
     p1c = ns2.kpi(planted, pr, [u["id"] for u in planted["units"]])
     p1c_value = sum(p1c) / len(p1c) if p1c else 0.0
+    per_key: dict[str, list[float]] = defaultdict(list)
+    for u, v in zip(planted["units"], p1c, strict=True):
+        per_key[planted_keys[u["id"]]].append(v)
     champion_p1 = {"value": p1c_value, "min": ns2.PLANTED_MIN, "n": len(p1c),
                    "unplantable": len(unplantable), "pass": p1c_value >= ns2.PLANTED_MIN,
+                   "planted_keys": list(PLANTABLE),
+                   "by_key": {k: {"n": len(v), "detected": sum(v) / len(v)}
+                              for k, v in sorted(per_key.items())},
                    "coverage": sum(ns2.coverage_kpi(planted, pr, [u["id"] for u in
                                                                planted["units"]])) / max(1, len(p1c))}
     p1_pass = c["p1_planted"]["pass"] and champion_p1["pass"]

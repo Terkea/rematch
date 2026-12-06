@@ -230,7 +230,19 @@ The first real run needs these, in order. Items 1 to 3 are done; the first run's
    - **The states.** `cli lab rank` reads each key's state from the facts' `outcomes`, and a key without one is `not_an_issue`, which no focus takes. The build stores the timeline's states (`evaluate_all`), so the builder runs `cli lab timeline` on each unit's pre-month series and stores its states as `outcomes`. Without them every focus would be `general`.
    - **The reference sample** is drawn from players of the split's range who aren't in the pool at all, so no namespace's units feed their own band's reference.
    - `benchmarks/ns2/measure.py` runs a step under `run_measured` and records its wall time, peak memory and CPU time.
-3. **The owner's approval of the first run** (given 2026-12-06; the records are in `runs/dev-2026-02-2026-03/`: `count`, `build`, `controls-1-stale-states`, `controls-2`). The first run stopped at P1: the champion's half fails, so nothing was compared. `controls-1-stale-states` planted the series but kept the real series' states, a fault in the control that `plant_series` now fixes by rerunning the timeline. `controls-2` still fails, and `p1-champion-by-key.json` says where: the planted key is often not ranked at all, mostly for W6 (whose band's 75th percentile is near 1, so three times it can't stand above the band), W9b and W4.missed. Whether P1's champion half needs another planting rule is the owner's decision.
+3. **The owner's approval of the first run** (given 2026-12-06). The records are in `runs/dev-2026-02-2026-03/`: `count`, `build`, `controls-1-stale-states`, `controls-2` and `controls-3-plantable`. The first run stopped at P1. The champion's half fails, so nothing was compared.
+   - `controls-1-stale-states` (0.381): the planting kept the real series' states, a fault in the control. `plant_series` now reruns the timeline on the planted series.
+   - `controls-2` (**0.687**, the first P1 result on a working control): the planted key was drawn from all 8 eval-only keys.
+   - **The correction, made after that result and before any comparison.** P1 planted flaws in keys the champion can never rank on production's default benchmark. W6 and W7.prep are mirrors with no peer row (ADR 0081). So the champion's planting is restricted to `ns2_tables.PLANTABLE`: the eval-only keys of `is_peer_comparable` (ADR 0080) plus the key with an evaluation baseline, W5 (ADR 0101). A test reads both rules from the Rust sources. The 0.95 bar, the planting strength (three times the band's p75) and P2 are unchanged.
+   - `controls-3-plantable` (**0.749**, n 1,871; 129 units had no chance at their key): the champion still fails.
+   - **Finding.** On real Lichess histories, with a flaw planted at three times the band's 75th percentile across a whole month, the champion misses it in these keys (detection rate, n):
+     - W9b: 0.274 (195)
+     - W4.missed: 0.473 (313)
+     - W5: 0.734 (364)
+     - W7.traps: 0.802 (334)
+
+     W4.allowed (329) and W9a (336) score 1.0. The own-past ranker scores 1.0 and P2 passes (+0.212 [0.187, 0.237]), so the join and the windows hold. The misses are the champion's. Per the ruling, no NS-2 comparison was made. The finding goes to the owner.
+   - Process notes: the builder's tests were written after its code, not first. Four EXP-0029 tests fail in the full lab suite under the 2 GB cap and pass in CI on main; they were left alone.
    - Data: the dev and sealed month files already on disk; no download unless the count says the pool is short.
    - Compute: the count (minutes), then ≤ 4 CPU-h for the dev and S1 tables, one container at a time, `--memory=2g`.
    - Then the controls P1 and P2 on dev. Only if they pass, the champion's NS-2 against chance and the peer frequency on dev.

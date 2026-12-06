@@ -184,6 +184,7 @@ def test_plant_series_raises_the_planted_key() -> None:
         u["pre"]["player"]["outcomes"] = {k: {"state": "resolved", "p_imp": None} for k in T.KEYS}
     planted, keys, unplantable = T.plant_series(facts, "T2/test", timeline=timeline)
     assert not unplantable and ns2.check_facts(planted) == []
+    assert set(keys.values()) <= set(T.PLANTABLE)  # only keys the champion can rank
     for u in planted["units"]:
         k = keys[u["id"]]
         assert all(p["events"] == 3 for p in u["pre"]["player"]["series"][k])  # 3 x 0.1 x 10
@@ -255,3 +256,39 @@ def test_first_run_reports_controls_and_voids_on_failure(cohort: Path, tmp_path:
     assert c["pass"] == (c["p1_pass"] and c["p2_pass"])
     # Two players replaying the same two games: their pasts are alike, so P2 cannot clear 0.
     assert not c["p2_pass"] and res["champion"] is None
+
+
+# ---- which keys the champion can rank (P1's planting) -------------------------------------------
+
+REPO = Path(__file__).resolve().parents[2]
+PEER = REPO / "backend" / "crates" / "profile" / "src" / "peer_benchmark.rs"
+PRIORITY = REPO / "backend" / "crates" / "profile-core" / "src" / "stats" / "priority.rs"
+
+
+def wire(variant: str) -> str:
+    """`W4Missed` -> `W4.missed`, `W9a` -> `W9a` (WeaknessKey's wire names)."""
+    import re
+
+    m = re.fullmatch(r"(W\d+)([A-Z][a-z]+)?|(W\d+[a-z])", variant)
+    assert m, variant
+    return m.group(3) or (f"{m.group(1)}.{m.group(2).lower()}" if m.group(2) else m.group(1))
+
+
+def test_plantable_is_productions_rule() -> None:
+    """PLANTABLE is the eval-only keys the default benchmark compares: `is_peer_comparable`'s
+    weakness arm, plus the keys `model_baseline` serves (ADR 0080, ADR 0101)."""
+    import re
+
+    if not (PEER.is_file() and PRIORITY.is_file()):
+        pytest.skip("the backend sources are not in this checkout")
+    arm = re.search(r"MetricId::Weakness\(k\) => \{\s*matches!\(\s*k,\s*([^)]*)\)",
+                    PEER.read_text("utf-8"))
+    assert arm
+    peer = {wire(v.strip().removeprefix("W::")) for v in arm.group(1).split("|")}
+    model = re.search(r"pub fn model_baseline\(.*?if key != WeaknessKey::(\w+)",
+                      PRIORITY.read_text("utf-8"), re.S)
+    assert model
+    assert peer == set(T.PEER_COMPARABLE)
+    assert {wire(model.group(1))} == set(T.MODEL_BASELINE)
+    assert T.PLANTABLE == tuple(k for k in T.KEYS if k in peer | {wire(model.group(1))})
+    assert "W6" not in T.PLANTABLE and "W7.prep" not in T.PLANTABLE
