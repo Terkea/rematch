@@ -1,0 +1,575 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "D3 to 0.05 in",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "call at `per_key-0.92` and",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "`per_key-0.92` and `per_key-0.94`. `decide`,",
+      "value": 0.94,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": " - `per_key-0.92` misses",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "the share: 0.0522 [0.0483,",
+      "value": 0.0522,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "share: 0.0522 [0.0483, 0.0562]",
+      "value": 0.0483,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.0522 [0.0483, 0.0562] of",
+      "value": 0.0562,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "players at 30 games,",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "just above 0.05. Its",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "the margin, 0.0775, with",
+      "value": 0.0775,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "tied at 0.0775.",
+      "value": 0.0775,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": " - `per_key-0.94` misses",
+      "value": 0.94,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share is 0.0398, but",
+      "value": 0.0398,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "recall at 2 falls",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "falls by 0.1042 [0.0893,",
+      "value": 0.1042,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "by 0.1042 [0.0893, 0.1200],",
+      "value": 0.0893,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "0.1042 [0.0893, 0.1200], just",
+      "value": 0.12,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "just past 0.10.",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "(`math.md`, Result 9). Neither",
+      "value": 9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "x†, is 0.1015 [0.0962,",
+      "value": 0.1015,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "is 0.1015 [0.0962, 0.1070],",
+      "value": 0.0962,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.1015 [0.0962, 0.1070], at",
+      "value": 0.107,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.1070], at `per_key-0.85`, with",
+      "value": 0.85,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "loss of 0.0469.",
+      "value": 0.0469,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "loss at 0.05 or",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "y†, is 0.1927 [0.1729,",
+      "value": 0.1927,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "is 0.1927 [0.1729, 0.2123],",
+      "value": 0.1729,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.1927 [0.1729, 0.2123], at",
+      "value": 0.2123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.2123], at `per_key-0.94`, with",
+      "value": 0.94,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share of 0.0398 [0.0364,",
+      "value": 0.0398,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "of 0.0398 [0.0364, 0.0434].",
+      "value": 0.0364,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.0398 [0.0364, 0.0434].",
+      "value": 0.0434,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "time. At `per_key-0.92` it",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "it loses 0.1504.",
+      "value": 0.1504,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "x† is 0.0522 [0.0483,",
+      "value": 0.0522,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "is 0.0522 [0.0483, 0.0562]",
+      "value": 0.0483,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.0522 [0.0483, 0.0562] at",
+      "value": 0.0562,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.0562] at `per_key-0.92`, and",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "y† is 0.1042 [0.0893,",
+      "value": 0.1042,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "is 0.1042 [0.0893, 0.1200]",
+      "value": 0.0893,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "0.1042 [0.0893, 0.1200] at",
+      "value": 0.12,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "0.1200] at `per_key-0.94`.",
+      "value": 0.94,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "ranked at 30 games.",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "thresholds near λ/17 (`math.md`,",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "(`math.md`, Result 2), and",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "rule (Result 10). So",
+      "value": 10,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    },
+    {
+      "quote": "BH at 0.3.**",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "It flagged 274 of",
+      "value": 274,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "274 of 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "clean players, 0.0223, with",
+      "value": 0.0223,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "end of 0.0251. That",
+      "value": 0.0251,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "threshold near 0.3/17.",
+      "value": 0.3,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "threshold near 0.3/17.",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "recall at 2 at",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "2 at 80 games",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "games was −0.2734 [−0.2954,",
+      "value": -0.2734,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "was −0.2734 [−0.2954, −0.2509]",
+      "value": -0.2954,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "−0.2734 [−0.2954, −0.2509] on",
+      "value": -0.2509,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "on W5, −0.1556 on",
+      "value": -0.1556,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "W1 and −0.1504 on",
+      "value": -0.1504,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N4 the candidate bh-0.3:"
+    },
+    {
+      "quote": "target at 0.05 and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "champion here.** 1,686 of",
+      "value": 1686,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "1,686 of 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "flagged at 30 games,",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "30 games, 0.1372 [0.1312,",
+      "value": 0.1372,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "games, 0.1372 [0.1312, 0.1434].",
+      "value": 0.1312,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "0.1372 [0.1312, 0.1434]. EXP-0040's",
+      "value": 0.1434,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "0.1434]. EXP-0040's 1,645 is",
+      "value": 1645,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "draws. At 60 games",
+      "value": 60,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share is 0.3035.",
+      "value": 0.3035,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "of reach\" 0.415 and",
+      "value": 0.415,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "for W5\" 0.585, and",
+      "value": 0.585,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "stated about 0.4 and",
+      "value": 0.4,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "0.4 and 0.55. \"Out",
+      "value": 0.55,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "was close: `per_key-0.92`'s share",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "planned at 0.0498 and",
+      "value": 0.0498,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "measured at 0.0522, and",
+      "value": 0.0522,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "planned at 0.1568 and",
+      "value": 0.1568,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "measured at 0.1504. The",
+      "value": 0.1504,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N6 the prediction against the run:"
+    },
+    {
+      "quote": "that share, 0.0022 above",
+      "value": 0.0022,
+      "rounding": "4dp",
+      "source": "expr:{json:lab/experiments/EXP-0041/results.json#/rules/per_key-0.92/clean_30/share} - 0.05"
+    },
+    {
+      "quote": " - `per_key-0.92` does",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "is above 0.05.",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "- **Compute.** 32,256 profile",
+      "value": 32256,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N7 the run:"
+    },
+    {
+      "quote": "calls and 364,032 rank",
+      "value": 364032,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N7 the run:"
+    },
+    {
+      "quote": "same (cap 150%). It",
+      "value": 150,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "It took 1,302.9 seconds",
+      "value": 1302.9,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N7 the run:"
+    },
+    {
+      "quote": "one core, 21.7 minutes,",
+      "value": 21.7,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N7 the run:"
+    },
+    {
+      "quote": "peaked at 403.2 MB.",
+      "value": 403.2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N7 the run:"
+    },
+    {
+      "quote": "champion at 0.137. On",
+      "value": 0.137,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N8 what a follow-up at this size can show (Result 11):"
+    },
+    {
+      "quote": "lab at 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "with probability 0.9996 if",
+      "value": 0.9996,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N8 what a follow-up at this size can show (Result 11):"
+    },
+    {
+      "quote": "share to 0.04, and",
+      "value": 0.04,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N8 what a follow-up at this size can show (Result 11):"
+    },
+    {
+      "quote": "0.04, and 0.7236 if",
+      "value": 0.7236,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N8 what a follow-up at this size can show (Result 11):"
+    },
+    {
+      "quote": "it to 0.045 (`math.md#Result",
+      "value": 0.045,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N8 what a follow-up at this size can show (Result 11):"
+    },
+    {
+      "quote": "0.045 (`math.md#Result 11`).",
+      "value": 11,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P7 the results math.md proves:"
+    }
+  ]
+}

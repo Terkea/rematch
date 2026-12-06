@@ -563,7 +563,7 @@ def p7() -> None:
         encoding="utf-8"), re.MULTILINE)})
     e38 = "**Result 5 (" in (REPO / "lab/experiments/EXP-0038/math.md").read_text(encoding="utf-8")
     check(f"P7 the results math.md proves: {', '.join(map(str, nums))}; EXP-0038's Result 5",
-          nums == list(range(1, 11)) and e38)
+          nums[:10] == list(range(1, 11)) and nums[10:] in ([], [11]) and e38)
 
 
 def p8() -> None:
@@ -572,8 +572,130 @@ def p8() -> None:
           f"{impact * uncertainty // cost}", impact * uncertainty / cost == 3)
 
 
+# ---- N the run's numbers (math.md, section 5; the decision's claims cite these lines) ----------
+
+
+def results() -> dict:
+    return json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+
+
+def f4(x: float) -> str:
+    return f"{x:.4f}".replace("-", "-")
+
+
+def iv(pair: list[float]) -> str:
+    return f"[{pair[0]:.4f}, {pair[1]:.4f}]"
+
+
+def grid_of(r: dict) -> dict:
+    return {
+        rule: {
+            "clean": [v["clean_30"]["flagged"], v["clean_30"]["players"]],
+            "guard": {t: tuple(v["guard_80"][t]["table"]) for t in analysis.GUARD_TYPES},
+        }
+        for rule, v in r["rules"].items()
+    }
+
+
+def n1() -> None:
+    r = results()
+    d = analysis.decide(grid_of(r))
+    ok = (d["decision"] == r["decision"] == "out of reach" and d["ship"] is None
+          and not d["frontier"]["in_reach"] and not d["frontier_without_w5"]["in_reach"]
+          and d["frontier_without_w5"]["close_rules"] == ["per_key-0.92", "per_key-0.94"]
+          and not d["frontier"]["too_close_to_call"]
+          and d["frontier"] == r["frontier"] and d["frontier_without_w5"] == r["frontier_without_w5"])
+    check("N1 decide re-applied to the committed tables gives the committed outcome: out of reach; "
+          "without W5 too close to call at per_key-0.92 and per_key-0.94; no candidate ships", ok)
+
+
+def n2() -> None:
+    r = results()
+    f, pts, ivs = r["frontier"], r["frontier"]["points"], r["frontier"]["intervals"]
+    x, y = f["least_share_within_margin"], f["least_loss_at_d3"]
+    ok = x["rule"] == "per_key-0.85" and y["rule"] == "per_key-0.94"
+    check(f"N2 the frontier over five types: x-dagger {f4(x['share'])} {iv(x['interval'])} at "
+          f"per_key-0.85, its worst loss {f4(pts['per_key-0.85'][1])}; y-dagger {f4(y['loss'])} "
+          f"{iv(y['interval'])} at per_key-0.94, its share {f4(pts['per_key-0.94'][0])} "
+          f"{iv(ivs['per_key-0.94'][0])}; per_key-0.92 share {f4(pts['per_key-0.92'][0])} "
+          f"{iv(ivs['per_key-0.92'][0])}, worst loss {f4(pts['per_key-0.92'][1])}; per_key-0.9 "
+          f"share {f4(pts['per_key-0.9'][0])}, worst loss {f4(pts['per_key-0.9'][1])}", ok)
+
+
+def n3() -> None:
+    r = results()
+    f = r["frontier_without_w5"]
+    x, y = f["least_share_within_margin"], f["least_loss_at_d3"]
+    g92 = r["rules"]["per_key-0.92"]["guard_80"]
+    w1, w9b = -g92["W1"]["difference"], -g92["W9b"]["difference"]
+    ok = x["rule"] == "per_key-0.92" and y["rule"] == "per_key-0.94" and w1 == w9b
+    check(f"N3 the frontier without W5: x-dagger {f4(x['share'])} {iv(x['interval'])} at "
+          f"per_key-0.92, its worst loss {f4(f['points']['per_key-0.92'][1])}, W1 {f4(w1)} and W9b "
+          f"{f4(w9b)}; y-dagger {f4(y['loss'])} {iv(y['interval'])} at per_key-0.94", ok)
+
+
+def n4() -> None:
+    r = results()
+    v = r["rules"]["bh-0.3"]
+    g = v["guard_80"]
+    parts = "; ".join(f"{t} {f4(g[t]['difference'])} {iv(g[t]['newcombe'])}" for t in analysis.GUARD_TYPES)
+    c = r["candidates"]["bh-0.3"]
+    ok = c["primary"] and not c["guard"]
+    check(f"N4 the candidate bh-0.3: {v['clean_30']['flagged']} of {v['clean_30']['players']:,}, "
+          f"{f4(v['clean_30']['share'])}, upper end {f4(c['upper'])}, at most 0.05; the guard "
+          f"fails: {parts}; at 60 games {f4(v['clean_60']['share'])}", ok)
+
+
+def n5() -> None:
+    r = results()
+    v = r["rules"]["per_key-0.8"]
+    k = v["clean_30_by_key"]
+    rec = "; ".join(f"{t} {f4(v['guard_80'][t]['champion'])}" for t in analysis.GUARD_TYPES)
+    ok = v["clean_30"]["flagged"] == 1686
+    check(f"N5 the champion: {v['clean_30']['flagged']:,} of {v['clean_30']['players']:,}, "
+          f"{f4(v['clean_30']['share'])} {iv(v['clean_30']['clopper_pearson'])}, against EXP-0040's "
+          f"1,645; W1 {k['W1']}, W9b {k['W9b']}, W5 {k['W5']}, W4.missed {k['W4.missed']}; at 60 "
+          f"games {f4(v['clean_60']['share'])} {iv(v['clean_60']['clopper_pearson'])}; recall at 2 "
+          f"at 80 games {rec}", ok)
+
+
+def n6() -> None:
+    r = results()
+    pj = json.loads((HERE / "power.json").read_text(encoding="utf-8"))
+    pred = pj["predicted"]["calibrated"]["decision"]
+    plan = pj["planning_share"]["per_key-0.92"]
+    meas = r["rules"]["per_key-0.92"]["clean_30"]["share"]
+    w5p, w5m = pj["model"]["loss"]["per_key-0.92"]["W5"], -r["rules"]["per_key-0.92"]["guard_80"]["W5"]["difference"]
+    ok = abs(meas - plan) < 3 * math.sqrt(plan * (1 - plan) / N)
+    check(f"N6 the prediction against the run: out of reach {pred['out of reach']:g}, but for W5 "
+          f"{pred['out of reach but for W5']:g}, stated about 0.4 and 0.55; per_key-0.92 planned "
+          f"{f4(plan)}, measured {f4(meas)}; its W5 loss planned {f4(w5p)}, measured {f4(w5m)}", ok)
+
+
+def n7() -> None:
+    r = results()
+    run = (HERE / "run.out").read_text(encoding="utf-8")
+    wall = float(re.search(r"wall_seconds ([0-9.]+)", run).group(1))
+    peak = float(re.search(r"run_peak_mem_mb ([0-9.]+)", run).group(1))
+    a, b = r["compute"]["actual"], r["compute"]["budget"]
+    ok = a == b and "exit 0" in run
+    check(f"N7 the run: {a['profile_calls']:,} profile and {a['rank_calls']:,} rank calls of a budget "
+          f"of {b['profile_calls']:,} and {b['rank_calls']:,}; {wall:g} seconds, {wall / 60:.1f} "
+          f"minutes, {wall / 3600:.3f} CPU-hours; a peak of {peak:g} MB", ok)
+
+
+def n8() -> None:
+    r = results()
+    n = analysis.CLEAN_PER_CELL * 6
+    x = power.critical(n)
+    champ = r["rules"]["per_key-0.8"]["clean_30"]["share"]
+    check(f"N8 what a follow-up at this size can show (Result 11): at {n:,} clean players a share of "
+          f"0.04 meets D3 with probability {stats.binom.cdf(x, n, 0.04):.4f} and 0.045 with "
+          f"{stats.binom.cdf(x, n, 0.045):.4f}, against the champion's {champ:.3f}", x == 566)
+
+
 def main() -> int:
-    for f in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, p1, p2, p3, p4, p5, p6, p7, p8):
+    for f in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, p1, p2, p3, p4, p5, p6, p7, p8, n1, n2, n3, n4, n5, n6, n7, n8):
         f()
     return 1 if FAILURES else 0
 

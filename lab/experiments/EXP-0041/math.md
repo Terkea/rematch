@@ -215,13 +215,45 @@ The earlier version of this result cited the union bound. That gives an upper bo
 
 ## 5. Numbers
 
-With the decision.
+The registered run (`results.json`, algo-8.0.1+f5133b5aceb1) and the planning figures are checked by `math_check.py`'s N checks against `results.json`, `run.out` and `power.json`. N1 re-applies `decide` to the committed tables and recovers the committed outcome and both frontiers exactly.
+
+- **Outcome: "out of reach"** (N1). Over all five types no rule is in reach, and the call is not close. Without W5 no rule is in reach either, but the frontier is too close to call at `per_key-0.92` and `per_key-0.94` (Result 9). The two miss on different axes:
+  - `per_key-0.92` misses on the share: 0.0522 [0.0483, 0.0562], whose interval reaches below $D$. Its worst loss without W5 is within the margin: 0.0775, a tie between W1 and W9b (N3).
+  - `per_key-0.94` misses on the loss: 0.1042 [0.0893, 0.1200] on W9b, whose interval reaches below $\delta$. Its share is 0.0398 (N2, N3).
+- **The frontier over five types** (N2):
+  - $x^\dagger$ = 0.1015 [0.0962, 0.1070], at `per_key-0.85`, with a worst loss of 0.0469;
+  - $y^\dagger$ = 0.1927 [0.1729, 0.2123], at `per_key-0.94`, with a share of 0.0398 [0.0364, 0.0434];
+  - `per_key-0.92` has a share of 0.0522 and a worst loss of 0.1504, on W5.
+- **The frontier without W5** (N3): $x^\dagger$ = 0.0522 [0.0483, 0.0562] at `per_key-0.92`, and $y^\dagger$ = 0.1042 [0.0893, 0.1200] at `per_key-0.94`.
+- **The candidate, BH at 0.3** (N4). It flags 274 of 12,288 clean players, 0.0223, with an upper end of 0.0251, so the primary holds. The guard fails on three types:
+
+  | Type | Difference | 95% interval |
+  |---|---|---|
+  | W5 | −0.2734 | [−0.2954, −0.2509] |
+  | W1 | −0.1556 | [−0.1743, −0.1377] |
+  | W9b | −0.1504 | [−0.1687, −0.1329] |
+
+  In the lab it is a per-key threshold near $0.3/17$ (Result 2), so its primary says nothing about family rules.
+- **The champion** (N5): 1,686 of 12,288, 0.1372 [0.1312, 0.1434]. That is not EXP-0040's 1,645, because the draws are new.
+- **The prediction** (N6). `power.json` gave "out of reach" 0.415, and the registration stated about 0.4. `per_key-0.92`'s share was planned at 0.0498 and measured at 0.0522. Its W5 loss was planned at 0.1568 and measured at 0.1504.
+- **The run** (N7): every budgeted call and none more, 1,302.9 seconds of one core, and a peak of 403.2 MB.
+
+**Result 11 (what a follow-up at this size can show).** A change that leaves the clean arm at 12,288 players can show D3's 0.05 through the same primary:
+
+- with probability 0.9996 if it brings the share to 0.04;
+- with probability 0.7236 if it brings the share to 0.045.
+
+Both are read against this run's champion at 0.137 (N8, P5).
+
+*Proof.* Result 6(a)'s critical count of 566 and the binomial law, as in P5. $\blacksquare$
+
+So EXP-0010 (#105) can be powered on this lab at this size, but only if it moves the share by about 0.09 or more. On the 17-key lab, the critical count changes with the champion's own share there.
 
 ## 6. Assumptions that can fail
 
-With the decision. Named now, so the run is read against them:
-
-- **The planning model's W5 loss and `per_key-0.92`'s share.** The outcome turns on a share 0.0002 under $D$, so a small bias in either moves the split between the two "out of reach" outcomes (Result 8).
-- **Newcombe's approximation** at a reference recall near 0.73 (Result 6b).
-- **The surrogate's validity** (A6(d)).
-- **The lab's five live keys** against production's seventeen (Results 2 and 10). Nothing here says how family rules behave in production.
+- **The lab has five live keys.** A family rule here is a per-key threshold near $\lambda/17$ (Result 2), and the lab's share is a lower bound on a production player's under every rule (Result 10). So "out of reach" is a statement about the lab's D3. It says nothing about how Holm or BH would behave on real profiles, where seventeen keys are live.
+- **Synthetic players.** The generator draws each key's events independently, at exact peer rates and with exact benchmarks (EXP-0013's lab-path bounds). Real players' keys are correlated, and their benchmarks are estimated.
+- **The guard reads the worst type.** W5, with about 32 chances in 80 games, is the binding type over five types. Without it, W9b binds at `per_key-0.94`, and W1 and W9b tie at `per_key-0.92`. A guard that pooled the types would read the frontier differently. This one was registered.
+- **Newcombe's approximation.** Its pass rate at the margin was 0.022 to 0.030 at these sizes (Result 6b). The outcome does not rest on it: every guard reading here is far from the margin, except the close calls, which are reported as close.
+- **The surrogate's validity** (A6(d)) bears only on the family rules, which are dominated or matched by `per_key` on this frontier.
+- **The planning model held.** It reproduced the champion within 0.004 and `per_key-0.92`'s share within 0.0024. So its outcome split between the two "out of reach" readings was decided by a share 0.0022 above $D$.

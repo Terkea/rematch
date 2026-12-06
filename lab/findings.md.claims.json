@@ -3452,6 +3452,162 @@
       "value": 0.123,
       "rounding": "exact",
       "source": "math_check:EXP-0040:N4 D3, which the run does not meet"
+    },
+    {
+      "quote": "D3 to 0.05 in",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "EXP-0041 ranked 12,288 clean",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "players and 7,680 players",
+      "value": 7680,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "game under 17 flagging",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share at 30 games",
+      "value": 30,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "games to 0.05 while",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "recall at 2 within",
+      "value": 2,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "2 within 0.10 of",
+      "value": 0.1,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "margin was 0.1015 [0.0962,",
+      "value": 0.1015,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "was 0.1015 [0.0962, 0.1070],",
+      "value": 0.0962,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.1015 [0.0962, 0.1070], and",
+      "value": 0.107,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "loss at 0.05 was",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "0.05 was 0.1927 [0.1729,",
+      "value": 0.1927,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "was 0.1927 [0.1729, 0.2123],",
+      "value": 0.1729,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "0.1927 [0.1729, 0.2123], W5",
+      "value": 0.2123,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "call at `per_key-0.92` (a",
+      "value": 0.92,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "share of 0.0522, worst",
+      "value": 0.0522,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "worst loss 0.0775) and",
+      "value": 0.0775,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "0.0775) and `per_key-0.94` (0.0398,",
+      "value": 0.94,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "and `per_key-0.94` (0.0398, a",
+      "value": 0.0398,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N2 the frontier over five types:"
+    },
+    {
+      "quote": "loss of 0.1042). EXP-0041's",
+      "value": 0.1042,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N3 the frontier without W5:"
+    },
+    {
+      "quote": "champion flagged 1,686 of",
+      "value": 1686,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "1,686 of 12,288, 0.1372.",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "of 12,288, 0.1372. Lab",
+      "value": 0.1372,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:N5 the champion:"
+    },
+    {
+      "quote": "target at 0.05 and",
+      "value": 0.05,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "flaw worth 0.06 points",
+      "value": 0.06,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
     }
   ]
 }
