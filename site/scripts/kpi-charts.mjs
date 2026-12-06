@@ -134,19 +134,22 @@ const bySemver = (a, b) => {
 
 /**
  * The versions the arena re-ran: those with a record in more than one experiment, oldest first,
- * the last `max` of them. A lab-only version (one experiment's candidate) is left out.
+ * the last `max` of them. A lab-only version (one experiment's candidate) is left out. With
+ * `upTo` (a version on the board, the champion), the window ends there: a later version on the
+ * board never pushes the champion's own history out of the scorecard.
  */
-export function arenaVersions(board, max = 7) {
+export function arenaVersions(board, max = 7, upTo = null) {
   const per = new Map();
   for (const r of board?.records ?? []) {
     if (!per.has(r.algorithm_id)) per.set(r.algorithm_id, new Set());
     per.get(r.algorithm_id).add(r.experiment);
   }
-  return [...per.entries()]
+  const all = [...per.entries()]
     .filter(([, s]) => s.size > 1)
     .map(([v]) => v)
-    .sort(bySemver)
-    .slice(-max);
+    .sort(bySemver);
+  const end = upTo ? all.indexOf(upTo) : -1;
+  return (end >= 0 ? all.slice(0, end + 1) : all).slice(-max);
 }
 
 /** The newest record of `exp` on `version`, or null. */
@@ -383,7 +386,7 @@ const issueLink = (n, text = `#${n}`) => link(issueHref(n), text);
  * @param {{ champion?: string | null, changelog?: string, baseline?: any }} [opts]
  */
 export function buildScorecard(board, history = null, opts = {}) {
-  const versions = arenaVersions(board);
+  const versions = arenaVersions(board, 7, opts.champion ?? null);
   const champion =
     opts.champion && versions.includes(opts.champion) ? opts.champion : (versions.at(-1) ?? null);
   const data = perVersion(board, versions);
