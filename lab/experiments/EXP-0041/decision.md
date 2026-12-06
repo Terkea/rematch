@@ -24,6 +24,7 @@
   3. gravity (EXP-0010, #105), judged on real games.
 - **The champion here.** 1,686 of 12,288 clean players were flagged at 30 games, 0.1372 [0.1312, 0.1434]. EXP-0040's 1,645 is a different count only because these are new draws. At 60 games the share is 0.3035.
 - **The prediction.** `power.json` gave "out of reach" 0.415 and "out of reach but for W5" 0.585, and the registration stated about 0.4 and 0.55. "Out of reach" happened. The model was close: `per_key-0.92`'s share was planned at 0.0498 and measured at 0.0522, and its W5 loss was planned at 0.1568 and measured at 0.1504. The split between the two outcomes turned on that share, 0.0022 above D3.
+- **A design flaw for any future family candidate.** `flag_family` takes the family size m to be every rankable estimate on the profile, 17 always. That counts the ten keys that can never have a benchmark on the default peer benchmark, each at the largest surrogate. In production that makes any family rule needlessly strict: Holm's first step tests against α/17, where only seven keys can ever be flagged. The family should count only the keys with a benchmark for that profile. This does not change EXP-0041's lab result: its outcome was set by the `per_key` arm, which has no family size, and the family rules sat on the same frontier.
 - **What not to read into it.**
   - D3 is not shown impossible. Only thresholds on this lab's estimates are ruled out.
   - "Family rules fail" is not a finding, for the scope reason above.
@@ -42,5 +43,5 @@ None.
 
 ## Next
 
-1. A lab in which every key production can rank is live for clean players (seven on the default peer benchmark, all seventeen on lichess-bands), so D3 is measured as production would see it (`Issue: "Lab: clean players with every weakness key live, so D3 is measured as production sees it"`). Holm and BH can only be judged as family rules there, and per-key priors and evidence are measured against it.
+1. A lab in which every key production can rank is live for clean players (seven on the default peer benchmark, all seventeen on lichess-bands), so D3 is measured as production would see it (`Issue: "Lab: clean players with every weakness key live, so D3 is measured as production sees it"`). Before any family rule is a candidate again, `flag_family`'s family size should count only the keys with a benchmark on the profile, not all seventeen. Holm and BH can only be judged as family rules there, and per-key priors and evidence are measured against it.
 2. EXP-0010 (#105), gravity: rank by points lost per game, judged on real games, with its D3 guard read against this run's champion at 0.137. On this lab at 12,288 clean players, such a change can be shown to meet D3 with probability 0.9996 if it brings the share to 0.04, and 0.7236 if it brings it to 0.045 (`math.md#Result 11`).

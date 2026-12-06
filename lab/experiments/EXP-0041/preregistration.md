@@ -259,3 +259,5 @@ Next, filed with the decision whatever it is:
 ## 11. Deviations
 
 None.
+
+- 2026-12-06, a later correction, not a deviation: the frozen sections say a production profile has seventeen live keys. On the default peer benchmark (ADR 0080) production can rank seven: W1, W4.missed, W4.allowed, W7.traps, W9a and W9b against peer rows (`is_peer_comparable` in `profile/src/peer_benchmark.rs`), and W5 against its model baseline. W6 and W7.prep are mirrors with no peer row (ADR 0081), and the other eight need enrichment that opponent sides never get. All seventeen can be live only on the opt-in lichess-bands benchmark. The source is the work on the lab's generator for every key production can rank, on `feat/lab-17-key-generator`, checked against `is_peer_comparable`. The registered rule, the run and its outcome are unchanged; `decision.md` and `math.md` state the corrected scope.

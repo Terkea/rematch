@@ -576,6 +576,18 @@
       "value": 17,
       "rounding": "exact",
       "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "on the profile, 17 always.",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
+    },
+    {
+      "quote": "against α/17, where only",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P1 the product's constants:"
     }
   ]
 }
