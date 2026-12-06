@@ -1,0 +1,16 @@
+{
+  "excess": {
+    "rule": "per_type_epl"
+  },
+  "flag": {
+    "level": 0.8,
+    "min_excess": 0.02,
+    "rule": "per_key"
+  },
+  "name": "champion",
+  "prior": {
+    "dispersion": true,
+    "effective_counts": true,
+    "prior_games": 2
+  }
+}

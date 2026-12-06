@@ -38,3 +38,11 @@ apps/web/AGENTS.md
 
 # The mutated maths checks of rematch_lab.mutants (ADR 0121, G8), deleted after each run
 .math_check.mutant-*.py
+
+# A tournament's stage cache (rematch_lab.tournament, ADR 0120): analyses shared across specs
+/lab/tournaments/*/.cache/
+
+# A tournament's one-time sealed-set tokens (rematch_lab.tournament)
+/lab/tournaments/*/.openings/
+/lab/tournaments/sealed-log.json.lock
+/lab/tournaments/*/dev-log.json.lock
