@@ -1,0 +1,2262 @@
+{
+  "algorithm_id": "algo-8.0.1+f5133b5aceb1",
+  "clean_tree": true,
+  "commit": "7adb3a80936b6e46d8ec87c27c30193a5bc9c500",
+  "date": "2026-12-07",
+  "engines": 4,
+  "inputs": {
+    "checkpoints": [
+      30,
+      45,
+      60,
+      80
+    ],
+    "checksums": {
+      "suite": "f2a9cf678e40ab2b58c4cbdadd17afdabd47504902ecfda826be90545ddcd423"
+    },
+    "seeds": {
+      "bench-clean-a": 1901,
+      "bench-clean-b": 1902,
+      "bench-hang-w01": 1000,
+      "bench-hang-w02": 1001,
+      "bench-hang-w03": 1002,
+      "bench-hang-w04": 1003,
+      "bench-hang-w05": 1004,
+      "bench-hang-w06": 1005,
+      "bench-hang-w07": 1006,
+      "bench-hang-w08": 1007,
+      "bench-hang-w09": 1008,
+      "bench-hang-w10": 1009,
+      "bench-hang-w11": 1010,
+      "bench-hang-w12": 1011,
+      "bench-hang-w13": 1012,
+      "bench-hang-w14": 1013,
+      "bench-hang-w15": 1014,
+      "bench-hang-w16": 1015,
+      "bench-hang-w17": 1016,
+      "bench-hang-w18": 1017,
+      "bench-hang-w19": 1018,
+      "bench-hang-w20": 1019,
+      "bench-hang-w21": 1020,
+      "bench-hang-w22": 1021,
+      "bench-lowclock-w01": 1300,
+      "bench-lowclock-w02": 1301,
+      "bench-lowclock-w03": 1302,
+      "bench-lowclock-w04": 1303,
+      "bench-lowclock-w05": 1304,
+      "bench-lowclock-w06": 1305,
+      "bench-lowclock-w07": 1306,
+      "bench-lowclock-w08": 1307,
+      "bench-lowclock-w09": 1308,
+      "bench-lowclock-w10": 1309,
+      "bench-lowclock-w11": 1310,
+      "bench-lowclock-w12": 1311,
+      "bench-lowclock-w13": 1312,
+      "bench-lowclock-w14": 1313,
+      "bench-lowclock-w15": 1314,
+      "bench-lowclock-w16": 1315,
+      "bench-lowclock-w17": 1316,
+      "bench-lowclock-w18": 1317,
+      "bench-lowclock-w19": 1318,
+      "bench-lowclock-w20": 1319,
+      "bench-lowclock-w21": 1320,
+      "bench-lowclock-w22": 1321,
+      "bench-missmate-w01": 1100,
+      "bench-missmate-w02": 1101,
+      "bench-missmate-w03": 1102,
+      "bench-missmate-w04": 1103,
+      "bench-missmate-w05": 1104,
+      "bench-missmate-w06": 1105,
+      "bench-missmate-w07": 1106,
+      "bench-missmate-w08": 1107,
+      "bench-missmate-w09": 1108,
+      "bench-missmate-w10": 1109,
+      "bench-missmate-w11": 1110,
+      "bench-missmate-w12": 1111,
+      "bench-missmate-w13": 1112,
+      "bench-missmate-w14": 1113,
+      "bench-missmate-w15": 1114,
+      "bench-missmate-w16": 1115,
+      "bench-missmate-w17": 1116,
+      "bench-missmate-w18": 1117,
+      "bench-missmate-w19": 1118,
+      "bench-missmate-w20": 1119,
+      "bench-missmate-w21": 1120,
+      "bench-missmate-w22": 1121,
+      "bench-noconvert-w01": 1400,
+      "bench-noconvert-w02": 1401,
+      "bench-noconvert-w03": 1402,
+      "bench-noconvert-w04": 1403,
+      "bench-noconvert-w05": 1404,
+      "bench-noconvert-w06": 1405,
+      "bench-noconvert-w07": 1406,
+      "bench-noconvert-w08": 1407,
+      "bench-noconvert-w09": 1408,
+      "bench-noconvert-w10": 1409,
+      "bench-noconvert-w11": 1410,
+      "bench-noconvert-w12": 1411,
+      "bench-noconvert-w13": 1412,
+      "bench-noconvert-w14": 1413,
+      "bench-noconvert-w15": 1414,
+      "bench-noconvert-w16": 1415,
+      "bench-noconvert-w17": 1416,
+      "bench-noconvert-w18": 1417,
+      "bench-noconvert-w19": 1418,
+      "bench-noconvert-w20": 1419,
+      "bench-noconvert-w21": 1420,
+      "bench-noconvert-w22": 1421,
+      "bench-opening-w01": 1200,
+      "bench-opening-w02": 1201,
+      "bench-opening-w03": 1202,
+      "bench-opening-w04": 1203,
+      "bench-opening-w05": 1204,
+      "bench-opening-w06": 1205,
+      "bench-opening-w07": 1206,
+      "bench-opening-w08": 1207,
+      "bench-opening-w09": 1208,
+      "bench-opening-w10": 1209,
+      "bench-opening-w11": 1210,
+      "bench-opening-w12": 1211,
+      "bench-opening-w13": 1212,
+      "bench-opening-w14": 1213,
+      "bench-opening-w15": 1214,
+      "bench-opening-w16": 1215,
+      "bench-opening-w17": 1216,
+      "bench-opening-w18": 1217,
+      "bench-opening-w19": 1218,
+      "bench-opening-w20": 1219,
+      "bench-opening-w21": 1220,
+      "bench-opening-w22": 1221
+    }
+  },
+  "machine": {
+    "arch": "x86_64",
+    "cores": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "kernel": "7.0.0-1020-azure",
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "ram_bytes": 16759427072
+  },
+  "manifest": {
+    "components": {
+      "facts": {
+        "engine_nodes": 1000000,
+        "engine_options": {
+          "hash_mb": 16,
+          "limit": "go nodes",
+          "new_game": "ucinewgame before every search",
+          "threads": 1
+        },
+        "engine_protocol": "sf19-n1m-v1",
+        "enrichment": {
+          "max_critical_plies": 30,
+          "multipv": 3,
+          "multipv_nodes": 300000,
+          "multipv_protocol": "sf19-n300k-mpv3-v1",
+          "protocol": "enr-v1",
+          "threat_nodes": 50000,
+          "threat_protocol": "sf19-n50k-null-v1"
+        },
+        "maia": {
+          "default_model": "rapid",
+          "elo_max": 2100,
+          "elo_min": 1000,
+          "package": "maia2==0.11.0",
+          "used_when": "MAIA_URL is configured"
+        },
+        "phase_metrics_version": 3,
+        "player_game_metrics_version": 3,
+        "source_digest": {
+          "backend/crates/analysis/src": "a581b0a5588e7844b9756e6dbcf8134c2fc964dbe3b1c3eb8ebd95c6e215b717",
+          "backend/crates/chess-core/src": "4c2be1483a53de496a37d2dce3a1a63e44070049410cf5c9a0b1090bbd455abf",
+          "backend/crates/engine/src": "bb29f3829fa88ff569c47e6f64e6fc7519be8113e168e27898cc541e7f2c85fc",
+          "backend/crates/enrich/src": "68c6f5e432ca274e588723ca60c9f35e3adb07e96114e265f2f5d4c99dfe13e6"
+        },
+        "stockfish": {
+          "asset": "stockfish-linux-x86-64-universal.tar.gz",
+          "release": "sf_19",
+          "sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f"
+        },
+        "syzygy": {
+          "manifest_sha256": "9db345be24baf2ffb97ab29e27ec72d109005e00640f32efb0be46386890f0db",
+          "set": "3-4-5"
+        }
+      },
+      "language": {
+        "anthropic_version": "2026-10-21",
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "prompt_sets": {
+          "change": "c0bdee42eee0db3131b70c37a9a2a7b91076d57256e51cb5d03fb9742a04783c",
+          "chat": "fe772a9ef2434b09355115f7463bcfdf3add1467071612ac309dccc0adb50539",
+          "chat_summary": "68e53e35309c86c6334dc3b45ac9e210552ace66563a452975ea256d795fb26f",
+          "report": "69e7a8619e121430cebe76105c48ec69cad77d9a9798c7781978e63ca4c93c85",
+          "weekly": "82758a37e89b26b90f52f2eb7f3f33b3e05ab389bdf149a5a2be1a14e03c9236"
+        },
+        "validator_digest": "5693eae40fc2ede7d4de05ba0c402bd58b6657585df15e1d5bb53a8b07e509b0"
+      },
+      "pipeline": {
+        "excess": {
+          "rule": "per_type_epl"
+        },
+        "flag": {
+          "level": 0.8,
+          "min_excess": 0.02,
+          "rule": "per_key"
+        },
+        "name": "champion",
+        "prior": {
+          "dispersion": true,
+          "effective_counts": true,
+          "prior_games": 2
+        }
+      },
+      "profile": {
+        "decisive_dw": 15,
+        "detector_version": "tl-v1",
+        "peer_rating_window": 150,
+        "player_visible_motifs": {
+          "source": "EXP-0007",
+          "tags": [
+            "fork",
+            "discoveredAttack",
+            "promotion",
+            "mate",
+            "mateIn1",
+            "mateIn2",
+            "mateIn3",
+            "mateIn4Plus",
+            "matingNet",
+            "smotheredMate"
+          ]
+        },
+        "source_digest": {
+          "backend/crates/profile-core/src": "774d1a1a567403e1bf8fa8b744841a0883e0762acc6a95ff2fc3c86bff6ee3be",
+          "backend/crates/profile/src": "39035006e4c9a822f9d77ba444a664e335129e92a6cdb92d4b21e53e45b3a113"
+        },
+        "t_win": 85,
+        "trajectory_rating_verdict": {
+          "rule": "memory-halves",
+          "shown": true,
+          "source": "EXP-0030"
+        }
+      },
+      "recommendation": {
+        "coaching_input_version": "coaching-input-v3",
+        "focus_version": "focus-v2",
+        "min_games": 30,
+        "model_loss_per_winning_episode": 0.15,
+        "rank_min_excess_per_game": 0.02,
+        "ranking_version": "rank-v2",
+        "source_digest": {
+          "apps/web/src/server/focus/goal.ts": "4815b6cf41a14c2a3335140e44b3856f2e6b930b1e83417519ffa2b26d49e82f",
+          "apps/web/src/server/profile/obvious-capture.ts": "54cf1a95d3ac7116732b50ec32c525a495c7a9aa872bee8fe4b7e4bd7aa95393",
+          "apps/web/src/server/train/model.ts": "1197d865dc59322a585c87fbaacb1a61c2d9652cea402efec559b4b364dea7cd",
+          "backend/crates/ai/src/output/drills.rs": "3875d4337a16de8dd2a3912f2bfc53d97528003ae88e12a17a5a6b8d13c3960c",
+          "backend/crates/coaching-input/src": "874122a2d84f6db764adc76d15e416d584d718fb29555331985180be03ee157a"
+        },
+        "trainer_version": "trainer-v1",
+        "weekly_input_version": "weekly-input-v1"
+      }
+    },
+    "id": "algo-8.0.1+f5133b5aceb1",
+    "version": "8.0.1"
+  },
+  "metrics": {
+    "clean_false_weakness": {
+      "interval": [
+        0.0,
+        0.45090763001152445
+      ],
+      "level": 0.8,
+      "n": 2,
+      "note": "D3: clean controls with a rank-1 weakness at the last checkpoint (Wilson)",
+      "value": 0.0
+    },
+    "coverage": {
+      "interval": [
+        0.7954545454545454,
+        0.8590909090909091
+      ],
+      "level": 0.8,
+      "n": 440,
+      "note": "share of the targets' 80% intervals holding the true rate, every checkpoint (players resampled by flaw)",
+      "value": 0.8272727272727273
+    },
+    "deterministic": {
+      "interval": null,
+      "level": "exact",
+      "n": 112,
+      "value": 1.0
+    },
+    "flaw_types_detectable": {
+      "interval": null,
+      "level": 0.8,
+      "n": 5,
+      "note": "D1a: flaw types whose recall at 2 has its 80% Wilson lower bound at or above 0.8",
+      "value": 3.0
+    },
+    "flaw_types_detectable_point": {
+      "interval": null,
+      "level": 0.8,
+      "n": 5,
+      "note": "flaw types whose recall at 2 is at or above 0.8 by point estimate alone",
+      "value": 3.0
+    },
+    "km_median_games": {
+      "interval": [
+        45.0,
+        60.0
+      ],
+      "level": 0.8,
+      "n": 110,
+      "note": "D5: Kaplan–Meier median games to a top-2 detection on the checkpoint grid (Greenwood); undetected players are censored at the last checkpoint",
+      "value": 45.0
+    },
+    "km_median_games.hang": {
+      "interval": [
+        30.0,
+        45.0
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 30.0
+    },
+    "km_median_games.low_clock_blunder": {
+      "interval": [
+        30.0,
+        45.0
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 45.0
+    },
+    "km_median_games.miss_mate": {
+      "interval": null,
+      "level": 0.8,
+      "n": 22,
+      "note": "median not reached: fewer than half detected by 80 games",
+      "value": null
+    },
+    "km_median_games.no_convert": {
+      "interval": [
+        45.0,
+        60.0
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 45.0
+    },
+    "km_median_games.opening_blunder": {
+      "interval": [
+        60.0,
+        80.0
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 80.0
+    },
+    "plan_hit_rate": {
+      "interval": [
+        0.47534239977257475,
+        0.5963149798013445
+      ],
+      "level": 0.8,
+      "n": 110,
+      "note": "not a KPI: equals recall at 1 when every key has a drill (a unit test holds that)",
+      "value": 0.5363636363636364
+    },
+    "recall_at_2": {
+      "interval": [
+        0.6413983556576933,
+        0.7527172319988623
+      ],
+      "level": 0.8,
+      "n": 110,
+      "note": "pooled over the flawed players (Wilson); EXP-0001's primary",
+      "value": 0.7
+    },
+    "recall_at_2.hang": {
+      "interval": [
+        0.8596358680684243,
+        0.9863028540247417
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 0.9545454545454546
+    },
+    "recall_at_2.low_clock_blunder": {
+      "interval": [
+        0.8596358680684243,
+        0.9863028540247417
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 0.9545454545454546
+    },
+    "recall_at_2.miss_mate": {
+      "interval": [
+        0.0,
+        0.06946740569751732
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 0.0
+    },
+    "recall_at_2.no_convert": {
+      "interval": [
+        0.9305325943024827,
+        1.0
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 1.0
+    },
+    "recall_at_2.opening_blunder": {
+      "interval": [
+        0.4548532747823094,
+        0.7143344696363237
+      ],
+      "level": 0.8,
+      "n": 22,
+      "value": 0.5909090909090909
+    },
+    "recall_at_2_macro": {
+      "interval": [
+        0.6636363636363637,
+        0.7272727272727273
+      ],
+      "level": 0.8,
+      "n": 110,
+      "note": "D1b: the mean over 5 flaw types of recall at 2 (stratified bootstrap, 2000 resamples, seed 119)",
+      "value": 0.7
+    },
+    "top2_jaccard": {
+      "interval": [
+        0.8616071428571429,
+        0.9241071428571429
+      ],
+      "level": 0.8,
+      "n": 112,
+      "note": "top2_agreement: mean top-2 Jaccard with and without 10% of the games (bootstrap over players)",
+      "value": 0.8928571428571427
+    }
+  },
+  "nodes": 12000,
+  "schema": "run-record-v1",
+  "seeds": "full:b18c569cc806daff",
+  "stages": [
+    {
+      "name": "database",
+      "seconds": 0.259735491
+    },
+    {
+      "name": "engines",
+      "seconds": 1.073060156
+    },
+    {
+      "name": "players",
+      "seconds": 9190.442806967
+    },
+    {
+      "name": "score",
+      "seconds": 0.254148977
+    },
+    {
+      "name": "teardown",
+      "seconds": 10.946235238
+    }
+  ],
+  "stockfish": {
+    "banner": "Stockfish 19 by the Stockfish developers (see AUTHORS file)",
+    "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+  },
+  "suite": "full",
+  "tier": "synthetic",
+  "units": [
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w01"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w02"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 0.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w03"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w04"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w05"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w06"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w07"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w08"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w09"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w10"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w11"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w12"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w13"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w14"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w15"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w16"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w17"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-hang-w18"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w19"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w20"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w21"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "hang",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-hang-w22"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w01"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w02"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w03"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w04"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w05"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w06"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w07"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w08"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w09"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w10"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w11"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 0.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w12"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 0.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w13"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w14"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w15"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 0.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w16"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w17"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w18"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w19"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w20"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w21"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "miss_mate",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-missmate-w22"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w01"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w02"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-opening-w03"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w04"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w05"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w06"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 0.3333333333333333,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w07"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w08"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w09"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w10"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 0.3333333333333333,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w11"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-opening-w12"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w13"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w14"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w15"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w16"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w17"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w18"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w19"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w20"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w21"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "opening_blunder",
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-opening-w22"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w01"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w02"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w03"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": false,
+      "jaccard": 0.3333333333333333,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w04"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w05"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w06"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w07"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w08"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w09"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w10"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w11"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 0.3333333333333333,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w12"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w13"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w14"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w15"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 0.3333333333333333,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w16"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w17"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w18"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-lowclock-w19"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w20"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w21"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 30,
+      "flagged": false,
+      "flaw": "low_clock_blunder",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-lowclock-w22"
+    },
+    {
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w01"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w02"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w03"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w04"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w05"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w06"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w07"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w08"
+    },
+    {
+      "covered": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w09"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w10"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w11"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w12"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w13"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w14"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w15"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w16"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w17"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "detected_at": 45,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w18"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 0.3333333333333333,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w19"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 0.5,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w20"
+    },
+    {
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected_at": 80,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w21"
+    },
+    {
+      "covered": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "detected_at": 60,
+      "flagged": false,
+      "flaw": "no_convert",
+      "hit2": true,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": true,
+      "player": "bench-noconvert-w22"
+    },
+    {
+      "covered": [],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": null,
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-clean-a"
+    },
+    {
+      "covered": [],
+      "detected_at": null,
+      "flagged": false,
+      "flaw": null,
+      "hit2": false,
+      "jaccard": 1.0,
+      "last_games": 80,
+      "plan_hit": false,
+      "player": "bench-clean-b"
+    }
+  ]
+}
