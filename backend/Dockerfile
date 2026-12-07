@@ -108,7 +108,7 @@ RUN cargo build --release --locked -p worker -p cli -p lichess-db
 # clients' TLS, the checksum-pinned Stockfish 19 from the `stockfish` stage, and the three binaries
 # (`worker`, `cli`, and the operator's `lichess-db`, R2 Task 35).
 # It runs as an unprivileged user, publishes no ports, and carries no CONTACT_EMAIL (ADR 0043).
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS worker
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS worker
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/*
