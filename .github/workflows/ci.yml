@@ -39,7 +39,7 @@ jobs:
     env:
       COMPOSE: docker compose -p ci-ts
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
       - name: No re-run without a quarantined flake
         if: github.run_attempt != '1'
@@ -47,7 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHECK_NAME: ts
         run: node scripts/ci/flaky.mjs --rerun-guard
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
       - name: Check npm release age (7 days) and exact pins
@@ -123,7 +123,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHECK_NAME: site
         run: node scripts/ci/flaky.mjs --rerun-guard
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
       - name: Install pnpm
@@ -154,7 +154,7 @@ jobs:
       COMPOSE_FILE: docker-compose.yml:docker-compose.e2e.yml:docker-compose.e2e-prod.yml
       COMPOSE: docker compose -p ci-e2e --profile e2e
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
       - name: No re-run without a quarantined flake
         if: github.run_attempt != '1'
@@ -182,7 +182,7 @@ jobs:
       - name: Web logs
         if: failure()
         run: $COMPOSE logs --no-color web fakes
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report-production
@@ -199,7 +199,7 @@ jobs:
       COMPOSE_FILE: docker-compose.yml:docker-compose.e2e.yml
       COMPOSE: docker compose -p ci-e2e-fakes --profile e2e
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
       - name: No re-run without a quarantined flake
         if: github.run_attempt != '1'
@@ -218,7 +218,7 @@ jobs:
       - name: Web logs
         if: failure()
         run: $COMPOSE logs --no-color web fakes
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report-fakes
@@ -234,7 +234,7 @@ jobs:
       LANE: "0"
       COMPOSE: docker compose -p ci-rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
       - name: No re-run without a quarantined flake
         if: github.run_attempt != '1'
@@ -249,7 +249,7 @@ jobs:
       - name: Create the shared Rust cache volumes
         run: sh scripts/rust-cache-init.sh
       # Publish dates never change, so the crates.io answers are cached between runs.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: backend/target/crate-age-cache
           key: crate-age-${{ hashFiles('backend/Cargo.lock', 'backend/Dockerfile') }}
@@ -257,7 +257,7 @@ jobs:
       # ADR-R2-12/22: under IN_DOCKER=1 the real-table tests fail without the 3-4-5 Syzygy
       # tables, as locally. They are fixed data, so they are cached by their pinned manifest and
       # fetched (SHA-256 verified per file) only on a miss.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: syzygy
         with:
           path: data/syzygy
@@ -304,7 +304,7 @@ jobs:
     env:
       COMPOSE: docker compose -p ci-baseline-schema
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
       - name: No re-run without a quarantined flake
         if: github.run_attempt != '1'
@@ -325,7 +325,7 @@ jobs:
     env:
       COMPOSE: docker compose -p ci-schema-drift
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # ADR 0121 (G7): a re-run cannot turn a failure green, except for a quarantined flake.
       - name: No re-run without a quarantined flake
         if: github.run_attempt != '1'
@@ -367,7 +367,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHECK_NAME: gate-liveness
         run: node scripts/ci/flaky.mjs --rerun-guard
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
       - name: The gates' tests
