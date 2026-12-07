@@ -15,14 +15,14 @@
   "dependencies": {
     "@ci/chess-core": "workspace:*",
     "@ci/db": "workspace:*",
-    "bullmq": "6.7.6",
+    "bullmq": "6.7.10",
     "chess.js": "1.4.0",
     "drizzle-orm": "0.45.4",
-    "ioredis": "6.0.0"
+    "ioredis": "6.1.0"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
-    "postgres": "4.1.1",
+    "postgres": "4.2.0",
     "tsx": "4.23.15",
     "vitest": "5.1.0"
   }
