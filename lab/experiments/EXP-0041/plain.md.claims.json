@@ -1,0 +1,29 @@
+{
+  "schema": "claims-v1",
+  "claims": [
+    {
+      "quote": "We tried 17 settings",
+      "value": 17,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "settings on 12,288 simulated",
+      "value": 12288,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "wrong and 7,680 with",
+      "value": 7680,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    },
+    {
+      "quote": "those in 80 games.",
+      "value": 80,
+      "rounding": "exact",
+      "source": "math_check:EXP-0041:P2 the design:"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+PASS  R0 the grid: 17 rules, the champion and the one candidate, bh-0.3, on it: ['per_key-0.8', 'per_key-0.85', 'per_key-0.9', 'per_key-0.92', 'per_key-0.94', 'per_key-0.95', 'per_key-0.96', 'per_key-0.98', 'per_key-0.99', 'holm-0.05', 'holm-0.1', 'holm-0.2', 'holm-0.3', 'bh-0.05', 'bh-0.1', 'bh-0.2', 'bh-0.3']
+PASS  R0 every spec is the champion but for its flag; the candidate file carries bh 0.3
+PASS  R0 the arms: 12,288 clean players, 1,536 a flaw type at 80 games
+PASS  R0 the budget: 32,256 profile calls and 364,032 rank calls: {'profile_calls': 32256, 'rank_calls': 364032}
+PASS  R0 one candidate: Clopper-Pearson 0.95, Newcombe 0.95, D3 0.05, margin 0.10
+PASS  R0 seeds: 36 arm names; power.py and math_check.py draw only in EXP-0041/scratch
+PASS  R1 per_key at level l selects iff mean > median and p < (1 - l) / 2: 0 disagreements of 360000
+PASS  R2 power.select equals a transcription of select_by_rank on 24,000 families of 17: 0 mismatches
+PASS  R2 with 12 keys at p = 1 Holm's live thresholds are alpha/17 to alpha/13
+PASS  R3 i (m - i + 1) >= m; Holm within BH at each level; both grow with the level: 0 violations
+PASS  R4 credible implies confidence >= 1 - alpha, 1 - q, > (1 + l) / 2; 0.3 is tight; the grid meets 0.7
+PASS  R5 every ship is in reach, 'but for W5' only without W5, and all four outcomes occur: {'out of reach but for W5': 477, 'reachable, not by a candidate': 264, 'out of reach': 751, 'ship': 8}
+PASS  R6 the primary: x* = 566 at 12,288, P(X <= 566 | 0.05) = 0.0227 <= 0.025: x* 566, 0.02266
+PASS  R6 the primary's error falls in the true share
+PASS  R6 the guard at a loss of exactly the margin passes at most 0.045 of the time: worst type 0.0295
+PASS  R7 every flawed rate has a true excess of 0.06; the B2 rates of the table
+PASS  R8 the model's estimate equals a per-player transcription of priority.rs: largest difference 2.89e-15
+PASS  R8 the model's champion matches EXP-0040's measured shares by key and in all, within 3 SE: any 0.1378 against 0.1339
+PASS  R8 on the model W5's loss exceeds the margin at per_key-0.92, holm-0.3 and bh-0.3: per_key-0.8 0.000, per_key-0.92 0.168, holm-0.3 0.292, bh-0.3 0.282
+PASS  R9 the frontier's precision: 0.00197 at a share of 0.05, at most 0.0099 at a loss of 0.15
+PASS  R9 too close to call: flagged at 0.0515 and 0.048, not at 0.080 or 0.039
+PASS  R10 lowering any surrogate never removes a flag; giving dead keys data never removes one: 0 violations
+PASS  P1 the product's constants: RANKABLE 17; FOCUS_MIN_CONFIDENCE 0.7; MIN_GAMES 30; the champion per_key at 0.8, an 80% interval, floor 0.02, so a ranked confidence above 0.9; a family level q gives at least 1 - q
+PASS  P2 the design: per_key at 0.8, 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98, 0.99; holm and bh at 0.05, 0.1, 0.2, 0.3; the candidate bh at 0.3; 17 rules a player and 2 more at 60 games; 2,048 a cell in 6 cells, 12,288 clean players at 30 and 60 games; 256 a type and cell, 1,536 a type, 7,680 flawed players at 80 games; recall at 2; a true excess of 0.06; rho 1; a design effect of 1.5; W5 at 0.4 chances a game, 32 in 80 games; D3 0.05; margin 0.10; one-sided 0.025, two-sided 95% and Newcombe 0.95, against the house's 0.90; 32,256 profile and 364,032 rank calls, cap 150%; the feasibility kill rule a peak above 1 GB
+PASS  P3 EXP-0040's records: 1,645 of 12,288 clean players at 30 games, 0.134; other keys 0.123; 953.5 seconds for 64,512 profile and 64,512 rank calls; at that cost a player this run's calls take 97.6 minutes, under 100
+PASS  P4 power.json: the model's champion 0.1334 against 0.1339 measured, ratio 1.0038, every key within 0.0025; per_key-0.92 planning share 0.0498, losses W5 0.1568, W1 0.0737, W9b 0.0773; bh-0.3 planning share 0.0229, losses W5 0.2754, W1 and W9b about 0.15; out of reach but for W5 0.585, out of reach 0.415, ship and reachable 0; clean sizes 512 to 4,096 by 512, chosen 2,048, power 0.9996 at 0.04 and 1 at the planning share; guard sizes 64, 128, 192, 256, 384, 512, chosen 256, power 0.9985 at 128 with every type at a loss of 0.05, the criterion 0.90; a standard error of 0.01 at a loss of 0.15; at the margin 0.022 to 0.030
+PASS  P5 the primary's arithmetic: one-sided 0.025; at most 566 of 12,288; error 0.0227 at 0.05; power 0.9996 at 0.04 and 0.7236 at 0.045; a standard error of 0.00197 at 0.05, at most 0.002, and 0.00227 at 1,536 a cell
+PASS  P6 the stated prediction: out of reach but for W5 about 0.55, out of reach about 0.4, reachable about 0.05, ship below 0.01; the simulated out of reach total 1.0, against the kill rule's 0.5, and ship 0, against its 0.05
+PASS  P7 the results math.md proves: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11; EXP-0038's Result 5
+PASS  P8 the value score: impact 3, uncertainty 1, cost 1, score 3
+PASS  N1 decide re-applied to the committed tables gives the committed outcome: out of reach; without W5 too close to call at per_key-0.92 and per_key-0.94; no candidate ships
+PASS  N2 the frontier over five types: x-dagger 0.1015 [0.0962, 0.1070] at per_key-0.85, its worst loss 0.0469; y-dagger 0.1927 [0.1729, 0.2123] at per_key-0.94, its share 0.0398 [0.0364, 0.0434]; per_key-0.92 share 0.0522 [0.0483, 0.0562], worst loss 0.1504; per_key-0.9 share 0.0646, worst loss 0.1152
+PASS  N3 the frontier without W5: x-dagger 0.0522 [0.0483, 0.0562] at per_key-0.92, its worst loss 0.0775, W1 0.0775 and W9b 0.0775; y-dagger 0.1042 [0.0893, 0.1200] at per_key-0.94
+PASS  N4 the candidate bh-0.3: 274 of 12,288, 0.0223, upper end 0.0251, at most 0.05; the guard fails: W1 -0.1556 [-0.1743, -0.1377]; W9b -0.1504 [-0.1687, -0.1329]; W4.missed -0.0540 [-0.0665, -0.0432]; W7.traps 0.0013 [-0.0045, 0.0073]; W5 -0.2734 [-0.2954, -0.2509]; at 60 games 0.0632
+PASS  N5 the champion: 1,686 of 12,288, 0.1372 [0.1312, 0.1434], against EXP-0040's 1,645; W1 805, W9b 751, W5 154, W4.missed 40; at 60 games 0.3035 [0.2953, 0.3117]; recall at 2 at 80 games W1 0.9297; W9b 0.9212; W4.missed 0.9792; W7.traps 0.9876; W5 0.7324
+PASS  N6 the prediction against the run: out of reach 0.415, but for W5 0.585, stated about 0.4 and 0.55; per_key-0.92 planned 0.0498, measured 0.0522; its W5 loss planned 0.1568, measured 0.1504
+PASS  N7 the run: 32,256 profile and 364,032 rank calls of a budget of 32,256 and 364,032; 1302.9 seconds, 21.7 minutes, 0.362 CPU-hours; a peak of 403.2 MB
+PASS  N8 what a follow-up at this size can show (Result 11): at 12,288 clean players a share of 0.04 meets D3 with probability 0.9996 and 0.045 with 0.7236, against the champion's 0.137
