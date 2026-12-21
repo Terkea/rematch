@@ -39,7 +39,7 @@ bench = { path = "crates/bench" }
 algo = { path = "crates/algo" }
 
 # Third-party crates
-tokio = { version = "=1.54.1", features = [
+tokio = { version = "=1.54.2", features = [
     "rt-multi-thread",
     "macros",
     "process",
@@ -50,7 +50,7 @@ tokio = { version = "=1.54.1", features = [
     "net",
     "fs",
 ] }
-sqlx = { version = "=0.9.0", default-features = false, features = [
+sqlx = { version = "=0.9.1", default-features = false, features = [
     "postgres",
     "runtime-tokio",
     "tls-rustls-ring-native-roots",
@@ -65,28 +65,28 @@ reqwest = { version = "=0.13.5", default-features = false, features = [
     "stream",
     "json",
 ] }
-rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std"] }
-serde = { version = "=1.0.229", features = ["derive"] }
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 # `float_roundtrip`: read JSON decimals exactly, as JS does (R3 T7 fix round 1, ADR 0058).
-serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
 cozy-chess = "=0.3.4"
 thiserror = "=2.0.21"
-anyhow = "=1.0.104"
+anyhow = "=1.0.105"
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", features = ["json", "env-filter", "fmt"] }
-clap = { version = "=4.6.7", features = ["derive"] }
-uuid = { version = "=1.29.2", features = ["v4", "serde"] }
+clap = { version = "=4.6.10", features = ["derive"] }
+uuid = { version = "=1.29.3", features = ["v4", "serde"] }
 time = { version = "=0.3.55", features = ["serde", "formatting", "parsing", "macros"] }
 futures = "=0.3.34"
 tokio-util = { version = "=0.7.20", features = ["io"] }
-bytes = "=1.12.1"
-regex = "=1.13.1"
-rand = "=0.10.3"
+bytes = "=1.12.2"
+regex = "=1.13.2"
+rand = "=0.10.5"
 wiremock = "=0.6.5"
 # R2 additions (ADR-R2-1). Each was published at least 7 days before 2026-11-21.
 schemars = { version = "=1.2.3", features = ["derive", "uuid1"] }
-async-compression = { version = "=0.4.52", features = ["tokio", "zstd"] }
-sha2 = "=0.11.1"
+async-compression = { version = "=0.4.54", features = ["tokio", "zstd"] }
+sha2 = "=0.11.3"
 hex = "=0.4.3"
 rayon = "=1.12.0"
 # Dev-only: Task 2 schema parity. No HTTP resolver (no reqwest, no aws-lc).
